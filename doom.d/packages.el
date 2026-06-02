@@ -66,3 +66,5 @@
 (package! elfeed-org)
 (package! emmet-mode)
 (package! org-super-agenda)
+(package! org-alert)
+(package! yasnippet)

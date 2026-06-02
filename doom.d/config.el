@@ -557,6 +557,30 @@
         '((?- . "◄")
           (?* . "○")
           (?+ . "◇"))))
+	
 		  
+;;; ------------------------------------------------------
+;;; Notifications on Org Mode
+;;; ------------------------------------------------------
 
+(use-package org-alert
+  :after org
+  :config
+  (setq org-alert-interval 300) ; Check for alerts every 5 minutes
+  (setq org-alert-notification-timeout 20) ; Dismiss notification after 10 seconds
+  (setq alert-default-style 'notifications)
+  (org-alert-enable))
+
+
+;;; ------------------------------------------------------
+;;; YASnippet Configurations
+;;; ------------------------------------------------------
+
+
+(use-package yasnippet
+	:config
+	(setq yas-snippet-dirs
+      '("~/Documents/MyOrg/snippets"                 ;; personal snippets
+        ))
+	(yas-global-mode 1))
 		  
