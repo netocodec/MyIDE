@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_alexa_info_get
+# key: idcap_alexa_info_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the information of Amazon Alexa status for the device.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns installed Boolean The status of association with the device. Always
+ * @returns installationCode String The installation code for authentication. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://utility/alexa/info/get" , {
+    "parameters" : {
+    },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("Installed = " + cbObject.installed);
+        console.log("Installation Code = " + cbObject.installationCode);
+      },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_checkupinfo_get
+# key: idcap_checkupinfo_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the network checkup information.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns mode String The current checkup mode. [ “default” / “manual” ] Always
+ * @returns url String The current checkup URL. It is returned only when ‘mode’ is “manual”. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://network/checkupinfo/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject) +
+            "\n checkup Info mode : " + cbObject.mode +
+            "\n checkup Info url : " + cbObject.url );
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

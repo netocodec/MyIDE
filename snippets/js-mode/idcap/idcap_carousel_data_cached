@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: idcap_carousel_data_cached
+# key: idcap_carousel_data_cached
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the carousel data cache. Its listener will be invoked whenever a carousel data is cached. This event is caused by idcap://system/carouseldatacache/request.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns result Boolean The result of a carousel data cashed. Indicates whether the carousel data is cached successfully or not.
+ * @returns errorMessage String The error message. In case of failure, this message provides the details.
+ * @returns url String The URL of the cached carousel data.
+ * @returns cachePath String The path where the carousel data is cached.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

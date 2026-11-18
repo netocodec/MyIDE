@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: idcap_audio_source_volume_mute
+# key: idcap_audio_source_volume_mute
+# --
+/*
+ * @desc Mutes the volume of audio source.
+ *
+ *
+ * @param id	String	The ID of the audio source.	Required
+ * @param mute	Boolean	Sets whether the audio source is muted or not.	Required
+ * @param type	String	The audio source types.	Required
+ *
+ *
+ * @returns
+ * returnStatus	Array	The array of object that include the system audio source.	Always
+ * 
+ *  
+ */
+idcap.request("idcap://audio/source/mute/set", {
+    "parameters" : {
+      "id" : "_DupIMQkNnXLtLY",
+	  "mute": ${1:current_volume},
+	  "type": "umimedia"
+    },
+    "onSuccess": function (cbObject) {
+        console.log("onSuccess");
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${2:error_msg}
+    }
+});
+

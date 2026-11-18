@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: postgres_select_pagination
+# key: postgres_select_pagination
+# group: sql.postgres
+# --
+SELECT id, email, created_at
+FROM ${1:users}
+ORDER BY created_at DESC, id DESC
+LIMIT \$1 OFFSET \$2;$0

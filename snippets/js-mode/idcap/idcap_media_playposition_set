@@ -1,0 +1,74 @@
+# -*- mode: snippet -*-
+# name: idcap_media_playposition_set
+# key: idcap_media_playposition_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the position of the player to continue playing the media. The ‘seek_done’ event will notify the result of this method. If you want to use this method continuously, you should check to receive the “seek_done” event before the next invocation.
+ * 
+ * 
+ * @param  * @param positionInMs Number The number of milliseconds from the start of the media the player should play. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+document.addEventListener(
+      "idcap::media_event_received",
+        function (param) {
+            // {String} param.eventType - changed event type
+            console.log("event type = " + param.eventType);
+            if (param.eventType === 'seek_done') {
+                console.log("success about idcap://tv/media/playposition/set ");
+            } else if (param.eventType === 'play_start') {
+                idcap.request( "idcap://tv/media/playposition/set" , {
+                    "parameters": {
+                        "positionInMs" : 1000,
+                    },
+                    "onSuccess" : function() {
+                        console.log("onSuccess");
+                    },
+                    "onFailure" : function(f) {
+                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                    }
+                });
+            }
+        }, false
+);
+
+idcap.request( "idcap://tv/media/startup" , {
+    "parameters": {},
+    "onSuccess" : function(s) {
+        idcap.request( "idcap://tv/media/create" , {
+            "parameters": {
+                "url" : "http://media_server_url/media_file.avi",
+                "mimeType" : "video/mp4"
+            },
+            "onSuccess" : function(s) {
+                idcap.request( "idcap://tv/media/control" , {
+                    "parameters": {
+                        "command":"play",
+                        "repeatCount" : 2,
+                    },
+                    "onSuccess" : function(s) {
+                        console.log("onSuccess");
+                    },
+                    "onFailure" : function(f) {
+                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                    }
+                });
+            },
+            "onFailure" : function(f) {
+                console.log("onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

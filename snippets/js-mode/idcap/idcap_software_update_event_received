@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: idcap_software_update_event_received
+# key: idcap_software_update_event_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event notifying the force firmware upgrade status.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns sw_new_version_checked Object The event data for the event type. “sw_new_version_checked”.
+ * @returns sw_new_version_checked.flagUpdate Boolean The status of the new software is on the NSU server.
+ * @returns sw_new_version_checked.version Number The version of new software.
+ * @returns swUpdateStatusChanged Object The event data for the event type. “sw_update_status_changed”.
+ * @returns swUpdateStatusChanged.status string The status of the firmware upgrade. [ “idle” / “in progress” / “completed” ]
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

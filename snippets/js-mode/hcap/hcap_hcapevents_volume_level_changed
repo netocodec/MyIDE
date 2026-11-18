@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hcap_hcapevents_volume_level_changed
+# key: hcap_hcapevents_volume_level_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc Fired when the volume level is changed.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "volume_level_changed",
+    function yourEventListener() {
+        console.log(
+            "Event 'volume_level_changed' is received"
+        );
+    },
+    false
+);
+

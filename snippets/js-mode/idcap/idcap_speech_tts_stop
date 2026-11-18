@@ -1,0 +1,44 @@
+# -*- mode: snippet -*-
+# name: idcap_speech_tts_stop
+# key: idcap_speech_tts_stop
+# --
+/*
+ *
+ *
+ * 
+ * @desc Stops the text-to-speech processing immediately and ignores the pending text on the buffer.
+ * 
+ * 
+ * @param  * @param appID String Indicates the app ID passed in the idcap://system/speech/tts/speak method. Optional
+ * @param msgID String Indicates the unique identifier containing 12 characters that represent the input text. Optional
+ * @param fadeOut Boolean Reduces the output sound without any noise. (Default: true) Optional
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/speech/tts/speak" , {
+    "parameters": {
+        "text" : "Hello",
+        "feedback" :true
+    },
+    "onSuccess": function (p) {
+        console.log("onSuccess : msgID" + p.msgID);
+        idcap.request( "idcap://system/speech/tts/stop" , {
+            "parameters": {
+                "msgID" :  p.msgID,
+            },
+            "onSuccess": function () {
+                console.log("onSuccess");
+            },
+            "onFailure": function (err) {
+                console.log("onFailure : errorMessage = " + err.errorMessage);
+            }
+        });
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

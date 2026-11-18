@@ -1,0 +1,49 @@
+# -*- mode: snippet -*-
+# name: idcap_server_set
+# key: idcap_server_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Configures the SI server setting property.  The SI server property information includes the server IP address, port, app launch mode, app type, and FQDN (Fully Qualified Domain Name).
+ * 
+ * 
+ * @param  * @param serverIp String The IP address of the server. Required
+ * @param serverPort Number The port number of the server. Required
+ * @param secureConnection String Indicates whether the secure connection will be used or not. [ “on” : https / “off” : http ] Required
+ * @param appLaunchMode String The app launch mode. [ “local” / “remote” / “usb” / “none” ] Required
+ * @param fqdnMode String The fqdnMode has a higher priority than serverIP and serverPort. Therefore, if fqdnMode is ‘on’, serverIP and serverPort will not be applied. [ “on” : use fqdnMode / “off” : use serverIP and serverPort ] Required
+ * @param fqdnAddr String The FQDN URL.(e.g., “http://lge.com/index.html”) Required
+ * @param autoSet String The Autoset mode. [ “on” / “off” ] Required
+ * @param autoSetDeviceId String The specific USB device ID for Autoset. The USB device ID can be acquired at idcap://storage/usbinfo/get. Optional
+ * @param appLaunchDeviceId String The specific USB device ID when app launch mode is set as “usb”.The USB device ID can be acquired at idcap://storage/usbinfo/get. Optional
+ * @param localAppUpgradeDeviceId String The specific USB device ID for upgrading an app that will be downloaded from a USB. The specific USB device ID when app launch mode is set as “usb”. The USB device ID can be acquired at idcap://storage/usbinfo/get. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://signage/server/set" , {
+    "parameters": {
+        "serverIp" : "192.168.0.2",
+        "serverPort" : 80,
+        "secureConnection" : "off",
+        "appLaunchMode" : "local",
+        "appType" : "zip",
+        "fqdnMode" : "off",
+        "fqdnAddr" : "http://lge.com/index.html",
+        "autoSet" : "off",
+        "autoSetDeviceId" : "41413034303132373030303335353631",
+        "appLaunchDeviceId" : "41413034303132373030303335353631",
+        "localAppUpgradeDeviceId", : "41413034303132373030303335353631"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

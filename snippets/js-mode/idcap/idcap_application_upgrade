@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_application_upgrade
+# key: idcap_application_upgrade
+# --
+/*
+ *
+ *
+ * 
+ * @desc Upgrades an app on the local storage or USB flash drive to the new version of the app from a remote server or USB flash drive. The new version of the app is launched on the next boot of the signage device, and at the same time, the previous version’s app is deleted.The result for the application file download can be obtained by registering the {Event} idcap::app_downloaded.
+ * 
+ * 
+ * @param  * @param from String The source type where an app is downloaded from. ["remote": The remote server./ "usb": The USB flash drive.]. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://signage/application/upgrade" , {
+    "parameters" : {
+        "from" : "remote"
+    },
+    "onSuccess": function () {
+        console.log("Application upgrade API worked. Please check the event idcap::app_downloaded for its application download for app upgrade is successfully. And if it is, it will be installed on the next booting.");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

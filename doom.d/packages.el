@@ -68,3 +68,8 @@
 (package! org-super-agenda)
 (package! org-alert)
 (package! yasnippet)
+(package! highlight-indent-guides)
+(package! devdocs)
+(package! centaur-tabs)
+(package! dimmer)
+(package! doom-modeline)

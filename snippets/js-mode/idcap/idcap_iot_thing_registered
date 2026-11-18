@@ -1,0 +1,42 @@
+# -*- mode: snippet -*-
+# name: idcap_iot_thing_registered
+# key: idcap_iot_thing_registered
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the registration of a new thing.  Its listener will be invoked whenever a thing is registered in the bridge “scan” mode.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns bindingId String The binding UID.
+ * @returns thingUid String The new thing UID.
+ * @returns thingId String The new thing ID.
+ * @returns ThingMetaData Object The JSON object of metadata of a thing.
+ * @returns ThingMetaData.hardwareVersion String The thing hardware version.
+ * @returns ThingMetaData.softwareVersion String The thing software version.
+ * @returns ThingMetaData.registrationDate String The date the thing was registered.
+ * @returns ThingMetaData.label String The thing label.
+ * @returns ThingMetaData.modelName String The thing model name.
+ * @returns ThingMetaData.manufacturer String The thing manufacturer.
+ * @returns ThingMetaData.nickname String The thing nickname.
+ * @returns thingComponentList Array The array of {Component}. The component list of the new thing.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

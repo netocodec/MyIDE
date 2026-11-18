@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: postgres_delete
+# key: postgres_delete
+# group: sql.postgres
+# --
+"DELETE FROM ${1:users} WHERE ${2:id} = %s RETURNING $2"$0

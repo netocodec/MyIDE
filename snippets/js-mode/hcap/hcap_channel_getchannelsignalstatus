@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: hcap_channel_getchannelsignalstatus
+# key: hcap_channel_getchannelsignalstatus
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the channel signal status.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.channel.getChannelSignalStatus({
+    "onSuccess" : function(s) {
+        console.log("onSuccess  :" +
+            "\n snr value       : " + s.snrValue       +
+            "\n frequency       : " + s.frequency      +
+            "\n signal level    : " + s.signalLevel    +
+            "\n modulation mode : " + s.modulationMode +
+            "\n lock status     : " + s.lockStatus);
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

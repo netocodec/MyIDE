@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: mysql_drop_table
+# key: mysql_drop_table
+# group: sql.mysql
+# --
+DROP TABLE IF EXISTS \`${1:orders}\`;$0

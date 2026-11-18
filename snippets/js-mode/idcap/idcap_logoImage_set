@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_logoImage_set
+# key: idcap_logoImage_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Changes the boot logo image. The image can be loaded from the internal storage, the USB memory, or remote server (HTTP/ HTTPS). For detailed logo image restrictions, see the Note below.
+ * 
+ * 
+ * @param  * @param uri String The URI for logo image [ “file://usb/”, “http://~” , “file://internal”** ]. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/logoImage/set" , {
+    "parameters": {
+        "uri" : "http://example.org/myImage.jpg"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

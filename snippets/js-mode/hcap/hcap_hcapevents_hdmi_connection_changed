@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hcap_hcapevents_hdmi_connection_changed
+# key: hcap_hcapevents_hdmi_connection_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc Fired when an HDMI cable is plugged in and when the cable is plugged out.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "volume_level_changed",
+    function yourEventListener() {
+        console.log(
+            "Event 'volume_level_changed' is received"
+        );
+    },
+    false
+);
+

@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: idcap_alexa_refresh
+# key: idcap_alexa_refresh
+# --
+/*
+ *
+ *
+ * 
+ * @desc Refreshes the status of the authentication of the device.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://utility/alexa/refresh" , {
+    "parameters" : {
+    },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+      },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

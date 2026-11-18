@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: postgres_update_join
+# key: postgres_update_join
+# group: sql.postgres
+# --
+UPDATE ${1:orders} AS o
+SET status = \$1
+FROM ${2:users} AS u
+WHERE ${3:o.user_id = u.id
+  AND u.email = \$2}
+RETURNING o.id, o.status;$0

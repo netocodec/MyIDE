@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: sqlite_alter_table_add_column
+# key: sqlite_alter_table_add_column
+# group: sql.sqlite
+# --
+"ALTER TABLE ${1:users} ADD COLUMN ${2:last_login_at} DATETIME"$0

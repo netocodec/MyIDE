@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: idcap_udpdata_send
+# key: idcap_udpdata_send
+# --
+/*
+ *
+ *
+ * 
+ * @desc Send the UDP packet data to the remote UDP server.
+ * 
+ * 
+ * @param  * @param ip String The IP address of the remote UDP server to send the UDP packet data. Required
+ * @param port Number The port number of the remote UDP server. Required
+ * @param udpData String The UDP packet data. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://network/udpdata/send" , {
+    "parameters": {
+        "ip" : "192.168.123.56",
+        "port" : 7222,
+        "udpData" : "UDP packet data to send",
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

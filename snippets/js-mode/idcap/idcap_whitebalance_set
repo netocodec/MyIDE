@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: idcap_whitebalance_set
+# key: idcap_whitebalance_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the RGB value of the white balance.
+ * 
+ * 
+ * @param  * @param rGain Number The current red gain value of the white balance. [ -30 ~ 30 ]Since IDPN 301, [-50 ~ 50]. Required
+ * @param gGain Number The current green gain value of the white balance. [ -30 ~ 30 ]Since IDPN 301, [-50 ~ 50]. Required
+ * @param bGain Number The current blue gain value of the white balance. [ -30 ~ 30 ]Since IDPN 301, [-50 ~ 50]. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://signage/whitebalance/set" , {
+    "parameters": {
+        "rGain" : 0,
+        "gGain" : 2,
+        "bGain" : 5
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

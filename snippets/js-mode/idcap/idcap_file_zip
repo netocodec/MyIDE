@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_file_zip
+# key: idcap_file_zip
+# --
+/*
+ *
+ *
+ * 
+ * @desc Creates a zip archive of a file and folder. Once compressing has started it cannot be stopped and resumed.NoteA file or folder that is "too large" can lead to corruption of the file and errors when saving the zip file. Additionally, the compression time depends on both file size and type. Please make sure you have enough space available before executing.
+ * 
+ * 
+ * @param  * @param zipPath String The URI of the ZIP file name with path of the archive file you will create. If a file with the same name already exists, it is replaced. [ “file://usb”, “file://internal” ] Required
+ * @param targetPath String The URI to the target file or directory you want to include in the archive.  [ “file://usb”, “file://internal” ] Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://storage/file/zip" , {
+    "parameters": {
+        "zipPath": "file://usb/create_file.zip",    // to
+        "targetPath": "file://usb/originals"        // from
+    },
+    "onSuccess": function () {
+        console.log("Success");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_volume_level_changed
+# key: idcap_volume_level_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the volume level change. Its listener will be invoked whenever the volume level is changed.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

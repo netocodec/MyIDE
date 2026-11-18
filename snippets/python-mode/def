@@ -1,7 +1,7 @@
-# -*- mode: snippet -*-
-# name: def method(self, ...):
 # key: def
-# group: definitions
+# name: Python function
 # --
-def ${1:methodname}(self, ${2:arg}):
-    ${3:pass}
+def ${1:function_name}(${2:args}) -> ${3:None}:
+    """${4:Function description}."""
+    ${5:pass}
+    $0

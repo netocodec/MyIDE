@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: postgres_truncate
+# key: postgres_truncate
+# group: sql.postgres
+# --
+"TRUNCATE TABLE ${1:orders} RESTART IDENTITY CASCADE"$0

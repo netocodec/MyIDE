@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: hcap_file_downloadfiletousb
+# key: hcap_file_downloadfiletousb
+# --
+/*
+ *
+ *
+ * 
+ * @desc Downloads a file to a USB storage. The download result can be checked by checking the usb_file_downloaded event.
+ * 
+ * 
+ * @param  * @param uri String Identifies the file to download to a USB memory device. The URI shall use the http or https scheme. Yes
+ * @param path String The file path to a file or a folder in a USB memory device. Acceptable file paths are as follows:Path under a mount point of a USB memory device.The root directory of a USB mount point. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.file.downloadFileToUsb({
+    "uri": "http://mycompany.com/resource/a.mp3",
+    "path": "/tmp/usb/sda/sda1/download/b.mp3",
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

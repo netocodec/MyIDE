@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hcap_hcapevents_iot_factory_reset_result_received
+# key: hcap_hcapevents_iot_factory_reset_result_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc Fired when the factory reset for core DB and binding DBs is requested.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "volume_level_changed",
+    function yourEventListener() {
+        console.log(
+            "Event 'volume_level_changed' is received"
+        );
+    },
+    false
+);
+

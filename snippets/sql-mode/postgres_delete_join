@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: postgres_delete_join
+# key: postgres_delete_join
+# group: sql.postgres
+# --
+DELETE FROM ${1:orders} AS o
+USING ${2:users} AS u
+WHERE ${3:o.user_id = u.id
+  AND u.email = \$1}
+RETURNING o.id;$0

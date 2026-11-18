@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: idcap_onoffhistory_get
+# key: idcap_onoffhistory_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the startup and shutdown history.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns powerOnOffHistory Array The array of string that holds the startup and shutdown history. For detailed return format, see Note. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://power/onoffhistory/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("cbObject.powerOnOffHistory : " + JSON.stringify(cbObject.powerOnOffHistory));
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

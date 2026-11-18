@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_output_connection_changed
+# key: idcap_output_connection_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the status of the TV (or monitor) connected for STB output. (Support STB Only) Its listener will be invoked whenever the TV (or monitor) is connected or disconnected.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns connected Boolean The status of the TV (or monitor) connection. It is true if the TV (or monitor) is connected, else false.
+ * @returns videoOutputReady Boolean The status of readiness to output video to a TV (or monitor) via HDMI Out. (Since IDPN 115)
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

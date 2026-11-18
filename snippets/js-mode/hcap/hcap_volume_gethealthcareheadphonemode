@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_volume_gethealthcareheadphonemode
+# key: hcap_volume_gethealthcareheadphonemode
+# --
+/*
+ *
+ *
+ * 
+ * @desc Checks whether the healthcare headphone mode is enabled or not.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.volume.getHealthcareHeadphoneMode({
+    "onSuccess": function(s) {
+        console.log("onSuccess : healthcare headphone mode = " + s.enable);
+    }, 
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

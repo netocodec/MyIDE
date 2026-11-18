@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hcap_hcapevents_cloning_done_received
+# key: hcap_hcapevents_cloning_done_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc Fired when cloning the xaix.xml is completed.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "volume_level_changed",
+    function yourEventListener() {
+        console.log(
+            "Event 'volume_level_changed' is received"
+        );
+    },
+    false
+);
+

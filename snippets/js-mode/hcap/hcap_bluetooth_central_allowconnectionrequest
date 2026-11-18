@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_bluetooth_central_allowconnectionrequest
+# key: hcap_bluetooth_central_allowconnectionrequest
+# --
+/*
+ *
+ *
+ * 
+ * @desc Allows or denies connection on TV when it receives connection requests from external Bluetooth devices.When the reason is "incoming" in the Bluetooth event type of "bt_peripheral_device_connection_status", it is required to decide whether to connect the external device on the TV.
+ * 
+ * 
+ * @param  * @param connection  Number Allows or denies connection on TV.true: allows connectionfalse: denies connection Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.bluetooth.central.allowConnectionRequest({
+    "connection" : true,
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

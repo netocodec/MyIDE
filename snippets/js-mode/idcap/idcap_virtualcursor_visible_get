@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: idcap_virtualcursor_visible_get
+# key: idcap_virtualcursor_visible_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the browser virtual mouse visibility.  If the browser visibility is true, you can control the mouse with the arrow keys and the OK key.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns isVisible Boolean true if the virtual mouse pointer is visible, else false. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://system/virtualcursor/visible/get" , {
+    "parameters": {
+    },
+    "onSuccess": function (s) {
+        console.log("onSuccess : mouse visible = " + s.isVisible);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

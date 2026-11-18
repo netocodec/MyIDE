@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_idcap_application_focus_changed
+# key: idcap_idcap_application_focus_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the focus change of the IDCAP app. Its listener will be invoked whenever the focus is moved from IDCAP application to the preloaded app, or vice versa except when IDCAP mode is 0.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

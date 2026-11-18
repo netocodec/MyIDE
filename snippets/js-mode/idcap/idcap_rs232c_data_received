@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_rs232c_data_received
+# key: idcap_rs232c_data_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for receiving the RS-232-C data. Its listener will be invoked only when the property “rs232c” (Commercial TV) / “rs232c_mode” (Signage) is “1” and RS-232-C data is received. Because RS-232-C data is serial data, received data will be separated into one or multi-bytes and delivered to the IDCAP app. Therefore, the IDCAP app has to get, assemble, interpret and analyze the received RS-232-C data.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns data String The RS-232-C data string converted from binary data to ASCII data  such as ASCII “3B1C42” for binary 0x3B1C42 with param.dataLength 3 (3 bytes) and ASCII “00” for binary null data (0x00) with param.dataLength 1 (1 byte).
+ * @returns dataLength Number The received RS-232-C data length in bytes. The max length of the EU model is 255 (bytes), and the NA model is 32 (bytes).
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

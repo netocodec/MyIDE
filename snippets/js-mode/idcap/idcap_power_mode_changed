@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_power_mode_changed
+# key: idcap_power_mode_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the power mode change. Its listener will be invoked whenever the power mode is changed.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

@@ -1,0 +1,39 @@
+# -*- mode: snippet -*-
+# name: hcap_channel_getdatachannel
+# key: hcap_channel_getdatachannel
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets information about the Pro:Centric data channel (RF Channel or IP Channel), which is the channel used to download applications. In the case of the RF data channel, only frequency and program number are valid in channel information.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.channel.getDataChannel({
+    "onSuccess" : function(s) {
+        if (s.channelType === hcap.channel.ChannelType.RF_DATA) {
+            console.log("onSuccess :" + 
+                "\n frequency                " + s.frequency                     +
+                "\n program number    " + s.programNumber);
+        ;} else if (s.channelType === hcap.channel.ChannelType.IP_DATA) {
+            console.log("onSuccess :" + 
+                "\n ip                                     " + s.ip                                +
+                "\n port                                 " + s.port);
+            } else {
+            console.log("unknown channel type");
+            }
+    }, 
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

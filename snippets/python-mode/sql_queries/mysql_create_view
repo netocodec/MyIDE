@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: mysql_create_view
+# key: mysql_create_view
+# group: sql.mysql
+# --
+"CREATE OR REPLACE VIEW \`${1:active_users}\` AS SELECT \`${2:id}\`, \`${3:email}\`, \`${4:name}\`, \`${5:created_at}\` FROM \`${6:users}\` WHERE \`${7:deleted_at}\` IS NULL"$0

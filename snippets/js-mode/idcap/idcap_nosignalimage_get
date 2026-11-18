@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: idcap_nosignalimage_get
+# key: idcap_nosignalimage_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the current state of the NO signal image. See the Note for detailed information of “downloaded” state.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns Parameters
+ * 
+ *
+*/
+idcap.request( "idcap://system/nosignalimage/get" , {
+    "parameters": {},
+    "onSuccess" : function(cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("\nmode = " + cbObject.mode);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

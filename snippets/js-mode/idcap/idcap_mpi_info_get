@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: idcap_mpi_info_get
+# key: idcap_mpi_info_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the MPI cable status from the MPI card.The MPI cable status is received by {Event} mpi_cable_status_changed.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns connected Boolean The MPI cable status from MPI card. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://system/mpi/info/get" , {
+    "parameters": {
+    },
+    "onSuccess": function (p) {
+        console.log("onSuccess : cable status = " + p.connected);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

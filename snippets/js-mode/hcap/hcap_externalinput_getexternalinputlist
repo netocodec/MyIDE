@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: hcap_externalinput_getexternalinputlist
+# key: hcap_externalinput_getexternalinputlist
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns a list of physical external input ports of a TV.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.externalinput.getExternalInputList({
+    "onSuccess": function (s) {
+        console.log("onSuccess : list length = " + s.list.length);
+            for (var i = 0; i < s.list.length; i++) {
+                console.log("(" + s.list[i].type + "," + s.list[i].index + "," + s.list[i].name + ")");
+        }
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: mysql_create_table
+# key: mysql_create_table
+# group: sql.mysql
+# --
+"CREATE TABLE IF NOT EXISTS \`${1:users}\` (\`${2:id}\` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, \`${3:email}\` VARCHAR(255) NOT NULL, \`${4:name}\` VARCHAR(255) NOT NULL, \`${5:created_at}\` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, PRIMARY KEY (\`$2\`), UNIQUE KEY \`${6:users_email_unique}\` (\`$3\`)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"$0

@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_system_getupdateprogress
+# key: hcap_system_getupdateprogress
+# --
+/*
+ *
+ *
+ * 
+ * @desc Informs the progress of the software update.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.system.getUpdateProgress({
+    "onSuccess" : function() {
+        console.log("onSuccess : progress = " + s.progress + ", totalPackage = " + s.totalPackage + ", installedPackage = " + s.installedPackage);
+    }, 
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

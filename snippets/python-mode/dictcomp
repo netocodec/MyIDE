@@ -1,0 +1,4 @@
+# key: dictcomp
+# name: Python dictionary comprehension
+# --
+${1:{key: value for key, value in ${2:items}}}

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: mysql_transaction
+# key: mysql_transaction
+# group: sql.mysql
+# Replace COMMIT with ROLLBACK to discard the changes.
+# --
+"START TRANSACTION; $0; COMMIT"

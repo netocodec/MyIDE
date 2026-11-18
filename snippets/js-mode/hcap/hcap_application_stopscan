@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hcap_application_stopscan
+# key: hcap_application_stopscan
+# --
+/*
+ *
+ *
+ * 
+ * @desc Starts to scan beacon data.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+None

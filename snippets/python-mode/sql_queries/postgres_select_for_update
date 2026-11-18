@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: postgres_select_for_update
+# key: postgres_select_for_update
+# group: sql.postgres
+# --
+"SELECT ${1:id}, ${2:email} FROM ${3:users} WHERE $1 = %s FOR UPDATE SKIP LOCKED"$0

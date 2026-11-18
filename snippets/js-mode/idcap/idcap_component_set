@@ -1,0 +1,41 @@
+# -*- mode: snippet -*-
+# name: idcap_component_set
+# key: idcap_component_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Requests to set the component value.  If the action of this method is succedeed or failed, {Event} idcap::iot_set_component_result_received with “callId” is delivered.  If the component value is changed, {Event} idcap::iot_component_reported is delivered.
+ * 
+ * 
+ * @param  * @param thingUid String The thing UID. Required
+ * @param componentId String The component ID. Required
+ * @param componentValue Object The component values are vary by IoT devices. Required
+ * @param callId String The call ID for the ID of the IoT event “iot_set_component_result_received” Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://iot/component/set" , {
+    "parameters": {
+        "thingUid" : "Zigbee:036D42060000261884",
+        "componentId" : "Dimming",
+        "componentValue" : {
+            // Items are vary. This is an example.
+            "valueType" : "Double",
+            "value" : "10",
+            "additionalValue" : ""
+        },
+        "callId" : "7"
+    },
+    "onSuccess": function () {
+        console.log("onSuccss");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

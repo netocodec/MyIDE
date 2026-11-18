@@ -1,0 +1,61 @@
+# -*- mode: snippet -*-
+# name: idcap_media_playspeed_set
+# key: idcap_media_playspeed_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc [RTSP Only] Sets the speed (rate) of the current media. If the media doesn’t start, calling this method (with any rate other than 0) starts the media at the specified rate. When the current media passed through HTTP protocol, this method supports only fast forward. In the MMS and RSTP streaming, the speed parameter is transparently transmitted to the server without any conversion. Therefore, developers are responsible for matching the speed parameter between the app and server.
+ * 
+ * 
+ * @param  * @param speed Number The speed (rate) of the current media. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://tv/media/startup" , {
+    "parameters": {},
+    "onSuccess" : function(s) {
+        idcap.request( "idcap://tv/media/create" , {
+            "parameters": {
+                "url" : "http://media_server_url/media_file.avi",
+                "mimeType" : "video/mp4"
+            },
+            "onSuccess" : function(s) {
+                idcap.request( "idcap://tv/media/control" , {
+                    "parameters": {
+                        "command":"play",
+                        "repeatCount" : 2,
+                    },
+                    "onSuccess" : function(s) {
+                        idcap.request( "idcap://tv/media/playspeed/set" , {
+                            "parameters": {
+                                "speed":2,
+                            },
+                            "onSuccess" : function(s) {
+                                console.log("onSuccess set playspeed");
+                            },
+                            "onFailure" : function(f) {
+                                console.log("onFailure : errorMessage = " + f.errorMessage);
+                            }
+                        });
+                    },
+                    "onFailure" : function(f) {
+                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                    }
+                });
+            },
+            "onFailure" : function(f) {
+                console.log("onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

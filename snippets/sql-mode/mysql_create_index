@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: mysql_create_index
+# key: mysql_create_index
+# group: sql.mysql
+# --
+CREATE INDEX \`${1:orders_user_id_created_at_idx}\`
+ON \`${2:orders}\` (\`user_id\`, \`created_at\` DESC);$0

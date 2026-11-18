@@ -1,0 +1,7 @@
+# key: logger
+# name: Python logger setup
+# --
+import logging
+
+
+logger = logging.getLogger(__name__)

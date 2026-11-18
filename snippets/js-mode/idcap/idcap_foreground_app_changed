@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_foreground_app_changed
+# key: idcap_foreground_app_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for foreground application changes.  Its listener will be invoked when the foreground application is changed.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns appId String The foreground application name.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: idcap_softap_set
+# key: idcap_softap_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the configuration of a Soft AP (Access Point). 
+ * 
+ * 
+ * @param  * @param enabled Boolean The on/off status of the Soft AP. [ true: SOFT AP on / false: SOFT AP off ] Required
+ * @param ssid String The SSID of the Soft AP. (The maximum length is 32. Required when ‘enabled’ is true.) Optional
+ * @param securityKey String The security key. (6 characters) It is automatically prefixed with “LG”. (Required when ‘enabled’ is true.) Optional
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://network/softap/set" , {
+    "parameters": {
+        "enabled" : true,
+        "ssid" : "SSID_NAME",
+        "securityKey" : "404571",
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

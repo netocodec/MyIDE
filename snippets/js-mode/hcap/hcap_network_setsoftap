@@ -1,0 +1,96 @@
+# -*- mode: snippet -*-
+# name: hcap_network_setsoftap
+# key: hcap_network_setsoftap
+# --
+/*
+ *
+ *
+ * 
+ * @desc Configures the Soft AP (Access Point) of a TV. Configuring can only be done when  the soft_ap property is 0. The configuration changes will become effective at the next boot or when the soft_ap property is changed to 1.
+ * 
+ * 
+ * @param Default
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+// default
+hcap.network.setSoftAP({
+    "channel" : 0,
+    "signalStrength" : 1,
+    "vlanId" : 0,
+    "vlanIp" : "192.168.11.3",
+    "vlanSubnet" : "255.255.255.0",
+    "vlanGateway" : "192.168.11.1",
+    "onSuccess" : function(s) {
+        console.log("onSuccess");
+    }, 
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+// mode : nat, securityType : psk
+hcap.network.setSoftAP({
+    "channel" : 3,
+    "signalStrength" : 4,
+    "vlanId" : 0,
+    "vlanIp" : "192.168.11.3",
+    "vlanSubnet" : "255.255.255.0",
+    "vlanGateway" : "192.168.11.1",
+    "mode" : "nat",
+    "securityType" : "psk",
+    "onSuccess" : function(s) {
+        console.log("onSuccess");
+    }, 
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+// mode : bridge, securityType : psk
+hcap.network.setSoftAP({
+    "channel" : 2,
+    "signalStrength" : 0,
+    "vlanId" : 0,
+
+    "mode" : "bridge",
+    "securityType" : "psk",
+    "onSuccess" : function(s) {
+        console.log("onSuccess");
+    }, 
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+// mode : bridge, securityType : open
+hcap.network.setSoftAP({
+    "channel" : 2,
+    "signalStrength" : 0,
+    "vlanId" : 0,
+    "mode" : "bridge",
+    "securityType" : "open",
+    "onSuccess" : function(s) {
+        console.log("onSuccess");
+    }, 
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+// mode : bridge, securityType : eap
+hcap.network.setSoftAP({
+    "channel" : 2,
+    "signalStrength" : 0,
+    "radiusServerIp" : "192.168.0.50",
+    "radiusServerPort" : "1010",
+    "radiusServerKey" : "abcdefg",
+    "mode" : "bridge",
+    "securityType" : "eap",
+    "onSuccess" : function(s) {
+        console.log("onSuccess");
+    }, 
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

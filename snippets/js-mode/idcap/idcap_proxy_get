@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: idcap_proxy_get
+# key: idcap_proxy_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the configuration of a proxy server.A proxy is a server that acts as an intermediary between a client device and the internet. A proxy can be used to control access to content and monitor network traffic.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns enabled Boolean The enabled/disabled status of proxy. [ true: enabled / false: disabled ] Always
+ * @returns ipAddress String The proxy server IP. (Returned when ‘enabled’ is true) Optionally
+ * @returns port Number The proxy server port. (Returned when ‘enabled’ is true) Optionally
+
+ * 
+ *
+*/
+idcap.request( "idcap://network/proxy/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject) +
+            "\n enabled         : " + cbObject.enabled +
+            "\n ipAddress       : " + cbObject.ipAddress +
+            "\n port            : " + cbObject.port);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

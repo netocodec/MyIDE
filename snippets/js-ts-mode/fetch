@@ -1,0 +1,16 @@
+# key: fetch
+# name: Fetch request
+# --
+const response = await fetch("${1:/api/resource}", {
+  method: "${2:GET}",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  ${3:body: JSON.stringify(data),}
+});
+
+if (!response.ok) {
+  throw new Error(`Request failed: ${response.status}`);
+}
+
+const data = await response.json();

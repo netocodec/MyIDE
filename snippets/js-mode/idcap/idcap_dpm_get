@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_dpm_get
+# key: idcap_dpm_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the DPM (Display Power Management) mode and the DPM wake-up. Each DPM mode and DPM signal type returns the current status of DPM.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns dpmMode String The monitor power-off time when there are no signal, no user input, and no app on the monitor.  [ “off” / “10sec” / “1min” / “3min” / “5min” / “10min” ] Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://power/dpm/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject) +
+        "\n dpmMode         : " + cbObject.dpmMode +
+        "\n dpmSignalType       : " + cbObject.dpmSignalType);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

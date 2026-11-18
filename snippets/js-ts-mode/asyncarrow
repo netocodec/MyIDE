@@ -1,0 +1,6 @@
+# key: asyncarrow
+# name: Async arrow function
+# --
+const ${1:functionName} = async (${2:args}) => {
+  ${3:return await operation();}
+};

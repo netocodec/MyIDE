@@ -1,0 +1,44 @@
+# -*- mode: snippet -*-
+# name: idcap_localtime_set
+# key: idcap_localtime_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the TV time.The input time is the local time after applying the GMT offset for the time zone and daylight saving time(DST). The GMT offset for time zone and daylight saving time are required to set the TV local time. The current GMT offset and daylight saving time can be got from idcap://time/localtime/get. The GMT offset must be the standard GMT offset of the city. Some of the standard GMT offset values and illegal GMT offset like -110 could not be set to the TV. In the error case, the failure callback function is invoked.
+ * 
+ * 
+ * @param  * @param year Number The year (2000 ~ 2029). Required
+ * @param month Number The month (1 ~ 12). Required
+ * @param day Number The day (1 ~ 31). Required
+ * @param hour Number The hour (0 ~ 23). Required
+ * @param minute Number The minute (0 ~ 59). Required
+ * @param second Number The second (0 ~ 59). Required
+ * @param gmtOffsetInMinute Number The GMT offset in the minute for time zone (-660 ~ 720) without DST (Daylight Saving Time). Required
+ * @param isDaylightSaving Boolean The status of daylight saving time.false: The daylight saving time to local time is not applied.true: The daylight saving time to local time is applied. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://time/localtime/set" , {
+    "parameters": {
+        "year" : 2023,
+        "month" : 8,
+        "day" : 31,
+        "hour" : 1,
+        "minute" : 0,
+        "second" : 0,
+        "gmtOffsetInMinute" : 180,
+        "isDaylightSaving" : false,
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_hdmiout_status_get
+# key: idcap_hdmiout_status_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc 
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns connected Boolean Indicates whether TV (or monitor) is physically connected or disconnected via HDMI Out. Always
+ * @returns videoOutputReady Boolean Indicates whether the device is ready to output video to TV (or monitor) via HDMI Out. (Since IDPN 115) Always
+ * @returns resolution String Returns current HDMI video output resolution setting of HDMI Out. (Since IDPN 116)Possible values are: UHD, UHD30, FHD, HD768, HD720 Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://system/hdmiout/status/get" , {
+    "parameters": {    },
+    "onSuccess": function (cbObject) {
+        console.log("hdmiout connection status = " + cbObject.connected);
+        console.log("video ready status = " + cbObject.videoOutputReady);
+        console.log("output resolution = " + cbObject.resolution);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

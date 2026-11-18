@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: sqlite_select_subquery
+# key: sqlite_select_subquery
+# group: sql.sqlite
+# --
+"SELECT ${1:id}, ${2:email} FROM ${3:users} WHERE $1 IN (SELECT ${4:user_id} FROM ${5:orders} WHERE ${6:total} > ?)"$0

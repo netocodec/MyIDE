@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: hcap_property_setproperty
+# key: hcap_property_setproperty
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets a platform property value. The properties include TV specific values as well as user setting values.
+ * 
+ * 
+ * @param  * @param key String The property key name. See the Key table for more information. Yes
+ * @param value - The value for a property. The data type depends on the key. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.property.setProperty({
+"key": "tv_volume_ui",
+"value": "0",
+"onSuccess": function () {
+console.log("onSuccess");
+},
+"onFailure": function (f) {
+console.log("onFailure : errorMessage = " + f.errorMessage);
+}
+});
+

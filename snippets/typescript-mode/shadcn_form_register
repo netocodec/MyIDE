@@ -1,0 +1,87 @@
+# -*- mode: snippet -*-
+# name: shadcn_form_register
+# key: shadcn_form_register
+# --
+// IMPORTS BEGIN
+"use client"
+
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Controller, useForm } from "react-hook-form"
+import * as z from "zod"
+
+// IMPORTS END
+
+const registerSchema = z.object({
+  username: z
+    .string()
+    .min(2, "Username must be at least 2 characters.")
+    .max(50, "Username must be at most 50 characters."),
+  password: z
+    .string()
+    .min(8, "Password must be at least 8 characters."),
+})
+
+const form = useForm<z.infer<typeof registerSchema>>({
+  resolver: zodResolver(registerSchema),
+  defaultValues: {
+    username: "",
+    password: "",
+  },
+})
+
+async function onSubmit(data: z.infer<typeof registerSchema>) {
+  // TODO: Send registration data to your authentication handler.
+  console.log(data)
+}
+
+// HTML CODE
+
+<form
+          className="space-y-4"
+          onSubmit={form.handleSubmit(onSubmit)}
+        >
+          <Controller
+            name="username"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor={field.name}>Username</FieldLabel>
+                <Input
+                  {...field}
+                  id={field.name}
+                  type="text"
+                  autoComplete="username"
+                  aria-invalid={fieldState.invalid}
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
+
+          <Controller
+            name="password"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor={field.name}>Password</FieldLabel>
+                <Input
+                  {...field}
+                  id={field.name}
+                  type="password"
+                  autoComplete="new-password"
+                  aria-invalid={fieldState.invalid}
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
+
+          <Button className="w-full" type="submit">
+            ${3:Register}
+          </Button>
+        </form>
+$0

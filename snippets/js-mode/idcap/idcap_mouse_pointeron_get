@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: idcap_mouse_pointeron_get
+# key: idcap_mouse_pointeron_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Checks whether the pointer of the pointing devices (MMR) is on or off. The APIs related to the mouse visibility (idcap://system/virtualmouse/visible/set, idcap://system/virtualmouse/visible/get) are for the virtual arrow cursor of the HCAP browser handled by RCU in the environment where physical pointing devices are not supported. However, pointer related APIs (idcap://system/mouse/PointerSize/set, idcap://system/mouse/PointerSize/get) are for real mouse pointer of physical pointing devices.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns isOn Boolean Indicates whether the pointer is on. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://system/mouse/pointeron/get" , {
+    "parameters": {
+    },
+    "onSuccess": function (s) {
+        console.log("onSuccess : pointer on = " + s.isOn);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

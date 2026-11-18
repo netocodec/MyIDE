@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_video_setosdtransparencylevel
+# key: hcap_video_setosdtransparencylevel
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the transparency level of the OSD(On-Screen Display)s. Setting the transparency level to the same as the current level invokes the success callback function.
+ * 
+ * 
+ * @param  * @param level Number The transparency level of the OSDs on the TV. 0 indicates full transparency and 100 indicates full opacity.Range: [0~100] Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.video.setOsdTransparencyLevel({
+    "level": 30,
+    "onSuccess": function() {
+        console.log("onSuccess");
+    },
+    "onFailure": function(f) {
+        onsole.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

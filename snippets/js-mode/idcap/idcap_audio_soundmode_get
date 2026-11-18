@@ -1,0 +1,46 @@
+# -*- mode: snippet -*-
+# name: idcap_audio_soundmode_get
+# key: idcap_audio_soundmode_get
+# --
+/*
+ * @desc Returns the current sound mode and audio balance. The sound mode is for getting the best sound quality for a given media type.
+ *
+ *
+ * @param none
+ *
+ *
+ * @returns
+ * soundMode	String	The current sound mode*.	Always
+ * audioBalance	Number	The current audio balance value. Optionally
+ *  * Negative values are for the left speaker and positive values are for the right speaker.
+ *  * Range: [-50 ~ 50]
+ *  
+ *
+ * ------------------------------------------------
+ * Sound Mode
+ * ------------------------------------------------
+ *
+ * Name*	Value	Description
+ * Standard	“standard”	A sound mode for all types of sound content.
+ * Cinema	“movie”	A sound mode for cinemas.
+ * ClearVoice	“news”	A sound mode for news.
+ * Sports	“sports”	A sound mode for sports.
+ * Music	“music”	A sound mode for music.
+ * Game	“game”	A sound mode for games.
+ * 
+ *  
+ */
+idcap.request("idcap://audio/soundmode/get", {
+    "parameters" : { },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("Sound Mode = " + cbObject.soundMode);
+        console.log("Balance = " + cbObject.audioBalance);
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${1:error_msg}
+    }
+});
+

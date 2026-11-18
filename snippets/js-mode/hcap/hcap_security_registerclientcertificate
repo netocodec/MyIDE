@@ -1,0 +1,40 @@
+# -*- mode: snippet -*-
+# name: hcap_security_registerclientcertificate
+# key: hcap_security_registerclientcertificate
+# --
+/*
+ *
+ *
+ * 
+ * @desc Registers a client certificate and the private key for TLS (Transport Layer Security) and SSL (Secure Sockets Layer) client authentication. Reboot the TV after registering a client certificate.
+ * 
+ * 
+ * @param  * @param nickname String The nickname of the client certificate.Format: [a–zA–Z0–9]Length: 4–10 characters Yes
+ * @param certificate String The full content of a client certificate file in PEM (Privacy Enhanced Mail) format. Yes
+ * @param key String The full content of a client private key file in PEM format. Yes
+ * @param keyPassword String The password string of the client private key.  Yes
+ * @param cacert String The full content of a CA (Certification Authority) certificate file of the client certificate in PEM format.  Yes
+ * @param urlPattern String The URL pattern string to identify sites for HCAP browser to automatically select a client certificate for, if the site requests a certificate. Yes
+ * @param issuerCN String The CN (Common Name) of the client certificate issuer. Yes
+ * @param isSelfSigned Boolean Indicates whether the client certificate is self-signed.true: The client certificate is self-signed.false: The client certificate is not self-signed. Yes
+ * @param accessCode String The password to be used to check if this client certificate is registered on the TV, and to be used for unregistering this client certificate.Format: [a–zA–Z0–9]Length: 4–10 characters Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.security.unregisterClientCertificate({
+    "nickname": "testclient",
+    "accessCode": "passCode1",
+    "onSuccess": function() {
+        console.log("onSuccess");
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

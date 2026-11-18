@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: hcap_time_getlocaltime
+# key: hcap_time_getlocaltime
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the current time on a TV which is the local time. The local time returned has the GMT offset and daylight saving time (if daylight saving time is in effect) applied.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.time.getLocalTime({
+    "onSuccess": function(s) {
+    console.log("onSuccess : 
+" +
+        "TV localtime = " + s.year + "-" + s.month + "-" + s.day + " " + s.hour + " : " + s.minute + " : " + s.second + "
+" +
+        "GMT offset = " + s.gmtOffsetInMinute + "
+" +
+        "daylight saving = " + s.isDaylightSaving);
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

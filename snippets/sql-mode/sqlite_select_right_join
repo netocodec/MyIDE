@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sqlite_select_right_join
+# key: sqlite_select_right_join
+# group: sql.sqlite
+# --
+-- Requires SQLite 3.39+ for RIGHT JOIN.
+SELECT u.email, o.id AS order_id
+FROM ${1:users} AS u
+RIGHT JOIN ${2:orders} AS o ON o.user_id = u.id;$0

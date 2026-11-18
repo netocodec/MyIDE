@@ -1,0 +1,51 @@
+# -*- mode: snippet -*-
+# name: idcap_audio_volumelevel_set
+# key: idcap_audio_volumelevel_set
+# --
+/*
+ * @desc Sets the device’s system sound information, such as the sound volume level and mute status.
+ *
+ *
+ * @param level	Number	The system sound volume level.
+Range: [0 ~ 100] Required
+ * @param speakerType	String	The speaker types.* (Default: The current speaker type.)	Optional
+ * @param volOsdEnabled	Boolean	Indicates whether to enable or disable the OSD volume. Optional** (Signage Only)
+ *  * true: Enable the OSD volume.
+ *  * false: Disable the OSD volume. (Default)
+ *
+ *
+ * @returns none
+ * 
+ * The supported speaker type may vary by model.
+ * For the speaker types below are unable to set and get volume level.
+ * 
+ * Speaker	“tv_speaker”	“off”	The built-in speaker.
+ * LGSoundSync	“bt_soundbar”	“off”	A Bluetooth speaker.
+ * Optical	“optical”	“off”	An optical speaker.
+ * HDMI ARC	“external_arc”	“off”	HDMI ARC Hotel Only
+ * Wired Headphones	“headphone”	“off”	A headphone.
+ * OPTICAL_LGSOUNDSYNC	“external_optical”	“on”	An optical speaker.
+ * Optical + Internal TV Speaker	“tv_external_speaker”	“off”	Supports the internal TV speaker and optical speaker.
+ * Bluetooth Surround Sound + Internal TV Speaker	“tv_speaker_bluetooth”	“off”	Supports the internal TV speaker and Bluetooth speaker.
+ * Wired Headphones + Internal TV Speaker	“tv_speaker_headphone”	“off”	Supports the internal TV speaker and wired headphones.
+ * USB Speaker	“usb_speaker”	“off”	Supports the USB speaker. (Since: IDPN 104)
+ * 
+ */
+idcap.request("idcap://audio/volumelevel/set", {
+    "parameters" : {
+        "level" : ${1:current_level},
+		"speakerType" : "tv_external_speaker",
+        "volOsdEnabled" : true
+    },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("Level = " + cbObject.level);
+        console.log("Muted = " + cbObject.muted);
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${2:error_msg}
+    }
+});
+

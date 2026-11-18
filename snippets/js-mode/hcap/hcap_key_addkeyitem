@@ -1,0 +1,46 @@
+# -*- mode: snippet -*-
+# name: hcap_key_addkeyitem
+# key: hcap_key_addkeyitem
+# --
+/*
+ *
+ *
+ * 
+ * @desc Adds or modifies a key entry in the key table:
+ * 
+ * 
+ * @param  * @param keycode Number A four byte raw data that represents a key. 0x00000000 is for all LG RCU reserved keycode. Yes
+ * @param virtualKeycode Number The virtual key code. Yes
+ * @param attribute Number The target recipient of the key press:0: Pro:Centric Smart TV/STB.1: The target determined by the HCAP Mode.2: The HCAP app which has called this method.3: If the HCAP app is available, the HCAP app is the recipient. If not, the Pro:Centric Smart TV/STB is the recipient.See the remark below for more information. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.key.addKeyItem({
+    "keycode": 0x12345678,
+    "virtualKeycode": hcap.key.Code.MENU,
+    "attribute": 2,
+    "onSuccess": function () {
+        console.log("onSuccess");
+        hcap.key.addKeyItem({
+            "keycode": 0,
+            "virtualKeycode": hcap.key.Code.GUIDE,
+            "attribute": 0,
+            "onSuccess": function () {
+                console.log("onSuccess");
+            },
+            "onFailure": function (f) {
+                console.log("onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

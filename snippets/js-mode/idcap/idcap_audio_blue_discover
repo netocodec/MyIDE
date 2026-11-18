@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: idcap_audio_blue_discover
+# key: idcap_audio_blue_discover
+# --
+/*
+ * @desc Searches for nearby bluetooth devices.
+ *
+ *
+ * @param command	String	The command for discovering nearby Bluetooth devices. ["start" / "stop"]	Required
+ * @param timeOut	Number	The time limit for discovering nearby Bluetooth devices. (Default: 90)	Optional
+ *
+ *
+ * @returns none
+ * 
+ */
+idcap.request("idcap://audio/bluetooth/discover" , {
+    "parameters" : {
+        "command": "${1:device_id}",
+    },
+	"onSuccess": function () {
+        console.log("onSuccess");
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${2:error_msg}
+    }
+});
+

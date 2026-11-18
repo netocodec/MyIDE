@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_thing_register
+# key: idcap_thing_register
+# --
+/*
+ *
+ *
+ * 
+ * @desc Requests to register for the discovered thing.  If the discovered thing is registered, {Event} idcap::iot_thing_registered and {Event} idcap::iot_component_reported may also be delivered subsequently.
+ * 
+ * 
+ * @param  * @param thingUid String The thing’s UID. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://iot/thing/register" , {
+    "parameters": {
+        "thingUid" : "Zigbee:036D42060000261884"
+    },
+    "onSuccess": function () {
+        console.log("onSuccss");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

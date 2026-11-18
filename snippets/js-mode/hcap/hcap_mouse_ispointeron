@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_mouse_ispointeron
+# key: hcap_mouse_ispointeron
+# --
+/*
+ *
+ *
+ * 
+ * @desc Checks whether the pointer of a pointing device is visible or invisible on a TV.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.mouse.isPointerOn({
+    "onSuccess": function (s) {
+        console.log("onSuccess : pointer on = " + s.isOn);
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

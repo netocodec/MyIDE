@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: sqlite_select_having
+# key: sqlite_select_having
+# group: sql.sqlite
+# --
+"SELECT ${1:user_id}, COUNT(*) AS ${2:order_count} FROM ${3:orders} GROUP BY $1 HAVING COUNT(*) >= ? ORDER BY $2 DESC"$0

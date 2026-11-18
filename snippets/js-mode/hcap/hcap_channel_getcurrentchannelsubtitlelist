@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hcap_channel_getcurrentchannelsubtitlelist
+# key: hcap_channel_getcurrentchannelsubtitlelist
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns a list of subtitle languages supported on the current channel. The subtitle language list consists of language codes delimited by a comma. If the current channel does not provide subtitle, or subtitle is turned off, this method returns "off". Since version 1.24.2, subtitles with "_HOH" appended to the original value (e.g., sq_HOH) are provided for the hearing impaired. [EU Only]
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+None

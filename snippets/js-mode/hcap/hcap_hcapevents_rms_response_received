@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hcap_hcapevents_rms_response_received
+# key: hcap_hcapevents_rms_response_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc Fired when an RMS reponse message is received.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "volume_level_changed",
+    function yourEventListener() {
+        console.log(
+            "Event 'volume_level_changed' is received"
+        );
+    },
+    false
+);
+

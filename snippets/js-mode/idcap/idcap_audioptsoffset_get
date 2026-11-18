@@ -1,0 +1,27 @@
+# -*- mode: snippet -*-
+# name: idcap_audioptsoffset_get
+# key: idcap_audioptsoffset_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Parameters
+ * 
+ * 
+ * @param Returns
+ * 
+ * 
+ * @returns  * @returns audioPtsOffset Number The audio PTS offset. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://system/audioptsoffset/get" , {
+    "onSuccess": function (p) {
+        console.log("onSuccess : audio pts offset = " + p.audioPtsOffset);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

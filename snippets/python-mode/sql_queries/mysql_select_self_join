@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: mysql_select_self_join
+# key: mysql_select_self_join
+# group: sql.mysql
+# --
+"SELECT e.\`${1:id}\`, e.\`${2:name}\`, m.\`$2\` AS \`${3:manager_name}\` FROM \`${4:employees}\` AS e LEFT JOIN \`$4\` AS m ON m.\`$1\` = e.\`${5:manager_id}\`"$0

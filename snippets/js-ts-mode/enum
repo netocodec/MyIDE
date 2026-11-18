@@ -1,0 +1,8 @@
+# key: enum
+# name: TypeScript enum
+# --
+enum ${1:Status} {
+  ${2:Pending} = "${3:pending}",
+  ${4:Active} = "${5:active}",
+  ${6:Completed} = "${7:completed}",
+}

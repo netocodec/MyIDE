@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_file_unzip
+# key: idcap_file_unzip
+# --
+/*
+ *
+ *
+ * 
+ * @desc Unzips a file. It should be compressed in the PKI-ZIP format.
+ * 
+ * 
+ * @param  * @param zipPath String The URI of the ZIP file path. [ “file://usb”, “file://internal” ] Required
+ * @param targetPath String The URI to the target directory where the content of the ZIP file will be stored.  [ “file://usb”, “file://internal” ] Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://storage/file/unzip" , {
+    "parameters": {
+        "zipPath" : "file://usb/ZIPFILE",
+        "targetPath" : "file://usb/UNZIP/PATH"
+    },
+    "onSuccess": function () {
+        console.log("Success");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

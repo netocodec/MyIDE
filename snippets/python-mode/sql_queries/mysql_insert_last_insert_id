@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: mysql_insert_last_insert_id
+# key: mysql_insert_last_insert_id
+# group: sql.mysql
+# --
+"INSERT INTO \`${1:users}\` (\`${2:email}\`, \`${3:name}\`) VALUES (%s, %s); SELECT LAST_INSERT_ID() AS \`${4:id}\`"$0

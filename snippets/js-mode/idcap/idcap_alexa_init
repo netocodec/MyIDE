@@ -1,0 +1,27 @@
+# -*- mode: snippet -*-
+# name: idcap_alexa_init
+# key: idcap_alexa_init
+# --
+/*
+ *
+ *
+ * 
+ * @desc Initializes for Amazon Alexa service on the device.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://utility/alexa/init" , {
+    "parameters" : { },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

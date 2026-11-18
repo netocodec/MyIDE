@@ -1,0 +1,36 @@
+# -*- mode: snippet -*-
+# name: idcap_decrypt
+# key: idcap_decrypt
+# --
+/*
+ *
+ *
+ * 
+ * @desc Decrypts an input file. This method makes a decrypted file.
+ * 
+ * 
+ * @param  * @param cipher_mode String The cipher mode. [‘aes-128-cbc’ / ‘aes-128-ecb’ / ‘aes-192-cbc’ / ‘aes-192-ecb’ / ‘aes-256-cbc’ / ‘aes-256-ebc’] Required
+ * @param password String The password for decryption. Required
+ * @param inputPath String The input file path. (e.g., “file://usb/text_ENCRYPTED.mp4”) [ “file://usb”, “file://internal”** ] Required
+ * @param outputFileName String The output file name. (e.g., “file://usb/DECRYPTED.mp4”) [ “file://usb”, “file://internal”** ] Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://security/decrypt" , {
+    "parameters": {
+        "cipher_mode" : "aes-128-cbc",
+        "password" : "EXAMPLE",
+        "inputPath" : "file://usb/ENCRYPTED",
+        "outputFileName" : "file://usb/DECRYPTED"
+    },
+    "onSuccess": function () {
+        console.log("Success");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

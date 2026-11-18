@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sqlite_delete
+# key: sqlite_delete
+# group: sql.sqlite
+# --
+-- Requires SQLite 3.35+ for RETURNING.
+DELETE FROM ${1:users}
+WHERE ${2:id = ?}
+RETURNING id;$0

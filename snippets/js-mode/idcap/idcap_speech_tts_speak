@@ -1,0 +1,48 @@
+# -*- mode: snippet -*-
+# name: idcap_speech_tts_speak
+# key: idcap_speech_tts_speak
+# --
+/*
+ *
+ *
+ * 
+ * @desc Reads out an input text in the language chosen by the user.
+ * 
+ * 
+ * @param  * @param text String Indicates the text to be converted. Required
+ * @param clear Boolean Indicates if the current text is to be cleared.Possible values are:true: Stops processing the current text, and processes the next one.false: Processes the next text only after completing the current one. (Default) Optional
+ * @param language String Indicates the language used to read the input text. To get the list supported languages, use the idcap://system/speech/tts/availablelist/get method. The default language is English (en-US). Optional
+ * @param appID String Indicates the app ID. Optional
+ * @param speed String Sets the speaking speed for TTS such as "verySlow", "slow", "medium", "fast", "veryFast".The default value is "medium". (Since IDPN 109) Optional
+ * @param feedback Boolean Indicates whether to return a unique identifier for the input text.true: return msgIdfalse (Default) Optional
+
+ * 
+ * 
+ * @returns  * @returns msgID String Indicates the unique identifier containing 12 characters that represent the input text. The value is returned only if the feedback is set to true. Optional
+
+ * 
+ *
+*/
+idcap.request( "idcap://system/speech/tts/speak" , {
+    "parameters": {
+        "text" : "Hello",
+        "feedback" :true
+    },
+    "onSuccess": function (p) {
+        console.log("onSuccess : msgID" + p.msgID);
+        idcap.request( "idcap://system/speech/tts/stop" , {
+            "parameters": {
+                "msgID" :  p.msgID,
+            },
+            "onSuccess": function () {
+                console.log("onSuccess");
+            },
+            "onFailure": function (err) {
+                console.log("onFailure : errorMessage = " + err.errorMessage);
+            }
+        });
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

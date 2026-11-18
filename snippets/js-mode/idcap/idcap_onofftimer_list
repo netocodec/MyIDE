@@ -1,0 +1,40 @@
+# -*- mode: snippet -*-
+# name: idcap_onofftimer_list
+# key: idcap_onofftimer_list
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the on/off timer list.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns timerList Array The on/off timer list. The array of the object. Always
+ * @returns timerList[].id Number The timer ID. Optionally
+ * @returns timerList[].type String The timer type [ “ONTIMER” / “OFFTIMER” ]. Optionally
+ * @returns timerList[].hour Number The hour. Optionally
+ * @returns timerList[].minute Number The minute. Optionally
+ * @returns timerList[].week Number The week. For detailed information, see the NOTE. Optionally
+
+ * 
+ *
+*/
+idcap.request( "idcap://time/onofftimer/list" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        for (var i = cbObject.timerList.length-1; i>=0; i--) {
+            console.log("timerList[" + i + "].id : " + cbObject.timerList[i].id);
+            console.log("timerList[" + i + "].type : " + cbObject.timerList[i].type);
+            console.log("timerList[" + i + "].hour : " + cbObject.timerList[i].hour);
+            console.log("timerList[" + i + "].minute : " + cbObject.timerList[i].minute);
+            console.log("timerList[" + i + "].week : " + cbObject.timerList[i].week);
+        }
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

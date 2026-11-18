@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_socket_opentcpdaemon
+# key: hcap_socket_opentcpdaemon
+# --
+/*
+ *
+ *
+ * 
+ * @desc Opens the TCP socket daemon. If the given port is already open, close the previous daemon and then call this method. Otherwise, this method will return fail.
+ * 
+ * 
+ * @param  * @param port Number The port number of the TCP connection to open. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.socket.openTcpDaemon({
+    "port": 9312,
+    "onSuccess": function() {
+        console.log("onSuccess");
+    }, 
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

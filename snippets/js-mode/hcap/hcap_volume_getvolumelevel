@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_volume_getvolumelevel
+# key: hcap_volume_getvolumelevel
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the current volume level of a TV.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.volume.getVolumeLevel({
+    "onSuccess": function(s) {
+        console.log("onSuccess : level = " + s.level);
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

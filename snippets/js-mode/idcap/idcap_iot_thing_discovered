@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: idcap_iot_thing_discovered
+# key: idcap_iot_thing_discovered
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the discovery of a thing.  Its listener will be invoked whenever a thing is discovered in the bridge “scan” mode.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns bindingId String The binding ID of the bridge where a thing is discovered.
+ * @returns thingUid String The thing UID to be discovered.
+ * @returns thingId String The thing ID.
+ * @returns label String The thing label.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

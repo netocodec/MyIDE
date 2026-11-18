@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_installermenuitem_set
+# key: idcap_installermenuitem_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the installer menu item value.
+ * 
+ * 
+ * @param  * @param key String The installer menu item type. See the Installer menu item List. Required
+ * @param value String The property value to be set. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/installermenuitem/set" , {
+    "parameters" :{
+        "key" : "INSTALLER_SEQ",
+        "value" : 1,
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

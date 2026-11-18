@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_mute_set
+# key: idcap_mute_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Turns on or off the video mute. When the channel is changed, the video mute setting is reset to off.
+ * 
+ * 
+ * @param  * @param videoMute Boolean Indicates whether to turn the video mute on or off. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request("idcap://video/mute/set" , {
+    "parameters": {
+        "videoMute": true
+    },
+    "onSuccess": function () {
+        console.log("Success");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

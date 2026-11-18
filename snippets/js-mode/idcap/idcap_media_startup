@@ -1,0 +1,60 @@
+# -*- mode: snippet -*-
+# name: idcap_media_startup
+# key: idcap_media_startup
+# --
+/*
+ *
+ *
+ * 
+ * @desc Starts up the media channel that is one of the input sources on the TV. And, you should call idcap://tv/media/shutdown after invoking idcap://tv/media/destroy for finalizing the media channel. 
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://tv/media/startup" , {
+    "parameters": {},
+    "onSuccess" : function(s) {
+        idcap.request( "idcap://tv/media/create" , {
+            "parameters": {
+                "url" : "http://media_server_url/media_file.avi",
+                "mimeType" : "video/mp4"
+            },
+            "onSuccess" : function(s) {
+                idcap.request( "idcap://tv/media/control" , {
+                    "parameters": {
+                        "command":"play",
+                        "repeatCount" : 2,
+                    },
+                    "onSuccess" : function(s) {
+                        idcap.request( "idcap://tv/media/subtitleurl/set" , {
+                            "parameters": {
+                                "subtitleUrl":"http://lge.com/subtitle.srt",
+                            },
+                            "onSuccess" : function(s) {
+                                console.log("onSuccess speed ");
+                            },
+                            "onFailure" : function(f) {
+                                console.log("onFailure : errorMessage = " + f.errorMessage);
+                            }
+                        });
+                    },
+                    "onFailure" : function(f) {
+                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                    }
+                });
+            },
+            "onFailure" : function(f) {
+                console.log("onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: hcap_bluetooth_setscanstate
+# key: hcap_bluetooth_setscanstate
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets a TV's Bluetooth scanning settings, including discoverability and connectability. We highly recommend not to change the connectability.
+ * 
+ * 
+ * @param  * @param visible Boolean Indicates whether a TV is discoverable by other Bluetooth devices.true: Discoverable.false: Hidden. Yes
+ * @param connectable Boolean Indicates whether a TV is avaialble for Bluetooth connection.true: Available for connection.false: Unavailable for connection. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.bluetooth.setScanState({
+    "visible": true,
+    "connectable": true,
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

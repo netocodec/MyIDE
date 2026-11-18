@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_system_getusbpowercontrol
+# key: hcap_system_getusbpowercontrol
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the status of usb power control.
+ * 
+ * 
+ * @param  * @param portNumber Number The port number to get the status of usb power control. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.system.getUsbPowerControl({
+    "portNumber": 2,
+    "onSuccess": function(s) {
+        console.log("onSuccess : status = " + s.status);
+    }, 
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

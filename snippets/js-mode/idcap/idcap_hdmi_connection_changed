@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_hdmi_connection_changed
+# key: idcap_hdmi_connection_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the result of the HDMI connection change. Its listener will be invoked whenever an HDMI is connected or disconnected.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns index Number The index of the HDMI that was connected or disconnected.
+ * @returns connected Boolean The status of the HDMI connection. Indicates whether the HDMI is connected or not.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

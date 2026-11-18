@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hcap_camera_replaycurrentchannel
+# key: hcap_camera_replaycurrentchannel
+# --
+/*
+ *
+ *
+ * 
+ * @desc Starts playing the current channel that has been stopped. If the current channel is an RF channel, the TV restarts channel tuning and then plays the channel. If the current channel is an IP channel, the TV joins the IP multicast group that it had left when the channel was stopped, and then plays the channel.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+None

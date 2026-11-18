@@ -1,0 +1,40 @@
+# -*- mode: snippet -*-
+# name: idcap_peripheral_information_get
+# key: idcap_peripheral_information_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the peripheral information of the system. When the peripheral status is changed, the IDCAP app gets the notification {Event} idcap::peripheral_status_changed.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns deviceList Array The list of the peripheral device. Always
+ * @returns deviceList.length Number The length of the list. Always
+ * @returns deviceList[].product String The product name of the peripheral device. Always
+ * @returns deviceList[].vendor String The vendor name of the peripheral device. Always
+ * @returns deviceList[].deviceNumber Number The device number of the peripheral device. Always
+ * @returns deviceList[].type String The device type of the peripheral device. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://system/peripheral/information/get" , {
+    "parameters" : {
+    },
+    "onSuccess": function (p) {
+        console.log("onSuccess : list length = " + p.deviceList.length);
+        for (var i = 0; i < p.deviceList.length; i++) {
+                console.log("Product Name = " + p.deviceList[i].product);
+                console.log("Vendor Name = " + p.deviceList[i].vendor);
+                console.log("Device Number = " + p.deviceList[i].deviceNumber);
+                console.log("Device Type = " + p.deviceList[i].type);
+        }
+      },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hcap_hcapevents_usb_storage_status_changed
+# key: hcap_hcapevents_usb_storage_status_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc Fired when a USB flash drive is plugged in and when a USB flahs drive is plugged out.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "volume_level_changed",
+    function yourEventListener() {
+        console.log(
+            "Event 'volume_level_changed' is received"
+        );
+    },
+    false
+);
+

@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: idcap_securestore_save
+# key: idcap_securestore_save
+# --
+/*
+ *
+ *
+ * 
+ * @desc Enhances secure data retention and ensures the continuous safeguarding of confidential assets.The secure store has a maximum capacity of 10KB each and can hold up to 15 items.
+ * 
+ * 
+ * @param  * @param name String The name is used to identify and differentiate the saved files.*Whitespace characters are prohibited, and any spaces will be automatically removed. Required
+ * @param key String The key is used to your data protection.*Whitespace characters are prohibited, and any spaces will be automatically removed. Optional
+ * @param rawData String The maximum allowable size of the data string is 10KB. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://security/securestore/save" , {
+    "parameters": {
+        "name" : "Example", // name: Name to identify the data
+        "key" : "KEY_Example", // key [optional]: key to use for encrypting the data
+        "rawData" : "Life's Good" // rawData: Sensitive raw data to be securely retained and stored
+    },
+    "onSuccess": function () {
+        console.log("Success");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

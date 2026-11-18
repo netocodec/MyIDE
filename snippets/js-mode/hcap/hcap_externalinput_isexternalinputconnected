@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: hcap_externalinput_isexternalinputconnected
+# key: hcap_externalinput_isexternalinputconnected
+# --
+/*
+ *
+ *
+ * 
+ * @desc Checks whether the given external input source is connected on a TV.
+ * 
+ * 
+ * @param  * @param type Number The external input type. Yes
+ * @param index Number The external input index which indicates the order of the input within the same input type. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.externalinput.isExternalInputConnected({
+    "type": hcap.externalinput.ExternalInputType.RGB,
+    "index": 0,
+    "onSuccess": function (s) {
+        console.log("onSuccess : isConnected = " + s.isConnected);
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

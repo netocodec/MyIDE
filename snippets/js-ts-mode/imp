@@ -1,0 +1,4 @@
+# key: imp
+# name: JavaScript import
+# --
+import ${1:name} from "${2:module}";

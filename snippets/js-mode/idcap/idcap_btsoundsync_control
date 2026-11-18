@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_btsoundsync_control
+# key: idcap_btsoundsync_control
+# --
+/*
+ *
+ *
+ * 
+ * @desc Controls the btsoundsync application.Precondition: Bluetooth audio device is connected.
+ * 
+ * 
+ * @param  * @param command String The command to control btsoundsync application.["play" / "stop" / "pause" / "forward" / "backward"] Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://utility/btsoundsync/control" , {
+    "parameters": {
+        "command" : "play"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});
+

@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_key_removekeyitem
+# key: hcap_key_removekeyitem
+# --
+/*
+ *
+ *
+ * 
+ * @desc Removes a key entry from the key table.
+ * 
+ * 
+ * @param  * @param keycode Number A four byte raw key data that represents a key.Do not assign 0x00000000, as the value is reserved and is to be recognized as an LG RCU button. If 0x00000000 is given, the failure callback function will be invoked. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.key.removeKeyItem({
+    "keycode" : 0x12345678,
+    "onSuccess" : function() {
+        console.log("onSuccess");
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

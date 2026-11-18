@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_onofftimer_cancel
+# key: idcap_onofftimer_cancel
+# --
+/*
+ *
+ *
+ * 
+ * @desc Cancels the on/off timer.
+ * 
+ * 
+ * @param  * @param id Number The timer ID. (This value can is gotten by idcap://time/onofftimer/list. ) Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://time/onofftimer/cancel" , {
+    "parameters": {
+        "id" : 1
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

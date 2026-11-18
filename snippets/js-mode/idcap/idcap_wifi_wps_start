@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_wifi_wps_start
+# key: idcap_wifi_wps_start
+# --
+/*
+ *
+ *
+ * 
+ * @desc Starts the WPS (Wi-Fi Protected Setup) using PBC (Push Button Configuration) or PIN.
+ * 
+ * 
+ * @param  * @param method String The WPS connection method. [ “PBC” / “PIN” ]  “PBC”: Pushes WPS button on your wireless router after the call with this parameter.  “PIN”: Enters the PIN which is returned with the success callback in your router’s setting menu. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://network/wifi/wps/start" , {
+    "parameters": {
+        "method" : "PBC"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

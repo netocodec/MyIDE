@@ -1,0 +1,74 @@
+# -*- mode: snippet -*-
+# name: idcap_channel_audiolanguagelist_get
+# key: idcap_channel_audiolanguagelist_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the list of supported audio languages in the current channel.  The audio language list is composed of language codes and delimiter comma(‘,’). An app can get/set the audio language of the current channel by the index of the audio language list.If there is no audio language list of the current channel, only “xx” is returned as the audio language list. And, “xx” could be returned as an audio language if the audio language is not mapped to the audio language code.If the audio language contains an audio description for the visually impaired, the value is "_AD" appended to the existing value. (e.g., pt_AD) "_AD" is supported on only the EU model.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns list String The audio language list string. Always
+
+ * 
+ *
+*/
+document.addEventListener(
+      "idcap::media_event_received",
+        function (param) {
+            // {String} param.eventType - changed event type
+            console.log("event type = " + param.eventType);
+            if (param.eventType === 'seek_done') {
+                console.log("success about idcap://tv/media/playposition/set ");
+            } else if (param.eventType === 'play_start') {
+                idcap.request( "idcap://tv/media/playposition/set" , {
+                    "parameters": {
+                        "positionInMs" : 1000,
+                    },
+                    "onSuccess" : function() {
+                        console.log("onSuccess");
+                    },
+                    "onFailure" : function(f) {
+                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                    }
+                });
+            }
+        }, false
+);
+
+idcap.request( "idcap://tv/media/startup" , {
+    "parameters": {},
+    "onSuccess" : function(s) {
+        idcap.request( "idcap://tv/media/create" , {
+            "parameters": {
+                "url" : "http://media_server_url/media_file.avi",
+                "mimeType" : "video/mp4"
+            },
+            "onSuccess" : function(s) {
+                idcap.request( "idcap://tv/media/control" , {
+                    "parameters": {
+                        "command":"play",
+                        "repeatCount" : 2,
+                    },
+                    "onSuccess" : function(s) {
+                        console.log("onSuccess");
+                    },
+                    "onFailure" : function(f) {
+                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                    }
+                });
+            },
+            "onFailure" : function(f) {
+                console.log("onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

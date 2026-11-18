@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: idcap_hdmiout_status_set
+# key: idcap_hdmiout_status_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc 
+ * 
+ * 
+ * @param  * @param resolution String Sets the HDMI video output resolution setting of HDMI Out.Possible values are: UHD, FHD, HD768, HD720 Required
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+idcap.request( "idcap://system/hdmiout/status/set" , {
+    "parameters": {           
+        "resolution":"FHD"
+     },
+    "onSuccess": function (cbObject) {
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

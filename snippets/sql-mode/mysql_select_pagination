@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: mysql_select_pagination
+# key: mysql_select_pagination
+# group: sql.mysql
+# --
+SELECT \`id\`, \`email\`, \`created_at\`
+FROM \`${1:users}\`
+ORDER BY \`created_at\` DESC, \`id\` DESC
+LIMIT ? OFFSET ?;$0

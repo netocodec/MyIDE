@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_audio_mute_set
+# key: idcap_audio_mute_set
+# --
+/*
+ * @desc Sets whether to mute or unmute the system sound.
+ *
+ *
+ * @param muted	Boolean	Indicates whether to mute or unmute the system sound. Required
+ *  * true: Mute the sound.
+ *  * false: Unmute the sound.
+ *
+ *
+ * @returns none
+ *
+ *
+ *  
+ */
+idcap.request("idcap://audio/mute/set", {
+    "parameters" : {
+        "muted" : ${1:set_mute_flag}
+    },
+	"onSuccess": function () {
+        console.log("onSuccess");
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${2:error_msg}
+    }
+});
+

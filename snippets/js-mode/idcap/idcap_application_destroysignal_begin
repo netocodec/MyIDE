@@ -1,0 +1,43 @@
+# -*- mode: snippet -*-
+# name: idcap_application_destroysignal_begin
+# key: idcap_application_destroysignal_begin
+# --
+/*
+ *
+ *
+ * 
+ * @desc Informs a commercial TV that the app starts cleaning up its resource.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::on_destroy",
+    function() {
+        idcap.request( "idcap://procentric/application/destroysignal/begin" , {
+            "parameters" : {},
+            "onSuccess" : function() {
+                console.log("beginDestroy onSuccess");
+                // clean up resources
+                idcap.request( "idcap://application/destroysignal/end" , {
+                    "parameters" : {},
+                    "onSuccess" : function() {
+                        console.log("endDestroy onSuccess");
+                    },
+                    "onFailure" : function(e) {
+                        console.log("endDestroy onFailure : errorMessage = " + e.errorMessage);
+                    }
+                });
+            },
+            "onFailure" : function(f) {
+                console.log("beginDestroy onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    false
+);

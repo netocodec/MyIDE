@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: hcap_socket_sendudpdata
+# key: hcap_socket_sendudpdata
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sends UDP packet data to a remote UDP server.
+ * 
+ * 
+ * @param  * @param ip String The IP address of the UDP server. Yes
+ * @param port Number The port number of the UDP server. Yes
+ * @param udpData String The UDP packet data to send. No limitation applies data size. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.socket.sendUdpData({
+    "ip": "192.168.123.56",
+    "port": 7222,
+    "udpData": "UDP packet data to send",
+    "onSuccess": function() {
+        console.log("onSuccess");
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

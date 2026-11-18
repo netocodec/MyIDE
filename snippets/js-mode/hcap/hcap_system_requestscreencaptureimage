@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_system_requestscreencaptureimage
+# key: hcap_system_requestscreencaptureimage
+# --
+/*
+ *
+ *
+ * 
+ * @desc Requests screen capture. A capture image is stored in TV, and the URL of the capture image is returned by hcap.system.getScreenCaptureImage().
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.system.requestScreenCaptureImage({
+    "onSuccess": function() {
+        console.log("onSuccess");
+    }, 
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

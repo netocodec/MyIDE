@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: mysql_update
+# key: mysql_update
+# group: sql.mysql
+# --
+"UPDATE \`${1:users}\` SET \`${2:email}\` = %s, \`${3:name}\` = %s WHERE \`${4:id}\` = %s"$0

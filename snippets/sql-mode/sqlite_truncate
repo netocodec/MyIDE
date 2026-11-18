@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sqlite_truncate
+# key: sqlite_truncate
+# group: sql.sqlite
+# --
+-- SQLite has no TRUNCATE. Delete rows and reset AUTOINCREMENT.
+DELETE FROM ${1:orders};
+DELETE FROM ${2:sqlite_sequence} WHERE ${3:name = 'orders'};
+VACUUM;$0

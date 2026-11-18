@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_iot_set_component_result_received
+# key: idcap_iot_set_component_result_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the result of idcap://iot/component/set. Its listener will be invoked whenever the result of idcap://iot/component/set is received.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns result Boolean The result value. It is true for success, otherwise false.
+ * @returns callId String The call ID in idcap://iot/component/set.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

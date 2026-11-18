@@ -1,0 +1,73 @@
+# -*- mode: snippet -*-
+# name: idcap_checkout_snapshot
+# key: idcap_checkout_snapshot
+# --
+/*
+ *
+ *
+ * 
+ * @desc Stores checkout snapshot items. The checkout snapshot items are system (or the TV model)-dependent.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+document.addEventListener(
+      "idcap::media_event_received",
+        function (param) {
+            // {String} param.eventType - changed event type
+            console.log("event type = " + param.eventType);
+            if (param.eventType === 'seek_done') {
+                console.log("success about idcap://tv/media/playposition/set ");
+            } else if (param.eventType === 'play_start') {
+                idcap.request( "idcap://tv/media/playposition/set" , {
+                    "parameters": {
+                        "positionInMs" : 1000,
+                    },
+                    "onSuccess" : function() {
+                        console.log("onSuccess");
+                    },
+                    "onFailure" : function(f) {
+                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                    }
+                });
+            }
+        }, false
+);
+
+idcap.request( "idcap://tv/media/startup" , {
+    "parameters": {},
+    "onSuccess" : function(s) {
+        idcap.request( "idcap://tv/media/create" , {
+            "parameters": {
+                "url" : "http://media_server_url/media_file.avi",
+                "mimeType" : "video/mp4"
+            },
+            "onSuccess" : function(s) {
+                idcap.request( "idcap://tv/media/control" , {
+                    "parameters": {
+                        "command":"play",
+                        "repeatCount" : 2,
+                    },
+                    "onSuccess" : function(s) {
+                        console.log("onSuccess");
+                    },
+                    "onFailure" : function(f) {
+                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                    }
+                });
+            },
+            "onFailure" : function(f) {
+                console.log("onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

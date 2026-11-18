@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_mode_gethcapmode
+# key: hcap_mode_gethcapmode
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the current HCAP mode.
+ * 
+ * 
+ * @param  * @param onSuccess Function The function called when this method returns successful result. The parameter object contains the method result. No
+ * @param onFailure Function The function called when this method execution fails. The parameter object contains the error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.mode.getHcapMode({
+    "onSuccess": function (s) {
+        console.log("onSuccess : current hcap mode = " + s.mode);
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

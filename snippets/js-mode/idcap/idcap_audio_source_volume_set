@@ -1,0 +1,38 @@
+# -*- mode: snippet -*-
+# name: idcap_audio_source_volume_set
+# key: idcap_audio_source_volume_set
+# --
+/*
+ * @desc Sets the volume level of the system audio source.
+ *
+ *
+ * @param id	String	The ID of the audio source.	Required
+ * @param volume	Number	The volume level of the system audio source. Required
+ *  * Range: [0 ~ 100]	
+ * @param type	String	The audio source types.	Required
+ *
+ *
+ * @returns
+ * id	String	The ID of the system audio source.	Always
+ * volume	Number	The volume level of the system audio source.
+ *  * Range: [0 ~ 100]	Always
+ * type	String	The type of the system audio source.	Always
+ * 
+ *  
+ */
+idcap.request("idcap://audio/source/volume/set", {
+    "parameters" : {
+      "id" : "_DupIMQkNnXLtLY",
+	  "volume": ${1:current_volume},
+	  "type": "umimedia"
+    },
+    "onSuccess": function (cbObject) {
+        console.log("onSuccess");
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${2:error_msg}
+    }
+});
+

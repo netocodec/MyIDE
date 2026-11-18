@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hcap_hcapevents_rs232c_data_received
+# key: hcap_hcapevents_rs232c_data_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc Fired when the current channel is changed. Its listener will be invoked only when the property "rs232c" is "1" and rs232c data is receivedBecause RS232C data is serial data, received data will be separated into 1 or multibytes and delivered to HCAP application.Therefore HCAP application has to get, assemble, interpret and analyze the received rs232c data.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "volume_level_changed",
+    function yourEventListener() {
+        console.log(
+            "Event 'volume_level_changed' is received"
+        );
+    },
+    false
+);
+

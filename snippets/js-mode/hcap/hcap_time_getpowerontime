@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_time_getpowerontime
+# key: hcap_time_getpowerontime
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the power-on time. The power-on time indicates the time to turn on a TV. This setting is applied only once at the wake-up time and will be disabled.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.time.getPowerOnTime({
+    "onSuccess": function(s) {
+        console.log("onSuccess : power-on time = " + s.hour + " : " + s.minute);
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

@@ -1,0 +1,46 @@
+# -*- mode: snippet -*-
+# name: hcap_iot_getbridgestatus
+# key: hcap_iot_getbridgestatus
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the bridge status.
+ * 
+ * 
+ * @param  * @param bridgeUid String The bridge UID. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "iot_thing_discovered",
+    function (param) {
+        // {String} param.bindingId - binding ID.
+        // {String} param.thingUid : thing UID.
+        console.log(
+            "Event 'iot_thing_discovered' is received.
+" +
+            "bindingId = " + param.bindingId + "
+" +
+            "thingUid = " + param.thingUid
+        );
+        hcap.iot.requestRegisterThing({
+            "thingUid": param.thingUid,
+            "onSuccess": function() {
+                console.log("requestRegisterThing onSuccess");
+            },
+            "onFailure": function(f) {
+                console.log("requestRegisterThing onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    false
+);
+

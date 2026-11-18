@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sqlite_select_pagination
+# key: sqlite_select_pagination
+# group: sql.sqlite
+# --
+SELECT id, email, created_at
+FROM ${1:users}
+ORDER BY created_at DESC, id DESC
+LIMIT ? OFFSET ?;$0

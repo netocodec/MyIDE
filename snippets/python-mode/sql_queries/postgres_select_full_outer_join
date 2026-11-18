@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: postgres_select_full_outer_join
+# key: postgres_select_full_outer_join
+# group: sql.postgres
+# --
+"SELECT u.${1:id} AS ${2:user_id}, o.${3:id} AS ${4:order_id} FROM ${5:users} AS u FULL OUTER JOIN ${6:orders} AS o ON o.${7:user_id} = u.$1 WHERE u.$1 IS NULL OR o.$3 IS NULL"$0

@@ -1,0 +1,4 @@
+# key: exp
+# name: JavaScript default export
+# --
+export default ${1:value};

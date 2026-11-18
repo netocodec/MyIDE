@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: sqlite_pragma_wal
+# key: sqlite_pragma_wal
+# group: sql.sqlite
+# --
+PRAGMA journal_mode = WAL;$0

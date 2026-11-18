@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_screensaver_event_received
+# key: idcap_screensaver_event_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the screensaver. Its listener will be invoked whenever the screensaver event is received.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_volume_setheadphonevolumelevel
+# key: hcap_volume_setheadphonevolumelevel
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the headphone volume level. This is worked only when the healthcare headphone mode is enabled.
+ * 
+ * 
+ * @param  * @param level Number The headphone volume level.Range: [0~100] Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.volume.setHeadphoneVolumeLevel({
+    "level": 50, 
+    "onSuccess": function() {
+        console.log("onSuccess");
+    }, 
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

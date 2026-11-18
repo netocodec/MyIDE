@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_current_channel_audio_language_changed
+# key: idcap_current_channel_audio_language_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the audio language change of the current channel. Its listener will be invoked whenever the audio language of the current channel is changed.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

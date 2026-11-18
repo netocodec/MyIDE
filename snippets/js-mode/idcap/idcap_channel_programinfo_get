@@ -1,0 +1,89 @@
+# -*- mode: snippet -*-
+# name: idcap_channel_programinfo_get
+# key: idcap_channel_programinfo_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the information about the current program and the next program in the current channel.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns currentProgram.title String The title of the current program. Always
+ * @returns currentProgram.startTime.year Number The year of the start time of the current program. Always
+ * @returns currentProgram.startTime.month Number The month of the start time of the current program. Always
+ * @returns currentProgram.startTime.day Number The day of the start time of the current program. Always
+ * @returns currentProgram.startTime.hour Number The hour of the start time of the current program. Always
+ * @returns currentProgram.startTime.minute Number The minute of the start time of the current program. Always
+ * @returns currentProgram.startTime.second Number The second of the start time of the current program. Always
+ * @returns currentProgram.lengthInSeconds String The title of the current program. Always
+ * @returns nextProgram.title String The title of the next program. Always
+ * @returns nextProgram.startTime.year Number The year of the start time of the next program. Always
+ * @returns nextProgram.startTime.month Number The month of the start time of the next program. Always
+ * @returns nextProgram.startTime.day Number The day of the start time of the next program. Always
+ * @returns nextProgram.startTime.hour Number The hour of the start time of the next program. Always
+ * @returns nextProgram.startTime.minute Number The minute of the start time of the next program. Always
+ * @returns nextProgram.startTime.second Number The second of the start time of the next program. Always
+ * @returns nextProgram.lengthInSeconds String The title of the next program. Always
+
+ * 
+ *
+*/
+document.addEventListener(
+      "idcap::media_event_received",
+        function (param) {
+            // {String} param.eventType - changed event type
+            console.log("event type = " + param.eventType);
+            if (param.eventType === 'seek_done') {
+                console.log("success about idcap://tv/media/playposition/set ");
+            } else if (param.eventType === 'play_start') {
+                idcap.request( "idcap://tv/media/playposition/set" , {
+                    "parameters": {
+                        "positionInMs" : 1000,
+                    },
+                    "onSuccess" : function() {
+                        console.log("onSuccess");
+                    },
+                    "onFailure" : function(f) {
+                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                    }
+                });
+            }
+        }, false
+);
+
+idcap.request( "idcap://tv/media/startup" , {
+    "parameters": {},
+    "onSuccess" : function(s) {
+        idcap.request( "idcap://tv/media/create" , {
+            "parameters": {
+                "url" : "http://media_server_url/media_file.avi",
+                "mimeType" : "video/mp4"
+            },
+            "onSuccess" : function(s) {
+                idcap.request( "idcap://tv/media/control" , {
+                    "parameters": {
+                        "command":"play",
+                        "repeatCount" : 2,
+                    },
+                    "onSuccess" : function(s) {
+                        console.log("onSuccess");
+                    },
+                    "onFailure" : function(f) {
+                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                    }
+                });
+            },
+            "onFailure" : function(f) {
+                console.log("onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

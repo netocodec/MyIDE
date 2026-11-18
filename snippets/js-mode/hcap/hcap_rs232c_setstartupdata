@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: hcap_rs232c_setstartupdata
+# key: hcap_rs232c_setstartupdata
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the start up command which is to be fired to the RS232C port every time the STB is turned on. Before calling this method, check that the rs232c property is set to "1", i.e. the RS232C port is enabled for use. Otherwise, this method will fail.
+ * 
+ * 
+ * @param  * @param data String The start up command converted to ASCII from binary format.For example, if the original command to send is 0x3B1C42, the value of this property shall be "3B1C42", a 3-byte long string. If the original data to send is 0x00, the value of this property shall be "00", a 1-byte long string. Yes
+ * @param dataLength Number The length of the start up command to send. The maximum length allowed is 255 bytes.Unit: Byte Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.rs232c.setStartupData({
+    "data": "3B1C42",
+    "dataLength": 3,
+    "onSuccess": function() {
+        console.log("onSuccess");
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

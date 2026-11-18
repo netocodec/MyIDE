@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: idcap_beacon_set
+# key: idcap_beacon_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the configuration of beacons, which are iBeacon and Eddystone.
+ * 
+ * 
+ * @param  * @param beaconMode Boolean The enabled/disabled status of beacon mode. [ true: enabled / false: disabled ] Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://network/beacon/set" , {
+    "parameters": {
+        "beaconMode": true,
+        "beaconType": "eddystone",
+        "eddyStoneFrame": "uid",
+        "eddyStoneUuid": "AAAAAAAAAAAAAAAAAAAABBBBBBBBBBBB"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

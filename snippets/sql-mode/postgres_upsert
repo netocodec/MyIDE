@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: postgres_upsert
+# key: postgres_upsert
+# group: sql.postgres
+# --
+INSERT INTO ${1:users} (id, email, name)
+VALUES (\$1, \$2, \$3)
+ON CONFLICT (id) DO UPDATE
+SET email = EXCLUDED.email,
+    name = EXCLUDED.name
+RETURNING *;$0

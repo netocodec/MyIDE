@@ -1,0 +1,4 @@
+# key: hook
+# name: React useState hook
+# --
+const [${1:value}, set${2:Value}] = useState<${3:string}>(${4:""});

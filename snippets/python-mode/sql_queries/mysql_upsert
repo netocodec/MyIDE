@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: mysql_upsert
+# key: mysql_upsert
+# group: sql.mysql
+# --
+"INSERT INTO \`${1:users}\` (\`${2:id}\`, \`${3:email}\`, \`${4:name}\`) VALUES (%s, %s, %s) ON DUPLICATE KEY UPDATE \`$3\` = VALUES(\`$3\`), \`$4\` = VALUES(\`$4\`)"$0

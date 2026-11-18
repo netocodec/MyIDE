@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: idcap_focus_set
+# key: idcap_focus_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Requests an IDCAP app to get focused. If this request is successful and the focus is changed from the preloaded app to the IDCAP app, the IDCAP app gets the notification {Event} idcap::idcap_application_focus_changed.If the IDCAP app gets focused already, there is no notification regarding focus change. This works only when the property “block_hotkey” is “1”.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/focus/set" , {
+    "parameters": {
+    },
+    "onSuccess" : function() {
+        console.log("onSuccess");
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});

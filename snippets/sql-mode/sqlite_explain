@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sqlite_explain
+# key: sqlite_explain
+# group: sql.sqlite
+# --
+EXPLAIN QUERY PLAN
+SELECT *
+FROM ${1:orders}
+WHERE ${2:user_id = ?};$0

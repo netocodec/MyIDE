@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_thing_synchronize
+# key: idcap_thing_synchronize
+# --
+/*
+ *
+ *
+ * 
+ * @desc Requests to synchronize component values of an IoT thing between component values in the cache and the thing. This request is a trigger to update components between the signage and the thing. Therefore, if the thing is not reached for reasons such as the thing’s sleep mode, it is not synchronized. Whenever a component of the thing is updated, {Event} idcap::iot_component_reported is delivered.
+ * 
+ * 
+ * @param  * @param thingUid String The thing’s UID. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://iot/thing/synchronize" , {
+    "parameters": {
+        "thingUid" : "Zigbee:036D42060000261884"
+    },
+    "onSuccess": function () {
+        console.log("onSuccss");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

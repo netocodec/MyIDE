@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_cloningdata_export
+# key: idcap_cloningdata_export
+# --
+/*
+ *
+ *
+ * 
+ * @desc Exports cloning data into a file. This acts exactly the same as USB cloning.  When the exporting job is done, the IDCAP app gets the notification {Event} idcap::cloning_done_received. The file path can be used for internal or USB only. (file://internal/ or file://usb/)
+ * 
+ * 
+ * @param  * @param path String The path of the cloning file (.TLL or .TLX) to be created. The file extension should be .TLL/TLX*. The supported file path is “file://internal/” or “file://usb/”. The settings can be imported by idcap://system/cloningdata/import. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/cloningdata/export" , {
+    "parameters": {
+        "path" : "file://internal/test.TLL"
+    },
+    "onSuccess" : function() {
+        console.log("onSuccess");
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});

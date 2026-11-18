@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: mysql_replace_into
+# key: mysql_replace_into
+# group: sql.mysql
+# --
+"REPLACE INTO \`${1:users}\` (\`${2:id}\`, \`${3:email}\`, \`${4:name}\`) VALUES (%s, %s, %s)"$0

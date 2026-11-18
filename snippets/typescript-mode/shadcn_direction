@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: shadcn_direction
+# key: shadcn_direction
+# group: shadcn
+# --
+import { DirectionProvider } from "@/components/ui/direction"
+
+export function DirectionDemo() {
+  return (
+    <DirectionProvider direction="rtl">
+      {/* Your app content */}
+    </DirectionProvider>
+  )
+}

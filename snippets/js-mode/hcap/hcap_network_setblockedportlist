@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: hcap_network_setblockedportlist
+# key: hcap_network_setblockedportlist
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the blocked port list.
+ * 
+ * 
+ * @param  * @param blockedPortList Array The blocked port list. Yes
+ * @param ⊢blockedPortList[].blockedPort String The blocked port number (0~65535). Yes
+ * @param ⊢blockedPortList[].protocol String The blocked protocol (tcp/ udp). Yes
+ * @param ⊢blockedPortList[].direction String The blocked direction (all/ in/ out). Yes
+ * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.network.setBlockedPortList({
+    "blockedPortList" : [{"blockedPort":"33252", "protocol":"tcp", "direction":"all"},{"blockedPort":"33322", "protocol":"tcp", "direction":"in"},{"blockedPort":"53422", "protocol":"udp", "direction":"out"}], 
+    "onSuccess" : function() {
+        console.log("onSuccess");
+    }, 
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

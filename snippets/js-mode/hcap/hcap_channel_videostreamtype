@@ -1,0 +1,39 @@
+# -*- mode: snippet -*-
+# name: hcap_channel_videostreamtype
+# key: hcap_channel_videostreamtype
+# --
+/*
+ *
+ *
+ * 
+ * @desc An object containing constant values that represent video streaming types.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.channel.requestChangeCurrentChannel({
+    "channelType": hcap.channel.ChannelType.IP,
+    "ip": "1.2.3.4",
+    "port": 3333,
+    "symbolRate": 6758,
+    "prcPid": 100,
+    "videoPid": 200,
+    "videoStreamType": hcap.channel.VideoStreamType.MPEG2,
+    "audioPid": 400,
+    "audioStreamType": hcap.channel.AudioStreamType.MPEG2,
+    "ipBroadcastType": hcap.channel.IpBroadcastType.UDP,
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

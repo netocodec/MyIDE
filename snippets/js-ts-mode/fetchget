@@ -1,0 +1,5 @@
+# key: fetchget
+# name: Simple fetch GET request
+# --
+const response = await fetch("${1:/api/resource}");
+const data = await response.json();

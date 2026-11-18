@@ -1,0 +1,41 @@
+# -*- mode: snippet -*-
+# name: hcap_channel_getchannelmap
+# key: hcap_channel_getchannelmap
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets information on the channel registered in the shortcut.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.channel.getChannelMap({
+    "onSuccess" : function(s) {
+        console.log("onSuccess : list length = " + s.list.length);
+        for (var i = 0; i < s.list.length; i++) {
+            console.log(
+                "[" + i + "].img_url2 = " + s.list[i].img_url2 +
+                "[" + i + "].img_url = " + s.list[i].img_url +
+                "[" + i + "].short_cut = " + s.list[i].short_cut +
+                "[" + i + "].channel_type = " + s.list[i].channel_type +
+                "[" + i + "].channel_mode_id = " + s.list[i].channel_mode_id +
+                "[" + i + "].channel_number = " + s.list[i].channel_number +
+                "[" + i + "].channel_name = " + s.list[i].channel_name
+            );
+        }
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+
+

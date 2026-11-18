@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: postgres_insert_ignore
+# key: postgres_insert_ignore
+# group: sql.postgres
+# --
+INSERT INTO ${1:users} (email, name)
+VALUES (\$1, \$2)
+ON CONFLICT (email) DO NOTHING
+RETURNING id;$0

@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_audio_inputmode_get
+# key: idcap_audio_inputmode_get
+# --
+/*
+ * @desc Gets the digital audio input mode for each input source. Use this method to mix the audio from different input sources with video from HDMI or DP sources.
+ *
+ *
+ * @param speakerType	String	A default speaker* set for output sound.	Required
+ *
+ *
+ * @returns
+ *
+ * digitalAudioInput*	String	The digital audio input mode. Always
+ *  * “hdmi”: Outputs the digital audio if both analog and digital input signals are present. However, if there is only an analog input signal, the analog audio output is provided.
+ *  * “audioIn”: Outputs the analog audio if both analog and digital input signals are present. However, if there is only a digital input signal, no audio sound output is provided.
+ *
+ *  
+ */
+idcap.request("idcap://audio/digitalaudioinputmode/get", {
+    "parameters" : {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("digitalAudioInput = " + cbObject.digitalAudioInput);
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${1:error_msg}
+    }
+});
+

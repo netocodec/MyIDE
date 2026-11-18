@@ -1,0 +1,38 @@
+# -*- mode: snippet -*-
+# name: idcap_tileinfo_set
+# key: idcap_tileinfo_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the tile mode. The tile mode can be used for multi-monitor displays.
+ * 
+ * 
+ * @param  * @param enabled Boolean The status of the tile mode. It indicates whether the tile mode is enabled or not. [ true: enabled / false: disabled ] Required
+ * @param row Number The number of rows. [ 1 ~ 15 ] [ 1 ~ 15 ] Required
+ * @param column Number The number of columns. [ 1 ~ 15 ] Required
+ * @param tileId Number The tile ID. Required
+ * @param naturalMode Boolean Indicates whether the natural mode is enabled or not.  * The natural mode adjusts the image based on the bezel size. [ true: enabled / false: disabled ] Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://signage/tileinfo/set" , {
+    "parameters": {
+        "enabled" : true,
+        "row" : 3,
+        "column" : 3,
+        "tileId" : 2,
+        "naturalMode" : true
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

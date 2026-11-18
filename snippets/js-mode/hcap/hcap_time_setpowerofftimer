@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_time_setpowerofftimer
+# key: hcap_time_setpowerofftimer
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the power-off timer on a TV. The TV will be turned off automatically after the given time. To disable the power-off timer, set the minute parameter to -1.
+ * 
+ * 
+ * @param  * @param minute Number Indicates the time after which the TV will be turned off automatically. -1 indicates to disable the power-off timer.Range: [-1~240]Unit: Minute Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.time.setPowerOffTimer({
+    "minute": 60,
+    "onSuccess": function() {
+        console.log("onSuccess");
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_channel_change_request
+# key: idcap_channel_change_request
+# --
+/*
+ *
+ *
+ * 
+ * @desc Requests to change the current channel. The result for the channel change operation can be obtained by registering the {Event} idcap::channel_changed.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+// LG channels change request
+idcap.request( "idcap://tv/channel/change/request" , {
+    "parameters": {
+        "channelType" : "lg_channels",
+        "majorNumber" : 7,
+        "minorNumber" : 65535
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

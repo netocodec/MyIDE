@@ -1,0 +1,4 @@
+# key: todo
+# name: Python TODO comment
+# --
+# TODO(${1:author}): ${2:description}

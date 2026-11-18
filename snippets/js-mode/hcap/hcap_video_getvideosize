@@ -1,0 +1,37 @@
+# -*- mode: snippet -*-
+# name: hcap_video_getvideosize
+# key: hcap_video_getvideosize
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the window size set for the video on the screen. The position and the size values are based on the resolution defined by Pro:Centric Smart TV/STB's display_resolution property.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.video.getVideoSize({
+    "onSuccess": function(s) {
+        console.log("onSuccess : " +
+            "
+ x = " + s.x +
+            "
+ y = " + s.y +
+            "
+ width = " + s.width +
+            "
+ height = " + s.height);
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

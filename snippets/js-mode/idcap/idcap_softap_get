@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: idcap_softap_get
+# key: idcap_softap_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the configuration of a Soft AP (Access Point).SoftAP stands for "software-enabled access point". SoftAP allows the TV to function as a wireless access point, allowing other devices to connect to it and access the internet.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns enabled Boolean The on/off status of the SoftAP. [ true: SOFT AP on / false: SOFT AP off ] Always
+ * @returns ssid String The SSID of the Soft AP. (The maximum length is 32.) Always
+ * @returns securityKey String The security key. (6 characters) It is automatically prefixed with “LG”. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://network/softap/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("\n enabled : " + JSON.stringify(cbObject.enabled));
+        console.log("\n ssid : " + JSON.stringify(cbObject.ssid));
+        console.log("\n securityKey : " + JSON.stringify(cbObject.securityKey));
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

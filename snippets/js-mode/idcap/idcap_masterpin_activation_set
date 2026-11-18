@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_masterpin_activation_set
+# key: idcap_masterpin_activation_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the activation of master pin.
+ * 
+ * 
+ * @param  * @param activated Bool If activated is false, the master pin is not available. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/masterpin/activation/set" , {
+    "parameters" : {
+        "activated" : false
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+      },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

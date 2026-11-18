@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: react_controlled_input
+# key: react_controlled_input
+# --
+import { useState } from "react"
+
+const [${1:value}, set${2:Value}] = useState("")
+
+<input
+  value={$1}
+  onChange={(event) => set$2(event.target.value)}
+  placeholder="${3:Enter text}"
+/>$0

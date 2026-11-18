@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_firmware_upgrade
+# key: idcap_firmware_upgrade
+# --
+/*
+ *
+ *
+ * 
+ * @desc Upgrades firmware or Micom using downloaded file in local storage or USB. The “path” parameter is required.  If the upgrade is successful, the monitor restarts automatically.
+ * 
+ * 
+ * @param  * @param path String The path of downloaded EPK file. (e.g., “file://internal/test.epk”, “file://usb/test.epk”, “file://usb/XXUS660.txt”) Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/firmware/upgrade" , {
+    "parameters": {
+        "path" : "file://usb/XXUS660.txt"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

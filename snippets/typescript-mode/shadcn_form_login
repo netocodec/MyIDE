@@ -1,0 +1,94 @@
+# -*- mode: snippet -*-
+# name: shadcn_form_login
+# key: shadcn_form_login
+# --
+// IMPORTS BEGIN
+"use client"
+
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Controller, useForm } from "react-hook-form"
+import * as z from "zod"
+
+// IMPORTS END
+const loginSchema = z.object({
+  email: z.string().email("Enter a valid email address."),
+  password: z.string().min(8, "Password must be at least 8 characters."),
+})
+
+
+const form = useForm<z.infer<typeof loginSchema>>({
+  resolver: zodResolver(loginSchema),
+  defaultValues: {
+    email: "",
+    password: "",
+  },
+})
+
+async function onSubmit(data: z.infer<typeof loginSchema>) {
+  // TODO: Send credentials to your authentication handler.
+  console.log(data)
+}
+
+// HTML Code
+
+
+<form
+          id="login-form"
+          className="space-y-4"
+          onSubmit={form.handleSubmit(onSubmit)}
+        >
+          <Controller
+            name="email"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor={field.name}>Email</FieldLabel>
+                <Input
+                  {...field}
+                  id={field.name}
+                  type="email"
+                  placeholder="${3:name@example.com}"
+                  autoComplete="email"
+                  aria-invalid={fieldState.invalid}
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
+
+          <Controller
+            name="password"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <div className="flex items-center justify-between">
+                  <FieldLabel htmlFor={field.name}>Password</FieldLabel>
+                  <a
+                    className="text-sm underline"
+                    href="${4:/forgot-password}"
+                  >
+                    Forgot password?
+                  </a>
+                </div>
+                <Input
+                  {...field}
+                  id={field.name}
+                  type="password"
+                  autoComplete="current-password"
+                  aria-invalid={fieldState.invalid}
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
+
+          <Button className="w-full" type="submit">
+            ${5:Log in}
+          </Button>
+        </form>
+
+$0

@@ -1,0 +1,73 @@
+# -*- mode: snippet -*-
+# name: idcap_media_destroy
+# key: idcap_media_destroy
+# --
+/*
+ *
+ *
+ * 
+ * @desc Destroys the media playback. If you want to request a channel change during the playback, you should destroy the media object. Before destroying the media, check whether the current media status is stopped. If the media status isn’t stopped, call idcap://tv/media/control {“stop”} and then call idcap://tv/media/destroy.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://tv/media/startup" , {
+    "parameters": {},
+    "onSuccess" : function(s) {
+        idcap.request( "idcap://tv/media/create" , {
+            "parameters": {
+                "url" : "http://media_server_url/media_file.avi",
+                "mimeType" : "video/mp4"
+            },
+            "onSuccess" : function(s) {
+                idcap.request( "idcap://tv/media/control" , {
+                    "parameters": {
+                        "command":"play",
+                        "repeatCount" : 2,
+                    },
+                    "onSuccess" : function(s) {
+                        idcap.request( "idcap://tv/media/control" , {
+                            "parameters": {
+                                "command":"stop",
+                            },
+                            "onSuccess" : function(s) {
+                                idcap.request( "idcap://tv/media/destroy" , {
+                                    "onSuccess" : function(s) {
+                                        idcap.request( "idcap://tv/media/shutdown" , {
+                                            "onSuccess" : function(s) {
+                                                console.log("onSuccess");
+                                            },
+                                            "onFailure" : function(f) {
+                                                console.log("onFailure : errorMessage = " + f.errorMessage);
+                                            }
+                                        });
+                                    },
+                                    "onFailure" : function(f) {
+                                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                                    }
+                                });
+                            },
+                            "onFailure" : function(f) {
+                                console.log("onFailure : errorMessage = " + f.errorMessage);
+                            }
+                        });
+                    },
+                    "onFailure" : function(f) {
+                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                    }
+                });
+            },
+            "onFailure" : function(f) {
+                console.log("onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});

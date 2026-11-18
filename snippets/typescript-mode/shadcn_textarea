@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: shadcn_textarea
+# key: shadcn_textarea
+# group: shadcn
+# --
+import { Textarea } from "@/components/ui/textarea"
+
+export function TextareaDemo() {
+  return <Textarea placeholder="Type your message here." />
+}

@@ -1,0 +1,38 @@
+# -*- mode: snippet -*-
+# name: idcap_currenttime_set
+# key: idcap_currenttime_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the current time.
+ * 
+ * 
+ * @param  * @param ntp Boolean The NTP usage.true: Using NTP server.false: The manual time setting.If ntp is true, ntpServer is optional, but the other values are ignored. Required
+ * @param ntpServer String The NTP server. It is returned if it is not the default NTP server. (Signage Only) Optional
+ * @param year Number The year. (YYYY, e.g., 2020) Optional
+ * @param month Number The month. (M, e.g., Feb = 2) Optional
+ * @param day Number The day. Optional
+ * @param hour Number The hour. (24-hour clock, e.g., 5:00 P.M. = 17 ) Optional
+ * @param minute Number The minute. Optional
+ * @param second Number The second. Optional
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://time/currenttime/set" , {
+    "parameters": {
+        "ntp" : true,
+        "ntpServer" : "time.google.com"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

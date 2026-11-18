@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: postgres_select_window
+# key: postgres_select_window
+# group: sql.postgres
+# --
+SELECT *
+FROM (
+  SELECT
+    id,
+    user_id,
+    total,
+    ROW_NUMBER() OVER (
+      PARTITION BY user_id
+      ORDER BY created_at DESC
+    ) AS rn
+  FROM ${1:orders}
+) AS ranked
+WHERE ${2:rn = 1};$0

@@ -1,0 +1,86 @@
+# -*- mode: snippet -*-
+# name: docker_compose_fastapi_postgres_redis
+# key: docker_compose_fastapi_postgres_redis
+# group: docker compose
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# docker-compose.yml - FastAPI + PostgreSQL + Redis
+# Usage: docker compose up -d --build   (requires Dockerfile and .env)
+name: ${1:myapp}
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: uvicorn \${APP_MODULE:-app.main:app} --host 0.0.0.0 --port 8000 --reload
+    env_file:
+      - .env
+    environment:
+      APP_ENV: \${APP_ENV:-development}
+      DATABASE_URL: postgresql+psycopg2://\${POSTGRES_USER}:\${POSTGRES_PASSWORD}@db:5432/\${POSTGRES_DB}
+      REDIS_URL: redis://:\${REDIS_PASSWORD}@cache:6379/0
+    ports:
+      - "127.0.0.1:\${APP_PORT:-8000}:8000"
+    volumes:
+      - ./:/app
+      - app_data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - appnet
+
+  db:
+    image: postgres:16-alpine
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: \${POSTGRES_DB}
+      POSTGRES_USER: \${POSTGRES_USER}
+      POSTGRES_PASSWORD: \${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:\${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      # - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "\$\$POSTGRES_USER" -d "\$\$POSTGRES_DB"']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - appnet
+
+  cache:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "\${REDIS_PASSWORD}"]
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:\${REDIS_PORT:-6379}:6379"
+    volumes:
+      - cache_data:/data
+    healthcheck:
+      test: ['CMD-SHELL', 'redis-cli -a "\$\$REDIS_PASSWORD" ping | grep -q PONG']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - appnet
+
+volumes:
+  db_data:
+  app_data:
+  cache_data:
+
+networks:
+  appnet:
+    driver: bridge
+$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: postgres_json_query
+# key: postgres_json_query
+# group: sql.postgres
+# --
+"SELECT ${1:id}, ${2:metadata} ->> '${3:plan}' AS ${4:plan} FROM ${5:users} WHERE $2 @> %s::jsonb"$0

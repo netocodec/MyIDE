@@ -1,0 +1,36 @@
+# -*- mode: snippet -*-
+# name: hcap_system_getlocalelist
+# key: hcap_system_getlocalelist
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the supported locale item list. Each item has a specifier, language and country.Locale specifier is in the form of language code-country code (e.g. "en-GB"), and it is used as an identifier when setting the system locale. 
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.system.getLocaleList({
+    "onSuccess": function(s) {
+        console.log("onSuccess : list length = " + s.list.length);
+        for (var i = 0; i < s.list.length; i++) {
+            console.log(
+                "list[" + i + "].specifier = " + s.list[i].specifier +
+                "list[" + i + "].language = " + s.list[i].language +
+                "list[" + i + "].country = " + s.list[i].country
+            );
+        }
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

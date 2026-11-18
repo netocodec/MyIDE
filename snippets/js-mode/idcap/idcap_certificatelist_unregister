@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_certificatelist_unregister
+# key: idcap_certificatelist_unregister
+# --
+/*
+ *
+ *
+ * 
+ * @desc Unregisters the server certificate list. A reboot is required after the unregistration.
+ * 
+ * 
+ * @param  * @param domainNameList Array The domain name list to unregister a certificate. Required
+
+ * 
+ * 
+ * @returns  * @returns removedDomainList Array The removed certificate’s domain name list. (e.g., [ “.procentric.com" , ".lge.com” ]) Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://security/certificatelist/unregister" , {
+    "parameters": {
+        "domainNameList" : [ "*.procentric.com" , "*.lge.com" ]
+    },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("cbObject.removedDomainList : " + JSON.stringify(cbObject.removedDomainList));
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

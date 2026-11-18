@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: idcap_conditioncertificate_register
+# key: idcap_conditioncertificate_register
+# --
+/*
+ *
+ *
+ * 
+ * @desc Registers a condition certificate.This is regarding the activation of the certificate for the Webengine upgrade service or Airserver service.
+ * 
+ * 
+ * @param  * @param accountNumber String An account number. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://security/conditioncertificate/register/status" , {
+    "parameters": {},
+    "onSuccess": function (s) {
+        console.log("onSuccess : LTS's auth = " + s.auth + ", LTS's status = " + s.auth_status);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

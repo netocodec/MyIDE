@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: mysql_alter_table_add_column
+# key: mysql_alter_table_add_column
+# group: sql.mysql
+# --
+ALTER TABLE \`${1:users}\`
+ADD COLUMN \`last_login_at\` TIMESTAMP NULL DEFAULT NULL;$0

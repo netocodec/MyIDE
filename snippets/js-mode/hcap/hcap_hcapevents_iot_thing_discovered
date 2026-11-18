@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hcap_hcapevents_iot_thing_discovered
+# key: hcap_hcapevents_iot_thing_discovered
+# --
+/*
+ *
+ *
+ * 
+ * @desc Fired when a thing is discovered in the bridge "scan" mode.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "volume_level_changed",
+    function yourEventListener() {
+        console.log(
+            "Event 'volume_level_changed' is received"
+        );
+    },
+    false
+);
+

@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_proxybypasslist_set
+# key: idcap_proxybypasslist_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the proxy bypass list.
+ * 
+ * 
+ * @param  * @param urlList Array The array of string. (e.g., [ “procentric.lge.com”, “www.lge.com” ]) Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request("idcap://network/proxybypasslist/set", {
+    "parameters": {
+        "urlList": [ "procentric.lge.com", "www.lge.com" ]
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

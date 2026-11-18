@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: hcap_system_setusbpowercontrol
+# key: hcap_system_setusbpowercontrol
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the status of usb power control.
+ * 
+ * 
+ * @param  * @param portNumber Number The port number to set the status of usb power control. Yes
+ * @param status Boolean The status of usb power control. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.system.setUsbPowerControl({
+    "portNumber": 2,
+    "status": true,
+    "onSuccess": function() {
+        console.log("onSuccess");
+    }, 
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

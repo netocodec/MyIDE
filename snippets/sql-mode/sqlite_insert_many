@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: sqlite_insert_many
+# key: sqlite_insert_many
+# group: sql.sqlite
+# --
+-- Requires SQLite 3.35+ for RETURNING.
+INSERT INTO ${1:users} (email, name)
+VALUES
+  (?, ?),
+  (?, ?),
+  (?, ?)
+RETURNING id;$0

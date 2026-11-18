@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: idcap_camera_control_set
+# key: idcap_camera_control_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the value of the camera control type.
+ * 
+ * 
+ * @param  * @param id String A camera ID. Required
+ * @param control_type String The control type of the camera. (“Pan (relative)”/“Tilt (relative)”/“Zoom”/“Absolute”/“Brightness”/“Contrast”/“Sharpness”) Required
+ * @param value String The value to be set. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/camera/control/set" , {
+    "parameters": {
+        "id" : "video0",
+        "control_type" : "Pan (relative)",
+        "value" : -500
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

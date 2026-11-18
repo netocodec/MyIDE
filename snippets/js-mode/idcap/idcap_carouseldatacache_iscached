@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_carouseldatacache_iscached
+# key: idcap_carouseldatacache_iscached
+# --
+/*
+ *
+ *
+ * 
+ * @desc Checks if the carousel data is cached or not.
+ * 
+ * 
+ * @param  * @param url String The carousel data URL to be checked. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/carouseldatacache/iscached" , {
+    "parameters": {
+        "url" : "idcap://1.1.1/xait.xml"
+    },
+    "onSuccess" : function() {
+        console.log("onSuccess");
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});

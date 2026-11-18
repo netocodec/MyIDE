@@ -1,0 +1,47 @@
+# -*- mode: snippet -*-
+# name: idcap_holidayschedule_set
+# key: idcap_holidayschedule_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the holiday schedule.
+ * 
+ * 
+ * @param  * @param holidayScheduleList Array The holiday schedule list. The array of the object. Required
+ * @param holidayScheduleList[].name String The holiday schedule name. Required
+ * @param holidayScheduleList[].year Number The holiday setting – the year. Required
+ * @param holidayScheduleList[].month Number The holiday setting – the month. Required
+ * @param holidayScheduleList[].date Number The holiday setting – the date. Required
+ * @param holidayScheduleList[].days Number The holiday setting – the days. Required
+ * @param holidayScheduleList[].repeat String The holiday setting – the repeat cycle [“none” / “monthly” / “yearly”]. Required
+ * @param holidayScheduleList[].repeatby String The holiday setting - repeated by [“none” / “dayOfMonth” / “dayOfWeek”]. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://time/holidayschedule/set" , {
+    "parameters": {
+        "holidayScheduleList" : [
+            {
+                "year" : 2022,
+                "month" : 12,
+                "date" : 31,
+                "days" : 1,
+                "repeat" : "none",
+                "repeatBy" : "none",
+                "name" : "Holiday Name 01"
+            }
+        ]
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

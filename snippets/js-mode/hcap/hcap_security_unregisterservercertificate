@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: hcap_security_unregisterservercertificate
+# key: hcap_security_unregisterservercertificate
+# --
+/*
+ *
+ *
+ * 
+ * @desc Unregisters a server certificate, and deactivates TLS authentication and host verification.
+ * 
+ * 
+ * @param  * @param nickname String The nickname of the server certificate to unregister. Yes
+ * @param accessCode String The password for the server certificate to unregister.Format: [a-zA-Z0-9]Length: 4-10 characters Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.security.unregisterServerCertificate({
+    "nickname": "testserver",
+    "accessCode": "passCode1",
+    "onSuccess": function() {
+        console.log("onSuccess");
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: hcap_time_setpowerontime
+# key: hcap_time_setpowerontime
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the power-on time on a TV. Once the TV is turned on at the power-on time, the power-on time is reset to -1. To disable the power-on time, set the hour parameter and the minute parameter to -1. Setting the power-on time to same as the current power-on time still calls the success callback function.
+ * 
+ * 
+ * @param  * @param hour Number The hour value of the power-on time. To disable the power-on time, set this parameter and the minute parameter to -1.Range: [-1~23] Yes
+ * @param minute Number The minute value of the power-on time. To disable the power-on time, set this parameter and the hour parameter to -1.Range: [-1~59] Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.time.setPowerOnTime({
+    "hour": 9,
+    "minute": 30,
+    "onSuccess": function() {
+        console.log("onSuccess");
+    },
+    "onFailure": function(f) {
+        onsole.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

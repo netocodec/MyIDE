@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: idcap_audio_soundout_get
+# key: idcap_audio_soundout_get
+# --
+/*
+ * @desc Returns the speaker type for sound out.
+ *
+ *
+ * @param none
+ *
+ *
+ * @returns speakerType	String	The speaker* for sound out.	Always
+ * 
+ *  
+ */
+idcap.request("idcap://audio/soundout/get", {
+    "parameters" : { },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("speaker Type = " + cbObject.speakerType);
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${1:error_msg}
+    }
+});
+

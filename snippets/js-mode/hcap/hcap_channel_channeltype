@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: hcap_channel_channeltype
+# key: hcap_channel_channeltype
+# --
+/*
+ *
+ *
+ * 
+ * @desc An object containing constant values that represent channel types. Channels can be RF-based or IP-based, and channels can carry audio and video content or data.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.channel.setStartChannel({
+    "channelType": hcap.channel.ChannelType.RF,
+    "frequency": 63000000,
+    "programNumber": 1,
+    "rfBroadcastType": hcap.channel.RfBroadcastType.TERRESTRIAL,
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

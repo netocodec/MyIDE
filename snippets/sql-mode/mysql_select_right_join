@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: mysql_select_right_join
+# key: mysql_select_right_join
+# group: sql.mysql
+# --
+SELECT u.\`email\`, o.\`id\` AS \`order_id\`
+FROM \`${1:users}\` AS u
+RIGHT JOIN \`${2:orders}\` AS o ON o.\`user_id\` = u.\`id\`;$0

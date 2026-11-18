@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_volume_sethealthcareheadphonemode
+# key: hcap_volume_sethealthcareheadphonemode
+# --
+/*
+ *
+ *
+ * 
+ * @desc Enables or disables the healthcare headphone mode.
+ * 
+ * 
+ * @param  * @param enable Boolean Indicates whether to enable the healthcare headphone mode or not.true: Enable the healthcare headphone mode.false: Disable the healthcare headphone mode. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.volume.setHealthcareHeadphoneMode({
+    "enable": true,
+    "onSuccess": function() {
+        console.log("onSuccess");
+    }, 
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

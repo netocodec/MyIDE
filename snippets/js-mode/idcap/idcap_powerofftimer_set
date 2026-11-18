@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_powerofftimer_set
+# key: idcap_powerofftimer_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the power-off timer of the TV.
+ * 
+ * 
+ * @param  * @param minute Number The preset time (in minutes) of the power-off timer. The range is 0 ~ 240 minutes (4 hours) or -1 (off). Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://time/powerofftimer/set" , {
+    "parameters": {
+        "minute" : 50
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

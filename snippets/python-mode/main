@@ -1,6 +1,5 @@
-# -*- mode: snippet -*-
-# name: main
 # key: main
+# name: Python main guard
 # --
-def main():
-    $0
+if __name__ == "__main__":
+    ${1:main()}

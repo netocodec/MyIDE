@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: react_map
+# key: react_map
+# --
+{${1:items}.map((${2:item}) => (
+  <div key={${2:item}.id}>
+    ${2:item}.name
+  </div>
+))}$0

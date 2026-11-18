@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: mysql_transaction
+# key: mysql_transaction
+# group: sql.mysql
+# --
+START TRANSACTION;
+
+-- statements
+$0
+COMMIT;
+-- ROLLBACK;

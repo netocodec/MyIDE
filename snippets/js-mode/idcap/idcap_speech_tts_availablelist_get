@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: idcap_speech_tts_availablelist_get
+# key: idcap_speech_tts_availablelist_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the list of languages that are supported by the TTS provider.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns languages String Array Indicates the list of the supported languages. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://system/speech/tts/availablelist/get" , {
+
+    "onSuccess" : function(s) {
+        console.log(s);
+        console.log("onSuccess : list length = " + s.languages.length);
+        for (var i = 0; i < s.languages.length; i++) {
+            console.log(
+            "[" + i + "].lang = " + s.languages[i]
+            );
+        }
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

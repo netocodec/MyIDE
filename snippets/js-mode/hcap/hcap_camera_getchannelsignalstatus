@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hcap_camera_getchannelsignalstatus
+# key: hcap_camera_getchannelsignalstatus
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the channel signal status.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+None

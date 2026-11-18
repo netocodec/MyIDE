@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: idcap_audio_blue_devicelist
+# key: idcap_audio_blue_devicelist
+# --
+/*
+ * @desc Returns the list of paired bluetooth devices.
+ *
+ *
+ * @param none
+ *
+ *
+ * @returns
+ * 
+ * list	Array	The list of paired bluetooth devices.	Always
+ * list[].deviceClass	Number	The class of bluetooth device.	Always
+ * list[].address	String	The MAC address of bluetooth device.	Always
+ * list[].state	String	The state of bluetooth device.	Always
+ * list[].name	String	The name of bluetooth device.	Always
+ * list[].type	String	The type of bluetooth device.	Always
+ *  
+ */
+idcap.request("idcap://audio/bluetooth/devicelist" , {
+    "parameters" : {},
+    "onSuccess" : function(cbObject) {
+        console.log("onSuccess : cbObject" + JSON.stringify(cbObject));
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${1:error_msg}
+    }
+});
+

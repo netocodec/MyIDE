@@ -1,0 +1,7 @@
+# key: asyncdef
+# name: Async Python function
+# --
+async def ${1:function_name}(${2:args}) -> ${3:None}:
+    """${4:Function description}."""
+    ${5:pass}
+    $0

@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_system_setbrowserdebugmode
+# key: hcap_system_setbrowserdebugmode
+# --
+/*
+ *
+ *
+ * 
+ * @desc Turns on or off the remote object inspector of the HCAP browser. Changed setting will take affect after 2 times of reboot. After the reboots, open the http://TV_IP:2345 on TV remote client (Chrome on PC). See Debug HCAP/IDCAP app for more information.
+ * 
+ * 
+ * @param  * @param debugMode Boolean Indicates to turn on or off the debug mode.true: Turns on the debug mode of the HCAP browser.false: Turns off the debug mode of the HCAP browser. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.system.setBrowserDebugMode({
+    "debugMode": true,
+    "onSuccess": function() {
+        console.log("onSuccess");
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

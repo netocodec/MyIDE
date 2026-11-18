@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_mouse_setpointeron
+# key: hcap_mouse_setpointeron
+# --
+/*
+ *
+ *
+ * 
+ * @desc Switches on or off the pointer of a physical pointing device. Switching on makes the pointer visible on a TV. If MMR is not paired failure callback is called.
+ * 
+ * 
+ * @param  * @param isOn Boolean Indicates whether to turn on or off a pointer of a physical pointing device on a TV.true: Turn on the pointer on the TV.false: Turn off the pointer on the TV. Yes
+ * @param onSuccess Function The callback function called when the method succeeds.  No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.mouse.setPointerOn({
+    "isOn" : true,
+    "onSuccess" : function() {
+        console.log("onSuccess");
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

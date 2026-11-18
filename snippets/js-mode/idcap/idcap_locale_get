@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: idcap_locale_get
+# key: idcap_locale_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the locale specifier for the current locale. 
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns Parameters
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/locale/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("onSuccess cbObject = " + JSON.stringify(cbObject));
+        console.log("onSuccess : specifier = " + cbObject.specifier + ", language = " + cbObject.language + ", country = " + cbObject.country);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

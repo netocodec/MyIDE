@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: idcap_ismmethod_get
+# key: idcap_ismmethod_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the current Image Sticking Minimization (ISM) method. 
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns ismMethod String The ISM method. It can be [ “normal”, “whiteWash” , “userImage”, “userVideo” ]. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/ismmethod/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("onSuccess cbObject = " + JSON.stringify(cbObject));
+        console.log("\nismMethod : " + cbObject.ismMethod );
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

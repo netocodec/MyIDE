@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_mouse_position_set
+# key: idcap_mouse_position_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the pointer position of pointing devices. (MMR)The position is the coordinate in the OSD resolution. (Property: display_resolution)
+ * 
+ * 
+ * @param  * @param x Number Indicates the X coordiate of the pointer. Required
+ * @param y Number Indicates the Y coordiate of the pointer. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/mouse/position/set" , {
+    "parameters": {
+        "x" : 200,
+        "y" : 100,
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: sqlite_update
+# key: sqlite_update
+# group: sql.sqlite
+# --
+-- Requires SQLite 3.35+ for RETURNING.
+UPDATE ${1:users}
+SET email = ?, name = ?
+WHERE ${2:id = ?}
+RETURNING *;$0

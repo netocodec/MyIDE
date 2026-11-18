@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hcap_preloadedapplication_launchpreloadedapplication
+# key: hcap_preloadedapplication_launchpreloadedapplication
+# --
+/*
+ *
+ *
+ * 
+ * @desc Launches a preloaded application.The following table specifies preloaded applications, their ids, and parameters. (Supported preloaded applications are different according to the TV model, but the app ids of preloaded applications should be the same.)
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+None

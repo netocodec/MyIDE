@@ -1,0 +1,129 @@
+# -*- mode: snippet -*-
+# name: idcap_certificatelist_register
+# key: idcap_certificatelist_register
+# --
+/*
+ *
+ *
+ * 
+ * @desc Registers the server certificate list to validate the key from the web server as part of a PKI (Public Key Infrastructure). A reboot is required after the registration.
+ * 
+ * 
+ * @param  * @param serverCertificateList Array The certificate string list of the full contents in the server certificate file (public root CA of the server certificate file) in the form of PEM. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://security/certificatelist/register" , {
+    "parameters": {
+        "serverCertificateList" : ["-----BEGIN CERTIFICATE-----\n" +
+                                    "MIIDeTCCAmGgAwIBAgIJAIb7Tcjl3Q8YMA0GCSqGSIb3DQEBCwUAMGIxCzAJBgNV\n" +
+                                    "BAYTAlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRYwFAYDVQQHDA1TYW4gRnJhbmNp\n" +
+                                    "c2NvMQ8wDQYDVQQKDAZCYWRTU0wxFTATBgNVBAMMDCouYmFkc3NsLmNvbTAeFw0x\n" +
+                                    "NjA4MDgyMTE3MDVaFw0xODA4MDgyMTE3MDVaMGIxCzAJBgNVBAYTAlVTMRMwEQYD\n" +
+                                    "VQQIDApDYWxpZm9ybmlhMRYwFAYDVQQHDA1TYW4gRnJhbmNpc2NvMQ8wDQYDVQQK\n" +
+                                    "DAZCYWRTU0wxFTATBgNVBAMMDCouYmFkc3NsLmNvbTCCASIwDQYJKoZIhvcNAQEB\n" +
+                                    "BQADggEPADCCAQoCggEBAMIE7PiM7gTCs9hQ1XBYzJMY61yoaEmwIrX5lZ6xKyx2\n" +
+                                    "PmzAS2BMTOqytMAPgLaw+XLJhgL5XEFdEyt/ccRLvOmULlA3pmccYYz2QULFRtMW\n" +
+                                    "hyefdOsKnRFSJiFzbIRMeVXk0WvoBj1IFVKtsyjbqv9u/2CVSndrOfEk0TG23U3A\n" +
+                                    "xPxTuW1CrbV8/q71FdIzSOciccfCFHpsKOo3St/qbLVytH5aohbcabFXRNsKEqve\n" +
+                                    "ww9HdFxBIuGa+RuT5q0iBikusbpJHAwnnqP7i/dAcgCskgjZjFeEU4EFy+b+a1SY\n" +
+                                    "QCeFxxC7c3DvaRhBB0VVfPlkPz0sw6l865MaTIbRyoUCAwEAAaMyMDAwCQYDVR0T\n" +
+                                    "BAIwADAjBgNVHREEHDAaggwqLmJhZHNzbC5jb22CCmJhZHNzbC5jb20wDQYJKoZI\n" +
+                                    "hvcNAQELBQADggEBALW4pad52T7VNw2nFMjPH98ZJNAQQgWyr3H2KlZN6IFGsonO\n" +
+                                    "nCC/Do8BPx6BnP3PFwovWMat1VvnRRoC8lw/30eEazWqBRGZWPz6LHTE3DNBJdc8\n" +
+                                    "xz6mh8q9RJX/PAj+YYGNElTu6qj49YT0BEhMF4U+dTQ0G8y3x4WNfiu9pGqyrp8d\n" +
+                                    "AzeidMfQ/pU01PpoPTDLvRDNkmMsABNE1fXBfJxDDGwfq1xY1j23Fm6BolwZC2y7\n" +
+                                    "n19h+vMYVWbGoovrf2/ibTvtcTyfDop7gl5Yy3OncZxokFj21rUZpLgx9ea4a9z3\n" +
+                                    "FzEz5ufynq03RhHTE1eu+gDzMEF0GNhGGsKqeA4=\n" +
+                                    "-----END CERTIFICATE-----\n",
+                                    "-----BEGIN CERTIFICATE-----\n" +
+                                    "MIIF4zCCA8ugAwIBAgIJAMotDLBD/ixUMA0GCSqGSIb3DQEBCwUAMIGHMQswCQYD\n" +
+                                    "VQQGEwJSVTEMMAoGA1UECAwDU1BiMQwwCgYDVQQHDANTUGIxCzAJBgNVBAoMAkxH\n" +
+                                    "MQ4wDAYDVQQLDAVMR0VSUDEVMBMGA1UEAwwMbGd3ZWJydGMuY29tMSgwJgYJKoZI\n" +
+                                    "hvcNAQkBFhlzZXJnZXkueWFraW1heW5lbkBsZ2UuY29tMB4XDTE3MDgwMTEyMTIx\n" +
+                                    "N1oXDTIwMDczMTEyMTIxN1owgYcxCzAJBgNVBAYTAlJVMQwwCgYDVQQIDANTUGIx\n" +
+                                    "DDAKBgNVBAcMA1NQYjELMAkGA1UECgwCTEcxDjAMBgNVBAsMBUxHRVJQMRUwEwYD\n" +
+                                    "VQQDDAxsZ3dlYnJ0Yy5jb20xKDAmBgkqhkiG9w0BCQEWGXNlcmdleS55YWtpbWF5\n" +
+                                    "bmVuQGxnZS5jb20wggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQDdkWEs\n" +
+                                    "qyV1RwplSSd+Tr/fx0sWf66s2S6F4B03wMOQ+gVTv1zQ4xG2QWwcH+5zDyWc5urU\n" +
+                                    "0OSUQHKWlKhnxtblWgHZ2TplqjyT+xBWmHq4QEaRLfTVWVYpKfmkY4VL1nb+KivH\n" +
+                                    "vGpeVXo0lUfJkhE9hzzmr+hy/Ioi7bMS9heoWwHXDPpJVo9mr0gpms6tEIKSZG8U\n" +
+                                    "c1i9eqRiOZ4482oR4Xdeg6zPmFYOzOP5rpgb6zs4Hhk+AlOp7qwtZiUYaFEEZXi6\n" +
+                                    "Um6XBXOhjDog5CoDB7/PUmNY+aPgusgLoRf351LvAMcHgbd7FnDPCLdcqdhpBEtv\n" +
+                                    "TOr6Q0HCpLiV+JP6FAatJx5TEziXE43w39aTfRhOikGheUMu5Jflf94BVerq0KPl\n" +
+                                    "6CmywyZq6VLm0OqGn1ubFGpLOHEwnSH2P7v3ORPZNJYUyWRjRD10tRDWV00KbMhQ\n" +
+                                    "bh5ONgQIroH5yoQW+90A5TtW8LGRJY/aqwCIcokXawNdUrNGEo8YxHuVrgqhOOd8\n" +
+                                    "EnDagBRoGwjJXPNaeqI523EeNvvmyqdLEXWX3bkvN7cHIJv5T9TYtCeVg84QnMgG\n" +
+                                    "0vBPF0GHeylfQQkg1ouf10nc+sIKyIZX3MTsGiLxUYLmzc/1e85pAXvGN3PwQi/4\n" +
+                                    "eab945g27VDBw8pjtBhTLs9T6nPA8Dvd6V++0wIDAQABo1AwTjAdBgNVHQ4EFgQU\n" +
+                                    "Z2AQ4LG9ACySnrZT91qaMj1MTV4wHwYDVR0jBBgwFoAUZ2AQ4LG9ACySnrZT91qa\n" +
+                                    "Mj1MTV4wDAYDVR0TBAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAgEAMtq66MauHXh4\n" +
+                                    "GLfwtsT5WoLKrWrN4n43psC1f8SszUCBaX8y3OHzZ2vxxmMS/o43K8x+3vdeNu8L\n" +
+                                    "8V0ILDJWu2B2MWz5fOt+j6WNvs1WlC7QqRYzhFHqMeg7cexoyXQz92oyKcVrUefo\n" +
+                                    "wOE7M0UlgWQw+T72gEsMaewQC3Rikt6a4txmeWPmDKlT6he44izQ+9f+J4i4+PRS\n" +
+                                    "7c9pTz49Fy0LiIwJrp5OYAgTzP72JKTAwjGc2v6Cq3YGB8c09mVaS61v067yvExp\n" +
+                                    "l6Vh+EnRegG1MObUSI5gKfcVrgHHIr34roBDKNoPhFmUvarUQkFeoq37h0Xm1t6W\n" +
+                                    "GvuYKSEJq/1qBFYt6EpSaGwWZurBSCA8C9R8+9X0OkVar7iuT0pvsuG9MleOzjmz\n" +
+                                    "ZXnaRw1tvwy3aO+tlV4u87LcLqtrY51qP0m/3XM4SFz+0lgHOAIhrh4IDo9XjV1C\n" +
+                                    "DcL7IUQyNF/UeIU8suoR9zrDJfM6YWvFjhX/cdDkp165g8Oq6/4smbMKdnb4l0K7\n" +
+                                    "Rdlqq0bFUm8PyNQt8DLgnN0+4ZC3U0zTHkS2WwDrf9fHk/ZWXL9COuuQRiINMyyG\n" +
+                                    "ne03w/lNCUNnAyA4sCZzxfmXb/EFIgUzxsBaPz6cB4lPwn09biBbdK1MQ/mj9In7\n" +
+                                    "a7Hr5N4cPYcJwU7kboZkkInhmTIuu3M=\n" +
+                                    "-----END CERTIFICATE-----\n",
+                                    "-----BEGIN CERTIFICATE-----\n" +
+                                    "MIID+TCCAuGgAwIBAgIHFQgQlAEFRjANBgkqhkiG9w0BAQsFADB8MQswCQYDVQQG\n" +
+                                    "EwJVUzERMA8GA1UECAwISWxsaW5vaXMxEDAOBgNVBAcMB0NoaWNhZ28xDDAKBgNV\n" +
+                                    "BAoMA2xnZTEMMAoGA1UECwwDbGdlMQwwCgYDVQQDDANsZ2UxHjAcBgkqhkiG9w0B\n" +
+                                    "CQEWD2lkc3ctYWZAbGdlLmNvbTAeFw0xNzEwMTUyMzE2NDFaFw0yNzEwMTMyMzE2\n" +
+                                    "NDFaMIGLMQswCQYDVQQGEwJVUzERMA8GA1UECAwISWxsaW5vaXMxEDAOBgNVBAcM\n" +
+                                    "B0NoaWNhZ28xDDAKBgNVBAoMA2xnZTEMMAoGA1UECwwDbGdlMRswGQYDVQQDDBJw\n" +
+                                    "cm9jZW50cmljLmxnZS5jb20xHjAcBgkqhkiG9w0BCQEWD2lkc3ctYWZAbGdlLmNv\n" +
+                                    "bTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAOXSc93fJzBaBFjb1o3D\n" +
+                                    "7S8mFoqRPo4X2hUdo9jc0lzlnmMioVDWTuwSqIv5mV+UsijpmlkxXZP+0qSutCtU\n" +
+                                    "cHkjttxPTpoO/6YWFwNIU4R99lLNR57vajwfiHszWv9+UUACuqgivL1jxb/hF5je\n" +
+                                    "MIXVd3PPkfztnPYKLxU4+yMuO1X0dkpUJ3RWtmAYL4TrAHsUkC0xzfPg3A8ZGDzS\n" +
+                                    "M7fqig3dqWVhL5evlkITfzmKSQXnCJklXCYeGZqj1suwnak5ynQ2tkXKaAfRUhEz\n" +
+                                    "jk5UksQfZvb+xpt+1phuFKAWVHuyBkQJq69mhpGZ3KQejwpDpCRFoVwDG9/xPRlW\n" +
+                                    "gl8CAwEAAaNwMG4wOgYJYIZIAYb4QgENBC0WK21vZF9zc2wgZ2VuZXJhdGVkIGN1\n" +
+                                    "c3RvbSBzZXJ2ZXIgY2VydGlmaWNhdGUwEQYJYIZIAYb4QgEBBAQDAgZAMB0GA1Ud\n" +
+                                    "EQQWMBSCEnByb2NlbnRyaWMubGdlLmNvbTANBgkqhkiG9w0BAQsFAAOCAQEAa1eG\n" +
+                                    "N4PtNqf8IyhqjKdchlTP5T+DHNODUmXyi7hm0z4ESf9skaaD5rHazpQdaQTk53e5\n" +
+                                    "ItRw7r3NqpKfnx/lwXowJc1YmD02/e6PFW8Z8M8rO/nZlRjSEyFrrb50ZQ7hIZcs\n" +
+                                    "BoaLKwWxSbHtBjdf4EiibOClCv2/ptWb0d8TTCVsoEs5loH9zT/7Gxsj1D/rLDMr\n" +
+                                    "tBvoIKnntarsu09MH7HNKl5KkyCWkhvzk8qP3E3fPtXbFbFHOLGl/b569QDEeq2n\n" +
+                                    "/rwoSSIQRk+FT9RhMbap0bpePjW0eFH8T3Ke2tRR0fgNfM8l/mUj/VbbXnASskYb\n" +
+                                    "3xcaoZebtVAwEtbu+w==\n" +
+                                    "-----END CERTIFICATE-----\n",
+                                    "-----BEGIN CERTIFICATE-----\n" +
+                                    "MIIDQDCCAigCCQCpqqs8jQFPbzANBgkqhkiG9w0BAQsFADBiMQswCQYDVQQGEwJL\n" +
+                                    "UjEOMAwGA1UECAwFU2VvdWwxEDAOBgNVBAcMB0dhbmduYW0xCzAJBgNVBAoMAkxH\n" +
+                                    "MQswCQYDVQQLDAJJRDEXMBUGA1UEAwwOMTAuMTg2LjExOS4xMDMwHhcNMjAwMTMx\n" +
+                                    "MDUzNjMzWhcNMzAwMTI4MDUzNjMzWjBiMQswCQYDVQQGEwJLUjEOMAwGA1UECAwF\n" +
+                                    "U2VvdWwxEDAOBgNVBAcMB0dhbmduYW0xCzAJBgNVBAoMAkxHMQswCQYDVQQLDAJJ\n" +
+                                    "RDEXMBUGA1UEAwwOMTAuMTg2LjExOS4xMDMwggEiMA0GCSqGSIb3DQEBAQUAA4IB\n" +
+                                    "DwAwggEKAoIBAQDHhl0qemQABRM9uWejB7lzvxBiPxDaZ4vTkW7LKOyhQV+NgdNN\n" +
+                                    "ayl3soW1S0IRZ9GfKNiTOd5nIcoLSs2TIgqEOpI88l2dGAXWKgHOZl60ybEDsLkd\n" +
+                                    "6PNQpaR0wRgT3nCsNdlSlpP0Tz9a894W09xwnpEjpJ3+Eju97FWQkAoGSNPc7hML\n" +
+                                    "MF87vfg6Ms6I/Zk+rmrdgW8w6ftWKS5j/f1IyMHu6p0FvGk7DawVOy4eOTDZFFJ+\n" +
+                                    "qvyKY9PBvOTiIE+Gh9HPaerpULNtg98GEKTK2HHIBm9I75YOstOfeUW/slKYKZSJ\n" +
+                                    "68FRfitRe/vSHRNto64+ywzMlXYPSe1QrM8TAgMBAAEwDQYJKoZIhvcNAQELBQAD\n" +
+                                    "ggEBABAfbfmkhvFuyfWTZycnTm8ou0DOeEKy7TkxI8ayNWTI5oDvxiYv7ph5DWcR\n" +
+                                    "v8RJ9uSLUeibOLAdBGAVawEE9wi0S/8ApO7rnqIJyFRnFNEUV74yQWmjcBrPlJXs\n" +
+                                    "Iag9lRbQySgPCDYYEw8yDLWevARgWD6EbRHKnhkDIHzBxUATIAgY0NIlVEDtYUxU\n" +
+                                    "N8f86m29QBvZfRxBXNXeit+IR7DIdeNXtjgEO7NDSVo2lOhTK7YPXPj/ekRwGJ4x\n" +
+                                    "IcW+vhdesho//E7IIgP1+gpIygele0iXCRxzcLJpF7yC5MpUFaue8YW91xKFykeK\n" +
+                                    "hzh0cMkqtc78DRAMLtwKoygNirg=\n" +
+                                    "-----END CERTIFICATE-----\n"
+        ]
+    },
+    "onSuccess": function () {
+        console.log("Success");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

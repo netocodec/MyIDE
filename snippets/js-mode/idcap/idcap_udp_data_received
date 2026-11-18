@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_udp_data_received
+# key: idcap_udp_data_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for receiving UDP data from the remote. Its listener will be invoked whenever UDP data is received.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns port Number The port number of the UDP connection receiving the UDP data.
+ * @returns data String The received UDP data.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

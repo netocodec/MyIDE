@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: hcap_application_setbeaconmode
+# key: hcap_application_setbeaconmode
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets whether beacon mode is enabled or disabled.
+ * 
+ * 
+ * @param  * @param enable Boolean true: The beacon mode is enabled.false: The beacon mode is disalbed. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+None

@@ -1,0 +1,73 @@
+# -*- mode: snippet -*-
+# name: idcap_media_shutdown
+# key: idcap_media_shutdown
+# --
+/*
+ *
+ *
+ * 
+ * @desc Shuts down the media channel. You should call idcap://tv/media/shutdown after idcap://tv/media/destroy if there is no more need to use a media player. After this method is invoked, the TV input is changed to the last configuration without any notification.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://tv/media/startup" , {
+    "parameters": {},
+    "onSuccess" : function(s) {
+        idcap.request( "idcap://tv/media/create" , {
+            "parameters": {
+                "url" : "http://media_server_url/media_file.avi",
+                "mimeType" : "video/mp4"
+            },
+            "onSuccess" : function(s) {
+                idcap.request( "idcap://tv/media/control" , {
+                    "parameters": {
+                        "command":"play",
+                        "repeatCount" : 2,
+                    },
+                    "onSuccess" : function(s) {
+                        idcap.request( "idcap://tv/media/control" , {
+                            "parameters": {
+                                "command":"stop",
+                            },
+                            "onSuccess" : function(s) {
+                                idcap.request( "idcap://tv/media/destroy" , {
+                                    "onSuccess" : function(s) {
+                                        idcap.request( "idcap://tv/media/shutdown" , {
+                                            "onSuccess" : function(s) {
+                                                console.log("onSuccess");
+                                            },
+                                            "onFailure" : function(f) {
+                                                console.log("onFailure : errorMessage = " + f.errorMessage);
+                                            }
+                                        });
+                                    },
+                                    "onFailure" : function(f) {
+                                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                                    }
+                                });
+                            },
+                            "onFailure" : function(f) {
+                                console.log("onFailure : errorMessage = " + f.errorMessage);
+                            }
+                        });
+                    },
+                    "onFailure" : function(f) {
+                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                    }
+                });
+            },
+            "onFailure" : function(f) {
+                console.log("onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});

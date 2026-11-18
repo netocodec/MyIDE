@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_file_move
+# key: idcap_file_move
+# --
+/*
+ *
+ *
+ * 
+ * @desc Moves a file or directory. If a file with the same name already exists, it is replaced. If ‘to’ and ‘from’ refer to the same file, it returns success but does nothing. If ‘from’ is a directory, the new path must be either a non-existing or empty directory.file://internal/external and file://usb/content are the predefined directory for the special use, and cannot be moved.
+ * 
+ * 
+ * @param  * @param from String The URI of the original file path. [ “file://usb”, “file://internal” ] Required
+ * @param to String The URI of the new file path. [ “file://usb”, “file://internal” ] Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://storage/file/move" , {
+    "parameters": {
+        "from" : "file://usb/OldPATH",
+        "to" : "file://usb/NewPATH"
+    },
+    "onSuccess": function () {
+        console.log("Success");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

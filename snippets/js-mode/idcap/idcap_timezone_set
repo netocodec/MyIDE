@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: idcap_timezone_set
+# key: idcap_timezone_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the time zone that should be one of the lists from idcap://time/timezone/list.
+ * 
+ * 
+ * @param  * @param continent String Sets the continent information. Optional
+ * @param country String Sets the country information. Optional
+ * @param city String Sets the city information. Optional
+ * @param enableCustomUTCOffset Boolean Describes whether custom UTC offset is used or not. [ true / false ] (Since IDPN 106) Optional
+ * @param UTCOffset Number The offset for UTC time. [ -720 ~ +840 ] (Since IDPN 106) Optional
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://time/timezone/set" , {
+    "parameters": {
+        "enableCustomUTCOffset" : true,
+        "UTCOffset" : 0
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

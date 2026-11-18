@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_thing_reject
+# key: idcap_thing_reject
+# --
+/*
+ *
+ *
+ * 
+ * @desc Requests to reject a registration for the discovered thing.  If the discovered thing is rejected to register, {Event} idcap::iot_thing_rejected is delivered.
+ * 
+ * 
+ * @param  * @param thingUid String The thing’s UID. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://iot/thing/reject" , {
+    "parameters": {
+        "thingUid" : "Zigbee:036D42060000261884"
+    },
+    "onSuccess": function () {
+        console.log("onSuccss");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

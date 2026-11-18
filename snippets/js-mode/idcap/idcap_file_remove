@@ -1,0 +1,46 @@
+# -*- mode: snippet -*-
+# name: idcap_file_remove
+# key: idcap_file_remove
+# --
+/*
+ *
+ *
+ * 
+ * @desc Removes file in the internal or external storage. The target path is described in the URI form. See the detailed usage.
+ * 
+ * 
+ * @param  * @param path String The URI of the original file path. [ “file://usb”, “file://internal” ] Required
+ * @param recursive Boolean The recursive value. Only meaningful when removing a directory. The default value is ‘false’. If true, the directory and all content in it are removed.  If false, removing the directory fails if it is not empty. Optional
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://storage/file/remove" , {
+    // removing a Directory or file
+    "parameters": {
+        "path" : "file://usb/DirectoryORFile",
+        "recursive" : false
+    },
+    "onSuccess": function () {
+        console.log("Success");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});
+
+idcap.request( "idcap://storage/file/remove" , {
+    // removing a file
+    "parameters": {
+        "path" : "file://usb/DirectoryORFile"
+    },
+    "onSuccess": function () {
+        console.log("Success");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

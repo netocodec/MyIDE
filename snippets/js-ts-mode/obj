@@ -1,0 +1,9 @@
+# key: obj
+# name: JavaScript object
+# --
+const ${1:objectName} = {
+  ${2:key}: ${3:value},
+  ${4:methodName}(${5:args}) {
+    ${6:}
+  },
+};

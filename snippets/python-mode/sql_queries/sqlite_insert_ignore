@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: sqlite_insert_ignore
+# key: sqlite_insert_ignore
+# group: sql.sqlite
+# --
+"INSERT INTO ${1:users} (${2:email}, ${3:name}) VALUES (?, ?) ON CONFLICT ($2) DO NOTHING RETURNING ${4:id}"$0

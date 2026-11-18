@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_picturemode_set
+# key: idcap_picturemode_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the picture mode. Each picture mode contains a set of predefined picture properties.
+ * 
+ * 
+ * @param  * @param mode String The picture mode. The modes can be [ “vivid” , “normal” , “eco” , “cinema” , “game” , “sports”, “expert1” , “expert2” ].  The mode depends on the UI settings. See the following note for picture modes that match the UI menu. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/picturemode/set" , {
+    "parameters": {
+        "mode" : "vivid"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

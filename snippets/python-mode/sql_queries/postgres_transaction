@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: postgres_transaction
+# key: postgres_transaction
+# group: sql.postgres
+# Replace COMMIT with ROLLBACK to discard the changes.
+# --
+"BEGIN; $0; COMMIT"

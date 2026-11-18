@@ -1,0 +1,61 @@
+# -*- mode: snippet -*-
+# name: idcap_app_register_status
+# key: idcap_app_register_status
+# --
+/*
+ * @desc Gets the status of the activation of the application.
+ *
+ *
+ *
+ * @param id	String	The app ID of the application.	Required
+ *
+ *
+ * @returns
+ *
+ * auth	Boolean	Indicates whether the application has been activated.	Always
+ * auth_status	String	Indicates the status of the activation of the application.	Always
+ *
+ * ---------------------------------------------------------
+ * 				APP List
+ * ---------------------------------------------------------
+ * 
+ * AccuWeather	“id” : “accuweather”
+ * AR Browser	“id” : “com.zenith.app.arbrowser”
+ *  * “target” : “www.lge.com”
+ * Arirang TV	“id” : “arirang.tv”
+ * Audio Channel	“id” : “com.webos.app.commercial.audiochannel”
+ * Bluetooth Sound Sync	“id” : “com.webos.app.btspeakerapp”
+ * Browser	“id” : “com.webos.app.browser”
+ *  * “target”: “string” //(ex “www.lge.com”)
+ *  * “fullMode”: false
+ *  * “newtab”: true
+ * Clock	“id” : “com.webos.app.commercial.clock”
+ * Gallery	“id” : “com.webos.app.igallery”
+ * Hotel Directory	“id” : “com.webos.app.commercial.hoteldirectory”
+ * Live Tv	“id” : “com.webos.app.livetv”
+ * Media Player	“id” : “com.webos.app.mediadiscovery”
+ * Mobile Remote	“id” : “com.webos.app.commercial.mobileremote”
+ * Music	“id” : “com.webos.app.music”
+ * Photo & Video	“id” : “com.webos.app.photovideo”
+ * Screen Share	“id” : “com.webos.app.commercial.miracastguide”
+ * TV Guide	“id” : “com.webos.app.livemenu”
+ * YouTube	“id” : “youtube.leanback.v4”
+ * YouTube Kids	“id” : “youtube.leanback.kids.v4”
+ * Wi-Fi Service	“id” : “com.webos.app.wifiservice”
+ * 
+ * 
+ * 
+ */
+idcap.request("idcap://application/register/status" , {
+    "parameters": {
+        "id":"${1:id_app}",
+    },
+    "onSuccess": function (s) {
+        console.log("onSuccess : auth = " + s.auth + ", status = " + s.auth_status);
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${2:error_msg}
+    }
+});

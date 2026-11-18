@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: postgres_select
+# key: postgres_select
+# group: sql.postgres
+# --
+SELECT id, email, name, created_at
+FROM ${1:users}
+WHERE ${2:email = \$1}
+ORDER BY created_at DESC
+LIMIT ${3:10} OFFSET ${4:0};$0

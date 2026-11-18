@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_audio_soundinput_set
+# key: idcap_audio_soundinput_set
+# --
+/*
+ * @desc Sets the sound input device for recording.
+ *
+ *
+ * @param micType	String	The active sound input device.	Always
+ *
+ *
+ * @returns none
+ *
+ *  
+ */
+idcap.request("idcap://audio/soundinput/set" , {
+    "parameters" : {
+		"micType" : "${1:mic_type}"
+	},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject: " + JSON.stringify(cbObject));
+        console.log("mic Type: " + cbObject.micType);
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${2:error_msg}
+    }
+});
+

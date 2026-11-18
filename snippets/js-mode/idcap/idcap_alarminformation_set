@@ -1,0 +1,38 @@
+# -*- mode: snippet -*-
+# name: idcap_alarminformation_set
+# key: idcap_alarminformation_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the alarm time, alarm channel, and alarm volume level of the TV. These settings are applied only once at the alarm time and are disabled. At the alarm time, if the TV is off, it is turned on automatically with the alarm volume level and tune to the alarm channel. And if the TV is on at the alarm time, nothing happens. To disable the alarm time, param.hour = -1 and param.minute = -1 should be set. When the alarm time is disabled, the alarm channel and the alarm volume level are disabled together.
+ * 
+ * 
+ * @param  * @param hour Number The hour of alarm time. The range is -1 ~ 23. Required
+ * @param minute Number The minute of alarm time. The range is -1 ~ 59. Required
+ * @param volumeLevel Number The alarm volume level (-1 ~ 100). This value must be -1 to disable the alarm volume. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://time/alarminformation/set" , {
+    "parameters": {
+        "hour" : 9,
+        "minute" : 30,
+        "volumeLevel" : 30,
+        "channelType" : "RF",
+        "frequency" : 63000000,
+        "programNumber" : 1,
+        "rfBroadcastType" : "TERRESTRIAL",
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

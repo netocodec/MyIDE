@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_command
+# key: idcap_command
+# --
+/*
+ *
+ *
+ * 
+ * @desc Executes the power-related command.
+ * 
+ * 
+ * @param  * @param powerCommand String The power command action. [ “reboot” , “powerOff” ] Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://power/command" , {
+    "parameters": {
+        "powerCommand" : "reboot"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

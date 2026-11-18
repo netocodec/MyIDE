@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_key_remove
+# key: idcap_key_remove
+# --
+/*
+ *
+ *
+ * 
+ * @desc Removes a key item in the key table. See the Note for detailed information.
+ * 
+ * 
+ * @param  * @param keycode Number The custom RCU raw data (4 bytes) to be removed. [e.g., 0x12345678] Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/key/remove" , {
+    "parameters": {
+        "keycode" : 0x12345678
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

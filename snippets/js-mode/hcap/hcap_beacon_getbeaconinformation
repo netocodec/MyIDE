@@ -1,0 +1,39 @@
+# -*- mode: snippet -*-
+# name: hcap_beacon_getbeaconinformation
+# key: hcap_beacon_getbeaconinformation
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the configuration information of the beacon.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.beacon.getBeaconInformation({
+    "onSuccess" : function(s) {
+        console.log("onSuccess          : " + 
+            "\n beacon mode             : " + s.beaconMode +
+            "\n beacon type             : " + s.beaconType +
+            "\n iBeacon uuid            : " + s.iBeaconUuid +
+            "\n iBeacon major           : " + s.iBeaconMajor +
+            "\n iBeacon minor           : " + s.iBeaconMinor +
+            "\n eddystone uuid          : " + s.eddyStoneUuid +
+            "\n eddystone frame         : " + s.eddyStoneFrame +
+            "\n eddystone url prefix    : " + s.eddyStoneUrlPrefix +
+            "\n eddystone url ex code   : " + s.eddyStoneUrlExCode +
+            "\n eddystone url           : " + s.eddyStoneUrl);
+    }, 
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

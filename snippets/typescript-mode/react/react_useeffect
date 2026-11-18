@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: react_useeffect
+# key: react_useeffect
+# --
+import { useEffect } from "react"
+
+useEffect(() => {
+  ${1:// Effect logic}
+
+  return () => {
+    ${2:// Cleanup logic}
+  }
+}, [${3:dependency}])$0

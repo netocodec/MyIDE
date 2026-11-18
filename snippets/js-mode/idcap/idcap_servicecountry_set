@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_servicecountry_set
+# key: idcap_servicecountry_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the location code of the LG service country. When you execute this API, the TV will be rebooted immediately. "ZZ" is Unknown or Invalid Territory code.
+ * 
+ * 
+ * @param  * @param countryCode String 2-digit country code according to ISO 3166-1 alpha-2. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/servicecountry/set" , {
+    "parameters": {
+        "countryCode" : "US"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

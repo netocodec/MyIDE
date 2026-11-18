@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_power_iswarmupdate
+# key: hcap_power_iswarmupdate
+# --
+/*
+ *
+ *
+ * 
+ * @desc Checks whether a TV's power state is the warm update state. The warm update state is the state between the power on state and power off state, at which an app or the TV's firmware gets updated.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.power.isWarmUpdate({
+    "onSuccess": function (s) {
+        console.log("onSuccess : is warm update = " + s.isWarmUpdate);
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

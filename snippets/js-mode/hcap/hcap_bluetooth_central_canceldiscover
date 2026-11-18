@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_bluetooth_central_canceldiscover
+# key: hcap_bluetooth_central_canceldiscover
+# --
+/*
+ *
+ *
+ * 
+ * @desc Cancels searching for Bluetooth speaker devices.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.bluetooth.central.cancelDiscover({
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

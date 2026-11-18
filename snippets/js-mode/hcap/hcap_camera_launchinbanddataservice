@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: hcap_camera_launchinbanddataservice
+# key: hcap_camera_launchinbanddataservice
+# --
+/*
+ *
+ *
+ * 
+ * @desc Launch an inband data service on the current channel.
+ * 
+ * 
+ * @param  * @param inband_data_service_type Number The type of inband data service to launch on the current channel. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+None

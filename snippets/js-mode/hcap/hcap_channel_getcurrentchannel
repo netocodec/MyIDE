@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_channel_getcurrentchannel
+# key: hcap_channel_getcurrentchannel
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the channel information of the current channel.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.channel.getCurrentChannelAudioLanguageList({
+    "onSuccess" : function(s) {
+        console.log("onSuccess : list = " + s.list);
+    }, 
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

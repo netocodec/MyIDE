@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_system_getcpuusage
+# key: hcap_system_getcpuusage
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the CPU usage in percentage.
+ * 
+ * 
+ * @param  * @param onSuccess Function The function called when this method returns successful result. Takes no parameter. No
+ * @param onFailure Function The function called when this method execution fails. The parameter object contains the error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.system.getCpuUsage({
+    "onSuccess": function (param) {
+        console.log("onSuccess : percentage of used CPU resource = " + param.percentage);
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

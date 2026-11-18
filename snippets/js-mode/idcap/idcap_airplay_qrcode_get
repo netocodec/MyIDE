@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: idcap_airplay_qrcode_get
+# key: idcap_airplay_qrcode_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the string data for the QR code for the Airplay pairing.To enable the Airplay function, you need to enable the airplay property in advance. (Pre-Condition)
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns value String The string data for QR code. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/airplay/qrcode/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("onSuccess  = " + cbObject);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: idcap_usb_formatted
+# key: idcap_usb_formatted
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the result of the USB format.  Its listener will be invoked when the USB disk format requested by idcap://storage/usb/format is successful or fails.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns result Boolean The result value. It is true if format is successful, otherwise false.
+ * @returns errorMessage String The error message. In case of failure, this message provides the details.
+ * @returns deviceId String The USB disk deviceId.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

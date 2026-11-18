@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_inband_data_service_ready
+# key: idcap_inband_data_service_ready
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for readiness of inband data service in the current channel. Its listener will be invoked whenever the availability of the inband data service app in the current channel is changed.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns inband_data_service_type Number The inband data service type.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_checkout_requestcheckout
+# key: hcap_checkout_requestcheckout
+# --
+/*
+ *
+ *
+ * 
+ * @desc Clears system-dependent cache data, history, and personal information and restores snapshot items on a TV. Rebooting the system is strongly recommended after checking out is done. The same data is cleared by powering off the TV when one of the platform property values security_level is 1 (Default value. Seehcap.property.getProperty()). hcap.checkout.takeCheckoutSnapshot() is needed to be called at least once to restore the snapshot of the TV settings.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.checkout.requestCheckout({
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

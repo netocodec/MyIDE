@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: sqlite_select_self_join
+# key: sqlite_select_self_join
+# group: sql.sqlite
+# --
+SELECT e.id, e.name, m.name AS manager_name
+FROM ${1:employees} AS e
+LEFT JOIN ${1:employees} AS m ON m.id = e.manager_id;$0

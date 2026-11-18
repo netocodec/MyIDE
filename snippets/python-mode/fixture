@@ -1,0 +1,11 @@
+# key: fixture
+# name: Pytest fixture
+# --
+import pytest
+
+
+@pytest.fixture
+def ${1:resource}():
+    ${2:resource = create_resource()}
+    yield ${2:resource}
+    ${3:cleanup_resource(${2:resource})}

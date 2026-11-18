@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hcap_hcapevents_bluetooth_event_received
+# key: hcap_hcapevents_bluetooth_event_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc Fired when Bluetooth devices are discovered or when the Bluetooth service encounters state change. 
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "volume_level_changed",
+    function yourEventListener() {
+        console.log(
+            "Event 'volume_level_changed' is received"
+        );
+    },
+    false
+);
+

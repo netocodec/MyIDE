@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_thing_nickname_set
+# key: idcap_thing_nickname_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the nickname of a thing.  If the nickname of a thing is changed, {Event} idcap::iot_thing_meta_data_changed is delivered.
+ * 
+ * 
+ * @param  * @param thingUid String The thing’s UID. Required
+ * @param nickname String The thing’s nickname. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://iot/thing/nickname/set" , {
+    "parameters": {
+        "thingUid" : "Zigbee:036D42060000261884",
+        "nickname" : "LG_Signage"
+    },
+    "onSuccess": function () {
+        console.log("onSuccss");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

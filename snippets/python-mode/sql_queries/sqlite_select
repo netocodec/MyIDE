@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: sqlite_select
+# key: sqlite_select
+# group: sql.sqlite
+# --
+"SELECT ${1:id}, ${2:email}, ${3:name}, ${4:created_at} FROM ${5:users} WHERE $2 = ? ORDER BY $4 DESC LIMIT ? OFFSET ?"$0

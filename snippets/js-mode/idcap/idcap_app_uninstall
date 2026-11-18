@@ -1,0 +1,58 @@
+# -*- mode: snippet -*-
+# name: idcap_app_uninstall
+# key: idcap_app_uninstall
+# --
+/*
+ * @desc Uninstalls a downloadable type of app from your device.
+ *
+ * @param appList	String[]	The list of app IDs to install.	Required
+ *
+ * @returns none
+ *
+ *
+ *
+ * ---------------------------------------------------------
+ * 				APP List
+ * ---------------------------------------------------------
+ * 
+ * AccuWeather	“id” : “accuweather”
+ * AR Browser	“id” : “com.zenith.app.arbrowser”
+ *  * “target” : “www.lge.com”
+ * Arirang TV	“id” : “arirang.tv”
+ * Audio Channel	“id” : “com.webos.app.commercial.audiochannel”
+ * Bluetooth Sound Sync	“id” : “com.webos.app.btspeakerapp”
+ * Browser	“id” : “com.webos.app.browser”
+ *  * “target”: “string” //(ex “www.lge.com”)
+ *  * “fullMode”: false
+ *  * “newtab”: true
+ * Clock	“id” : “com.webos.app.commercial.clock”
+ * Gallery	“id” : “com.webos.app.igallery”
+ * Hotel Directory	“id” : “com.webos.app.commercial.hoteldirectory”
+ * Live Tv	“id” : “com.webos.app.livetv”
+ * Media Player	“id” : “com.webos.app.mediadiscovery”
+ * Mobile Remote	“id” : “com.webos.app.commercial.mobileremote”
+ * Music	“id” : “com.webos.app.music”
+ * Photo & Video	“id” : “com.webos.app.photovideo”
+ * Screen Share	“id” : “com.webos.app.commercial.miracastguide”
+ * TV Guide	“id” : “com.webos.app.livemenu”
+ * YouTube	“id” : “youtube.leanback.v4”
+ * YouTube Kids	“id” : “youtube.leanback.kids.v4”
+ * Wi-Fi Service	“id” : “com.webos.app.wifiservice”
+ * 
+ * 
+ * 
+ */
+idcap.request( "idcap://application/install" , {
+      "parameters": {
+          "appList":[${1:id_app}],
+    },
+    "onSuccess": function (s) {
+        console.log("onSuccess :");
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${2:error_msg}
+    }
+});
+

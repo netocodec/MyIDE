@@ -1,0 +1,41 @@
+# -*- mode: snippet -*-
+# name: idcap_camera_control_get
+# key: idcap_camera_control_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the current value of the camera control type. 
+ * 
+ * 
+ * @param  * @param id String A camera ID. Required
+ * @param control_type String The control type of the camera. (“Pan (relative)”/“Tilt (relative)”/“Zoom”/“Absolute”/“Brightness”/“Contrast”/“Sharpness”) Required
+
+ * 
+ * 
+ * @returns  * @returns value String The current value of the control_type parameter. Always
+ * @returns step String The step value of the control_type parameter. Always
+ * @returns max String The maximum value of the control_type parameter. Always
+ * @returns min String The min value of the control_type parameter. Always
+ * @returns default String The default value of the control_type parameter. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://system/camera/control/get" , {
+    "parameters": {
+        "id" : "video0",
+        "control_type" : "Brightness"
+    },
+    "onSuccess": function (p) {
+        console.log("onSuccess : camera current brightness = " + p.value);
+        console.log("onSuccess : camera default brightness = " + p.default);
+        console.log("onSuccess : camera max brightness = " + p.max);
+        console.min("onSuccess : camera min brightness = " + p.min);
+        console.min("onSuccess : camera  brightness step = " + p.step);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

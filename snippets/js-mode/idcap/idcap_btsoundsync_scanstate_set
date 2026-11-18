@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: idcap_btsoundsync_scanstate_set
+# key: idcap_btsoundsync_scanstate_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets scan configurations such as visibility and connectability of the local device as a Bluetooth device. We highly recommend not changing the connectability.
+ * 
+ * 
+ * @param  * @param visible Boolean The visibility of the local device.[true: visible to other Bluetooth devices / false: invisible] Required
+ * @param connectable Boolean The connectability of the local device.[true: connectable to other Bluetooth devices / false: unconnectable] Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://utility/btsoundsync/scanstate/set" , {
+    "parameters": {
+        "visible" : true,
+        "connectable" : true
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});
+

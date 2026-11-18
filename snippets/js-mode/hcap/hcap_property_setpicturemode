@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: hcap_property_setpicturemode
+# key: hcap_property_setpicturemode
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the picture mode. This method enables resetting the picture properties of the given picture mode to the mode's default values.
+ * 
+ * 
+ * @param  * @param mode Number The picture mode to set. Yes
+ * @param reset Boolean Indicates whether to reset all the picture properties of the given picture mode to the default values.true: Reset all picture properties to defaults.false: Do not reset picture properties. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.property.setPictureMode({
+"mode": hcap.property.PictureMode.VIVID,
+"reset": true,
+"onSuccess": function () {
+console.log("onSuccess");
+},
+"onFailure": function (f) {
+console.log("onFailure : errorMessage = " + f.errorMessage);
+}
+});
+

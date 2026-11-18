@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_powermode_set
+# key: idcap_powermode_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the current power mode state of the device. "mode" can be "NORMAL" or "WARM".PM Mode (screenOff, screenOffAlways, screenOffBacklight) setting is required to use this feature on signage devices.
+ * 
+ * 
+ * @param  * @param mode String The power mode to be set for the TV. Possible values are the following.  [ “NORMAL”: The board and the panel are on / “WARM”: The board is alive, but the panel is off ] Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://power/powermode/set" , {
+    "parameters": {
+        "mode" : "WARM"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hcap_camera_getchannelmap
+# key: hcap_camera_getchannelmap
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets information on the channel registered in the shortcut.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+None

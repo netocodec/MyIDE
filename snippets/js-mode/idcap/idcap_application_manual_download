@@ -1,0 +1,45 @@
+# -*- mode: snippet -*-
+# name: idcap_application_manual_download
+# key: idcap_application_manual_download
+# --
+/*
+ *
+ *
+ * 
+ * @desc Upgrades an app on the TV to the new version of the app from the remote server. The new version’s app is launched on the next boot of the TV device, and at the same time, the xait version’s app is deleted.You can configure information about the remote server where the new version’s app is downloaded in the server settings. The URL of the new app varies depending on the server settings, as explained below.Any URL starting with an http:// and ending with zip is allowed. (e.g., "http://[SERVER_IP]:[SERVER_PORT]/procentric/application/app.zip")When the compressed file is extracted, index.html must exist in the top-level directory. If you execute this method, you cannot use the previously used xait app until you initialize the device or execute the disable method.
+ * 
+ * 
+ * @param  * @param url String The URL to download an app. (ZIP file link) Required
+
+ * 
+ * 
+ * @returns  * @returns ticket Number The ticket for download. Always
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::on_destroy",
+    function() {
+        idcap.request( "idcap://procentric/application/destroysignal/begin" , {
+            "parameters" : {},
+            "onSuccess" : function() {
+                console.log("beginDestroy onSuccess");
+                // clean up resources
+                idcap.request( "idcap://application/destroysignal/end" , {
+                    "parameters" : {},
+                    "onSuccess" : function() {
+                        console.log("endDestroy onSuccess");
+                    },
+                    "onFailure" : function(e) {
+                        console.log("endDestroy onFailure : errorMessage = " + e.errorMessage);
+                    }
+                });
+            },
+            "onFailure" : function(f) {
+                console.log("beginDestroy onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    false
+);

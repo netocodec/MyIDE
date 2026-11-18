@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_ismmethod_set
+# key: idcap_ismmethod_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the Image Sticking Minimization (ISM) method. 
+ * 
+ * 
+ * @param  * @param ismMethod String The ISM method. It can be [ “normal”, “whiteWash” , “userImage”, “userVideo” ]. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/ismmethod/set" , {
+    "parameters": {
+        "ismMethod" : "normal"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

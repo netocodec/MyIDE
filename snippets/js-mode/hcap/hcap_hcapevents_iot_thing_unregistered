@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hcap_hcapevents_iot_thing_unregistered
+# key: hcap_hcapevents_iot_thing_unregistered
+# --
+/*
+ *
+ *
+ * 
+ * @desc Event for the unregistration of a registered thing. Its listener will be invoked whenever a registered thing is unregistered.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "volume_level_changed",
+    function yourEventListener() {
+        console.log(
+            "Event 'volume_level_changed' is received"
+        );
+    },
+    false
+);
+

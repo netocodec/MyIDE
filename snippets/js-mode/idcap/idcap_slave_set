@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: idcap_slave_set
+# key: idcap_slave_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the slave device and connects to master device. The master device manages itself and all synchronization of slave devices.
+ * 
+ * 
+ * @param  * @param ip String The IP address. Defines the master’s IP address for synchronizing the content. Required
+ * @param port Number The port number. Defines the master’s port for synchronizing the content. Required
+ * @param basetime String The base time from the master device. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://video/slave/set" , {
+    "parameters": {
+        "ip": "192.168.0.11",
+        "port" : 12321,
+        "basetime" : "1234567890"
+        // basetime value can be found from Master device.
+    },
+    "onSuccess": function () {
+        console.log("Success");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

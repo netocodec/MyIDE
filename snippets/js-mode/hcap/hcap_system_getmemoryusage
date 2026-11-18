@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_system_getmemoryusage
+# key: hcap_system_getmemoryusage
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the memory usage in percentage.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.system.getMemoryUsage({
+    "onSuccess" : function (param) {
+        console.log("onSuccess : percentage of used memory = " + param.percentage + "free memory = " + param.freememory + "total memory = " + param.totalmemory  );
+    }, 
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_property_get
+# key: idcap_property_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets a platform property.The keys of property consists of independent properties and shows the characteristics of the platform system. The group of property’s key are as follows:
+ * 
+ * 
+ * @param  * @param key String The property key to be gotten. Required
+
+ * 
+ * 
+ * @returns  * @returns ReturnValueMayVary Various For details on the return values, refer to the property page. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/property/get" , {
+    "parameters": {
+        "key" : "model_name"
+    },
+    "onSuccess": function (cbObject) {
+        console.log("onSuccess cbObject = " + JSON.stringify(cbObject));
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

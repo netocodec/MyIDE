@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: mysql_alter_table_rename_column
+# key: mysql_alter_table_rename_column
+# group: sql.mysql
+# --
+"ALTER TABLE \`${1:users}\` RENAME COLUMN \`${2:name}\` TO \`${3:full_name}\`"$0

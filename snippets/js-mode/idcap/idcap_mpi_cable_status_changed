@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_mpi_cable_status_changed
+# key: idcap_mpi_cable_status_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the MPI cable status changes.Its listener will be invoked when the MPI cable status of the system is changed. It can be use idcap://system/mpi/info/get to get detailed information on the MPI card.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns connected Boolean The MPI cable status of the MPI card.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

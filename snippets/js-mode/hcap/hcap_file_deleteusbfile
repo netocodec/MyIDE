@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_file_deleteusbfile
+# key: hcap_file_deleteusbfile
+# --
+/*
+ *
+ *
+ * 
+ * @desc Deletes a file or a directory in a USB storage. This method deletes the target without a prompt. If the given path does not exist, the success callback function will be invoked.
+ * 
+ * 
+ * @param  * @param path String The file path to a file or a folder in a USB memory device. Acceptable file paths are as follows:Path under a mount point of a USB memory device. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.file.deleteUsbFile({
+    "path": "/tmp/usb/sda/sda1/download/a.mp4",
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

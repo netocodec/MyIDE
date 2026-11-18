@@ -1,0 +1,45 @@
+# -*- mode: snippet -*-
+# name: hcap_time_setlocaltime
+# key: hcap_time_setlocaltime
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the TV system time to the local time. The time parameters shall have the GMT offset and daylight saving already applied before passing the value to this method.
+ * 
+ * 
+ * @param  * @param year Number The year value of the time to set.Range: [2000~2029] Yes
+ * @param month Number The month value of the time to set.Range: [1~12] Yes
+ * @param day Number  The day value of the time to set.Range: [1~31] Yes
+ * @param hour Number The hour value of the time to set.Range: [0~23] Yes
+ * @param minute Number  The minute value of the time to set.Range: [0~59] Yes
+ * @param second Number The second value of the time to set.Range: [0~59] Yes
+ * @param gmtOffsetInMinute Number The GMT offset for the current time zone. The value must be in multiples of 30 or 60, depending on the time zone.Range: [-660~720]Unit: Minute Yes
+ * @param isDaylightSaving Number Indicates whether the time parameters have daylight saving applied.true: Daylight saving is applied.false: Daylight saving is not applied. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.time.setLocalTime({
+    "year": 2010,
+    "month": 8,
+    "day": 31,
+    "hour": 1,
+    "minute": 0,
+    "second": 0,
+    "gmtOffsetInMinute": 180,
+    "isDaylightSaving": false,
+    "onSuccess": function() {
+        console.log("onSuccess");
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

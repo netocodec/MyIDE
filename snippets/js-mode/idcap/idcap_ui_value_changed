@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_ui_value_changed
+# key: idcap_ui_value_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for UI value change. Its listener will be invoked whenever the UI value is changed.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns key String The UI value event string. [ “bluetooth_sound_sync” / “audio_pts_offset” / “video_pts_offset” / “beacon_mode” / “healthcare_headphone_mode” / “vlan_id_mode” ]
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

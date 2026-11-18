@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_network_ping
+# key: hcap_network_ping
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sends a Ping command to an IP address.
+ * 
+ * 
+ * @param  * @param ip String The IP address to send a Ping command to.Format: [0-255].[0-255].[0-255].[0-255] Yes
+ * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.network.ping({
+    "ip": "192.168.100.1",
+    "onSuccess": function (s) {
+        console.log("onSuccess : round trip time = " + s.roundTripTimeInMs);
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

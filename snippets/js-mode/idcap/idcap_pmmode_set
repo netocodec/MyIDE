@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_pmmode_set
+# key: idcap_pmmode_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the PM (Power Management) mode. Each PM mode has a set of the predefined PM mode properties. The power management modes determine how a signage device acts when its power is turned off.
+ * 
+ * 
+ * @param  * @param mode String The power managerment mode. For detailed information of each modes, see Note. [ “powerOff” / “screenOff” / “screenOffAlways” / “screenOffBacklight” / “sustainAspectRatio” / “networkReady” ] Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://power/pmmode/set" , {
+    "parameters": {
+        "mode" : "screenOff"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: postgres_drop_table
+# key: postgres_drop_table
+# group: sql.postgres
+# --
+DROP TABLE IF EXISTS ${1:orders};$0

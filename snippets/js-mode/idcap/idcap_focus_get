@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: idcap_focus_get
+# key: idcap_focus_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets whether the IDCAP app gets focused or not.  This works only when the property “block_hotkey” is “1”.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns focused Boolean Indicates whether the IDCAP app gets focused. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://system/focus/get" , {
+    "parameters": {
+    },
+    "onSuccess" : function(param) {
+        console.log("onSuccess : focused = " + param.focused);
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});

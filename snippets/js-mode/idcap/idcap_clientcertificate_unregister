@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_clientcertificate_unregister
+# key: idcap_clientcertificate_unregister
+# --
+/*
+ *
+ *
+ * 
+ * @desc Unregisters a client certificate and its private key, and deactivates the TLS authentication.
+ * 
+ * 
+ * @param  * @param nickname String The nickname for the server certificate to be unregistered. Required
+ * @param accessCode String The password that was previously used for the registration of the client certificate. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://security/clientcertificate/unregister" , {
+    "parameters": {
+        "nickname" : "testclient",
+        "accessCode" : "passCode1"
+    },
+    "onSuccess" : function() {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

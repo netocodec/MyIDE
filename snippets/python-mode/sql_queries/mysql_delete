@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: mysql_delete
+# key: mysql_delete
+# group: sql.mysql
+# --
+"DELETE FROM \`${1:users}\` WHERE \`${2:id}\` = %s"$0

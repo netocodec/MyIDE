@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_channel_getcurrentchannelaudiolanguageindex
+# key: hcap_channel_getcurrentchannelaudiolanguageindex
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the index of the current audio language of the current channel. Use the index to obtain to find the language code of the audio language from the audio language list. The first item in the audio language list is indexed 0.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.channel.getCurrentChannelAudioLanguageIndex({
+    "onSuccess": function (s) {
+        console.log("onSuccess : index = " + s.index);
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

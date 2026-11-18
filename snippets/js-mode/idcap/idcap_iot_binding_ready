@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_iot_binding_ready
+# key: idcap_iot_binding_ready
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for a binding ready. It is invoked whenever a binding is ready to control.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns bindingId String The binding ID ready to control.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

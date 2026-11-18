@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_bridge_get
+# key: idcap_bridge_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the bridge status.
+ * 
+ * 
+ * @param  * @param bridgeUid String The bridge UID. Required
+
+ * 
+ * 
+ * @returns  * @returns status String The current bridge status. [ “scan” / “normal” (non-scan) ] Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://iot/bridge/get" , {
+    "parameters": {
+        "bridgeUid": "Zigbee:ZHA"
+    },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject) +
+            "\n status : " + cbObject.status);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

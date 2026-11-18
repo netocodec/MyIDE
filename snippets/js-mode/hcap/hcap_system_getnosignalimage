@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_system_getnosignalimage
+# key: hcap_system_getnosignalimage
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the current configuration of no signal image.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.system.getNoSignalImage({
+    "onSuccess": function(p) {
+        console.log("onSuccess : noSignalImage = " + p.noSignalImage);
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

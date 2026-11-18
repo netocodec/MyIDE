@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_system_showtoastmessage
+# key: hcap_system_showtoastmessage
+# --
+/*
+ *
+ *
+ * 
+ * @desc Shows a toast message on the TV screen. The message will be displayed on the upper right corner for a short time. The message cannot exceed 162 bytes.
+ * 
+ * 
+ * @param  * @param message String A message body. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.system.showToastMessage({
+    "message": "hello world", 
+    "onSuccess": function() {
+        console.log("onSuccess");
+    }, 
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

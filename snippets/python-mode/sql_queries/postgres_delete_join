@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: postgres_delete_join
+# key: postgres_delete_join
+# group: sql.postgres
+# --
+"DELETE FROM ${1:orders} AS o USING ${2:users} AS u WHERE o.${3:user_id} = u.${4:id} AND u.${5:email} = %s RETURNING o.${6:id}"$0

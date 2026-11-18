@@ -1,0 +1,9 @@
+# key: try
+# name: JavaScript try/catch
+# --
+try {
+  ${1:operation}
+} catch (${2:error}) {
+  console.error("${3:Operation failed}", ${2:error});
+  ${4:throw ${2:error};}
+}

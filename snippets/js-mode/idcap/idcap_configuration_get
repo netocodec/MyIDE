@@ -1,0 +1,65 @@
+# -*- mode: snippet -*-
+# name: idcap_configuration_get
+# key: idcap_configuration_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the network information.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns isInternetConnectionAvailable Boolean The internet connection. [ true: connected / false: not connected ] Always
+ * @returns wired Object The wired network information object. Always
+ * @returns wired.mac Object The wired network mac address. Always
+ * @returns wired.state String The wired network connection [ “connected”: connected / “disconnected”: not connected ] Always
+ * @returns wired.interfaceName String The name of the wired network interface. Optionally
+ * @returns wired.ipAddress String The IP address assigned to the wired network interface. Optionally
+ * @returns wired.netmask String The netmask address assigned to the wired network interface. Optionally
+ * @returns wired.gateway String The gateway address assigned to the wired network interface. Optionally
+ * @returns wired.dns1 String The DNS address assigned to the wired network interface. Optionally
+ * @returns wired.dns2 String The secondary DNS address assigned to the wired network interface. Optionally
+ * @returns wired.onInternet String The internet connection to the wired network. [ “yes”: connected / “no”: not connected ] Optionally
+ * @returns wired.dhcp Boolean The IP allocation. [ true: dynamic allocation / false: manual address allocation ] Optionally
+ * @returns wired.plugged Boolean The ethernet cable connection. [ true: plugged / false: unplugged ] Optionally
+ * @returns wired.ipv6 Object The IPv6 configuration. (Exists only when the context is configured with IPv6) Optionally
+ * @returns wired.ipv6.gateway String The gateway IPv6 address assigned to the wired network interface. Optionally
+ * @returns wired.ipv6.ipAddress String The IPv6 address assigned to the wired network interface. Optionally
+ * @returns wired.ipv6.prefixLength String The prefix length for the IPv6 address. Optionally
+ * @returns wired.ipv6.dhcp Boolean The IP allocation. [ true: dynamic allocation / false: manual address allocation ] Optionally
+ * @returns wifi Object The wireless network information. Always
+ * @returns wifi.mac Object The wireless network mac address. Always
+ * @returns wifi.state String The wireless network connection. [ “connected”: connected / “disconnected”: not connected ] Always
+ * @returns wifi.interfaceName String The name of the wireless network interface. Optionally
+ * @returns wifi.ipAddress String The IP address assigned to the wireless network interface. Optionally
+ * @returns wifi.netmask String The netmask assigned to the wireless network interface. Optionally
+ * @returns wifi.gateway String The gateway address assigned to the wireless network interface. Optionally
+ * @returns wifi.onInternet String The internet connection to the wireless network. [ “yes”: connected / “no”: not connected. ] Optionally
+ * @returns wifi.dhcp Boolean The IP allocation. [ true: dynamic allocation / false: manual address allocation ] Optionally
+ * @returns wifi.ssid String The SSID (Service Set Identifier). Optionally
+ * @returns wifi.dns1 String The DNS address assigned to the wireless network interface. Optionally
+ * @returns wifi.dns2 String The secondary DNS address assigned to the wireless network interface. Optionally
+ * @returns wifi.ipv6 Object The IPv6 configuration. (Exists only when the context is configured with IPv6) Optionally
+ * @returns wifi.ipv6.gateway String The gateway IPv6 address assigned to the wired network interface. Optionally
+ * @returns wifi.ipv6.ipAddress String The IPv6 address assigned to the wired network interface. Optionally
+ * @returns wifi.ipv6.prefixLength String The prefix length for the IPv6 address. Optionally
+ * @returns wifi.ipv6.dhcp Boolean The IP allocation. [ true: dynamic allocation / false: manual address allocation ] Optionally
+
+ * 
+ *
+*/
+idcap.request( "idcap://network/configuration/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("cbObject.wired : " + JSON.stringify(cbObject.wired));
+        console.log("cbObject.wifi : " + JSON.stringify(cbObject.wifi));
+        console.log("cbObject.isInternetConnectionAvailable : " + cbObject.isInternetConnectionAvailable);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

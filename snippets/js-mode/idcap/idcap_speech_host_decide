@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_speech_host_decide
+# key: idcap_speech_host_decide
+# --
+/*
+ *
+ *
+ * 
+ * @desc Decides which module is responsible for handling speech recognition.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/speech/host/decide" , {
+    "parameters": {
+        "serviceType" : "id_time",
+        "actionType" : "id_time_info",
+        "hostType" : "app",
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

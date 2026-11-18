@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: mysql_create_unique_index
+# key: mysql_create_unique_index
+# group: sql.mysql
+# --
+CREATE UNIQUE INDEX \`${1:users_email_unique_idx}\`
+ON \`${2:users}\` (\`email\`);$0

@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hcap_camera_getcurrentchannelaudiolanguagelist
+# key: hcap_camera_getcurrentchannelaudiolanguagelist
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns a list of audio languages supported on the current channel. The audio language list consists of language codes delimited by a comma. If the current channel does not have a list of available audio languages, this method returns xx. Since version 1.24.2, audio languages with "_AD" appended to the original value (e.g., pt_AD) are provided for the visually impaired. [EU Only]
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+None

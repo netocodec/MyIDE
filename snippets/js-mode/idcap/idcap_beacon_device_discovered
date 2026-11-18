@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: idcap_beacon_device_discovered
+# key: idcap_beacon_device_discovered
+# --
+/*
+ *
+ *
+ * 
+ * @desc Events for the result of idcap://network/beacon/scan. Its listener will be invoked whenever data on the beacon device is discovered.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns devices Array The beacon devices list.
+ * @returns devices[].scanRecord Array The beacon device scanned record.
+ * @returns devices[].address String The beacon device address.
+ * @returns devices[].rssi Number The RSSI value of device.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

@@ -1,0 +1,37 @@
+# -*- mode: snippet -*-
+# name: idcap_failovermode_set
+# key: idcap_failovermode_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the failover mode and the priority of inputs.  According to the failover setting value, signage device will automatically switch to the next priority input source when no input signal is detected.
+ * 
+ * 
+ * @param  * @param mode String The failover mode. [ “off” / “auto” / “manual” ] Required
+ * @param priority Array The priority returned when the failover mode is “manual”. This property requires an ordered array of the input source URI. Optional
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://signage/failovermode/set" , {
+    "parameters": {
+        "mode": "manual",
+        "priority" : [
+            "ext://hdmi:1",
+            "ext://hdmi:2",
+            "ext://hdmi:3",
+            "ext://dp:1"
+        ]
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

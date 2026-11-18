@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: postgres_select_pagination
+# key: postgres_select_pagination
+# group: sql.postgres
+# --
+"SELECT ${1:id}, ${2:email}, ${3:created_at} FROM ${4:users} ORDER BY $3 DESC, $1 DESC LIMIT %s OFFSET %s"$0

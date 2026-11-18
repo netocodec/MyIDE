@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: idcap_mute_get
+# key: idcap_mute_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets whether the video mute is on or off.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns videoMute Boolean Indicates whether the video mute is or off. Always
+
+ * 
+ *
+*/
+idcap.request("idcap://video/mute/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("onSuccess : videoMute = " + cbObject.videoMute);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

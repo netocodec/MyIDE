@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: postgres_select_right_join
+# key: postgres_select_right_join
+# group: sql.postgres
+# --
+SELECT u.email, o.id AS order_id
+FROM ${1:users} AS u
+RIGHT JOIN ${2:orders} AS o ON o.user_id = u.id;$0

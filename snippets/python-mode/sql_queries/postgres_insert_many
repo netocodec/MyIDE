@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: postgres_insert_many
+# key: postgres_insert_many
+# group: sql.postgres
+# --
+"INSERT INTO ${1:users} (${2:email}, ${3:name}) VALUES (%s, %s), (%s, %s), (%s, %s) RETURNING ${4:id}"$0

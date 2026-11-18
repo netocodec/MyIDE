@@ -1,0 +1,42 @@
+# -*- mode: snippet -*-
+# name: idcap_rs232c_configuration_set
+# key: idcap_rs232c_configuration_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the RS-232-C configuration. This is worked only when the property “rs232c” for the commercial TV, or “rs232c_mode” for the signage is “1”. Once RS-232-C is configured, it maintains its configuration unless the property “rs232c” (“rs232c_mode” for signage) is changed. If the given setting value is not supported in the platform, it is failed. The supported setting values are dependent on the platform or the model. To set RS-232-C configuration, we recommend getting the current configuration and modifying the values you want to change and set.
+ * 
+ * 
+ * @param  * @param port Number The COM port such as 1 for COM1 and 13 for COM13. Required
+ * @param baudRate Number The baud rate. (110 ~ 1024000) Required
+ * @param dataBit Number The data bit. (7, 8) Required
+ * @param parity String The parity. (“NONE”, “EVEN”, “ODD”) Required
+ * @param stopBit Number The stop bit. (1, 2) Required
+ * @param flowControl String The flow control. (“NONE”, “XON_XOFF”, “HARDWARE”) Required
+ * @param rxTimeoutInMs Number The Rx data timeout in ms that could be set from 0 to 1000 ms in 10 ms increments. The maximum buffer size for Rx data is 80 bytes. For the Rx data bigger than 80 bytes, 80 bytes are delivered to the HCAP app first regardless of the timeout, and the rest of the data is sent in the next timeout. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/rs232c/configuration/set" , {
+    "parameters": {
+        "port" : 3,
+        "baudRate" : 115200,
+        "dataBit" : 7,
+        "parity" : "NONE",
+        "stopBit" : 1,
+        "flowControl" : "NONE",
+        "rxTimeoutInMs" : 10,
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

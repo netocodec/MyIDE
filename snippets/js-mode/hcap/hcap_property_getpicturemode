@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_property_getpicturemode
+# key: hcap_property_getpicturemode
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the current picture mode.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.property.getPictureMode({
+    "onSuccess": function (s) {
+        console.log("onSuccess : picture mode = " + s.mode + ", is user = " + s.isUser);
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

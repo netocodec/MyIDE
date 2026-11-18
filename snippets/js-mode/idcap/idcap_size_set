@@ -1,0 +1,36 @@
+# -*- mode: snippet -*-
+# name: idcap_size_set
+# key: idcap_size_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Resizes the video size. Position and size parameters are based on the resolution of the property display_resolution. The supported size values are dependent on the platform or the model.
+ * 
+ * 
+ * @param  * @param x Number The x position of the video. Required
+ * @param y Number The y position of the video. Required
+ * @param width Number The width of the video. Required
+ * @param height Number The height of the video. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request("idcap://video/size/set" , {
+    "parameters": {
+        "x" : 10,
+        "y" : 10,
+        "width" : 400,
+        "height" : 300,
+    },
+    "onSuccess": function () {
+        console.log("Success");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

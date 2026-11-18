@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: sqlite_create_table_fk
+# key: sqlite_create_table_fk
+# group: sql.sqlite
+# --
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS ${1:orders} (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  total NUMERIC NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'pending',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES ${2:users} (id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS ${3:orders_user_id_idx} ON ${1:orders} (user_id);$0

@@ -1,0 +1,37 @@
+# -*- mode: snippet -*-
+# name: idcap_iot_component_reported
+# key: idcap_iot_component_reported
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the report of a component of a thing.  Its listener will be invoked whenever a binding reports the component.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns thingUid String The thing UID.
+ * @returns componentId String The component ID.
+ * @returns fromValue Object [ ComponentValue ] The previous component value to be changed.
+ * @returns toValue Object [ ComponentValue ] The later component value that was changed.
+ * @returns ComponentValue Object The JSON object of a component value.
+ * @returns componentValue.value String The value of ComponentValue.
+ * @returns componentValue.additionalValue String The additional custom value as a string.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

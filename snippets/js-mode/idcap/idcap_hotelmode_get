@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: idcap_hotelmode_get
+# key: idcap_hotelmode_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the current hotel mode settings. 
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns hotelMode Object The current hotel mode settings in JSON type. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/hotelmode/get" , {
+    "parameters": {},
+    "onSuccess" : function(s) {
+        console.log("onSuccess : hotel mode settings = " + s.hotelMode);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

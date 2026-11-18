@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: idcap_avsync_set
+# key: idcap_avsync_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the AV sync related features.
+ * 
+ * 
+ * @param  * @param avSync String Sets AV sync. [ “on” / “off” ] Required
+ * @param avSyncBypass String Sets the AV sync Bypass. [ “on” / “off” ] (Only available when avSync is “on” ) Optional
+ * @param avSyncSpeaker Number Sets the AV sync speaker. [ 0 ~ 60 ] This value will be applied when sound output is 'tv_speake'. (Only available when avSync is “on” and avSyncBypass is “off”.) Optional
+ * @param avSyncSpdif Number Sets the AV sync with SPIDF speaker. [ 0 ~ 60 ] This value will be applied when sound output is 'external_arc' or 'external_optical'. (Only available when avSync is “on” and avSyncBypass is “off”.)* Since IDPN 302. Optional
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/avsync/set" , {
+    "parameters": {
+        "avSync" : "on",
+        "avSyncBypass" : "off",
+        "avSyncSpeaker" : 13
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

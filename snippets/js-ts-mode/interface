@@ -1,0 +1,7 @@
+# key: interface
+# name: TypeScript interface
+# --
+interface ${1:InterfaceName} {
+  ${2:id}: ${3:string};
+  ${4:name}?: ${5:string};
+}

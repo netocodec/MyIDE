@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_beacon_scan
+# key: idcap_beacon_scan
+# --
+/*
+ *
+ *
+ * 
+ * @desc Actives the scanning for nearby beacon device.
+ * 
+ * 
+ * @param  * @param command String The command of scanning feature. [ true: enabled / false: disabled ] Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://network/beacon/scan" , {
+    "parameters": {
+        "command" : "start"
+    },
+    "onSuccess": function (cbObject) {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

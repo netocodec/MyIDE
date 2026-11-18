@@ -1,0 +1,7 @@
+# key: type
+# name: TypeScript type alias
+# --
+type ${1:TypeName} = {
+  ${2:id}: ${3:string};
+  ${4:name}?: ${5:string};
+};

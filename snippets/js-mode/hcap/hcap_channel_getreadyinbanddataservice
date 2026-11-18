@@ -1,0 +1,47 @@
+# -*- mode: snippet -*-
+# name: hcap_channel_getreadyinbanddataservice
+# key: hcap_channel_getreadyinbanddataservice
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the type of inband data service available on the current channel. Inband data service is a data service provided on a channel. 
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.channel.getReadyInbandDataService({
+    "onSuccess": function (s) {
+        var serviceType = "UNKNOWN";
+        switch (s.availableDataServiceType) {
+        case hcap.channel.InbandDataServiceType.MHP:
+            serviceType = "MHP";
+            break;
+        case hcap.channel.InbandDataServiceType.MHEG:
+            serviceType = "MHEG";
+            break;
+        case hcap.channel.InbandDataServiceType.HBBTV:
+            serviceType = "HBBTV";
+            break;
+        case hcap.channel.InbandDataServiceType.NONE:
+            serviceType = "NONE";
+            break;
+        default:
+            serviceType = "UNKNOWN";
+            break;
+        }
+        console.log("onSuccess : available data service type = " + serviceType);
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

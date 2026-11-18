@@ -1,0 +1,40 @@
+# -*- mode: snippet -*-
+# name: idcap_file_stat
+# key: idcap_file_stat
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the file stat. The stat for the linked file is not shown.
+ * 
+ * 
+ * @param  * @param path String The URI to the resource. [ “usb”, “internal” ] Required
+
+ * 
+ * 
+ * @returns  * @returns type String The file type. [ “D”: directory , “F”: file ] Always
+ * @returns size Number The file size. Always
+ * @returns atime String The access time value. It indicates when the file has been accessed. Always
+ * @returns ctime String The change time value. It indicates when the file or its metadata has been changed. Always
+ * @returns mtime String The change time value. It indicates when the file content has been changed. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://storage/file/stat" , {
+    "parameters": {
+        "path" : "file://usb/file.jpg"
+    },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("\ncbObject.type: " + cbObject.type);
+        console.log("\ncbObject.size: " + cbObject.size);
+        console.log("\ncbObject.atime: " + cbObject.atime);
+        console.log("\ncbObject.ctime: " + cbObject.ctime);
+        console.log("\ncbObject.mtime: " + cbObject.mtime);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

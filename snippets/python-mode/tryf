@@ -1,0 +1,9 @@
+# key: tryf
+# name: Python try except finally
+# --
+try:
+    ${1:operation}
+except ${2:Exception} as ${3:error}:
+    ${4:handle_error}
+finally:
+    ${5:cleanup}

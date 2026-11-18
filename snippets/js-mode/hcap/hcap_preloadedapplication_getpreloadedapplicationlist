@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hcap_preloadedapplication_getpreloadedapplicationlist
+# key: hcap_preloadedapplication_getpreloadedapplicationlist
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the preloaded application list.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+None

@@ -1,0 +1,62 @@
+# -*- mode: snippet -*-
+# name: idcap_media_control
+# key: idcap_media_control
+# --
+/*
+ *
+ *
+ * 
+ * @desc Controls a media file or stream. If the media file starts to play, then the ‘play_start’ event is invoked. 
+ * 
+ * 
+ * @param  * @param command String The command to control a media. [“play”/“stop”/“pause”/“resume”] Required
+ * @param repeatCount Number Repeats the count. The default setting value is 1. If you want to play a media stream in the infinite loop, set 0, only the “play” command. Optional
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://tv/media/startup" , {
+    "parameters": {},
+    "onSuccess" : function(s) {
+        idcap.request( "idcap://tv/media/create" , {
+            "parameters": {
+                "url" : "http://media_server_url/media_file.avi",
+                "mimeType" : "video/mp4"
+            },
+            "onSuccess" : function(s) {
+                idcap.request( "idcap://tv/media/control" , {
+                    "parameters": {
+                        "command":"play",
+                        "repeatCount" : 2,
+                    },
+                    "onSuccess" : function(s) {
+                        idcap.request( "idcap://tv/media/subtitleurl/set" , {
+                            "parameters": {
+                                "subtitleUrl":"http://lge.com/subtitle.srt",
+                            },
+                            "onSuccess" : function(s) {
+                                console.log("onSuccess speed ");
+                            },
+                            "onFailure" : function(f) {
+                                console.log("onFailure : errorMessage = " + f.errorMessage);
+                            }
+                        });
+                    },
+                    "onFailure" : function(f) {
+                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                    }
+                });
+            },
+            "onFailure" : function(f) {
+                console.log("onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

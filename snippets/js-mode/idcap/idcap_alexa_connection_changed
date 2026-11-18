@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_alexa_connection_changed
+# key: idcap_alexa_connection_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the connection progress changes for Amazon Alexa.Its listener will be invoked when the progress of the Alexa connection is changed. It can be used idcap://utility/alexa/connect to do connecting with Amazon Alexa. Note: The supported Amazon Alexa function might vary by model.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns progress String The progress of the connection for Amazon Alexa.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

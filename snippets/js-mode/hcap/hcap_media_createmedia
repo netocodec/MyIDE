@@ -1,0 +1,65 @@
+# -*- mode: snippet -*-
+# name: hcap_media_createmedia
+# key: hcap_media_createmedia
+# --
+/*
+ *
+ *
+ * 
+ * @desc Creates a Media object, i.e. a media player, which is required to use the Media API methods. If this method succeeds, this method returns an object instance configured with the given parameters. If this method fails to instantiate a media player to a playable state for any reason, this method returns null.
+ * 
+ * 
+ * @param  * @param url String The media URL to play. Available protocol identifiers for the URL are:RTSP - e.g. rtsp://1.2.3.4:556/video.mp4HTTP - e.g. http://lge.com/movie.mp4FILE - e.g. file:///tmp/usb/sda/sda1/example.mp4 Yes
+ * @param subtitleUrl String Identifies the location of the subtitle for the given media. Available protocol identifier for the URL is HTTP only. e.g. http://lge.com/movie.smi No
+
+ * 
+ * 
+ * @returns  * @returns hcap.Media Object The Media object instantiated.
+
+ * 
+ *
+*/
+var media = null;
+    document.addEventListener(
+    "media_event_received",
+    function (param) {
+        // {String} param.eventType - changed event type
+            console.log("event type = " + param.eventType);
+            if (param.eventType === 'seek_done') {
+                console.log("success about media.setPlayPosition ");
+            } else if (param.eventType === 'play_start') {
+                media.setPlayPosition({
+                    "positionInMs": 1000,
+                    "onSuccess": function () {
+                        console.log("onSuccess");
+                    },
+                    "onFailure": function (f) {
+                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                    }
+                });
+            }
+        }, false
+    );
+
+    hcap.Media.startUp({
+        "onSuccess": function () {
+        console.log("onSuccess");
+        media = hcap.Media.createMedia({
+            "url": "http://media_server_url/media_file.avi",
+            "mimeType": "video/mp4",
+            "subtitleUrl": "http://media_server_url/media_file.smi"
+        });
+        media.play({
+            "onSuccess": function () {
+                console.log("onSuccess");
+            },
+            "onFailure": function (f) {
+                console.log("onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

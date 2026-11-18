@@ -1,0 +1,42 @@
+# -*- mode: snippet -*-
+# name: idcap_airplay_brokerserver_set
+# key: idcap_airplay_brokerserver_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the configuration of the Airplay Discovery Broker Server.The airplay and airplay_broker_mode properties must be enabled before operating the Airplay Discovery Broker server.
+ * 
+ * 
+ * @param  * @param ip String The IP address of the Discovery Broker Server. Required
+ * @param port String The port of the Discovery Broker Server. Required
+ * @param receiverUuid String A unique UUID that assigned to each AirPlay receiver(TV) so that the Discovery Broker can identify which receiver is talking to the Discovery Broker. Required
+ * @param preSharedKey String The pre-shared key (PSK) is used to establish TLS-PSK encrypted connection with the discovery broker server. Required
+ * @param pskIdentity String An identity tag associated with the PSK. This identity is passed to the Discovery Broker Server as part of the TLS-PSK connection handshake. Required
+ * @param guestWiFiSsid String This key is used to represent the guest WiFi SSID. Required
+ * @param guestWifiPassword String This is the passphrase required to connect to the guest WiFi network. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/airplay/brokerserver/set" , {
+    "parameters": {
+        "ip" : "1.2.3.4",
+        "port" : "3876",
+        "receiverUuid" : "1234",
+        "preSharedKey" : "proxyTest",
+        "pskIdentity" : "proxyT_Password",
+        "guestWiFiSsid" : "proxyTest",
+        "guestWifiPassword" : "proxyTest"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: idcap_wifi_aplist_get
+# key: idcap_wifi_aplist_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the list of the detected AP (Wi-Fi network) information.The WiFi is a wireless networking technology that allows devices to connect to the internet without wires. Its supports WiFi connectivity, allowing the TV or Signage to connect to wireless networks.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns apList Array The array of the AP information object, including “ssid” and “signalLevel”. Always
+ * @returns apList[].ssid String The SSI. (Service Set Identifier / Wi-Fi network name) Always
+ * @returns apList[].signalLevel Number The signal level. [1 ~ 100] Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://network/wifi/aplist/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+
+        for(var i=0; i < cbObject.apList.length; i++) {
+            console.log("network info : ssid " + cbObject.apList[i].ssid);
+            console.log("network info : signalLevel " + cbObject.apList[i].signalLevel);
+        }
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

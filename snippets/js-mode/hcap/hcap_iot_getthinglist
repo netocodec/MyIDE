@@ -1,0 +1,41 @@
+# -*- mode: snippet -*-
+# name: hcap_iot_getthinglist
+# key: hcap_iot_getthinglist
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets cached information about registered things. Each parameter acts as a filter for the result things list.If several parameters are given, only the one with the highest priority parameter is valid. The priority between parameters that thingUidList is higher than thingTypeId.If no parameter is given, there is no filter. And, a list of all things is returned.
+ * 
+ * 
+ * @param  * @param thingUidList Array The thing UID list as an array of strings like [|thingUid-0|, |thingUid-1|, ..., |thingUid-n|] while |thingUid-n| is a string of the thing UID. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.iot.getThingList({
+    "thingType": "ThingBridge",
+    "onSuccess": function(s) {
+        console.log("getThingList onSuccess");
+        hcap.iot.requestSetBridgeStatus({
+            "bridgeUid": s.thingList[0].thingUid,
+            "status": "scan",
+            "onSuccess": function() {
+                console.log("requestSetBridgeStatus onSuccess");
+            },
+            "onFailure": function(sf) {
+                console.log("requestSetBridgeStatus onFailure : errorMessage = " + sf.errorMessage);
+            }
+        });
+    }, 
+    "onFailure" : function(f) {
+        console.log("getThingList onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

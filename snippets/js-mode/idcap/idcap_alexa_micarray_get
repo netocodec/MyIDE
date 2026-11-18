@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_alexa_micarray_get
+# key: idcap_alexa_micarray_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the status of activation of Mic Array for Amazon Alexa.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns activate Boolean The status of activation of Mic Array for Amazon Alexa. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://utility/alexa/micarray/get" , {
+    "parameters" : {
+      },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("Mic Array activation status = " + cbObject.activate);
+      },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

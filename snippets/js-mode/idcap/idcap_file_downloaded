@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: idcap_file_downloaded
+# key: idcap_file_downloaded
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the result of the file download. Its listener will be invoked when the file requested by idcap://storage/file/download is downloaded to storage successfully or fails to download.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns result Boolean The file download result. Indicates whether the file of uri is downloaded successfully.
+ * @returns errorMessage String The error message. In case of failure, this message provides the details.
+ * @returns uri String The URI for the file to download to the storage requested by idcap://storage/file/download.
+ * @returns downloadPath String The file path to download the file of URI requested by idcap://storage/file/download.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

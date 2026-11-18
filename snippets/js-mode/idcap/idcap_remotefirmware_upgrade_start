@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_remotefirmware_upgrade_start
+# key: idcap_remotefirmware_upgrade_start
+# --
+/*
+ *
+ *
+ * 
+ * @desc Upgrades the firmware using the EPK file in the remote site. The “path” parameter is required.  If the upgrade is successful, the monitor restarts automatically.
+ * 
+ * 
+ * @param  * @param path String The path of EPK file in the remote site. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/remotefirmware/upgrade/start" , {
+    "parameters": {
+        "path" : "http://10.186.117.234/test.epk"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

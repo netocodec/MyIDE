@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_firmware_progress_get
+# key: idcap_firmware_progress_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the firmware upgrade status.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns status String The types of status are [“idle” , “in progress” / “completed” , “fail”]. Always
+ * @returns upgradeProgress Number The upgrade progress [ 0 ~ 100 ]. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://system/firmware/progress/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("status " + cbObject.status);
+        console.log("upgradeProgress " + cbObject.upgradeProgress);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

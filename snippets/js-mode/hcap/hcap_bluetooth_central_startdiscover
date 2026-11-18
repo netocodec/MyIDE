@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_bluetooth_central_startdiscover
+# key: hcap_bluetooth_central_startdiscover
+# --
+/*
+ *
+ *
+ * 
+ * @desc Starts searching for nearby Bluetooth speakers.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.bluetooth.central.startDiscover({
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

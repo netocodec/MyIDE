@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: hcap_system_setproxyserver
+# key: hcap_system_setproxyserver
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the configuration of a proxy server.
+ * 
+ * 
+ * @param  * @param ip String IPv4 or IPv6 address. Yes
+ * @param port Number IP port number. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.system.setProxyServer({
+    "ip": "1.2.3.4",
+    "port": 3876,
+    "onSuccess": function() {
+        console.log("onSuccess");
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

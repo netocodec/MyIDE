@@ -1,0 +1,37 @@
+# -*- mode: snippet -*-
+# name: idcap_onofftimer_add
+# key: idcap_onofftimer_add
+# --
+/*
+ *
+ *
+ * 
+ * @desc Adds the on/off timer. (The maximum number of timers for each on/off is 21.)
+ * 
+ * 
+ * @param  * @param type String The timer type. [ “ONTIMER” / “OFFTIMER” ] Required
+ * @param hour Number The hour. [ 0 - 23 ] Required
+ * @param minute Number The minute. [ 0 - 59 ] Required
+ * @param week Number See the NOTE below. You can sum the values to customize your plans of the on/off days. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://time/onofftimer/add" , {
+    "parameters": {
+        "type" : "ONTIMER",
+        "hour" : 9,
+        "minute" : 0,
+        // Monday and Friday --> 1 + 16 = 17
+        "week" : 1 + 16,
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

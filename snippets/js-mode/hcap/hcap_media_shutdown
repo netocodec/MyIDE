@@ -1,0 +1,64 @@
+# -*- mode: snippet -*-
+# name: hcap_media_shutdown
+# key: hcap_media_shutdown
+# --
+/*
+ *
+ *
+ * 
+ * @desc Shuts down the media. Call this method after calling the hcap.Media.destroy() method if you no longer need to use the media player. When this method is called, the TV will change its input to the last input used previously, without any notification. 
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+var media = null;
+    document.addEventListener(
+    "media_event_received",
+    function (param) {
+        // {String} param.eventType - changed event type
+            console.log("event type = " + param.eventType);
+            if (param.eventType === 'seek_done') {
+                console.log("success about media.setPlayPosition ");
+            } else if (param.eventType === 'play_start') {
+                media.setPlayPosition({
+                    "positionInMs": 1000,
+                    "onSuccess": function () {
+                        console.log("onSuccess");
+                    },
+                    "onFailure": function (f) {
+                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                    }
+                });
+            }
+        }, false
+    );
+
+    hcap.Media.startUp({
+        "onSuccess": function () {
+        console.log("onSuccess");
+        media = hcap.Media.createMedia({
+            "url": "http://media_server_url/media_file.avi",
+            "mimeType": "video/mp4",
+            "subtitleUrl": "http://media_server_url/media_file.smi"
+        });
+        media.play({
+            "onSuccess": function () {
+                console.log("onSuccess");
+            },
+            "onFailure": function (f) {
+                console.log("onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

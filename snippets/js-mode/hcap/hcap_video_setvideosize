@@ -1,0 +1,37 @@
+# -*- mode: snippet -*-
+# name: hcap_video_setvideosize
+# key: hcap_video_setvideosize
+# --
+/*
+ *
+ *
+ * 
+ * @desc Resizes the video size. The position and the size values shall be based on the resolution defined by Pro:Centric Smart TV/STB's display_resolution property. Setting the video size to the same as the current size still will invoke the success callback function. This should be called in the event listener of media_event_received or channel_changed. Supported size values are dependent on each model.
+ * 
+ * 
+ * @param  * @param x Number The x coordinate of the video.Range: [0~(display_resolution's width−1)] Yes
+ * @param y Number The y coordinate of the video.Range: [0~(display_resolution's height−1)] Yes 
+ * @param width Number The width of the video.Range: [0~display_resolution's width] Yes 
+ * @param height Number The height of the video.Range: [0~display_resolution's height] Yes 
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.video.setVideoSize({
+    "x": 10,
+    "y": 10,
+    "width": 400,
+    "height": 300,
+    "onSuccess": function() {
+        console.log("onSuccess");
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

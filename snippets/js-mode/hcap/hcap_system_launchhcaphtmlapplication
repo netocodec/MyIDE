@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_system_launchhcaphtmlapplication
+# key: hcap_system_launchhcaphtmlapplication
+# --
+/*
+ *
+ *
+ * 
+ * @desc Loads an HTML based HCAP app. When the app to load is already loaded, the app gets reloaded according to the alternativ-url policy.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.system.launchHcapHtmlApplication({
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

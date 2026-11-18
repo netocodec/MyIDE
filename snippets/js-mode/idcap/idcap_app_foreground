@@ -1,0 +1,26 @@
+# -*- mode: snippet -*-
+# name: idcap_app_foreground
+# key: idcap_app_foreground
+# --
+/*
+ * @desc Informs the current foreground application on your device.
+ *
+ *
+ * @returns appId	String	The current foreground application ID.	Always
+ * 
+ */
+idcap.request( "idcap://application/foregroundapp/get" , {
+      "parameters": {
+          "appId": ${1:id_app},
+    },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("appId = " + cbObject.appId);
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${2:error_msg}
+    }
+});
+

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: postgres_insert
+# key: postgres_insert
+# group: sql.postgres
+# --
+INSERT INTO ${1:users} (email, name)
+VALUES (\$1, \$2)
+RETURNING id, email, name, created_at;$0

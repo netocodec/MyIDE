@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: postgres_create_schema
+# key: postgres_create_schema
+# group: sql.postgres
+# --
+"CREATE SCHEMA IF NOT EXISTS ${1:app}"$0

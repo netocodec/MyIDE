@@ -1,0 +1,43 @@
+# -*- mode: snippet -*-
+# name: hcap_rs232c_setconfiguration
+# key: hcap_rs232c_setconfiguration
+# --
+/*
+ *
+ *
+ * 
+ * @desc Configures the settings for RS232C communication. Before calling this method, check the following:
+ * 
+ * 
+ * @param  * @param baudRate Number The baud rate. Yes
+ * @param dataBit Number The data bit. Yes
+ * @param flowControl Number The flow control type. Yes
+ * @param parity Number The parity type. Yes
+ * @param port Number The COM port number. e.g. If the value is 13, the port is COM13. Yes
+ * @param stopBit Number Indicates whether the stop bit is one bit long or two bits long. Yes
+ * @param rxTimeoutInMs Number The rx data time out in multiples of 10.The maximum buffer size for received data is 80 bytes.Range: [0~1000]Unit: MillisecondIf received data (rx data) is bigger than 80 bytes, the first 80 bytes will be delivered to your app regardless of the time out, and then the next 80 bytes of the data will be sent after the given time and so on for the rest of the data. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.rs232c.setConfiguration({
+    "port": 3,
+    "baudRate": hcap.rs232c.BaudRate.BR_115200,
+    "dataBit": hcap.rs232c.DataBit.BIT_7,
+    "parity": hcap.rs232c.Parity.NONE,
+    "stopBit": hcap.rs232c.StopBit.BIT_1,
+    "flowControl": hcap.rs232c.FlowControl.NONE,
+    "rxTimeoutInMs": 10,
+    "onSuccess": function() {
+        console.log("onSuccess");
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

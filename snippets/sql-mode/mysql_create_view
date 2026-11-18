@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: mysql_create_view
+# key: mysql_create_view
+# group: sql.mysql
+# --
+CREATE OR REPLACE VIEW \`${1:active_users}\` AS
+SELECT \`id\`, \`email\`, \`name\`, \`created_at\`
+FROM \`${2:users}\`
+WHERE ${3:\`deleted_at\` IS NULL};$0

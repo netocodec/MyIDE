@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_beacon_requesteddystoneuid
+# key: hcap_beacon_requesteddystoneuid
+# --
+/*
+ *
+ *
+ * 
+ * @desc Requests the Eddystone UID. It works only when the beacon mode is enabled.
+ * 
+ * 
+ * @param  * @param uuid String The UUID value. The value range is 0 ~ F.(Field 1: 20 digits string, Field 2: 12 digits string) Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.beacon.requestEddystoneUid({
+    "uuid" : "AAAAAAAAAAAAAAAAAAAABBBBBBBBBBBB",
+    "onSuccess" : function() {
+        console.log("onSuccess");
+    }, 
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

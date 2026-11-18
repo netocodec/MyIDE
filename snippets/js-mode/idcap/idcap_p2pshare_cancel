@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: idcap_p2pshare_cancel
+# key: idcap_p2pshare_cancel
+# --
+/*
+ *
+ *
+ * 
+ * @desc Cancels the specific id of p2p file share.
+ * 
+ * 
+ * @param N/A
+ * 
+ * 
+ * @returns N/A
+ * 
+ *
+*/
+idcap.request("idcap://utility/p2pshare/cancel", {
+    "parameters": {},
+    "onSuccess": function () {
+        console.log("Success.");
+    },
+    "onFailure": function (cbObject) {
+        var errorCode = cbObject.errorCode;
+        var errorText = cbObject.errorMessage;
+        console.log("Failure : " + "Error Code [" + errorCode + "]: " + errorText);
+    }
+});

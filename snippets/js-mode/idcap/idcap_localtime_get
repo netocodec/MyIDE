@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: idcap_localtime_get
+# key: idcap_localtime_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the TV time. The TV time is the local time after applying GMT offset for time zone and daylight saving time.  In the error case, the failure callback function is invoked.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns year Number The year (2000 ~ 2029). Always
+ * @returns month Number The month (1 ~ 12). Always
+ * @returns day Number The day (1 ~ 31). Always
+ * @returns hour Number The hour (0 ~ 23). Always
+ * @returns minute Number The minute (0 ~ 59). Always
+ * @returns second Number The second (0 ~ 59). Always
+ * @returns gmtOffsetInMinute Number The GMT offset in the minute for time zone (-660 ~ 720) without DST (Daylight Saving Time). Always
+ * @returns isDaylightSaving Boolean The status of daylight saving time.false: The daylight saving time(DST) to local time is not applied.true: The daylight saving time to local time is applied. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://time/localtime/get" , {
+    "parameters": {},
+    "onSuccess" : function(s) {
+        console.log("onSuccess : \n" +
+            "TV localtime = " + s.year + "-" + s.month + "-" + s.day + " " + s.hour + " : " + s.minute + " : " + s.second + "\n" +
+            "GMT offset = " + s.gmtOffsetInMinute + "\n" +
+            "daylight saving = " + s.isDaylightSaving);
+    },
+});

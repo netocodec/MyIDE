@@ -1,0 +1,38 @@
+# -*- mode: snippet -*-
+# name: idcap_file_upload
+# key: idcap_file_upload
+# --
+/*
+ *
+ *
+ * 
+ * @desc Uploads the file given by URI to the FTP server.  If the file with the same name already exists, it is replaced. file://internal/ and file://usb/content are the predefined directory for the special use, and cannot be moved.
+ * 
+ * 
+ * @param  * @param source String The URI to the source file. Required
+ * @param destination String The URI to the destination file. FTP is available. Required
+ * @param ftpOption Object FTP/FTPS (Only supports the ‘explicit’ mode) options. Optional
+ * @param ftpOption.connTimeout Number The amount of time to wait for the control connection to be established. (in milliseconds) (Default: 10000 ms) Optional
+ * @param ftpOption.keepalive Number The number of times how often to send the ‘dummy’ (NOOP) command to keep the connection alive. (in milliseconds) (Default: 10000 ms) Optional
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://storage/file/upload" , {
+    "parameters": {
+        "source" : 'file://internal/upload_file.mp4',
+        "destination" : 'ftp://REMOTE:FTP/UPLOAD/TO/here.mp4',
+        "ftpOption" : {
+            "connTimeout" : 5000
+        }
+    },
+    "onSuccess": function () {
+        console.log("onSuccess : File Uploaded.");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

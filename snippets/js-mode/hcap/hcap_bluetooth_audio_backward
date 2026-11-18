@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_bluetooth_audio_backward
+# key: hcap_bluetooth_audio_backward
+# --
+/*
+ *
+ *
+ * 
+ * @desc Plays the previous track of the Bluetooth audio streaming. To call this method, the TV MUST be connected with a Bluetooth audio device.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.bluetooth.audio.backward({
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

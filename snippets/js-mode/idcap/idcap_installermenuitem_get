@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_installermenuitem_get
+# key: idcap_installermenuitem_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the current value of the installer menu item.
+ * 
+ * 
+ * @param  * @param key String The installer menu item type. See the Installer menu item list. Required
+
+ * 
+ * 
+ * @returns  * @returns value Number The installer menu item value of the requested type. See the Installer menu item list. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/installermenuitem/get" , {
+    "parameters": {
+        "key" : "INSTALLER_SEQ",
+    },
+    "onSuccess": function (cbObject) {
+        console.log("onSuccess : property value = " + cbObject.value);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

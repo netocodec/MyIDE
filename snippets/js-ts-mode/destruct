@@ -1,0 +1,4 @@
+# key: destruct
+# name: JavaScript object destructuring
+# --
+const { ${1:value}, ${2:otherValue} } = ${3:object};

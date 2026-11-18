@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: sqlite_select_exists
+# key: sqlite_select_exists
+# group: sql.sqlite
+# --
+SELECT u.id, u.email
+FROM ${1:users} AS u
+WHERE ${2:EXISTS (
+  SELECT 1
+  FROM orders AS o
+  WHERE o.user_id = u.id
+    AND o.total > ?
+)};$0

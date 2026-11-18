@@ -1,0 +1,49 @@
+# -*- mode: snippet -*-
+# name: hcap_channel_getstartchannel
+# key: hcap_channel_getstartchannel
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the channel information of the start channel, which is the channel the TV displays every time the TV is turned on.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.channel.getStartChannel({
+    "onSuccess": function (s) {
+        console.log("onSuccess :" +
+            "\n channel type      : " + s.channelType +
+            "\n logical number    : " + s.logicalNumber +
+            "\n frequency         : " + s.frequency +
+            "\n program number    : " + s.programNumber +
+            "\n major number      : " + s.majorNumber +
+            "\n minor number      : " + s.minorNumber +
+            "\n satellite ID      : " + s.satelliteId +
+            "\n polarization      : " + s.polarization +
+            "\n rf broadcast type : " + s.rfBroadcastType +
+            "\n ip                : " + s.ip +
+            "\n port              : " + s.port +
+            "\n ip broadcast type : " + s.ipBroadcastType +
+            "\n symbol rate       : " + s.symbolRate +
+            "\n pcr pid           : " + s.pcrPid +
+            "\n video pid         : " + s.videoPid +
+            "\n video stream type : " + s.videoStreamType +
+            "\n audio pid         : " + s.audioPid +
+            "\n audio stream type : " + s.audioStreamType +
+            "\n signal strength   : " + s.signalStrength +
+            "\n source address    : " + s.sourceAddress);
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

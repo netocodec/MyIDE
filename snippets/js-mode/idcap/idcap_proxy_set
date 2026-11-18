@@ -1,0 +1,38 @@
+# -*- mode: snippet -*-
+# name: idcap_proxy_set
+# key: idcap_proxy_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the configuration of a proxy server.
+ * 
+ * 
+ * @param  * @param enabled Boolean The enabled/disabled status of proxy. [ true: enabled / false: disabled ] Required
+ * @param ipAddress String The proxy server IP. (Required when ‘enabled’ is true.) Optional
+ * @param port Number The proxy server port. (Required when ‘enabled’ is true.) Optional
+ * @param userName String The proxy server username. (Required when ‘enabled’ is true and authentication is used by proxy server.) Optional (Singage Only)
+ * @param password String The proxy server password. (Required when ‘enabled’ is true and authentication is used by proxy server.) Optional (Singage Only)
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://network/proxy/set" , {
+    "parameters": {
+        "enabled" : true,
+        "ipAddress" : "1.2.3.4",
+        "port" : 3876,
+        "userName" : "proxyTest",
+        "password" : "proxyT_Password"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

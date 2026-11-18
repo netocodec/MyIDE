@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_videoptsoffset_set
+# key: idcap_videoptsoffset_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the video PTS offset.
+ * 
+ * 
+ * @param  * @param videoPtsOffset Number The video PTS offset. The value must be a multiple of 10. (-500 ~ 500). Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/videoptsoffset/set" , {
+    "parameters": {
+        "videoPtsOffset" : 10
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

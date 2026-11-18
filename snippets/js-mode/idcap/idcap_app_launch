@@ -1,0 +1,67 @@
+# -*- mode: snippet -*-
+# name: idcap_app_launch
+# key: idcap_app_launch
+# --
+/*
+ * @desc Launches an application corresponding to the given application ID.
+ *
+ * @param id	String	The ID of the app to be launched.	Required
+ * @param params	Object	When executing each browser (Browser, NK/K/AR Browser), parameters can be specified. See the following example code for details.	Optional
+ * @param noSplash	Bool	Whether or not to display a splash image when the app is launched. To hide the splash image, set noSplash to true.	Optional
+ * @param preload	String	App will be launched in background if preload is specified. Possible values are: (Note: If this property is missing, app is launched normally. (Since IDPN 113, IDPN 206, IDPN 305))	Optional
+ * * full
+ * * semi-full
+ * * partial
+ * * minimal
+ *
+ * @returns none
+ *
+ *
+ *
+ * ---------------------------------------------------------
+ * 				APP List
+ * ---------------------------------------------------------
+ * 
+ * AccuWeather	“id” : “accuweather”
+ * AR Browser	“id” : “com.zenith.app.arbrowser”
+ *  * “target” : “www.lge.com”
+ * Arirang TV	“id” : “arirang.tv”
+ * Audio Channel	“id” : “com.webos.app.commercial.audiochannel”
+ * Bluetooth Sound Sync	“id” : “com.webos.app.btspeakerapp”
+ * Browser	“id” : “com.webos.app.browser”
+ *  * “target”: “string” //(ex “www.lge.com”)
+ *  * “fullMode”: false
+ *  * “newtab”: true
+ * Clock	“id” : “com.webos.app.commercial.clock”
+ * Gallery	“id” : “com.webos.app.igallery”
+ * Hotel Directory	“id” : “com.webos.app.commercial.hoteldirectory”
+ * Live Tv	“id” : “com.webos.app.livetv”
+ * Media Player	“id” : “com.webos.app.mediadiscovery”
+ * Mobile Remote	“id” : “com.webos.app.commercial.mobileremote”
+ * Music	“id” : “com.webos.app.music”
+ * Photo & Video	“id” : “com.webos.app.photovideo”
+ * Screen Share	“id” : “com.webos.app.commercial.miracastguide”
+ * TV Guide	“id” : “com.webos.app.livemenu”
+ * YouTube	“id” : “youtube.leanback.v4”
+ * YouTube Kids	“id” : “youtube.leanback.kids.v4”
+ * Wi-Fi Service	“id” : “com.webos.app.wifiservice”
+ * 
+ * 
+ * 
+ */
+idcap.request( "idcap://application/launch" , {
+    "parameters" : {
+        "id" : ${1:arg},
+        "params" : {${2:params}},
+        "noSplash" : false
+    },
+    "onSuccess": function () {
+        console.log("idcap://application/launch onSuccess");
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${3:error_msg}
+    }
+});
+

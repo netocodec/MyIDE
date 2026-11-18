@@ -1,0 +1,37 @@
+# -*- mode: snippet -*-
+# name: idcap_p2p_result_received
+# key: idcap_p2p_result_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for p2p file share results or progress.Its listener will be invoked when idcap://utility/p2pshare/run started. The returned id can be used to idcap://utility/p2pshare/cancel for the running file share.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns id String The target ID for running file share, It is always provided. Others are optional.
+ * @returns progress Number The download progress.
+ * @returns state String The current download status.
+ * @returns overall Array of Object See below.
+ * @returns overall[].ip String The file Sharing IP.
+ * @returns overall[].state String The download status.
+ * @returns overall[].progress Number The download progress.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hcap_camera_getlgchannellist
+# key: hcap_camera_getlgchannellist
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the list of the LG Channels.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+None

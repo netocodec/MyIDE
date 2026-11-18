@@ -1,0 +1,38 @@
+# -*- mode: snippet -*-
+# name: idcap_camera_information_get
+# key: idcap_camera_information_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets information about currently available camera devices.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns list Array A camera. Always
+ * @returns list[].id String A camera ID. Always
+ * @returns list[].name String A camera name. Always
+ * @returns list[].controls Array(String) An available camera control list. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://system/camera/information/get" , {
+    "parameters": {},
+    "onSuccess" : function() {
+        console.log("onSuccess : list length = " + s.list.length);
+        for (var i = 0; i < s.list.length; i++) {
+            console.log(
+            "[" + i + "].id = " + s.list[i].id +
+            ", [" + i + "].name = " + s.list[i].name +
+            ", [" + i + "].controls = " + s.list[i].controls
+            );
+        }
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

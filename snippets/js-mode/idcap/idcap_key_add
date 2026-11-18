@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: idcap_key_add
+# key: idcap_key_add
+# --
+/*
+ *
+ *
+ * 
+ * @desc Adds/Modifies a key item in the key table.
+ * 
+ * 
+ * @param  * @param keycode Number The custom RCU raw data (4 bytes) to be removed. [e.g., 0x12345678] Required
+ * @param virtualKeycode String The name of the virtual key code defined by LG in Key code list. [e.g., “MENU”, “VOL_UP” ] Required
+ * @param attribute Number The attribute of the key item. [ 0 / 1 / 2 / 3 (Commercial TV only) ] See the Note for more information. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/key/add" , {
+    "parameters": {
+        "keycode" : 0x12345678, // 0x12345678 is an example.
+        "virtualKeycode" : "MENU",
+        "attribute" : 2,
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

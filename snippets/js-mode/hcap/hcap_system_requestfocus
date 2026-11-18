@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_system_requestfocus
+# key: hcap_system_requestfocus
+# --
+/*
+ *
+ *
+ * 
+ * @desc Requests for your app to gain a focus. If this method succeeds, i.e. your app gains a focus, the TV fires the hcap_application_focus_changed event. If your app was already had a focus before calling this method, no event gets fired. This method fails if the Pro:Centric Smart TV/STB's block_hotkey property is set to "1".
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.system.requestFocus({
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

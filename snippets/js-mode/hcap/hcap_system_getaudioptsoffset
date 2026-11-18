@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_system_getaudioptsoffset
+# key: hcap_system_getaudioptsoffset
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the current audio PTS offset. The PTS offset is used to solve AV sync issues of IP stream. A new ptsOffest value affects IP streaming after rebooting the TV.
+ * 
+ * 
+ * @param  * @param onSuccess Function The function called when this method returns successful result. Takes no parameter. No
+ * @param onFailure Function The function called when this method execution fails. The parameter object contains the error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.system.getAudioPtsOffset({
+    "onSuccess": function(p) {
+        console.log("onSuccess : audio pts offset = " + p.audioPtsOffset);
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

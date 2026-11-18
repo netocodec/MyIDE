@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: shadcn_base_badge
+# key: shadcn_base_badge
+# group: shadcn.base
+# --
+import { Badge } from "@/components/ui/badge"
+
+export function BadgeDemo() {
+  return (
+    <div className="flex w-full flex-wrap justify-center gap-2">
+      <Badge>Badge</Badge>
+      <Badge variant="secondary">Secondary</Badge>
+      <Badge variant="destructive">Destructive</Badge>
+      <Badge variant="outline">Outline</Badge>
+    </div>
+  )
+}

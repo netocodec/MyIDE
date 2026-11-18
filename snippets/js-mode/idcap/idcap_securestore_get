@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: idcap_securestore_get
+# key: idcap_securestore_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Executes the data retrieval operation for stored data.
+ * 
+ * 
+ * @param  * @param name String The identifier for the data.*Whitespace characters are prohibited, and any spaces will be automatically removed. Required
+ * @param key String The key is utilized to retrieve your data.*Whitespace characters are prohibited, and any spaces will be automatically removed. Optional
+
+ * 
+ * 
+ * @returns  * @returns rawData String The saved original data. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://security/securestore/get" , {
+    "parameters": {
+        "name" : "Example", // name: Name to identify the data
+        "key" : "KEY_Example" // key [optional]: key to retrieve the data
+    },
+    "onSuccess": function (cb) {
+        console.log("Success");
+        console.log(cb.rawData);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

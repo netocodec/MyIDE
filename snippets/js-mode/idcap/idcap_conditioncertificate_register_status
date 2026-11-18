@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: idcap_conditioncertificate_register_status
+# key: idcap_conditioncertificate_register_status
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the status of the registration of the WebEngine upgrade.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns auth Boolean Indicates whether the certificate was registered. Always
+ * @returns auth_status String Indicates the status of the registration of the WebEngine upgrade. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://security/conditioncertificate/register/status" , {
+    "parameters": {},
+    "onSuccess": function (s) {
+        console.log("onSuccess : LTS's auth = " + s.auth + ", LTS's status = " + s.auth_status);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

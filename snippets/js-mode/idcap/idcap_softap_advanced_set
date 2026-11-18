@@ -1,0 +1,36 @@
+# -*- mode: snippet -*-
+# name: idcap_softap_advanced_set
+# key: idcap_softap_advanced_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the advanced configuration of a Soft AP (Access Point).  This API is available when when the Soft AP is enabled and works only for commercial TV.
+ * 
+ * 
+ * @param Each different Soft AP ‘mode’ and ‘securityType’ has its parameters. See the Note for detailed information.
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+// mode : bridge, securityType : eap
+idcap.request( "idcap://network/softap/advanced/set" , {
+    "parameters": {
+        "channel" : 2,
+        "signalStrength" : 0,
+        "radiusServerIp" : "192.168.0.50",
+        "radiusServerPort" : "1010",
+        "radiusServerKey" : "abcdefg",
+        "mode" : "bridge",
+        "securityType" : "eap",
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

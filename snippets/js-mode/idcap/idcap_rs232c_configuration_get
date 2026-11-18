@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: idcap_rs232c_configuration_get
+# key: idcap_rs232c_configuration_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the current RS-232C configuration.  This is worked only when the property “rs232c” for Commercial TV, or “rs232c_mode” for Signage is “1”.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns Parameters
+ * 
+ *
+*/
+idcap.request( "idcap://system/rs232c/configuration/get" , {
+    "parameters": {
+    },
+    "onSuccess" : function(p) {
+        console.log("onSuccess : port = " + p.port + ", baud rate = " + p.baudRate + ", data bit = " + p.dataBit + ", parity = " + p.parity + ", stop bit = " + p.stopBit + ",flow control = " + p.flowControl + ", Rx timeout (ms) = " + p.rxTimeoutInMs);
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});

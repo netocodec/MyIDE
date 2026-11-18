@@ -1,0 +1,56 @@
+# -*- mode: snippet -*-
+# name: hcap_network_getnetworkdevice
+# key: hcap_network_getnetworkdevice
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns detailed information of a network device on a TV.
+ * 
+ * 
+ * @param  * @param index Number The index of the network device to get information of. The index starts from 0. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+function print_current_mac(ip) {
+    hcap.network.getNumberOfNetworkDevices({
+        "onSuccess": function (s) {
+            console.log("onSuccess : the number of network devices = " + s.count);
+            for (var i = 0; i < s.count; i++) {
+                (function (k) {
+                    hcap.network.getNetworkDevice({
+                        "index": k,
+                        "onSuccess": function (r) {
+                            console.log("onSuccess : networkMode = " + r.networkMode +
+                                "\n name = " + r.name +
+                                "\n mac = " + r.mac +
+                                "\n dhcp = " + r.dhcp +
+                                "\n ip = " + r.ip +
+                                "\n gateway = " + r.gateway +
+                                "\n netmask = " + r.netmask +
+                                "\n primary dns = " + r.primaryDns +
+                                "\n secondary dns = " + r.secondaryDns);
+                            if (ip === r.ip) {
+                                console.log("CURRENT MAC : " + r.mac);
+                            }
+                        },
+                        "onFailure": function (r) {
+                            console.log("onFailure : errorMessage = " + r.errorMessage);
+                        }
+                    });
+                })(i);
+            }
+        },
+        "onFailure": function (f) {
+            console.log("onFailure : errorMessage = " + f.errorMessage);
+        }
+    });
+}
+

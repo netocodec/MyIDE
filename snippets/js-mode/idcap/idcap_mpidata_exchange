@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: idcap_mpidata_exchange
+# key: idcap_mpidata_exchange
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sends the vendor-specific data using the MPI card and receives the reply data.The MPI (Multi-Protocol Interface) protocol is a proprietary protocol developed by LG Electronics for our TV sets.
+ * 
+ * 
+ * @param  * @param id Number The request ID defined between app and headend. [0-255] Required
+ * @param sequence Number The sequence number of the packet. [0-255] Required
+ * @param packet String The packet data to the MPI card. [0-32] The packet format is a character array. (e.g., “ABC0x123”) Required
+
+ * 
+ * 
+ * @returns  * @returns packet String The received packet data (length < 32) from MPI card. Always
+
+ * 
+ *
+*/
+iidcap.request( "idcap://system/mpidata/exchange" , {
+    "parameters": {
+        "id" : 0,
+        "sequence" : 0,
+        "packet" : "ABC0x123"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

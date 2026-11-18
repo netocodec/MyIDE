@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: idcap_audio_soundout_set
+# key: idcap_audio_soundout_set
+# --
+/*
+ * @desc Sets the speaker type for sound output.
+ *
+ *
+ * @param speakerType	String	The speaker* set for output sound.	Required
+ *
+ *
+ * @returns none
+ * 
+ *  
+ */
+idcap.request("idcap://audio/soundout/set", {
+    "parameters": { 
+		"speakerType": "${1:speaker_type}"
+	},
+    "onSuccess": function () {
+        console.log("onSuccess");
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${2:error_msg}
+    }
+});
+

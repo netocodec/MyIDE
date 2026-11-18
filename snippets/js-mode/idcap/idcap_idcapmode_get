@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: idcap_idcapmode_get
+# key: idcap_idcapmode_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the current IDCAP mode. The IDCAP mode is related to the application visibility and the key control.  The following table specifies app visibility for each IDCAP mode.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns mode Number The IDCAP mode is related to the application visibility and the key control. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/idcapmode/get" , {
+    "parameters": {},
+    "onSuccess" : function(s) {
+        console.log("onSuccess : idcap mode = " + s.mode);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

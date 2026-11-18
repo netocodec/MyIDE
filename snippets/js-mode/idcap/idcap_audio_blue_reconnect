@@ -1,0 +1,26 @@
+# -*- mode: snippet -*-
+# name: idcap_audio_blue_reconnect
+# key: idcap_audio_blue_reconnect
+# --
+/*
+ * @desc Reconnects the paired bluetooth speaker devices.
+ *
+ *
+ * @param none
+ *
+ *
+ * @returns none
+ * 
+ */
+idcap.request("idcap://audio/bluetooth/reconnect" , {
+    "parameters" : {},
+	"onSuccess": function () {
+        console.log("onSuccess");
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${1:error_msg}
+    }
+});
+

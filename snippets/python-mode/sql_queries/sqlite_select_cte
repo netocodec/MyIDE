@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: sqlite_select_cte
+# key: sqlite_select_cte
+# group: sql.sqlite
+# --
+"WITH ${1:recent_orders} AS (SELECT ${2:user_id}, COUNT(*) AS ${3:order_count} FROM ${4:orders} WHERE ${5:created_at} >= ? GROUP BY $2) SELECT u.${6:id}, u.${7:email}, r.$3 FROM ${8:users} AS u INNER JOIN $1 AS r ON r.$2 = u.$6 ORDER BY r.$3 DESC"$0

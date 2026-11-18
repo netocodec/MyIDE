@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hcap_hcapevents_usb_file_downloaded
+# key: hcap_hcapevents_usb_file_downloaded
+# --
+/*
+ *
+ *
+ * 
+ * @desc Fired when data is received to USB memory connected to Pro:Centric Smart TV/STB from a remote server. Its listener will be invoked when the file requested by hcap.file.downloadFileToUsb() is downloaded to the path in the USB storage successfully or is failed to download.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "volume_level_changed",
+    function yourEventListener() {
+        console.log(
+            "Event 'volume_level_changed' is received"
+        );
+    },
+    false
+);
+

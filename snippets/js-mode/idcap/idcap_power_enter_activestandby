@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_power_enter_activestandby
+# key: idcap_power_enter_activestandby
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event notifying power status.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns timestamp String The unique ID.
+ * @returns powerstate String The power-off state.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

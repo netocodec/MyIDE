@@ -1,0 +1,13 @@
+# key: class-init
+# name: Python class with typed constructor
+# --
+class ${1:ClassName}:
+    """${2:Class description}."""
+
+    def __init__(
+        self,
+        ${3:name: str},
+    ) -> None:
+        ${4:self.name = name}
+
+    $0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: postgres_select_group_by
+# key: postgres_select_group_by
+# group: sql.postgres
+# --
+"SELECT ${1:status}, COUNT(*) AS ${2:order_count}, SUM(${3:total}) AS ${4:revenue} FROM ${5:orders} WHERE ${6:created_at} >= %s GROUP BY $1 ORDER BY $4 DESC"$0

@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_locale_list
+# key: idcap_locale_list
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns a list of available locale settings.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns Parameters
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/locale/list" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        for (var i = cbObject.list.length-1; i>=0; i--) {
+            console.log("list[" + i + "].specifier : " + cbObject.list[i].specifier);
+            console.log("list[" + i + "].language : " + cbObject.list[i].language);
+            console.log("list[" + i + "].country : " + cbObject.list[i].country);
+        }
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,13 @@
+# key: request
+# name: Python HTTP request
+# --
+import requests
+
+
+response = requests.${1:get}(
+    "${2:https://example.com}",
+    ${3:params=params},
+    ${4:timeout=10},
+)
+response.raise_for_status()
+${5:data = response.json()}

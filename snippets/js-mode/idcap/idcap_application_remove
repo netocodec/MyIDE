@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_application_remove
+# key: idcap_application_remove
+# --
+/*
+ *
+ *
+ * 
+ * @desc Removes an app on the local storage or USB flash drive.A running app cannot be removed by itself through this method.
+ * 
+ * 
+ * @param  * @param appMode String The target device where an app is removed. ["local": Local storage. / "usb" : USB flash drive.] Required
+ * @param deviceId String The ID of the USB flash drive where an app will be removed when the value of app Mode is “usb”. This property must be set when multiple USB flash drives are attached.(e.g., ["41413034303132373030303335353631"]) Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://signage/application/remove" , {
+    "parameters" : {
+        "appMode" : "usb",
+        "deviceId" : "41413034303132373030303335353631"
+    },
+    "onSuccess": function () {
+        console.log("Application was removed successfully");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

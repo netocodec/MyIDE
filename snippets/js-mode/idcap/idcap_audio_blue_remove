@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: idcap_audio_blue_remove
+# key: idcap_audio_blue_remove
+# --
+/*
+ * @desc Returns the list of paired bluetooth devices.
+ *
+ *
+ * @param address	String	The MAC address of the bluetooth device which you want to remove paired history.	Optional
+ *
+ *
+ * @returns none
+ *  
+ */
+idcap.request("idcap://audio/bluetooth/remove" , {
+    "parameters" : {
+		"address":"${1:device_mac}"
+	},
+    "onSuccess": function () {
+        console.log("onSuccess");
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${2:error_msg}
+    }
+});
+

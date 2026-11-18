@@ -1,0 +1,44 @@
+# -*- mode: snippet -*-
+# name: idcap_usbinfo_get
+# key: idcap_usbinfo_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the USB flash drive information. It returns the usbList array of the object including the USB flash drive name, vendor, and product in the string form.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns usbList Array For the return example, refer to the example code. Always
+ * @returns usbList[].index Number The access index number of USB flash drive. (e.g., if [{“index”: 1}], then file URI would be file://usb1) Always
+ * @returns usbList[].displayName String The product name of USB flash drive. Always
+ * @returns usbList[].vendor String The vendor name of USB flash drive. Always
+ * @returns usbList[].deviceId String The given device ID can be used for USB flash drive-related settings. (e.g., “41413034303132373030303335353631”) Always
+ * @returns usbList[].filesystemStatus String The read and write status. Always
+ * @returns usbList[].status String The status value. Shows whether it is available. Always
+ * @returns usbList[].totalSize String Total size of USB flash drive. Always
+ * @returns usbList[].freeSize String Free size of USB flash drive. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://storage/usbinfo/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("\ncbObject.usbList[0].deviceId: " + cbObject.usbList[0].deviceId);
+        console.log("\ncbObject.usbList[0].index: " + cbObject.usbList[0].index);
+        console.log("\ncbObject.usbList[0].displayName: " + cbObject.usbList[0].displayName);
+        console.log("\ncbObject.usbList[0].vendor: " + cbObject.usbList[0].vendor);
+        console.log("\ncbObject.usbList[0].filesystemStatus: " + cbObject.usbList[0].filesystemStatus);
+        console.log("\ncbObject.usbList[0].status: " + cbObject.usbList[0].status);
+        console.log("\ncbObject.usbList[0].totalSize: " + cbObject.usbList[0].totalSize);
+        console.log("\ncbObject.usbList[0].freeSize: " + cbObject.usbList[0].freeSize);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

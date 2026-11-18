@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: idcap_eap_certificate_get
+# key: idcap_eap_certificate_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the certificate file name applied for 802.1X EAP authentication such as for CA certificate, client certificate, and client private key.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns CACertificate String Returns the applied file name of CACertificate. Always
+ * @returns ClientCertificate String Returns the applied file name of ClientCertificate. Always
+ * @returns ClientPrivateKey String Returns the applied file name of ClientPrivateKey. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://network/eap/certificate/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("Success");
+        console.log("CACertificate : " + cbObject.CACertificate);
+        console.log("ClientCertificate : " + cbObject.ClientCertificate);
+        console.log("ClientPrivateKey : " + cbObject.ClientPrivateKey);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

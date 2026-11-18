@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_locale_set
+# key: idcap_locale_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Requests a system locale change to a commercial TV or signage device. It is returned soon after the request is done. If the request is successful, the menu language is changed, and the locale change result is notified through {Event} idcap::locale_changed.
+ * 
+ * 
+ * @param  * @param specifier String The property key to be set. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/locale/set" , {
+    "parameters": {
+        "specifier" : "ko-KR"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

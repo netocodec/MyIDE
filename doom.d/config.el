@@ -33,7 +33,7 @@
 ;; available. You can either set `doom-theme' or manually load a theme with the
 ;; `load-theme' function. This is the default:
 
-(setq doom-theme 'modus-vivendi-tritanopia)
+(setq doom-theme 'doom-old-hope)
 
 ;; This determines the style of line numbers in effect. If set to `nil', line
 ;; numbers are disabled. For relative line numbers, set this to `relative'.
@@ -41,7 +41,7 @@
 
 ;; If you use `org' and don't want your org files in the default location below,
 ;; change `org-directory'. It must be set before org loads!
-(setq org-directory "~/org/")
+(setq org-directory "~/Documentos/MyOrg/")
 
 
 ;; Whenever you reconfigure a package, make sure to wrap your config in an
@@ -83,8 +83,8 @@
   (add-hook 'before-save-hook #'refmt-before-save nil t))
 
 (add-hook!
-  js2-mode 'prettier-js-mode
-  (add-hook 'before-save-hook #'refmt-before-save nil t))
+ js2-mode 'prettier-js-mode
+ (add-hook 'before-save-hook #'refmt-before-save nil t))
 
 (add-to-list 'initial-frame-alist '(fullscreen . maximized))
 
@@ -95,54 +95,53 @@
   :config
   (setq org-fancy-priorities-list '("HiGH" "MEDIUM" "LOW")))
 
-(require 'org-bullets)
-(add-hook 'org-mode-hook (lambda () (org-bullets-mode 1)))
-
 (after! org
-	(setq org-hide-leading-stars t)
-	(add-hook 'org-mode-hook 'org-indent-mode)
-	(setq org-agenda-skip-scheduled-if-done t
-			org-priority-faces '((?A :foreground "#ff3e30")
-								(?B :foreground "#ffaa00")
-								(?C :foreground "#f1ff30"))
-			org-directory "~/Documents/MyOrg/"
-			org-agenda-files "~/Documents/MyOrg/my_agenda.org")
+  (setq org-hide-leading-stars t)
+  (add-to-list 'org-modules 'org-habit)
+  (setq org-log-done 'time)
+  (add-hook 'org-mode-hook 'org-indent-mode)
+  (setq org-agenda-skip-scheduled-if-done t
+	org-priority-faces '((?A :foreground "#ff3e30")
+			     (?B :foreground "#ffaa00")
+			     (?C :foreground "#f1ff30"))
+	org-directory "~/Documentos/MyOrg/"
+	org-agenda-files "~/Documentos/MyOrg/my_agenda.org")
 
-	(setq org-capture-templates
-      '(("t" "Tasks" entry (file+headline "~/Documents/MyOrg/my_tasks.org" "Tasks")
-         "* Tasks\n ** PROJ WriteHere\n *** TODO %?\n  %i\n  %a")
+  (setq org-capture-templates
+        '(("t" "Tasks" entry (file+headline "~/Documentos/MyOrg/my_tasks.org" "Tasks")
+           "* Tasks\n ** PROJ WriteHere\n *** TODO %?\n  %i\n  %a")
 
-		 ("m" "Meetings" entry (file+headline "~/Documents/MyOrg/my_meetings.org" "Meetings")
-         "* MEETINGS\n\n ** MEETING Write Here The Metting Context\n %?\n  %i\n  %a")
+	  ("m" "Meetings" entry (file+headline "~/Documentos/MyOrg/my_meetings.org" "Meetings")
+           "* MEETINGS\n\n ** MEETING Write Here The Metting Context\n %?\n  %i\n  %a")
 
-		 ("n" "Global Notes" entry (file+olp+datetree "~/Documents/MyOrg/my_notes.org" "Notes")
-            "* %?\nEntered on %U\n  %i\n  %a")
+	  ("n" "Global Notes" entry (file+olp+datetree "~/Documentos/MyOrg/my_notes.org" "Notes")
+           "* %?\nEntered on %U\n  %i\n  %a")
 
-        ("j" "Journal" entry (file+olp+datetree "~/Documents/MyOrg/my_journal.org")
-         "* %?\nEntered on %U\n  %i\n  %a")
-		 ))
+          ("j" "Journal" entry (file+olp+datetree "~/Documentos/MyOrg/my_journal.org")
+           "* %?\nEntered on %U\n  %i\n  %a")
+	  ))
 
-	(setq org-todo-keywords
-      '((sequence "TODO(t)" "MEETING(m)" "PROJ(p)" "IDEA(a)" "CHECK(h)" "INPROGRESS(i)" "FEATURE(f)" "ONHOLD(o)" "BUG(b)" "|" "DONE(d)" "CANCELED(c)" "FIXED(x)")))
+  (setq org-todo-keywords
+        '((sequence "TODO(t)" "MEETING(m)" "PROJ(p)" "IDEA(a)" "CHECK(h)" "INPROGRESS(i)" "FEATURE(f)" "ONHOLD(o)" "BUG(b)" "|" "DONE(d)" "CANCELED(c)" "FIXED(x)")))
 
-	(setq org-todo-keyword-faces
-      '(("TODO"      :inherit (org-todo region) :foreground "#A3BE8C" :weight bold)
-		("MEETING"      :inherit (org-todo region) :foreground "#fbff00" :weight bold)
-		("PROJ"      :inherit (org-todo region) :foreground "#00ff73" :weight bold)
-		("FEATURE"      :inherit (org-todo region) :foreground "#88C0D0" :weight bold)
-                ("BUG"      :inherit (org-todo region) :foreground "#e3a01b" :weight bold)
-		("CHECK"     :inherit (org-todo region) :foreground "#ffffff" :weight bold)
-		("DONE"     :inherit (org-todo region) :foreground "#35c932" :weight bold)
-		("FIXED"     :inherit (org-todo region) :foreground "#58b056" :weight bold)
-		("CANCELED"     :inherit (org-todo region) :foreground "#de3cd3" :weight bold)
-		("IDEA"      :inherit (org-todo region) :foreground "#f7c052" :weight bold)
-		("ONHOLD"      :inherit (org-todo region) :foreground "#d9d145" :weight bold)
-		("INPROGRESS"      :inherit (org-todo region) :foreground "#5be3c5" :weight bold))))
+  (setq org-todo-keyword-faces
+        '(("TODO"      :inherit (org-todo region) :foreground "#A3BE8C" :weight bold)
+	  ("MEETING"      :inherit (org-todo region) :foreground "#fbff00" :weight bold)
+	  ("PROJ"      :inherit (org-todo region) :foreground "#00ff73" :weight bold)
+	  ("FEATURE"      :inherit (org-todo region) :foreground "#88C0D0" :weight bold)
+          ("BUG"      :inherit (org-todo region) :foreground "#e3a01b" :weight bold)
+	  ("CHECK"     :inherit (org-todo region) :foreground "#ffffff" :weight bold)
+	  ("DONE"     :inherit (org-todo region) :foreground "#35c932" :weight bold)
+	  ("FIXED"     :inherit (org-todo region) :foreground "#58b056" :weight bold)
+	  ("CANCELED"     :inherit (org-todo region) :foreground "#de3cd3" :weight bold)
+	  ("IDEA"      :inherit (org-todo region) :foreground "#f7c052" :weight bold)
+	  ("ONHOLD"      :inherit (org-todo region) :foreground "#d9d145" :weight bold)
+	  ("INPROGRESS"      :inherit (org-todo region) :foreground "#5be3c5" :weight bold))))
 
-(setq org-roam-directory "~/Documents/MyOrg")
-(setq deft-directory "~/Documents/MyOrg"
-		deft-extensions '("org" "txt")
-		deft-recursive t)
+(setq org-roam-directory "~/Documentos/MyOrg")
+(setq deft-directory "~/Documentos/MyOrg"
+      deft-extensions '("org" "txt")
+      deft-recursive t)
 
 (global-set-key (kbd "C-c l") #'org-store-link)
 (global-set-key (kbd "C-c a") #'org-agenda)
@@ -150,42 +149,11 @@
 
 ;; Custom messages and menu
 
-(remove-hook! '+doom-dashboard-functions
-  #'doom-dashboard-widget-shortmenu
-  #'doom-dashboard-widget-footer)
-  
-  
-(defun my-weebery-is-always-greater ()
-  (let* ((banner '("			"
-"                    (`.         ,-,"
-"                    ` `.    ,;' /"
-"                     `.  ,'/ .'"
-"                      `. X /.'	"
-"            .-;--''--.._` ` (	"
-"          .'            /   `	"
-"         ,           ` '   Q '	"
-"         ,         ,   `._    \ "
-"      ,.|         '     `-.;_'	"
-"      :  . `  ;    `  ` --,.._;"
-"       ' `    ,   )   .'	"
-"          `._ ,  '   /_	"
-"             ; ,''-,;' ``-	"
-"              ``-..__``--`	"))
-         (longest-line (apply #'max (mapcar #'length banner))))
-    (put-text-property
-     (point)
-     (dolist (line banner (point))
-       (insert (+doom-dashboard--center
-                +doom-dashboard--width
-                (concat line (make-string (max 0 (- longest-line (length line))) 32)))
-               "\n"))
-     'face 'doom-dashboard-banner)))
-	 
-(setq +doom-dashboard-ascii-banner-fn #'my-weebery-is-always-greater
-      fancy-splash-image (file-name-concat doom-private-dir "images/logo.svg"))
-	 
-(defcustom my/dashboard-footer-messages
-  '("What is real? How do you define 'real'?"
+(setq fancy-splash-image "~/Documentos/MyOrg/myide_logo.jpeg")
+
+(defconst my-dashboard-phrases
+  '("Welcome back, hacker."
+    "What is real? How do you define 'real'?"
     "I'm trying to free your mind, Neo. But I can only show you the door. You're the one that has to walk through it."
     "There is no spoon."
     "Remember... all I'm offering is the truth. Nothing more."
@@ -193,36 +161,42 @@
     "Dodge this."
     "Free your mind."
     "The matrix cannot tell you who you are."
-	"The Matrix is a system, Neo. That system is our enemy..."
-	"Choice is an illusion created between those with power and those without.")
-  "A list of messages, one of which dashboard chooses to display.")
+    "The Matrix is a system, Neo. That system is our enemy..."
+    "Choice is an illusion created between those with power and those without."
+    "You need to enjoy the chaos..."
+    "Code. Break. Learn. Repeat."
+    "The terminal awaits you. Welcome back..."))
 
-(add-hook! '+doom-dashboard-functions :append
-  (let* ((msg  (nth (random (length my/dashboard-footer-messages))
-                    my/dashboard-footer-messages))
-         (line msg))
-    (insert "\n" (+doom-dashboard--center +doom-dashboard--width line) "\n"))
+(defun my-dashboard-banner ()
+  (+dashboard-insert
+   "\n"
+   (nth (random (length my-dashboard-phrases))
+        my-dashboard-phrases)))
 
-      (setq mode-line-format nil))
+(setq +dashboard-functions '(+dashboard-widget-banner my-dashboard-banner))
 
-(setq-hook! '+doom-dashboard-mode-hook
-   evil-normal-state-cursor (list nil))
-   
+(setq +dashboard-anchor '(center . center))
+(setq frame-title-format "MyIDE V3.0-26")
+
+;; Docker configuration
+
 (use-package docker
   :ensure t
   :bind ("C-c d" . docker))
-  
-  
+
+;; Devdocs Local Documentation
+(global-set-key (kbd "C-c D") 'devdocs-lookup)
+
 ;; Restclient package for Org Mode!
 (require 'restclient)
 (org-babel-do-load-languages
  'org-babel-load-languages
  '((restclient . t)))
- 
- 
- ;; Dirvish Configuration (Like MC)
- 
- (use-package! dirvish
+
+
+;; Dirvish Configuration (Like MC)
+
+(use-package! dirvish
   :init
   (dirvish-override-dired-mode)
 
@@ -246,8 +220,8 @@
 
   ;; Quick access bookmarks
   (setq dirvish-quick-access-entries
-        '(("d" "~/Downloads/"               "Downloads")
-          ("p" "~/Documents/MyWork/MyProjects"                "My Projects")
+        '(("d" "~/Transferências/"               "Downloads")
+          ("p" "~/Documentos/MyWork/MyProjects"                "My Projects")
 	  ("h" "~/"               "Home")))
 
   ;; Evil-style navigation
@@ -262,7 +236,7 @@
 
 (after! dired
   (setq dired-dwim-target t))
-  
+
 ;; 2 pane Dirvish
 
 (defun dirvish-mc-pane ()
@@ -274,26 +248,26 @@
     (split-window-right)
     (other-window 1)
     (dired right)))
-	
+
 ;; Open Dirvish with leader key
 (map! :leader
       :desc "Dirvish"
       "o d" #'dirvish-mc-pane)
-	  
+
 
 (after! dirvish
   ;; disable preview system completely
   (setq dirvish-use-preview nil
         dirvish-preview-dispatchers nil)
-		
+
   (setq dirvish-attributes nil) ;; optional cleanup
   
   (setq split-width-threshold 0
         split-height-threshold nil)
   (map! :map dirvish-mode-map
         :n "a" #'dirvish-quick-access)
-		;; Disable all previews
-		(setq dirvish-preview-dispatchers nil))
+  ;; Disable all previews
+  (setq dirvish-preview-dispatchers nil))
 
 
 ;; Elfeed
@@ -304,9 +278,9 @@
   (setf url-queue-timeout 20)
   (setq elfeed-curl-max-connections 5)
   :bind (:map elfeed-search-mode-map
-			  ("R" . elfeed-update)
-			  ("Q" . elfeed-kill-buffer)))
-			  
+	      ("R" . elfeed-update)
+	      ("Q" . elfeed-kill-buffer)))
+
 (keymap-global-set "C-x w" #'elfeed)
 
 (require 'elfeed)
@@ -329,7 +303,7 @@
   :ensure t
   :after elfeed
   :config
-  (setq rmh-elfeed-org-files '("~/Documents/MyOrg/elfeed.org")))
+  (setq rmh-elfeed-org-files '("~/Documentos/MyOrg/elfeed.org")))
 
 ;; (with-eval-after-load 'elfeed (elfeed-org))
 
@@ -342,8 +316,8 @@
 (map! :leader
       :desc "Emmet Expand"
       "e" #'emmet-expand-line)
-	  
-	  
+
+
 ;;; ------------------------------------------------------
 ;;; ORG SUPER AGENDA
 ;;; ------------------------------------------------------
@@ -364,28 +338,28 @@
         org-agenda-block-separator nil
         org-agenda-compact-blocks t
         org-agenda-start-day nil
-		org-agenda-sticky t
-		org-agenda-prefix-format '((agenda . " %i %-12:c%?-12t% s")
-        (todo   . " %i %-12:c")
-        (tags   . " %i %-12:c")
-        (search . " %i %-12:c")))
-	
-	;; Time grid
-	(setq org-agenda-use-time-grid t
-      org-agenda-show-all-dates t
-      org-agenda-time-grid
-      '((daily today require-timed)
-        (800 1000 1200 1400 1600 1800 2000)
-        " ┄┄┄┄┄ "
-        ""))
-		
-   ;; Vertical line to seperate the sections for better reading
-   (setq org-super-agenda-separator
-      (propertize
-       "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-       'face
-       'shadow))
-	   
+	org-agenda-sticky t
+	org-agenda-prefix-format '((agenda . " %i %-12:c%?-12t% s")
+                                   (todo   . " %i %-12:c")
+                                   (tags   . " %i %-12:c")
+                                   (search . " %i %-12:c")))
+
+  ;; Time grid
+  (setq org-agenda-use-time-grid t
+        org-agenda-show-all-dates t
+        org-agenda-time-grid
+        '((daily today require-timed)
+          (800 1000 1200 1400 1600 1800 2000)
+          " ┄┄┄┄┄ "
+          ""))
+
+  ;; Vertical line to seperate the sections for better reading
+  (setq org-super-agenda-separator
+        (propertize
+         "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+         'face
+         'shadow))
+
   ;; Org itself adds another separator and it can look cluttered alongside
   (setq org-agenda-block-separator nil)
 
@@ -413,34 +387,34 @@
 
                         (:name "⏳ Upcoming"
                          :deadline future
-						 :time-grid t
+			 :time-grid t
                          :order 5)
-			 ))))
+			))))
+
+	    ;; -------------------------------------------------
+	    ;; 🤝 MEETINGS (UPCOMING + PAST)
+	    ;; -------------------------------------------------
+
+	    (alltodo ""
+		     ((org-agenda-overriding-header "\n\n🤝 MEETINGS QUEUE\n")
+
+		      (org-super-agenda-groups
+		       '((:name "🕐 Today Meetings"
+			  :time-grid t
+			  :and (:todo "MEETING"
+				:scheduled today)
+			  :order 1)
 			 
-			 ;; -------------------------------------------------
-			;; 🤝 MEETINGS (UPCOMING + PAST)
-			;; -------------------------------------------------
+			 (:name "📅 Upcoming Meetings"
+			  :and (:todo "MEETING"
+				:scheduled future)
+			  :order 2)
 
-			(alltodo ""
-				((org-agenda-overriding-header "\n\n🤝 MEETINGS QUEUE\n")
-
-				(org-super-agenda-groups
-					'((:name "🕐 Today Meetings"
-						:time-grid t
-						:and (:todo "MEETING"
-						:scheduled today)
-						:order 1)
-			   
-					  (:name "📅 Upcoming Meetings"
-						:and (:todo "MEETING"
-						:scheduled future)
-						:order 2)
-
-					  (:name "🗂 Last Meetings"
-						:and (:todo "MEETING"
-							:scheduled past)
-						:order 3)
-					(:discard (:anything t))))))
+			 (:name "🗂 Last Meetings"
+			  :and (:todo "MEETING"
+				:scheduled past)
+			  :order 3)
+			 (:discard (:anything t))))))
 
             ;; TASK VIEW
             (alltodo ""
@@ -449,16 +423,16 @@
                       (org-super-agenda-groups
 
                        '((:name "⚡ High Priority"
-							:priority<= "A"
-							:order 1)
-					   
-					   (:name "🔥 In Progress"
+			  :priority<= "A"
+			  :order 1)
+
+			 (:name "🔥 In Progress"
                           :todo "INPROGRESS"
                           :order 2)
-						  
-						(:name "🎯 Quick Picks"
-						  :effort< "0:15"
-						  :order 3)
+
+			 (:name "🎯 Quick Picks"
+			  :effort< "0:15"
+			  :order 3)
 
                          (:name "🐞 Bugs"
                           :todo "BUG"
@@ -483,20 +457,20 @@
                          (:name "⏸ On Hold"
                           :todo "ONHOLD"
                           :order 9)
-						  
-						(:name "💡 My Ideas"
-                            :todo "IDEA"
-                            :order 10)
-							
-						 (:name "✅ Habits"
-							:habit t
-							:time-grid t
-							:order 11)
-							
+
+			 (:name "💡 My Ideas"
+                          :todo "IDEA"
+                          :order 10)
+
+			 (:name "✅ Habits"
+			  :habit t
+			  :time-grid t
+			  :order 11)
+
                          (:discard
                           (:todo "DONE"))
-						  
-						 (:discard
+
+			 (:discard
                           (:todo "MEETING"))
 
                          (:discard
@@ -504,8 +478,8 @@
 
                          (:discard
                           (:todo "FIXED"))))))
-						  
-						  )))))
+
+	    )))))
 
 ;;; ------------------------------------------------------
 ;;; OPTIONAL NICE-TO-HAVES
@@ -557,8 +531,8 @@
         '((?- . "◄")
           (?* . "○")
           (?+ . "◇"))))
-	
-		  
+
+
 ;;; ------------------------------------------------------
 ;;; Notifications on Org Mode
 ;;; ------------------------------------------------------
@@ -567,7 +541,9 @@
   :after org
   :config
   (setq org-alert-interval 300) ; Check for alerts every 5 minutes
-  (setq org-alert-notification-timeout 20) ; Dismiss notification after 10 seconds
+  (setq org-alert-notify-cutoff 10)
+  (setq org-alert-notify-after-event-cutoff 5)
+  (setq org-alert-notification-timeout 10) ; Dismiss notification after 10 seconds
   (setq alert-default-style 'notifications)
   (org-alert-enable))
 
@@ -578,9 +554,112 @@
 
 
 (use-package yasnippet
-	:config
-	(setq yas-snippet-dirs
-      '("~/Documents/MyOrg/snippets"                 ;; personal snippets
-        ))
-	(yas-global-mode 1))
-		  
+  :config
+  (setq yas-snippet-dirs
+        '("~/Documentos/MyOrg/snippets"
+          ))
+  (yas-global-mode 1))
+
+;;; ------------------------------------------------------
+;;; Intent Configurations
+;;; ------------------------------------------------------
+
+(use-package! highlight-indent-guides
+  :hook (prog-mode . highlight-indent-guides-mode)
+  :config
+  (setq highlight-indent-guides-method 'character)
+  (add-hook 'prog-mode-hook 'highlight-indent-guides-mode)
+
+  ;; Disable automatic theme-based colors
+  (setq highlight-indent-guides-auto-enabled nil)
+
+  ;; Set your colors
+  (custom-set-faces!
+    '(highlight-indent-guides-odd-face
+      :foreground "#3b4252")
+    '(highlight-indent-guides-even-face
+      :foreground "#434c5e")
+    '(highlight-indent-guides-character-face
+      :foreground "#616e88")))
+
+;;; ------------------------------------------------------
+;; Company completion
+;;; ------------------------------------------------------
+(after! company
+  (setq company-idle-delay 0.2
+        company-minimum-prefix-length 2
+        company-tooltip-limit 10))
+
+;;; ------------------------------------------------------
+;; Centaur Tabs
+;;; ------------------------------------------------------
+(use-package! centaur-tabs
+  :config
+  (setq centaur-tabs-style "slant"
+        centaur-tabs-set-bar 'over
+        centaur-tabs-set-modified-marker t
+        centaur-tabs-modified-marker "*"
+        centaur-tabs-cycle-scope 'tabs
+        centaur-tabs-set-icons t
+        centaur-tabs-icon-type 'all-the-icons)
+  (centaur-tabs-mode 1)
+  :bind
+  (("C-<prior>" . centaur-tabs-backward)
+   ("C-<next>"  . centaur-tabs-forward)))
+
+;;; ------------------------------------------------------
+;; Dimmer Buffer
+;;; ------------------------------------------------------
+
+(use-package! dimmer
+  :config
+  (setq dimmer-fraction 0.3)
+  (dimmer-mode 1))
+
+;;; ------------------------------------------------------
+;; Doom Modeline Bar
+;;; ------------------------------------------------------
+(use-package! doom-modeline
+  :ensure t
+  :init (doom-modeline-mode 1))
+
+(after! doom-modeline
+  (setq doom-modeline-height 25
+        doom-modeline-bar-width 4
+        doom-modeline-buffer-file-name-style 'auto
+        doom-modeline-icon t
+        doom-modeline-modal-icon nil
+        doom-modeline-selection-info t
+        doom-modeline-battery t
+        doom-modeline-time t
+        doom-modeline-major-mode-icon t))
+
+;;; ------------------------------------------------------
+;; My Custom Red Cursor
+;;; ------------------------------------------------------
+(blink-cursor-mode 1)
+(setq blink-cursor-interval 0.5
+      blink-cursor-blinks 0)
+
+(after! evil
+  (setq evil-normal-state-cursor  '(box "#ff3030")
+        evil-insert-state-cursor  '(bar "#ff3030")
+        evil-visual-state-cursor  '(box "#ff3030")
+        evil-motion-state-cursor  '(box "#ff3030")
+        evil-emacs-state-cursor   '(box "#ff3030")
+        evil-replace-state-cursor '(hbar "#ff3030"))
+
+  (setq evil-normal-state-tag
+        (propertize " NORMAL " 'face '(:foreground "#ffffff" :background "#000000" :weight bold))
+        evil-insert-state-tag
+        (propertize " INSERT " 'face '(:foreground "#fffffff" :background "#7f1d1d" :weight bold))
+        evil-visual-state-tag
+        (propertize " VISUAL " 'face '(:foreground "#facc15" :background "#282c34" :weight bold))
+        evil-motion-state-tag
+        (propertize " MOTION " 'face '(:foreground "#000000" :background "#ff3030" :weight bold))
+        evil-operator-state-tag
+        (propertize " OPERATOR " 'face '(:foreground "#000000" :background "#ff3030" :weight bold))
+        evil-emacs-state-tag
+        (propertize " EMACS " 'face '(:foreground "#000000" :background "#ff3030" :weight bold))
+        evil-replace-state-tag
+        (propertize " REPLACE " 'face '(:foreground "#ffffff" :background "#6d28d9" :weight bold))))

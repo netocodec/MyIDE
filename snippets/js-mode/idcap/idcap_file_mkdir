@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_file_mkdir
+# key: idcap_file_mkdir
+# --
+/*
+ *
+ *
+ * 
+ * @desc Creates a directory. The path should be described in the URI format. The directory is created recursively.NoteIf you need to see how to specify a URI scheme for the API method and how to access the file path, see the Handle file path.
+ * 
+ * 
+ * @param  * @param path String The URI of the original file path. [ “file://usb”, “file://internal” ] Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://storage/file/mkdir" , {
+    "parameters": {
+        "path" : "file://internal/create/a/directory"
+        // The directory will be created recursively.
+    },
+    "onSuccess": function () {
+        console.log("Success");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

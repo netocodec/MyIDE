@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: postgres_select_self_join
+# key: postgres_select_self_join
+# group: sql.postgres
+# --
+SELECT e.id, e.name, m.name AS manager_name
+FROM ${1:employees} AS e
+LEFT JOIN ${1:employees} AS m ON m.id = e.manager_id;$0

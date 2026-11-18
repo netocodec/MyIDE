@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_proxybypasslist_get
+# key: idcap_proxybypasslist_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the proxy bypass list.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns urlList Array The array of string. (e.g., [ “procentric.lge.com”, “www.lge.com” ]) Always
+
+ * 
+ *
+*/
+idcap.request("idcap://network/proxybypasslist/get", {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        var returnStr = '';
+        for (var i = 0; i < cbObject.urlList.length; i++) {
+            returnStr += cbObject.urlList[i] + '<br>';
+        }
+        console.log("Success : " + JSON.stringify(cbObject) + "<br>urlList : <br>" + returnStr);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

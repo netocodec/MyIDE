@@ -1,0 +1,45 @@
+# -*- mode: snippet -*-
+# name: hcap_system_setprocentricserver
+# key: hcap_system_setprocentricserver
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the configurations of a Pro:Centric server.
+ * 
+ * 
+ * @param  * @param mode String The Pro:Centric mode.offconfiguration_onlygemflashhtml Yes
+ * @param media String The media type.rf: Radio frequency typeip: IP type Yes
+ * @param rfServer Object  Contains the Pro:Centric RF server's configuration data. Define this property if the media parameter is "rf". No
+ * @param ⊢rfServer.frequency Number  [This property is applicable on Europe models only]The frequency of the RF server. Define this property if the media parameter is "rf".Unit: Hertz. (Mega-Hertz for satellite connection) No
+ * @param ipServer Object  Contains the Pro:Centric IP server's configuration data. Define this property if the media parameter is "ip". No
+ * @param ⊢ipServer.type String  [This property is applicable on Europe models]Indicates whether to use an IP address or a domain name to access the Pro:Centric IP server."ip": Use IPv4 address"domain_name": Use a domain nameDefine this property if the media parameter is "ip". No
+ * @param ⊢ipServer.ip String  [This property is applicable on Europe models]The IP address of the Pro:Centric IP server. Define this property if the media parameter is "ip" and the type property is defines as "ip". No
+ * @param ⊢ipServer.domainName String  [This property is applicable on Europe models]The domain name of the Pro:Centric IP server. Define this property if the media parameter is "ip" and the type property is defines as "domain_name".  No
+ * @param ⊢ipServer.port Number  [This property is applicable on Europe models]The port number of the Pro:Centric IP server. Define this property if the media parameter is "ip". No
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.system.setProcentricServer({
+    "mode": "html",
+    "media": "ip",
+    "ipServer": {
+        "type": "domain_name",
+        "domainName": "lge.com",
+        "port": 3876
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

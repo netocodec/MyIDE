@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_rs232c_startupdata_set
+# key: idcap_rs232c_startupdata_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the startup command fired to RS-232-C when the TV is turned on.  This is worked only when the property “rs232c” for the commercial TV, or “rs232c_mode” for signage is “1”.
+ * 
+ * 
+ * @param  * @param data String The RS-232-C data string converted from binary data to ASCII data such as ASCII “3B1C42” for binary 0x3B1C42 with param.dataLength 3 (3 bytes) and ASCII “00” for binary null data (0x00) with param.dataLength 1 (1 byte). Required
+ * @param dataLength Number The received RS-232-C data length in bytes. The max length of the EU model is 255 (bytes). Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/rs232c/startupdata/set" , {
+    "parameters": {
+        "data" : "3B1C42",
+        "dataLength" : 3,
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

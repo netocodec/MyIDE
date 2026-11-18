@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: hcap_application_requesteddystoneurl
+# key: hcap_application_requesteddystoneurl
+# --
+/*
+ *
+ *
+ * 
+ * @desc Request the Eddystone URL.It works only when the beacon mode is enabled.
+ * 
+ * 
+ * @param  * @param prefix String The URL prefix (E.g., "http", "httpEX", "https", "httpsEx") Yes
+ * @param excode String The URL ex-code (E.g., "noneValue", "comEx", "orgEx", "eduEx", "netEx", "infoEx", "bizEx", "govEx", "com", "org", "edu", "nex", "info", "biz", "gov") Yes
+ * @param url String A URL. The maximum length is 17. However, it is 15 when the prefix is ​​"httpsEx" or the ex-code is "infoEx". Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+None

@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_system_getfocused
+# key: hcap_system_getfocused
+# --
+/*
+ *
+ *
+ * 
+ * @desc Checks whether your app has a focus or not. It works only when the block_hotkey property is set to "1".
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.system.getFocused({
+    "onSuccess": function (param) {
+        console.log("onSuccess : focused = " + param.focused);
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

@@ -1,0 +1,39 @@
+# -*- mode: snippet -*-
+# name: hcap_bluetooth_central_getregistereddevicelist
+# key: hcap_bluetooth_central_getregistereddevicelist
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the list of paired devices.The list of devices obtained through this API can be connected immediately without discovering.
+ * 
+ * 
+ * @param  * @param address Number The MAC address of the device you want to disconnect from the Bluetooth connection. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.bluetooth.central.getRegisteredDeviceList({
+    "onSuccess": function () {
+        console.log("onSuccess");
+            for (var i = 0; i < s.list.length; i++) {
+                console.log(
+                    "[" + i + "].deviceClass = " + s.list[i].deviceClass +
+                    "[" + i + "].address = " + s.list[i].address +
+                    "[" + i + "].state = " + s.list[i].state +
+                    "[" + i + "].name = " + s.list[i].name +
+                    "[" + i + "].type = " + s.list[i].type
+                );
+            }
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

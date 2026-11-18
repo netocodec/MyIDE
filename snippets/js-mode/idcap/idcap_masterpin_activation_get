@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: idcap_masterpin_activation_get
+# key: idcap_masterpin_activation_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets whether the master pin is activated.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns activated Bool If activated is false, the master pin is not available. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/masterpin/activation/get" , {
+    "parameters" : {},
+    "onSuccess": function (cbObject) {
+        console.log("onSuccess cbObject = " + JSON.stringify(cbObject));
+        console.log("\n activated : " + cbObject.activated);
+      },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

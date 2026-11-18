@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_system_setaudioptsoffset
+# key: hcap_system_setaudioptsoffset
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the audio PTS offset. The PTS offset is used to solve AV sync issues of IP stream. A new ptsOffest value affects IP streaming after rebooting the TV.
+ * 
+ * 
+ * @param  * @param audioPtsOffset Number The audio pts offset. The value must be multiples of 10 (-500 ~ 500). Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.system.setAudioPtsOffset({
+    "audioPtsOffset": 10,
+    "onSuccess": function(p) {
+        console.log("onSuccess : audio pts offset = " + p.audioPtsOffset);
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

@@ -1,0 +1,12 @@
+# key: class
+# name: JavaScript class
+# --
+class ${1:ClassName} {
+  constructor(${2:args}) {
+    ${3:this.value = value;}
+  }
+
+  ${4:methodName}(${5:args}) {
+    ${6:return null;}
+  }
+}

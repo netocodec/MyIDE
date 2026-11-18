@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_volume_setvolumelevel
+# key: hcap_volume_setvolumelevel
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the volume level of a TV. Setting the volume to the same as the current volume level, and setting the volume to bigger than Pro:Centric Smart TV/STB's maximum_volume_level will invoke the failure callback.
+ * 
+ * 
+ * @param  * @param level Number The volume level of the TV. -1 indicates mute.Range: [-1~100] Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.volume.setVolumeLevel({
+    "level": 50,
+    "onSuccess": function() {
+        console.log("onSuccess");
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

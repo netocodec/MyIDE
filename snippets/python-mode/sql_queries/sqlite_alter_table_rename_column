@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: sqlite_alter_table_rename_column
+# key: sqlite_alter_table_rename_column
+# group: sql.sqlite
+# --
+"ALTER TABLE ${1:users} RENAME COLUMN ${2:name} TO ${3:full_name}"$0

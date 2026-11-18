@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: sqlite_drop_table
+# key: sqlite_drop_table
+# group: sql.sqlite
+# --
+DROP TABLE IF EXISTS ${1:orders};$0

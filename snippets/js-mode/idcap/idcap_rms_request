@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_rms_request
+# key: idcap_rms_request
+# --
+/*
+ *
+ *
+ * 
+ * @desc Requests the RMS (Remote Management System) command in the XML format to RMS. The RMS XML protocol is provided separately. The response for this request is received by the result of this method or by registering the {Event} idcap::rms_response_received. How you receive the response depends on the command.
+ * 
+ * 
+ * @param  * @param message String The RMS request message in XML. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://procentric/rms/request" , {
+      "parameters": {
+          "message" : "XXXXXXXXXXX"
+      },
+      "onSuccess" : function() {
+          console.log("onSuccess");
+      },
+      "onFailure" : function(f) {
+          console.log("onFailure : errorMessage = " + f.errorMessage);
+      }
+  });
+

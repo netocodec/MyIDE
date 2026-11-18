@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: mysql_select_inner_join
+# key: mysql_select_inner_join
+# group: sql.mysql
+# --
+SELECT u.\`id\`, u.\`email\`, o.\`id\` AS \`order_id\`, o.\`total\`
+FROM \`${1:users}\` AS u
+INNER JOIN \`${2:orders}\` AS o ON o.\`user_id\` = u.\`id\`
+WHERE ${3:o.\`status\` = ?}
+ORDER BY o.\`created_at\` DESC;$0

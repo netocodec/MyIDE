@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_application_launch
+# key: idcap_application_launch
+# --
+/*
+ *
+ *
+ * 
+ * @desc Launches the signage app. You should install the target app, such as ZIP type or IPK type.
+ * 
+ * 
+ * @param  * @param app String The type of app to be launched. ["ipk"/"zip"/"screen_share"] Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://signage/application/launch" , {
+    "parameters" : {
+        "app" : "ipk"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess : Application Launched.");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,47 @@
+# -*- mode: snippet -*-
+# name: idcap_wifi_connect
+# key: idcap_wifi_connect
+# --
+/*
+ *
+ *
+ * 
+ * @desc Connects the Wi-Fi network using the SSID and password.
+ * 
+ * 
+ * @param  * @param ssid String The SSID (Wi-Fi network name) to which the signage device connects. (The maximum length is 32.) Required
+ * @param password String The password of the Wi-Fi network to which the signage device connects. Required
+ * @param hidden Boolean The hidden/opened status of the SSID. [ true: hidden / false: opened (default)] Optional
+ * @param eap Object Authentication details for networks that require EAP(Extensible Authentication Protocol). (Since IDPN 116, 209, 308, 403) Optional
+ * @param eap.method String The type of EAP authentication to use. [ TLS / PEAP / TTLS ] Required if using EAP Optional
+ * @param eap.identity String Username or identity for authentication. Required if using EAP Optional
+ * @param eap.passphrase String Password or passphrase for authentication. Required if using EAP Optional
+ * @param eap.phase2Auth String Secondary authentication method. [ MSCHAPv2 / GTC / PAP ]Not needed for TLS.PEAP : [GTC / MSCHAPv2]* TTLS : [PAP / MSCHAPv2] Required for PEAP or TTLS Optional
+ * @param eap.useCACert Boolean Whether to use a CA certificate for authentication. [ true / false ]* Not needed for TLS. Optional for PEAP or TTLS Optional
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+// Using TTLS Authentication (EAP)
+idcap.request("idcap://network/wifi/connect", {
+    "parameters": {
+       "eap" : {
+          "method" : "TTLS",
+          "identity" : "IDENTITY_TO_USE",
+          "passphrase" : "PASSPHRASE_TO_USE",
+          "phase2Auth" : "PAP", // ['MSCHAPv2', 'PAP']
+          "useCACert" : true
+       },
+       "hidden" : false,
+       "ssid" : "AP_NAME"
+    },
+    "onSuccess": function () {
+        console.log("Connected to Wi-Fi successfully!");
+    },
+    "onFailure": function (err) {
+        console.log("Failed to connect: " + err.errorMessage);
+    }
+ });

@@ -1,0 +1,4 @@
+# key: arrows
+# name: Short JavaScript arrow function
+# --
+const ${1:functionName} = (${2:value}) => ${3:value};

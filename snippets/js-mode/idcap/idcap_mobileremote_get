@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_mobileremote_get
+# key: idcap_mobileremote_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Provides the status of the mobile remote.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns enabled Boolean Indicates whether to enable or disable mobiler remote. Always
+ * @returns notification Boolean Indicates whether to enable or disable notifications when mobile remote is available. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://utility/mobileremote/get" , {
+    "parameters" : {
+    },
+    "onSuccess": function (cbObject) {
+        console.log("enabled : " + JSON.stringify(cbObject.enabled));
+        console.log("notification : " + JSON.stringify(cbObject.notification));
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

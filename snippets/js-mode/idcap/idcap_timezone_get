@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: idcap_timezone_get
+# key: idcap_timezone_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the current time zone setting.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns continent String The continent information. Optional
+ * @returns country String The country information. Optional
+ * @returns city String The city information. Optional
+ * @returns enableCustomUTCOffset Boolean Describes whether custom UTC offset is used or not. (Since IDPN 106) Optional
+ * @returns UTCOffset Number The offset for UTC time. (Since IDPN 106) Optional
+
+ * 
+ *
+*/
+idcap.request( "idcap://time/timezone/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("enableCustomUTCOffset : " + cbObject.enableCustomUTCOffset);
+        console.log("UTCOffset : " + cbObject.UTCOffset);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

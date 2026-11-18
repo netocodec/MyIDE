@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: postgres_case_expression
+# key: postgres_case_expression
+# group: sql.postgres
+# --
+SELECT
+  id,
+  total,
+  CASE
+    WHEN total >= 1000 THEN 'high'
+    WHEN total >= 100 THEN 'medium'
+    ELSE 'low'
+  END AS tier
+FROM ${1:orders};$0

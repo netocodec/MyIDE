@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: idcap_mpi_data_received
+# key: idcap_mpi_data_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for receiving the MPI data. Its listener will be invoked whenever MPI data is received. This event is caused by idcap://system/mpidata/send.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns result Boolean The MPI data reception result. Indicates the MPI data is received successfully.
+ * @returns errorMessage String The error message. In case of failure, this message provides the details.
+ * @returns id Number The ID defined between the app and MPI headend. (0 ~ 255)
+ * @returns sequence Number The sequence number of the packet. (0 ~ 255)
+ * @returns packet String The packet data transferred to the MPI card. (0 ~ 32)
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

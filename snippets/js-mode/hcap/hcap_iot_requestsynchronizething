@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: hcap_iot_requestsynchronizething
+# key: hcap_iot_requestsynchronizething
+# --
+/*
+ *
+ *
+ * 
+ * @desc Requests to synchronize components values of an IoT thing among components values in TV's cache and them in the thing.This request is a trigger to update components between TV and the thing.Therefore, if the thing is not reached by the reason like a thing's sleep, it will be failed to synchronize components.If the request for a component update is reached to the thing, Event - iot_component_reported is delivered.
+ * 
+ * 
+ * @param  * @param thingUid String The bridge UID. Yes
+ * @param componentId String The component ID to be synchronized. If componentId is not defined, all components of the thing are requested to be synchronized. No
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.iot.requestSynchronizeThing({
+    "thingUid": "Zigbee:01EC789805006F0D00",
+    "onSuccess": function() {
+        console.log("requestSynchronizeThing onSuccess");
+    }, 
+    "onFailure" : function(f) {
+        console.log("requestSynchronizeThing onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

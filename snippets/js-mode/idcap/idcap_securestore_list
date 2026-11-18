@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: idcap_securestore_list
+# key: idcap_securestore_list
+# --
+/*
+ *
+ *
+ * 
+ * @desc Generates a list of all secured data.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns secureStoreList Array The list of saved files. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://security/securestore/list" , {
+    "parameters": {},
+    "onSuccess": function (cb) {
+        console.log("Success");
+        console.log(cb.secureStoreList);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

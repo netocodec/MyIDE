@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: mysql_insert_ignore
+# key: mysql_insert_ignore
+# group: sql.mysql
+# --
+INSERT IGNORE INTO \`${1:users}\` (\`email\`, \`name\`)
+VALUES (?, ?);$0

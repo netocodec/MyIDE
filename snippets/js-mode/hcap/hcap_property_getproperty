@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_property_getproperty
+# key: hcap_property_getproperty
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the platform property value. The properties include TV specific values as well as user setting values.
+ * 
+ * 
+ * @param  * @param key String The property key name:alljoynalternative_lg_service_xmlalternative_urlapplication_channel_controlapplication_update_in_shutdownapplication_update_on_startupautomatic_updateblock_external_inputblock_hidden_menublock_hotkeyblock_irblock_launcherblock_local_keyblock_usbboot_sequence_optionboot_versionbrowser_https_security_levelbrowser_network_error_handlingcec_data_receivedchannel_lockclock_displayclock_sourcecountrydaylight_saving (Deprecated)default_audio_languagedefault_audio_language_listdefault_subtitle_languagedefault_subtitle_language_listdefault_subtitle_language_list_us_analogdefault_subtitle_language_us_analogdialdisplay_resolutiondmrfull_browser_start_page_urlgmt_offset_in_minute (Deprecated)hardware_versionhcap_js_extension_versionhcap_middleware_versionhttps_xait_xmlinband_data_service_hbbtvinband_data_service_mheginband_data_service_mhpinstallation_menu_passwordinstant_powerip_supportkey_delivery_to_simplinklanguagemax_application_sizemax_content_cache_sizemaximum_volume_levelmicom_versionmodel_namemute_on_tv_inputnumber_of_tunerosd_layer_idpcr_offset_in_mspcr_recoveryplatform_manufacturerplatform_src_revisionplatform_versionptc_versionroom_numberrs232csecure_mmr_pairingsecurity_levelserial_numbersingle_decodingsmart_pairingsmart_sharesoft_apsoft_ap_passwordsoft_ap_uistb_zonesupport_language_listteletexttv_caption_uitv_channel_attribute_floating_uitv_channel_control (Deprecated)tv_channel_uitv_mheg_ui (Deprecated)tv_nametv_volume_uiwifi_screen_sharewol_mwol_wxait_versionasl_modescreensaver_controlrms_trusted_iplg_service_xml_versioninput_splash_imagetv_zone / stb_zonewifi_zonecec_device_controlautomatic_updatehdmi_outstandby_lightlgchannelstv_bluetooth_central_uicustomer_codesi_name Yes
+ * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.property.getProperty({
+    "key" : "model_name",
+    "onSuccess": function () {
+        console.log("onSuccess : property value = " + s.value);
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

@@ -1,0 +1,27 @@
+# -*- mode: snippet -*-
+# name: idcap_remotefirmware_upgrade_cancel
+# key: idcap_remotefirmware_upgrade_cancel
+# --
+/*
+ *
+ *
+ * 
+ * @desc Cancels the remote firmware upgrade.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/remotefirmware/upgrade/cancel" , {
+    "parameters": {},
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

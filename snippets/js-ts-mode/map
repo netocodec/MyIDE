@@ -1,0 +1,6 @@
+# key: map
+# name: JavaScript map
+# --
+${1:items}.map((${2:item}, ${3:index}) => {
+  return ${4:item};
+});

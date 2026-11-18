@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: idcap_audio_def_get
+# key: idcap_audio_def_get
+# --
+/*
+ * @desc Gets the default sound output.
+ * Even though a user changes the sound out value, this value is set for the sound output after rebooting the TV. However, when speakerType is “off”, the sound output is sustained at the last sound out value.
+ *
+ *
+ * @param speakerType	String	A default speaker* for sound out.	Always
+ *
+ *
+ * @returns none
+ *  
+ */
+idcap.request("idcap://audio/defaultsoundout/get", {
+    "parameters" : {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("speaker Type = " + cbObject.speakerType);
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${1:error_msg}
+    }
+});
+

@@ -1,0 +1,27 @@
+# -*- mode: snippet -*-
+# name: idcap_forcesfirmware_upgrade_start
+# key: idcap_forcesfirmware_upgrade_start
+# --
+/*
+ *
+ *
+ * 
+ * @desc Performs the upgrade of the forced firmware. It is available only on the models that provide the NSU (Network Software Update) function.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/forcesfirmware/upgrade/start" , {
+    "parameters": { },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_audio_soundinput_list
+# key: idcap_audio_soundinput_list
+# --
+/*
+ * @desc Gets the list of supported audio input devices and their connection status.
+ *
+ *
+ * @param none
+ *
+ *
+ * @returns
+ * deviceList[]	Array	The information list of supported input devices.	Always
+ * deviceList[].micType	String	The name of sound input device.	Always
+ * deviceList[].deviceName	String	The full name of sound input device.	Always
+ * deviceList[].connected	String	Indicates device connection status. Possible values are: Always
+ *  * true: Device is connected.
+ *  * false: Device is not connected.
+ *  
+ */
+idcap.request("idcap://audio/soundinput/list", {
+    "parameters" : {},
+    "onSuccess": function (cbObject) {
+        console.log("onSuccess");
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${1:error_msg}
+    }
+});
+

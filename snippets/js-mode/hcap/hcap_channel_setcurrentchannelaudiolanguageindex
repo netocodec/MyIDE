@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_channel_setcurrentchannelaudiolanguageindex
+# key: hcap_channel_setcurrentchannelaudiolanguageindex
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the audio language of the current channel. The language at the given index in the audio language list is set as the current audio language.
+ * 
+ * 
+ * @param  * @param index Number The index of the language to set as the audio language of the current channel. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.channel.setCurrentChannelAudioLanguageIndex({
+    "index" : 1, 
+    "onSuccess" : function() {
+        console.log("onSuccess");
+    }, 
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

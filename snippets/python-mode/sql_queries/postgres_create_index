@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: postgres_create_index
+# key: postgres_create_index
+# group: sql.postgres
+# --
+"CREATE INDEX IF NOT EXISTS ${1:orders_user_id_created_at_idx} ON ${2:orders} (${3:user_id}, ${4:created_at} DESC)"$0

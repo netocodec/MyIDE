@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: sqlite_select_group_by
+# key: sqlite_select_group_by
+# group: sql.sqlite
+# --
+SELECT status, COUNT(*) AS order_count, SUM(total) AS revenue
+FROM ${1:orders}
+WHERE ${2:created_at >= ?}
+GROUP BY status
+ORDER BY revenue DESC;$0

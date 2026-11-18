@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_file_exist
+# key: idcap_file_exist
+# --
+/*
+ *
+ *
+ * 
+ * @desc Checks if the given file exists or not. The path should be in the URI format. If the URI is for external memory, the external storage device must be connected to the external memory port with proper permission. file://internal/external and file://usb/content are the predefined directory for the special use, and cannot be moved.
+ * 
+ * 
+ * @param  * @param path String The URI of the original file path. [ “file://usb”, “file://internal” ] Required
+
+ * 
+ * 
+ * @returns  * @returns exists Boolean The file existence status. It indicates whether the file exists. [ true / false ] Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://storage/file/exist" , {
+    "parameters": {
+        "path" : "file://usb/FileExists"
+    },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("\nThe file exists: " + cbObject.exists);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,6 @@
+# key: reduce
+# name: JavaScript reduce
+# --
+${1:items}.reduce((${2:accumulator}, ${3:item}) => {
+  ${4:return accumulator;}
+}, ${5:initialValue});

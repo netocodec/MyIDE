@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hcap_camera_videostreamtype
+# key: hcap_camera_videostreamtype
+# --
+/*
+ *
+ *
+ * 
+ * @desc An object containing constant values that represent video streaming types.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+None

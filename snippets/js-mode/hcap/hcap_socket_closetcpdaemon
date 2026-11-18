@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_socket_closetcpdaemon
+# key: hcap_socket_closetcpdaemon
+# --
+/*
+ *
+ *
+ * 
+ * @desc Closes a TCP socket daemon.
+ * 
+ * 
+ * @param  * @param port Number The port number of the TCP connection to close. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.socket.closeTcpDaemon({
+    "port": 9312,
+    "onSuccess": function() {
+        console.log("onSuccess");
+    }, 
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

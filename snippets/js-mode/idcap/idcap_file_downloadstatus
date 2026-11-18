@@ -1,0 +1,39 @@
+# -*- mode: snippet -*-
+# name: idcap_file_downloadstatus
+# key: idcap_file_downloadstatus
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the file download status.
+ * 
+ * 
+ * @param  * @param ticket Number The ticket from idcap://storage/file/donwload. Required
+
+ * 
+ * 
+ * @returns  * @returns ticket Number The ticket of the download. It is returned only if the action value is “start”. Always
+ * @returns status String The download status. [ “downloading” / “completed” / “paused” / “cancelled” / “failed” ] Always
+ * @returns source String The URI to the source file. Optionally
+ * @returns destination String The URI to the destination file. Optionally
+ * @returns amountReceived Number The amount of the file downloaded. (Bytes) Optionally
+ * @returns amountTotal Number The total size of the file downloaded. (Bytes) Optionally
+ * @returns reason String The reason of the “failed” status. Optionally
+
+ * 
+ *
+*/
+idcap.request( "idcap://storage/file/downloadstatus" , {
+    "parameters": {
+        "ticket" : 1
+    },
+    "onSuccess": function (cbObject) {
+        console.log("status " + cbObject.status);
+        console.log("amountReceived " + cbObject.amountReceived);
+        console.log("amountTotal " + cbObject.amountTotal);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

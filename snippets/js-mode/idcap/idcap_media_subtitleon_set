@@ -1,0 +1,61 @@
+# -*- mode: snippet -*-
+# name: idcap_media_subtitleon_set
+# key: idcap_media_subtitleon_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the subtitle of the current media on or off. If the subtitle URL is not ready, there is no effect on the screen. It works after setting the subtitle URL using createMedia or setSubtitleUrl.
+ * 
+ * 
+ * @param  * @param subtitleOn Boolean Indicates whether the media subtitle is on or off. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://tv/media/startup" , {
+    "parameters": {},
+    "onSuccess" : function(s) {
+        idcap.request( "idcap://tv/media/create" , {
+            "parameters": {
+                "url" : "http://media_server_url/media_file.avi",
+                "mimeType" : "video/mp4"
+            },
+            "onSuccess" : function(s) {
+                idcap.request( "idcap://tv/media/control" , {
+                    "parameters": {
+                        "command":"play",
+                        "repeatCount" : 2,
+                    },
+                    "onSuccess" : function(s) {
+                        idcap.request( "idcap://tv/media/subtitleon/set" , {
+                            "parameters": {
+                                "subtitleOn":true,
+                            },
+                            "onSuccess" : function(s) {
+                                console.log("onSuccess");
+                            },
+                            "onFailure" : function(f) {
+                                console.log("onFailure : errorMessage = " + f.errorMessage);
+                            }
+                        });
+                    },
+                    "onFailure" : function(f) {
+                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                    }
+                });
+            },
+            "onFailure" : function(f) {
+                console.log("onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_rs232c_mediabox_data_received
+# key: idcap_rs232c_mediabox_data_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for media box data received through RS-232-C. Its listener will be invoked whenever media box data received. It needs an RS-232-C connection from an external device to the signage display. When an external device sends the RS-232-C command the following the below protocol, the IDCAP app can receive the data from the external device. For detailed information on Protocol, refer to the event link. To receive the RS-232-C media box data, external device should send data under the following environment and protocol.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns data String The received data from the RS-232-C port. The size will be 1 ~ 100 bytes.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

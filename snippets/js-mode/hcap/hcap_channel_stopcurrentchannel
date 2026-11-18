@@ -1,0 +1,27 @@
+# -*- mode: snippet -*-
+# name: hcap_channel_stopcurrentchannel
+# key: hcap_channel_stopcurrentchannel
+# --
+/*
+ *
+ *
+ * 
+ * @desc Stops playing the audio and video of the current channel. Actions of this method differ depending on the channel media type (RF or IP) as follows:
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.channel.stopCurrentChannel({
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+      console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

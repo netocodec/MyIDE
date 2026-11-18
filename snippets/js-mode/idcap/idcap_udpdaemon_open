@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_udpdaemon_open
+# key: idcap_udpdaemon_open
+# --
+/*
+ *
+ *
+ * 
+ * @desc Opens the UDP socket daemon.  If you try to open a UDP socket daemon with a port that has already been opened, it fails. In this case, close the previous daemon and try to open the daemon again.  If the app is unloaded, all opened UDP socket daemons are destroyed.
+ * 
+ * 
+ * @param  * @param port Number The socket port number to open its UDP socket daemon. Required
+ * @param multicastIp String The multicast IP address to use multicast functionality in UDP socket daemon. If it is not defined, Daemon did not received packets from multicast groups (224.0.0.0 ~ 239.255.255.255). Optional
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://network/udpdaemon/open" , {
+    "parameters": {
+        "port" : 9312,
+        "multicastIp":"239.0.0.1"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

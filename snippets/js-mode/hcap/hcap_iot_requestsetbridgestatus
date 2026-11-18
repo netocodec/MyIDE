@@ -1,0 +1,42 @@
+# -*- mode: snippet -*-
+# name: hcap_iot_requestsetbridgestatus
+# key: hcap_iot_requestsetbridgestatus
+# --
+/*
+ *
+ *
+ * 
+ * @desc Requests to set the bridge status. If the bridge status is changed, Event - iot_bridge_status_changed is delivered.In "scan" mode, a bridge terminates the "scan" mode and changes to "normal" mode by the timeout (the timeout is different binding by binding).
+ * 
+ * 
+ * @param  * @param bridgeUid String The bridge UID. Yes
+ * @param status String "scan": The scan status."normal": The normal (non-scan) status. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.iot.getThingList({
+    "thingType": "ThingBridge",
+    "onSuccess": function(s) {
+        console.log("getThingList onSuccess");
+        hcap.iot.requestSetBridgeStatus({
+            "bridgeUid": s.thingList[0].thingUid,
+            "status": "scan",
+            "onSuccess": function() {
+                console.log("requestSetBridgeStatus onSuccess");
+            },
+            "onFailure": function(sf) {
+                console.log("requestSetBridgeStatus onFailure : errorMessage = " + sf.errorMessage);
+            }
+        });
+    }, 
+    "onFailure" : function(f) {
+        console.log("getThingList onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

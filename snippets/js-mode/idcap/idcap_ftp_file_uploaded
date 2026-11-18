@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: idcap_ftp_file_uploaded
+# key: idcap_ftp_file_uploaded
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the result of the FTP file upload.  Its listener will be invoked when the file requested by idcap://storage/file/upload is uploaded to storage successfully or fails to download.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns result Boolean The file upload result. Indicates whether the file of URI is uploaded successfully.
+ * @returns errorMessage String The error message. In case of failure, this message provides the details.
+ * @returns uploadURI String The FTP URI for upload by idcap://storage/file/download.
+ * @returns filePath String The file path to upload the file of URI requested by idcap://storage/file/upload.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

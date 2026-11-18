@@ -1,0 +1,40 @@
+# -*- mode: snippet -*-
+# name: idcap_certificatelist_get
+# key: idcap_certificatelist_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the registered server certificate list.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns serverCertificateList Array The array of server certificate list objects. Always
+ * @returns serverCertificateList[].domainName String The domain name. Always
+ * @returns serverCertificateList[].issuerName String The issuer name. Always
+ * @returns serverCertificateList[].validFrom String The validation start date. Always
+ * @returns serverCertificateList[].validTo String The validation end date. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://security/certificatelist/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        for (var i = 0; i < cbObject.serverCertificateList.length; i++) {
+            console.log(
+                "Certificate list[" + i + "].domainName = " + cbObject.serverCertificateList[i].domainName +
+                "\nCertificate list[" + i + "].issuerName = " + cbObject.serverCertificateList[i].issuerName +
+                "\nCertificate list[" + i + "].validFrom = " + cbObject.serverCertificateList[i].validFrom +
+                "\nCertificate list[" + i + "].validTo = " + cbObject.serverCertificateList[i].validTo
+            );
+        }
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

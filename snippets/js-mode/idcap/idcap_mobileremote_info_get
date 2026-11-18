@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: idcap_mobileremote_info_get
+# key: idcap_mobileremote_info_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Provides information for using the mobile remote.Mobile remote: Use your mobile device as the TV's virtual remote. (SoftAP environment recommended)
+ * 
+ * 
+ * @param  * @param url String The URL for mobile remote access. Always
+ * @param pinCode String The PIN code for mobile remote access. Always
+ * @param qrCode String The QR code link for url. Always
+
+ * 
+ * 
+ * @returns  * @returns enabled Boolean Indicates whether to enable or disable mobiler remote. Always
+ * @returns notification Boolean Indicates whether to enable or disable notifications when mobile remote is available. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://utility/mobileremote/info/get" , {
+    "parameters" : { },
+    "onSuccess": function (cbObject) {
+        console.log("url : " + JSON.stringify(cbObject.url));
+        console.log("pinCode : " + JSON.stringify(cbObject.url));
+        console.log("qrCode : " + JSON.stringify(cbObject.url));
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

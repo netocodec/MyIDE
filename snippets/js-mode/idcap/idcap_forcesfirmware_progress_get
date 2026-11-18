@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: idcap_forcesfirmware_progress_get
+# key: idcap_forcesfirmware_progress_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the upgrade status of forced firmware.  It is available only on the models that provide the NSU (Network Software Update) function.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns progress Number The upgrade progress [ 0 ~ 100 ]. Always
+ * @returns totalPackage Number The total package. Always
+ * @returns installedPackage Number The installed package. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://system/forcesfirmware/progress/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("progress " + cbObject.progress);
+        console.log("totalPackage " + cbObject.totalPackage);
+        console.log("installedPackage " + cbObject.installedPackage);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

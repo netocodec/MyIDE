@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: idcap_inputlist_status_changed
+# key: idcap_inputlist_status_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc If the inputlist has changed, this event will be invoked.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns inputSourceList[] Array The external input list.
+ * @returns inputSourceList[].inputPort String The input label. (ext://hdmi:1, ext://hdmi:2, ext://dp:1, ext://dvi:1 etc)
+ * @returns inputSourceList[].signalDetection Boolean The signal detection. Indicates whether its signal is detected. [ true: detected / false: non-detected ]
+ * @returns count Number The number of all inputs. (Now, it includes only digital inputs.)
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

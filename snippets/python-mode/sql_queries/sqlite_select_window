@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: sqlite_select_window
+# key: sqlite_select_window
+# group: sql.sqlite
+# --
+"SELECT * FROM (SELECT ${1:id}, ${2:user_id}, ${3:total}, ROW_NUMBER() OVER (PARTITION BY $2 ORDER BY ${4:created_at} DESC) AS ${5:rn} FROM ${6:orders}) AS ranked WHERE $5 = ?"$0

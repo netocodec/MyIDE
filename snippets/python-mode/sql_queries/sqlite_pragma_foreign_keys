@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: sqlite_pragma_foreign_keys
+# key: sqlite_pragma_foreign_keys
+# group: sql.sqlite
+# --
+"PRAGMA foreign_keys = ON"$0

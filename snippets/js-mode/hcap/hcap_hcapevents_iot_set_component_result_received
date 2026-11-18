@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hcap_hcapevents_iot_set_component_result_received
+# key: hcap_hcapevents_iot_set_component_result_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc Fired when the result of hcap.iot.requestSetComponent() is received.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "volume_level_changed",
+    function yourEventListener() {
+        console.log(
+            "Event 'volume_level_changed' is received"
+        );
+    },
+    false
+);
+

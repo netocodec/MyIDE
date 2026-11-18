@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: postgres_alter_table_add_column
+# key: postgres_alter_table_add_column
+# group: sql.postgres
+# --
+ALTER TABLE ${1:users}
+ADD COLUMN IF NOT EXISTS last_login_at TIMESTAMPTZ;$0

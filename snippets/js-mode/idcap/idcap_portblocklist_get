@@ -1,0 +1,38 @@
+# -*- mode: snippet -*-
+# name: idcap_portblocklist_get
+# key: idcap_portblocklist_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the blocked port list.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns blockedPortList Array The array of an object includes blocked port, protocol, direction. Always
+ * @returns blockedPortList[].blockedPort String The blocked port number. [ 0 ~ 65535 ] Always
+ * @returns blockedPortList[].protocol String The internet protocol. [ “tcp” / “udp” ] Always
+ * @returns blockedPortList[].direction String The blocking direction. [ “all” / “in” / “out” ] Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://network/portblocklist/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("onSuccess : blockedPortList length = " + cbObject.blockedPortList.length);
+        for (var i = 0; i < cbObject.blockedPortList.length; i++) {
+            console.log(
+                "list[" + i + "].blockedPort = " + cbObject.blockedPortList[i].blockedPort +
+                "\nlist[" + i + "].protocol = " + cbObject.blockedPortList[i].protocol +
+                "\nlist[" + i + "].direction = " + cbObject.blockedPortList[i].direction
+            );
+        }
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

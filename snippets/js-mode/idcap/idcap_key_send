@@ -1,0 +1,47 @@
+# -*- mode: snippet -*-
+# name: idcap_key_send
+# key: idcap_key_send
+# --
+/*
+ *
+ *
+ * 
+ * @desc Delivers a virtual key code from an app to the TV or signage device. The virtual key code is defined by LG and is processed like a key from LG RCU.  Therefore the delivered virtual key code is mapped to the key item [keycode = 0x00000000, virtual_keycode] in the key table. An app should be cautious not to come into the infinite loop because the key sent to the TV can come back to the app again according to the key table setting. Also, using modifiers can combine keys.
+ * 
+ * 
+ * @param  * @param virtualKeycode String The name of virtual key code defined by LG in Key code list [e.g., “MENU”, “VOL_UP”] Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+/*
+* Send a virtual key code from an app to the TV or signage device.
+*/
+idcap.request( "idcap://system/key/send" , {
+    "parameters": {
+        "virtualKeycode" : idcap.key.Name.MENU
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});
+
+/*
+* Handle the keycode event in your application.
+*/
+function defaultHandleKey(evt) {
+    switch (evt.keyCode) {
+        case idcap.key.Code.NUM_0:
+            console.log('Reloading...');
+            document.location.reload();
+            break;
+        default:
+            break;
+    }
+}

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: mysql_create_database
+# key: mysql_create_database
+# group: sql.mysql
+# --
+CREATE DATABASE IF NOT EXISTS \`${1:app}\`
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;$0

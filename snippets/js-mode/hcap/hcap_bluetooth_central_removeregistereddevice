@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_bluetooth_central_removeregistereddevice
+# key: hcap_bluetooth_central_removeregistereddevice
+# --
+/*
+ *
+ *
+ * 
+ * @desc Deletes pairing history one by one.If you are already connected to the relative device, automatically disconnect it and delete its pairing history.
+ * 
+ * 
+ * @param  * @param address Number The MAC address of the device to delete the paired history Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.bluetooth.central.removeRegisteredDevice({
+    "address" : "00:1f:47:e2:04:3f",
+    "onSuccess" : function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

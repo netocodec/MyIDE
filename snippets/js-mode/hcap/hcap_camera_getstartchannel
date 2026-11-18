@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hcap_camera_getstartchannel
+# key: hcap_camera_getstartchannel
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the channel information of the start channel, which is the channel the TV displays every time the TV is turned on.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+None

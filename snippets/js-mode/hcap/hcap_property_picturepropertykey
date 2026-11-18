@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_property_picturepropertykey
+# key: hcap_property_picturepropertykey
+# --
+/*
+ *
+ *
+ * 
+ * @desc An object containing constant values that represent keys for picture properties.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.property.setPictureProperty({
+"key": hcap.property.PicturePropertyKey.COLOR_TEMPERATURE,
+"value": 10,
+"onSuccess": function () {
+console.log("onSuccess");
+},
+"onFailure": function (f) {
+console.log("onFailure : errorMessage = " + f.errorMessage);
+}
+});
+

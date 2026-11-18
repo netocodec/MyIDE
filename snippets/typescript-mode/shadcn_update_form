@@ -1,0 +1,240 @@
+# -*- mode: snippet -*-
+# name: shadcn_update_form
+# key: shadcn_update_form
+# group: shadcn
+# --
+"use client"
+
+import * as React from "react"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Controller, useForm } from "react-hook-form"
+import { toast } from "sonner"
+import * as z from "zod"
+
+import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+
+const recordSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, "Name must be at least 2 characters.")
+    .max(80, "Name must be at most 80 characters."),
+  email: z.string().trim().email("Enter a valid email address."),
+  phone: z
+    .string()
+    .trim()
+    .min(7, "Phone must be at least 7 characters.")
+    .max(20, "Phone must be at most 20 characters."),
+  company: z
+    .string()
+    .trim()
+    .min(2, "Company must be at least 2 characters.")
+    .max(100, "Company must be at most 100 characters."),
+})
+
+type RecordFormValues = z.infer<typeof recordSchema>
+
+export type EditableRecord = {
+  id: string
+  name: string
+  email: string
+  phone: string
+  company: string
+}
+
+type UpdateRecordFormProps = {
+  record: EditableRecord
+  onSuccess?: () => void
+}
+
+export function UpdateRecordForm({
+  record,
+  onSuccess,
+}: UpdateRecordFormProps) {
+  const { id: recordId, name, email, phone, company } = record
+  const formId = React.useId()
+  const form = useForm<RecordFormValues>({
+    resolver: zodResolver(recordSchema),
+    defaultValues: {
+      name,
+      email,
+      phone,
+      company,
+    },
+    mode: "onTouched",
+  })
+
+  React.useEffect(() => {
+    form.reset({ name, email, phone, company })
+  }, [form, recordId, name, email, phone, company])
+
+  async function onSubmit(values: RecordFormValues) {
+    // TODO: Replace this with your update request.
+    // await fetch("/api/records/" + recordId, {
+    //   method: "PATCH",
+    //   headers: { "Content-Type": "application/json" },
+    //   body: JSON.stringify(values),
+    // })
+    console.log("update-record", recordId, values)
+
+    toast.success("Record updated")
+    onSuccess?.()
+  }
+
+  return (
+    <Card className="w-full max-w-2xl">
+      <CardHeader>
+        <CardTitle>Edit record</CardTitle>
+        <CardDescription>
+          Update the details for {name}.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <form id={formId} noValidate onSubmit={form.handleSubmit(onSubmit)}>
+          <FieldGroup>
+            <Controller
+              name="name"
+              control={form.control}
+              render={({ field, fieldState }) => {
+                const id = formId + "-name"
+
+                return (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor={id}>Name</FieldLabel>
+                    <Input
+                      {...field}
+                      id={id}
+                      placeholder="Jane Doe"
+                      autoComplete="name"
+                      aria-invalid={fieldState.invalid}
+                    />
+                    <FieldDescription>
+                      The person or contact this record belongs to.
+                    </FieldDescription>
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )
+              }}
+            />
+
+            <Controller
+              name="email"
+              control={form.control}
+              render={({ field, fieldState }) => {
+                const id = formId + "-email"
+
+                return (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor={id}>Email</FieldLabel>
+                    <Input
+                      {...field}
+                      id={id}
+                      type="email"
+                      placeholder="jane@example.com"
+                      autoComplete="email"
+                      aria-invalid={fieldState.invalid}
+                    />
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )
+              }}
+            />
+
+            <Controller
+              name="phone"
+              control={form.control}
+              render={({ field, fieldState }) => {
+                const id = formId + "-phone"
+
+                return (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor={id}>Phone</FieldLabel>
+                    <Input
+                      {...field}
+                      id={id}
+                      type="tel"
+                      placeholder="+1 (555) 010-1001"
+                      autoComplete="tel"
+                      aria-invalid={fieldState.invalid}
+                    />
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )
+              }}
+            />
+
+            <Controller
+              name="company"
+              control={form.control}
+              render={({ field, fieldState }) => {
+                const id = formId + "-company"
+
+                return (
+                  <Field data-invalid={fieldState.invalid}>
+                    <FieldLabel htmlFor={id}>Company</FieldLabel>
+                    <Input
+                      {...field}
+                      id={id}
+                      placeholder="Acme Inc."
+                      autoComplete="organization"
+                      aria-invalid={fieldState.invalid}
+                    />
+                    {fieldState.invalid && (
+                      <FieldError errors={[fieldState.error]} />
+                    )}
+                  </Field>
+                )
+              }}
+            />
+          </FieldGroup>
+        </form>
+      </CardContent>
+      <CardFooter className="flex justify-end gap-2">
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() =>
+            form.reset({
+              name,
+              email,
+              phone,
+              company,
+            })
+          }
+          disabled={!form.formState.isDirty}
+        >
+          Reset
+        </Button>
+        <Button
+          type="submit"
+          form={formId}
+          disabled={form.formState.isSubmitting || !form.formState.isDirty}
+        >
+          {form.formState.isSubmitting ? "Saving..." : "Save changes"}
+        </Button>
+      </CardFooter>
+    </Card>
+  )
+}

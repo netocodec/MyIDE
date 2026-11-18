@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_cloningdata_import
+# key: idcap_cloningdata_import
+# --
+/*
+ *
+ *
+ * 
+ * @desc Imports cloning data from a file into the device. This acts exactly the same as USB cloning.  When the importing job is done, the IDCAP app gets the notification {Event} idcap::cloning_done_received. We strongly recommend a reboot after the work is done.
+ * 
+ * 
+ * @param  * @param path String The path of the cloning file (.TLL or .TLX) to be imported. The file extension should be .TLL/TLX*.  The supported file path is “file://internal/” or “file://usb/”.The settings can be exported by idcap://system/cloningdata/export. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/cloningdata/import" , {
+    "parameters": {
+        "path" : "file://internal/test.TLL"
+    },
+    "onSuccess" : function() {
+        console.log("onSuccess");
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});

@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_mouse_pointersize_set
+# key: idcap_mouse_pointersize_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the pointer size of pointing devices. (MMR)
+ * 
+ * 
+ * @param  * @param size Number Indicates the size of pointer.1: small size2: middle size3: large size Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/mouse/pointersize/set" , {
+    "parameters": {
+        "size" : 1
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

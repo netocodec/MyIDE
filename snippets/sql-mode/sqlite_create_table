@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: sqlite_create_table
+# key: sqlite_create_table
+# group: sql.sqlite
+# --
+CREATE TABLE IF NOT EXISTS ${1:users} (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  email TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);$0

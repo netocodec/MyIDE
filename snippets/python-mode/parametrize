@@ -1,0 +1,15 @@
+# key: parametrize
+# name: Pytest parameterized test
+# --
+import pytest
+
+
+@pytest.mark.parametrize(
+    "${1:input_value}, ${2:expected}",
+    [
+        (${3:input_value}, ${4:expected}),
+        (${5:input_value}, ${6:expected}),
+    ],
+)
+def test_${7:behavior}(${1:input_value}, ${2:expected}):
+    assert ${8:operation(${1:input_value})} == ${2:expected}

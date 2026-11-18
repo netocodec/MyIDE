@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: postgres_select_inner_join
+# key: postgres_select_inner_join
+# group: sql.postgres
+# --
+SELECT u.id, u.email, o.id AS order_id, o.total
+FROM ${1:users} AS u
+INNER JOIN ${2:orders} AS o ON o.user_id = u.id
+WHERE ${3:o.status = \$1}
+ORDER BY o.created_at DESC;$0

@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: idcap_btsoundsync_disconnect
+# key: idcap_btsoundsync_disconnect
+# --
+/*
+ *
+ *
+ * 
+ * @desc Disconnects the device paired with the given Bluetooth service profile.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://utility/btsoundsync/disconnect" , {
+    "parameters": {
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});
+

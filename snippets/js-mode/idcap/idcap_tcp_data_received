@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_tcp_data_received
+# key: idcap_tcp_data_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for receiving TCP data from remote. Its listener will be invoked whenever TCP data is received.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns port Number The port number of the TCP connection receiving the TCP data.
+ * @returns data String The received TCP data.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

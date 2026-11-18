@@ -1,0 +1,62 @@
+# -*- mode: snippet -*-
+# name: idcap_media_create
+# key: idcap_media_create
+# --
+/*
+ *
+ *
+ * 
+ * @desc Creates a media file or stream. If the media file starts to play, the ‘play_start’ event is invoked.
+ * 
+ * 
+ * @param  * @param url String The media URL. As of API, the following protocols should be accepted. See the Note below. Required
+ * @param subtitleUrl String The subtile URL. See the Note below. Optional
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://tv/media/startup" , {
+    "parameters": {},
+    "onSuccess" : function(s) {
+        idcap.request( "idcap://tv/media/create" , {
+            "parameters": {
+                "url" : "http://media_server_url/media_file.avi",
+                "mimeType" : "video/mp4"
+            },
+            "onSuccess" : function(s) {
+                idcap.request( "idcap://tv/media/control" , {
+                    "parameters": {
+                        "command":"play",
+                        "repeatCount" : 2,
+                    },
+                    "onSuccess" : function(s) {
+                        idcap.request( "idcap://tv/media/subtitleurl/set" , {
+                            "parameters": {
+                                "subtitleUrl":"http://lge.com/subtitle.srt",
+                            },
+                            "onSuccess" : function(s) {
+                                console.log("onSuccess speed ");
+                            },
+                            "onFailure" : function(f) {
+                                console.log("onFailure : errorMessage = " + f.errorMessage);
+                            }
+                        });
+                    },
+                    "onFailure" : function(f) {
+                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                    }
+                });
+            },
+            "onFailure" : function(f) {
+                console.log("onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

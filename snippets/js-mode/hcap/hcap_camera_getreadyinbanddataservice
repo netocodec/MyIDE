@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hcap_camera_getreadyinbanddataservice
+# key: hcap_camera_getreadyinbanddataservice
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the type of inband data service available on the current channel. Inband data service is a data service provided on a channel. 
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+None

@@ -1,0 +1,43 @@
+# -*- mode: snippet -*-
+# name: idcap_portblocklist_set
+# key: idcap_portblocklist_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the port block.
+ * 
+ * 
+ * @param  * @param blockedPortList Array The array of an object includes blocked port, protocol, direction. Required
+ * @param blockedPortList[].blockedPort String The blocked port number. [ 0 ~ 65535 ] Required
+ * @param blockedPortList[].protocol String The internet protocol. [ “tcp” / “udp” ] Required
+ * @param blockedPortList[].direction String The blocking direction. [ “all” / “in” / “out” ] Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://network/portblocklist/set" , {
+    "parameters": {
+        "blockedPortList" : [
+          {
+              "blockedPort" : "1900",
+              "protocol" : "udp",
+              "direction" : "in"
+          },
+          {
+              "blockedPort" : "21",
+              "protocol" : "tcp",
+              "direction" : "out"
+          }]
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

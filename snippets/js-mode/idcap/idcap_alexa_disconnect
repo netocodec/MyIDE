@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: idcap_alexa_disconnect
+# key: idcap_alexa_disconnect
+# --
+/*
+ *
+ *
+ * 
+ * @desc Disconnects with Amazon Alexa Service.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://utility/alexa/disconnect" , {
+    "parameters" : {
+    },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

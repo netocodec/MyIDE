@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_firmware_upgrade_status_changed
+# key: idcap_firmware_upgrade_status_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event notifying the firmware upgrade status.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns type String The type. [ “micom”, “remote_firmware”]
+ * @returns status String The status of the firmware upgrade. [ “idle”, “in progress”, “stop”, “finish”, “failed” ]
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

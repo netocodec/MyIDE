@@ -1,0 +1,6 @@
+# key: foreach
+# name: JavaScript forEach
+# --
+${1:items}.forEach((${2:item}, ${3:index}) => {
+  ${4:}
+});

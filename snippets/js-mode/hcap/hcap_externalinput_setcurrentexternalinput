@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: hcap_externalinput_setcurrentexternalinput
+# key: hcap_externalinput_setcurrentexternalinput
+# --
+/*
+ *
+ *
+ * 
+ * @desc Changes the current input type.
+ * 
+ * 
+ * @param  * @param type Number The external input type. Yes
+ * @param index Number The external input index which indicates the order of the input within the same input type. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.externalinput.setCurrentExternalInput({
+    "type": hcap.externalinput.ExternalInputType.HDMI,
+    "index": 1,
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

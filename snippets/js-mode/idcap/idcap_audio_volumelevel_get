@@ -1,0 +1,42 @@
+# -*- mode: snippet -*-
+# name: idcap_audio_volumelevel_get
+# key: idcap_audio_volumelevel_get
+# --
+/*
+ * @desc Returns the device’s system sound information, such as the sound volume level and mute status.
+ *
+ *
+ * @param speakerType	String	The speaker types.* (Default: The current speaker type.)	Required
+ *
+ *
+ * @returns
+ * level	Number	The system sound volume level. Always
+ *  * Range: [0 ~ 100] 
+ * muted	Boolean	Indicates whether the system sound is muted or not. Always
+ *  * true: Muted
+ *  * false: Unmuted
+ * 
+ * The supported speaker type may vary by model.
+ * For the speaker types below are unable to set and get volume level.
+ * 
+ * LGSoundSync	bt_soundbar	“off”	A Bluetooth speaker.
+ * Optical	optical	“off”	An optical speaker.
+ * HDMI ARC	external_arc	“off”	The HDMI ARC.
+ * 
+ */
+idcap.request("idcap://audio/volumelevel/get", {
+    "parameters" : {
+        "speakerType" : "tv_speaker"
+    },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("Level = " + cbObject.level);
+        console.log("Muted = " + cbObject.muted);
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${1:error_msg}
+    }
+});
+

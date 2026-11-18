@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hcap_hcapevents_hcap_application_focus_changed
+# key: hcap_hcapevents_hcap_application_focus_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc Fired when HCAP application gains a focus or when your app loses the focus. However, if the HCAP mode is set to hcap.mode.HCAP_MODE_0, this event is not fired.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "volume_level_changed",
+    function yourEventListener() {
+        console.log(
+            "Event 'volume_level_changed' is received"
+        );
+    },
+    false
+);
+

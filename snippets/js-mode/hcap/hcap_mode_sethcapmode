@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_mode_sethcapmode
+# key: hcap_mode_sethcapmode
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the current HCAP mode.
+ * 
+ * 
+ * @param  * @param mode Number The HCAP mode. Yes
+ * @param onSuccess Function The function called when this method returns successful result. No
+ * @param onFailure Function The function called when this method execution fails. The parameter object contains the error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.mode.setHcapMode({
+    "mode": hcap.mode.HCAP_MODE_2,
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

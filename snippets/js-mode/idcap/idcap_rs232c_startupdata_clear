@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: idcap_rs232c_startupdata_clear
+# key: idcap_rs232c_startupdata_clear
+# --
+/*
+ *
+ *
+ * 
+ * @desc Clears the startup command fired to RS-232-C when the TV is turned on. This is worked only when the property “rs232c” for the commercial TV, or “rs232c_mode” for the signage is “1”.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/rs232c/startupdata/clear" , {
+    "parameters": {
+    },
+    "onSuccess" : function() {
+        console.log("onSuccess");
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});

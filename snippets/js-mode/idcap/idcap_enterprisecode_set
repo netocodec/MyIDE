@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_enterprisecode_set
+# key: idcap_enterprisecode_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the enterprise code. After setting the enterprise code, the device reboots automatically. To disable the enterprise code, perform a device factory reset manually.
+ * 
+ * 
+ * @param  * @param enterpriseCode String Sets the enterprise code. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://signage/enterprisecode/set" , {
+    "parameters": {
+        "enterpriseCode" : "123456"
+        // This is an example code. replace with your enterpriseCode to apply.
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

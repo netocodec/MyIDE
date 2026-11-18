@@ -1,0 +1,6 @@
+# key: arrow
+# name: JavaScript arrow function
+# --
+const ${1:functionName} = (${2:args}) => {
+  ${3:return null;}
+};

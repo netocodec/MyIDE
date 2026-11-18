@@ -1,0 +1,43 @@
+# -*- mode: snippet -*-
+# name: hcap_iot_requestsetcomponent
+# key: hcap_iot_requestsetcomponent
+# --
+/*
+ *
+ *
+ * 
+ * @desc Requests to set the component value.If the call of this method is succeeded or failed, Event - iot_set_component_result_received is delivered.If the component value is changed, Event - iot_component_reported is delivered.
+ * 
+ * 
+ * @param  * @param thingUid String The bridge UID. Yes
+ * @param componentId String The component ID. Yes
+ * @param componentValue Object The component value to be set. Yes
+ * @param ⊢value String The component value. Yes
+ * @param ⊢additionalValue String The custom additional value Yes
+ * @param callId String The call ID delivered for the result identification of this method via Event - iot_set_component_result_received. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.iot.requestSetComponent({
+    "thingUid": "Zigbee:01EC789805006F0D00",
+    "componentId": "Dimming",
+    "componentValue": {
+        "additionalVlaue":"",
+        "valueType": "Double",
+        "value": "60"
+    },
+    "callId": "7",
+    "onSuccess": function() {
+        console.log("requestSetComponent onSuccess");
+    }, 
+    "onFailure" : function(f) {
+        console.log("requestSetComponent onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

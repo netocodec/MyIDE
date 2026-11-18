@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_toastmsg_create
+# key: idcap_toastmsg_create
+# --
+/*
+ *
+ *
+ * 
+ * @desc Creates a toast message. The text message is shown on display for a short time.
+ * 
+ * 
+ * @param  * @param msg String The message is displayed in the upper right corner for a short time. The message cannot exceed 162 bytes. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://utility/toastmsg/create" , {
+    "parameters": {
+        "msg" : "Say Hello!"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

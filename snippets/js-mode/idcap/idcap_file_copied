@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: idcap_file_copied
+# key: idcap_file_copied
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the result of the file copy.  Its listener will be invoked when the file requested by idcap://storage/file/copy is copied successfully or fails.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns result Boolean The result value. It is true if copying is successful, otherwise false.
+ * @returns errorMessage String The error message. In case of failure, this message provides the details.
+ * @returns from String The original file location URI.
+ * @returns to String The target file location URI.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

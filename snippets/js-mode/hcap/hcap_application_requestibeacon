@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: hcap_application_requestibeacon
+# key: hcap_application_requestibeacon
+# --
+/*
+ *
+ *
+ * 
+ * @desc Request iBeacon.It works only when the beacon mode is enabled.
+ * 
+ * 
+ * @param  * @param uuid String The UUID value. The value range is 0 ~ F.(Field 1: 8 digits string, Field 2: 4 digits string, Field 3: 4 digits string, Field 4: 4 digits string, Field 5: 12 digits string) Yes
+ * @param major Number The major number assigned to iBeacon. (0 ~ 65535) Yes
+ * @param minor Number The minor number assigned to iBeacon. (0 ~ 65535) Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+None

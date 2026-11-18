@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_system_getsoundoutput
+# key: hcap_system_getsoundoutput
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the current sound output.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.system.getSoundOutput({
+    "onSuccess": function (p) {
+        console.log("onSuccess : sound output = " + p.soundOutput);
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

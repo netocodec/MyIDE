@@ -1,0 +1,27 @@
+# -*- mode: snippet -*-
+# name: idcap_activestandby_register
+# key: idcap_activestandby_register
+# --
+/*
+ *
+ *
+ * 
+ * @desc Receives events of {Event} idcap:power_enter_activestandby. This occurs when the power state is in the WARM(UPDATE) state.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://power/activestandby/register" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("status " + cbObject.status);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

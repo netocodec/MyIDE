@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hcap_hcapevents_output_connection_changed
+# key: hcap_hcapevents_output_connection_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc Fired when the status of the TV (or monitor) connected for STB output is notified. [Support STB Only]
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "volume_level_changed",
+    function yourEventListener() {
+        console.log(
+            "Event 'volume_level_changed' is received"
+        );
+    },
+    false
+);
+

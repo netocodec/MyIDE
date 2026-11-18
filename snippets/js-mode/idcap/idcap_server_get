@@ -1,0 +1,38 @@
+# -*- mode: snippet -*-
+# name: idcap_server_get
+# key: idcap_server_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the SI server setting property.  The SI server property information includes the server IP address, port, app launch mode, app type, and FQDN (Fully Qualified Domain Name).
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns Parameters
+ * 
+ *
+*/
+idcap.request( "idcap://signage/server/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("server IP = " + cbObject.serverIp);
+        console.log("server Port = " + cbObject.serverPort);
+        console.log("secure Connection = " + cbObject.secureConnection);
+        console.log("app Launch Mode = " + cbObject.appLaunchMode);
+        console.log("app Type = " + cbObject.appType);
+        console.log("FQDN Mode = " + cbObject.fqdnMode);
+        console.log("FQDN Address = " + cbObject.fqdnAddr);
+        console.log("Autoset = " + cbObject.autoSet);
+        console.log("autoSetDeviceId = " + cbObject.autoSetDeviceId);
+        console.log("appLaunchDeviceId = " + cbObject.appLaunchDeviceId);
+        console.log("localAppUpgradeDeviceId = " + cbObject.localAppUpgradeDeviceId);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

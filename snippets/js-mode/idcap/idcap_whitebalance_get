@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: idcap_whitebalance_get
+# key: idcap_whitebalance_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the RGB value of the white balance.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns rGain Number The current red gain value of the white balance. [ -30 ~ 30 ] Always
+ * @returns gGain Number The current green gain value of the white balance. [ -30 ~ 30 ] Always
+ * @returns bGain Number The current blue gain value of the white balance. [ -30 ~ 30 ] Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://signage/whitebalance/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("rGain  = " + cbObject.rGain);
+        console.log("gGain = " + cbObject.gGain);
+        console.log("bGain = " + cbObject.bGain);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

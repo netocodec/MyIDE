@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_securestore_remove
+# key: idcap_securestore_remove
+# --
+/*
+ *
+ *
+ * 
+ * @desc Ensures complete removal of sensitive data.
+ * 
+ * 
+ * @param  * @param name String The identifier for the data.*Whitespace characters are prohibited, and any spaces will be automatically removed. Required
+ * @param key String The key is utilized to verify and delete the data.*Whitespace characters are prohibited, and any spaces will be automatically removed. Optional
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://security/securestore/remove" , {
+    "parameters": {
+        "name" : "Example" // name: Name to identify the data
+        "key" : "KEY_Example", // key [optional]: key to validate the file.
+    },
+    "onSuccess": function () {
+        console.log("Success");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

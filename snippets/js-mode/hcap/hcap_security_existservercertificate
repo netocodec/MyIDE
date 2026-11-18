@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: hcap_security_existservercertificate
+# key: hcap_security_existservercertificate
+# --
+/*
+ *
+ *
+ * 
+ * @desc Checks whether the given server certificate is registered on a TV.
+ * 
+ * 
+ * @param  * @param nickname String The nickname of the server certificate to check for. Yes
+ * @param accessCode String The password used to register the server certificate. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.security.existServerCertificate({
+    "nickname": "testserver",
+    "accessCode": "passCode1",
+    "onSuccess": function(p) {
+        console.log("onSuccess : nickname = " + p.nickname + ", exist = " + p.exist);
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

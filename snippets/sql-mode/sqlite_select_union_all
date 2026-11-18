@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sqlite_select_union_all
+# key: sqlite_select_union_all
+# group: sql.sqlite
+# --
+SELECT id, 'user' AS source FROM ${1:users}
+UNION ALL
+SELECT id, 'archived' AS source FROM ${2:archived_users}
+ORDER BY id;$0

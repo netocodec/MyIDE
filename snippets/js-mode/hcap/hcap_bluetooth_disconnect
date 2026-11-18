@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: hcap_bluetooth_disconnect
+# key: hcap_bluetooth_disconnect
+# --
+/*
+ *
+ *
+ * 
+ * @desc Disconnects a Bluetooth device that has the given address and is connected with the given profile.
+ * 
+ * 
+ * @param  * @param service String The service profile. Available profiles are:hid: HID profileaudio: Audio src (A2DP) profileopc: OPC profileaudio_sink: Audio sink (A2DP) profile Yes
+ * @param address String The Bluetooth device's address. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.bluetooth.disconnect({
+    "service": "audio",
+    "address": "00:1f:47:e2:04:3f",
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: postgres_alter_table_drop_column
+# key: postgres_alter_table_drop_column
+# group: sql.postgres
+# --
+ALTER TABLE ${1:users}
+DROP COLUMN IF EXISTS last_login_at;$0

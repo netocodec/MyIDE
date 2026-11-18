@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_alexa_micarray_set
+# key: idcap_alexa_micarray_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the activation of Mic Array for Amazon Alexa.
+ * 
+ * 
+ * @param  * @param activate Boolean The value for setting activates of Mic Array. (true/false) Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://utility/alexa/micarray/set" , {
+    "parameters" : {
+        "activate":true
+      },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+      },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

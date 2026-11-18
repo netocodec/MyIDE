@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: idcap_locale_changed
+# key: idcap_locale_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the result of locale change. Its listener will be invoked when to succeed or fail to change the locale.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns specifier String The locale specifier for the locale change request.
+ * @returns result Boolean The local change result. Indicates whether the locale is changed successfully.
+ * @returns errorMessage String The error message. In case of failure, this message provides the details.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_system_getvideoptsoffset
+# key: hcap_system_getvideoptsoffset
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the current video PTS offset. The PTS offset is used to solve AV sync issues of IP stream. A new ptsOffest value affects IP streaming after rebooting the TV.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.system.getVideoPtsOffset({
+    "onSuccess": function(p) {
+        console.log("onSuccess : video pts offset = " + p.videoPtsOffset);
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

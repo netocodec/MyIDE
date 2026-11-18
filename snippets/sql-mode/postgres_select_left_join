@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: postgres_select_left_join
+# key: postgres_select_left_join
+# group: sql.postgres
+# --
+SELECT u.id, u.email, COUNT(o.id) AS order_count
+FROM ${1:users} AS u
+LEFT JOIN ${2:orders} AS o ON o.user_id = u.id
+GROUP BY u.id, u.email
+ORDER BY order_count DESC;$0

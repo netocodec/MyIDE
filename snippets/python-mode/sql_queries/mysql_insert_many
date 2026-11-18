@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: mysql_insert_many
+# key: mysql_insert_many
+# group: sql.mysql
+# --
+"INSERT INTO \`${1:users}\` (\`${2:email}\`, \`${3:name}\`) VALUES (%s, %s), (%s, %s), (%s, %s)"$0

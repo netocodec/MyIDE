@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_md5hash_get
+# key: idcap_md5hash_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the MD5 hashing value of the input file.
+ * 
+ * 
+ * @param  * @param path String The input file path. (e.g., “file://usb/MD5FILE.MD”) [ “file://usb”, “file://internal”** ] Required
+
+ * 
+ * 
+ * @returns  * @returns md5hash String The MD5 hash value. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://security/md5hash/get" , {
+    "parameters": {
+        "path" : "file://usb/MD5FILE.MD"
+    },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject) +
+            "\n md5hash : " + JSON.stringify(cbObject.md5hash));
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

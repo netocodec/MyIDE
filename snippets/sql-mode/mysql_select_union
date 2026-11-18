@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: mysql_select_union
+# key: mysql_select_union
+# group: sql.mysql
+# --
+SELECT \`id\`, \`email\` FROM \`${1:users}\` WHERE ${2:\`created_at\` >= ?}
+UNION
+SELECT \`id\`, \`email\` FROM \`${3:archived_users}\` WHERE ${4:\`created_at\` >= ?}
+ORDER BY \`email\`;$0

@@ -1,0 +1,6 @@
+# key: fore
+# name: Python enumerate loop
+# --
+for ${1:index}, ${2:item} in enumerate(${3:items}):
+    ${4:pass}
+    $0

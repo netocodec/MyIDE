@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: idcap_size_get
+# key: idcap_size_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the current video size. Position and size parameters are based on the resolution of the property display_resolution.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns x Number The x position of the video. Always
+ * @returns y Number The y position of the video. Always
+ * @returns width Number The width of the video. Always
+ * @returns height Number The height of the video. Always
+
+ * 
+ *
+*/
+idcap.request("idcap://video/size/get" , {
+    "parameters": {},
+    "onSuccess" : function(s) {
+        console.log("onSuccess : " +
+            "\n x = " + s.x +
+            "\n y = " + s.y +
+            "\n width = " + s.width +
+            "\n height = " + s.height);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

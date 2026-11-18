@@ -1,0 +1,16 @@
+# key: unittest
+# name: Python unittest class
+# --
+import unittest
+
+
+class Test${1:Feature}(unittest.TestCase):
+
+    def setUp(self):
+        ${2:pass}
+
+    def test_${3:behavior}(self):
+        ${4:self.assertEqual(actual, expected)}
+
+    def tearDown(self):
+        ${5:pass}

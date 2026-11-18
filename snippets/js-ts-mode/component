@@ -1,0 +1,18 @@
+# key: component
+# name: React TypeScript component
+# --
+import type { ${1:FC} } from "react";
+
+type ${2:ComponentName}Props = {
+  ${3:children}?: React.ReactNode;
+};
+
+export const ${2:ComponentName}: ${1:FC}<${2:ComponentName}Props> = ({
+  ${3:children},
+}) => {
+  return (
+    <div>
+      ${4:{children}}
+    </div>
+  );
+};

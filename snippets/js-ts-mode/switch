@@ -1,0 +1,10 @@
+# key: switch
+# name: JavaScript switch
+# --
+switch (${1:value}) {
+  case ${2:caseValue}:
+    ${3:break;}
+
+  default:
+    ${4:break;}
+}

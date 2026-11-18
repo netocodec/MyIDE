@@ -1,0 +1,46 @@
+# -*- mode: snippet -*-
+# name: idcap_beacon_get
+# key: idcap_beacon_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the configuration of beacons, which are iBeacon and Eddystone.A beacon is a small device that transmits a Bluetooth signal that can be picked up by nearby devices. Beacons are used to enable proximity-based interactions, such as triggering content on the screen when a user approaches with their smartphone.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns beaconMode Boolean The enabled/disabled status of beaconMode. [ true: enabled / false: disabled ] Always
+ * @returns iBeaconUuid String The UUID of iBeacon. Optionally
+ * @returns iBeaconMajor Number The major value of iBeacon. Optionally
+ * @returns iBeaconMinor Number The minor value of iBeacon. Optionally
+ * @returns eddyStoneUuid String The UUID of Eddystone. Optionally
+ * @returns eddyStoneFrame String The frame of eddystone. Optionally
+ * @returns eddyStoneUrlPrefix String The URL prefix of Eddystone. Optionally
+ * @returns eddyStoneUrlExCode String The URL ex code of Eddystone. Optionally
+ * @returns eddyStoneUrl String The URL of Eddystone. Optionally
+
+ * 
+ *
+*/
+idcap.request( "idcap://network/beacon/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject) +
+            "\n beacon mode             : " + cbObject.beaconMode +
+            "\n beacon type             : " + cbObject.beaconType +
+            "\n iBeacon uuid            : " + cbObject.iBeaconUuid +
+            "\n iBeacon major           : " + cbObject.iBeaconMajor +
+            "\n iBeacon minor           : " + cbObject.iBeaconMinor +
+            "\n eddystone uuid          : " + cbObject.eddyStoneUuid +
+            "\n eddystone frame         : " + cbObject.eddyStoneFrame +
+            "\n eddystone url prefix    : " + cbObject.eddyStoneUrlPrefix +
+            "\n eddystone url ex code   : " + cbObject.eddyStoneUrlExCode +
+            "\n eddystone url           : " + cbObject.eddyStoneUrl);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

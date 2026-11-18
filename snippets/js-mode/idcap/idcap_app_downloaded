@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_app_downloaded
+# key: idcap_app_downloaded
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the result of the application file download result.Its listener will be invoked when the application file requested by idcap://application/upgrade is downloaded to local storage successfully or fails to download. If the result is successful, It will be installed on the next booting.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns result Boolean The application file download result. Indicates whether the application file is downloaded successfully.
+ * @returns errorMessage String The error message. In case of failure, this message provides the details.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

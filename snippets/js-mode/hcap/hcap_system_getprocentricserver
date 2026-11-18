@@ -1,0 +1,39 @@
+# -*- mode: snippet -*-
+# name: hcap_system_getprocentricserver
+# key: hcap_system_getprocentricserver
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the current configurations of a Pro:Centric server.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.system.getProcentricServer({
+    "onSuccess": function (p) {
+        console.log("onSuccess : Pro:Centric server mode = " + p.mode + ", media = " + p.media);
+        if (p.media === "rf") {
+            console.log("RF server type = " + p.rfServer.type + ", data channel number = " + p.rfServer.dataChannelNumber); // US
+            console.log("RF server type = " + p.rfServer.type + ", frequency = " + p.rfServer.freqeuncy); // EU
+        } else if (p.media === "ip") {
+            if (p.ipServer.type === "ip") {
+                console.log("IP server : type = ip, ip address = " + p.ipServer.ip + ", port = " + p.ipServer.port);
+            } else if (p.ipServer.type === "domain_name") {
+                console.log("IP server : type = domain_name, domain name = " + p.ipServer.domainName + ", port = " + p.ipServer.port);
+            }
+        }
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

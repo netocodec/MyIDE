@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: idcap_videoptsoffset_get
+# key: idcap_videoptsoffset_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the video PTS offset.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns videoPtsOffset Number The video PTS offset. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://system/videoptsoffset/get" , {
+    "parameters": {},
+    "onSuccess": function (p) {
+        console.log("onSuccess : video pts offset = " + p.videoPtsOffset);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

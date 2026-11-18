@@ -1,0 +1,47 @@
+# -*- mode: snippet -*-
+# name: idcap_configuration_set
+# key: idcap_configuration_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the network information.
+ * 
+ * 
+ * @param  * @param wired Object The wired network information. Optional
+ * @param wired.enabled Boolean The wired network connection. [ true: enabled false: disabled ] Optional
+ * @param wired.dhcp Boolean The IP allocation. [ true: dynamic allocation, false: manual address allocation ] Optional
+ * @param wired.ipAddress String The IP address assigned to the wired network interface. (Required when ‘wired.enabled’ is true and ‘wired.dhcp’ is false.) Optional
+ * @param wired.netmask String The netmask address assigned to the wired network interface. (Required when ‘wired.enabled’ is true and ‘wired.dhcp’ is false.) Optional
+ * @param wired.gateway String The gateway address assigned to the wired network interface. (Required when ‘wired.enabled’ is true and ‘wired.dhcp’ is false.) Optional
+ * @param wired.dns1 String The DNS address assigned to the wired network interface. (Required when ‘wired.enabled’ is true and ‘wired.dhcp’ is false.) Optional
+ * @param wired.dns2 String The secondary DNS address assigned to the wired network interface.  (Required when ‘wired.enabled’ is true and ‘wired.dhcp’ is false.) Optional
+ * @param wifi Object The wireless network information. Optional
+ * @param wifi.enabled Boolean The wireless network connection. [ true: enabled, false: disabled] Optional
+ * @param wifi.dhcp Boolean The IP allocation. [ true: dynamic allocation, false: manual address allocation ] Optional
+ * @param wifi.ipAddress String The IP address assigned to the wireless network interface. (Required when ‘wired.enabled’ is true and ‘wired.dhcp’ is false.) Optional
+ * @param wifi.netmask String The netmask address assigned to the wireless network interface. (Required when ‘wired.enabled’ is true and ‘wired.dhcp’ is false.) Optional
+ * @param wifi.gateway String The gateway address assigned to the wireless network interface. (Required when ‘wired.enabled’ is true and ‘wired.dhcp’ is false.) Optional
+ * @param wifi.dns1 String The DNS address assigned to the wireless network interface. (Required when ‘wired.enabled’ is true and ‘wired.dhcp’ is false.) Optional
+ * @param wifi.dns2 String The secondary DNS address assigned to the wireless network interface.  (Required when ‘wired.enabled’ is true and ‘wired.dhcp’ is false.) Optional
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://network/configuration/set" , {
+    "parameters": {
+        "wired": {
+            "enabled": false
+        }
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

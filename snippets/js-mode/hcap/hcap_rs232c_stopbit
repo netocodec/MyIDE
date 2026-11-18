@@ -1,0 +1,36 @@
+# -*- mode: snippet -*-
+# name: hcap_rs232c_stopbit
+# key: hcap_rs232c_stopbit
+# --
+/*
+ *
+ *
+ * 
+ * @desc An object containing constant values that represent stop bits for RS232C communication.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.rs232c.setConfiguration({
+    "port": 3,
+    "baudRate": hcap.rs232c.BaudRate.BR_115200,
+    "dataBit": hcap.rs232c.DataBit.BIT_7,
+    "parity": hcap.rs232c.Parity.NONE,
+    "stopBit": hcap.rs232c.StopBit.BIT_1,
+    "flowControl": hcap.rs232c.FlowControl.NONE,
+    "rxTimeoutInMs": 10,
+    "onSuccess": function() {
+        console.log("onSuccess");
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

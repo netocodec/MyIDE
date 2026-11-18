@@ -1,0 +1,60 @@
+# -*- mode: snippet -*-
+# name: idcap_media_subtitle_get
+# key: idcap_media_subtitle_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the subtitle type, track number, and ISO639-1 language code if available.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns index Number The subtitle index to be set. Index starts with 0. In the case of an external subtitle, this value is not considered. Always
+ * @returns list String The language code of ‘xx’ if no available. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://tv/media/startup" , {
+    "parameters": {},
+    "onSuccess" : function(s) {
+        idcap.request( "idcap://tv/media/create" , {
+            "parameters": {
+                "url" : "http://media_server_url/media_file.avi",
+                "mimeType" : "video/mp4"
+            },
+            "onSuccess" : function(s) {
+                idcap.request( "idcap://tv/media/control" , {
+                    "parameters": {
+                        "command":"play",
+                        "repeatCount" : 2,
+                    },
+                    "onSuccess" : function(s) {
+                        idcap.request( "idcap://tv/media/subtitle/get" , {
+                            "parameters": {
+                            },
+                            "onSuccess" : function(s) {
+                                console.log("onSuccess : subtitle type = " + s.type + "index = " + s.index + "language = " + s.list);
+                            },
+                            "onFailure" : function(f) {
+                                console.log("onFailure : errorMessage = " + f.errorMessage);
+                            }
+                        });
+                    },
+                    "onFailure" : function(f) {
+                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                    }
+                });
+            },
+            "onFailure" : function(f) {
+                console.log("onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});

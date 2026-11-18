@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: idcap_file_unzipped
+# key: idcap_file_unzipped
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the result of the file unzip.  Its listener will be invoked when the action requested by idcap://storage/file/unzip is successful or fails.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns result Boolean The result value. It is true if unzip is successful, otherwise false.
+ * @returns errorMessage String The error message. In case of failure, this message provides the details.
+ * @returns zipPath String The zip file location URI.
+ * @returns targetPath String The target unzip location URI.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

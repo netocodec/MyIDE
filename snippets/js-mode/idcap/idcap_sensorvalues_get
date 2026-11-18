@@ -1,0 +1,36 @@
+# -*- mode: snippet -*-
+# name: idcap_sensorvalues_get
+# key: idcap_sensorvalues_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns various sensor values. The supported sensors are differed by models.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns Parameters
+ * 
+ *
+*/
+idcap.request( "idcap://system/sensorvalues/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("fan = " + JSON.stringify(cbObject.fan));
+        console.log("humidity = " + cbObject.humidity);
+        console.log("humidityGroup = " + cbObject.humidityGroup);
+        console.log("temperature = " + cbObject.temperature);
+        console.log("temperatureGroup = " + cbObject.temperatureGroup);
+        console.log("illuminance = " + cbObject.illuminance);
+        console.log("illuminanceGroup = " + cbObject.illuminanceGroup);
+        console.log("rotation = " + cbObject.rotation);
+        console.log("checkscreen = " + JSON.stringify(cbObject.checkscreen));
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

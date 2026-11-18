@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_system_setnosignalimage
+# key: hcap_system_setnosignalimage
+# --
+/*
+ *
+ *
+ * 
+ * @desc Turns on or off no signal image.
+ * 
+ * 
+ * @param  * @param noSignalImage Boolean Indicates to turn on or off the no signal image.true: Turns on the no signal image.false: Turns off the no signal image. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.system.setNoSignalImage({
+    "noSignalImage": true,
+    "onSuccess": function() {
+        console.log("onSuccess");
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hcap_camera_getcurrentchannelsubtitleindex
+# key: hcap_camera_getcurrentchannelsubtitleindex
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the index of the current subtitle language on the current channel. Use the index to obtain the language code of the subtitle language from the subtitle language list. The first item in the subtitle language list is "off" and indexed 0.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+None

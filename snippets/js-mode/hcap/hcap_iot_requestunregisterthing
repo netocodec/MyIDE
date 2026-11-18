@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_iot_requestunregisterthing
+# key: hcap_iot_requestunregisterthing
+# --
+/*
+ *
+ *
+ * 
+ * @desc Requests to unregister a thing.If a thing is unregistered, Event - iot_thing_unregistered is delivered. 
+ * 
+ * 
+ * @param  * @param thingUid String The thing UID to be registered. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.iot.requestUnregisterThing({
+    "thingUid": "Zigbee:01EC789805006F0D00",
+    "onSuccess": function() {
+        console.log("requestUnregisterThing onSuccess");
+    }, 
+    "onFailure" : function(f) {
+        console.log("requestUnregisterThing onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

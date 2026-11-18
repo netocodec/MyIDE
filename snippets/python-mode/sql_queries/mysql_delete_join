@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: mysql_delete_join
+# key: mysql_delete_join
+# group: sql.mysql
+# --
+"DELETE o FROM \`${1:orders}\` AS o INNER JOIN \`${2:users}\` AS u ON u.\`${3:id}\` = o.\`${4:user_id}\` WHERE u.\`${5:email}\` = %s"$0

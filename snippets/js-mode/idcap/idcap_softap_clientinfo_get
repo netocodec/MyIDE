@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: idcap_softap_clientinfo_get
+# key: idcap_softap_clientinfo_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the Soft AP client information. Returns Client’s MAC address.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns Parameters
+ * 
+ *
+*/
+idcap.request( "idcap://network/softap/clientinfo/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("\n softApClientList : " + JSON.stringify(cbObject.softApClientList));
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: mysql_update_join
+# key: mysql_update_join
+# group: sql.mysql
+# --
+"UPDATE \`${1:orders}\` AS o INNER JOIN \`${2:users}\` AS u ON u.\`${3:id}\` = o.\`${4:user_id}\` SET o.\`${5:status}\` = %s WHERE u.\`${6:email}\` = %s"$0

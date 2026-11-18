@@ -1,0 +1,27 @@
+# -*- mode: snippet -*-
+# name: idcap_certificatelist_reset
+# key: idcap_certificatelist_reset
+# --
+/*
+ *
+ *
+ * 
+ * @desc Resets all server certificate lists. After reset, a reboot must be needed.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://security/certificatelist/reset" , {
+    "parameters": {},
+    "onSuccess": function () {
+        console.log("Success.");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

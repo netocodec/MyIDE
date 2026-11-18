@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: idcap_mouse_click
+# key: idcap_mouse_click
+# --
+/*
+ *
+ *
+ * 
+ * @desc Clicks the pointer of the pointing devices (MMR) in the current position.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/mouse/click" , {
+    "parameters": {
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

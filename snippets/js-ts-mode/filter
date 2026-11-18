@@ -1,0 +1,6 @@
+# key: filter
+# name: JavaScript filter
+# --
+${1:items}.filter((${2:item}) => {
+  return ${3:condition};
+});

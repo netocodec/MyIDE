@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: mysql_truncate
+# key: mysql_truncate
+# group: sql.mysql
+# --
+TRUNCATE TABLE \`${1:orders}\`;$0

@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_system_getdefaultsoundoutput
+# key: hcap_system_getdefaultsoundoutput
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the default sound output. Rebooting the TV sets a sound out value to the defaultSoundOutput every time.
+ * 
+ * 
+ * @param  * @param onSuccess Function The function called when this method returns successful result. Takes no parameter. No
+ * @param onFailure Function The function called when this method execution fails. The parameter object contains the error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.system.getDefaultSoundOutput({
+    "onSuccess": function(p) {
+        console.log("onSuccess : sound output = " + p.defaultSoundOutput);
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

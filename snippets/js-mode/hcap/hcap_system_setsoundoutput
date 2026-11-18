@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_system_setsoundoutput
+# key: hcap_system_setsoundoutput
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the sound output.
+ * 
+ * 
+ * @param  * @param soundOutput Number The sound output. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.system.setSoundOutput({
+    "soundOutput": hcap.system.SoundOutputType.WIRED_HEADPHONES,
+    "onSuccess": function() {
+        console.log("onSuccess");
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

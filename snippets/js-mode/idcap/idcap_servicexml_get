@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: idcap_servicexml_get
+# key: idcap_servicexml_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the LG Service XML content.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns Context Array The content of LG Service XML. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://procentric/servicexml/get" , {
+    "parameters" : {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+  });
+

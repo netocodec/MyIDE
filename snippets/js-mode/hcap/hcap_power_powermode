@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: hcap_power_powermode
+# key: hcap_power_powermode
+# --
+/*
+ *
+ *
+ * 
+ * @desc An object containing constant values that represent the power modes.hcap.power.PowerMode.WARMcan be set when the property ‘instant_power’ is not 0.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.power.setPowerMode({
+    "mode": hcap.power.PowerMode.WARM,
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

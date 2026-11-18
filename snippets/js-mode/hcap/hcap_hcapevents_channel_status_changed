@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hcap_hcapevents_channel_status_changed
+# key: hcap_hcapevents_channel_status_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc Fired when the current channel status changes. Channel status is changed when a channel's audio block status or video block status is changed.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "volume_level_changed",
+    function yourEventListener() {
+        console.log(
+            "Event 'volume_level_changed' is received"
+        );
+    },
+    false
+);
+

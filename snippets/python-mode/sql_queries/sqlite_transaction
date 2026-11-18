@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: sqlite_transaction
+# key: sqlite_transaction
+# group: sql.sqlite
+# Replace COMMIT with ROLLBACK to discard the changes.
+# --
+"BEGIN IMMEDIATE; $0; COMMIT"

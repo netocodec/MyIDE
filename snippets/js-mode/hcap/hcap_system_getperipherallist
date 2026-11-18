@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: hcap_system_getperipherallist
+# key: hcap_system_getperipherallist
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the peripheral information of the system. When the peripheral status is changed, the HCAP app gets the notification.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.system.getPeripheralList({
+    "onSuccess" : function() {
+        console.log("onSuccess : list length = " + p.deviceList.length);
+        for (var i = 0; i < p.deviceList.length; i++) {
+            console.log("Product Name = " + p.deviceList[i].product);
+            console.log("Vendor Name = " + p.deviceList[i].vendor);
+            console.log("Device Number = " + p.deviceList[i].deviceNumber);
+            console.log("Device Type = " + p.deviceList[i].type);
+        }
+    }, 
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

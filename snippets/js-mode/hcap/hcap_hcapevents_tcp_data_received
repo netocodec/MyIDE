@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hcap_hcapevents_tcp_data_received
+# key: hcap_hcapevents_tcp_data_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc Fired when a TV receives TCP data from a remote server.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "volume_level_changed",
+    function yourEventListener() {
+        console.log(
+            "Event 'volume_level_changed' is received"
+        );
+    },
+    false
+);
+

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: mysql_json_query
+# key: mysql_json_query
+# group: sql.mysql
+# --
+"SELECT \`${1:id}\`, \`${2:metadata}\` ->> '\$.${3:plan}' AS \`${4:plan}\` FROM \`${5:users}\` WHERE JSON_EXTRACT(\`$2\`, '\$.${6:active}') = %s"$0

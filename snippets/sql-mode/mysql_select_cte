@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: mysql_select_cte
+# key: mysql_select_cte
+# group: sql.mysql
+# --
+WITH \`${1:recent_orders}\` AS (
+  SELECT \`user_id\`, COUNT(*) AS \`order_count\`
+  FROM \`${2:orders}\`
+  WHERE ${3:\`created_at\` >= ?}
+  GROUP BY \`user_id\`
+)
+SELECT u.\`id\`, u.\`email\`, r.\`order_count\`
+FROM \`${4:users}\` AS u
+INNER JOIN \`${1:recent_orders}\` AS r ON r.\`user_id\` = u.\`id\`
+ORDER BY r.\`order_count\` DESC;$0

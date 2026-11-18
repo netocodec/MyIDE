@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: postgres_select_union_all
+# key: postgres_select_union_all
+# group: sql.postgres
+# --
+SELECT id, 'user' AS source FROM ${1:users}
+UNION ALL
+SELECT id, 'archived' AS source FROM ${2:archived_users}
+ORDER BY id;$0

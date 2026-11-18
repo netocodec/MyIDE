@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: mysql_explain
+# key: mysql_explain
+# group: sql.mysql
+# --
+"EXPLAIN ANALYZE SELECT * FROM \`${1:orders}\` WHERE \`${2:user_id}\` = %s"$0

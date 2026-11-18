@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_system_expireproxyserver
+# key: hcap_system_expireproxyserver
+# --
+/*
+ *
+ *
+ * 
+ * @desc Expires the current configuration of a proxy server.
+ * 
+ * 
+ * @param  * @param onSuccess Function The function called when this method returns successful result. Takes no parameter. No
+ * @param onFailure Function The function called when this method execution fails. The parameter object contains the error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.system.expireProxyServer({
+    "onSuccess": function() {
+        console.log("onSuccess");
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

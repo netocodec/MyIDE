@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_audio_blue_disconnect
+# key: idcap_audio_blue_disconnect
+# --
+/*
+ * @desc Disconnects the Bluetooth speaker device.
+ *
+ *
+ * @param address	String	The MAC address of any Bluetooth Speaker device which you want to disconnect with TV.	Required
+ *
+ * @returns none
+ *
+ *
+ * 
+ * 
+ */
+idcap.request( "idcap://audio/bluetooth/disconnect" , {
+    "parameters" : {
+        "address" : "${1:device_id}",
+    },
+	"onSuccess": function () {
+        console.log("onSuccess");
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${2:error_msg}
+    }
+});
+

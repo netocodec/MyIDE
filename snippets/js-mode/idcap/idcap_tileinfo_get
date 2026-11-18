@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_tileinfo_get
+# key: idcap_tileinfo_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the information related to tile mode setting values.  The tile mode can be used for multi-monitor displays.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns Parameters
+ * 
+ *
+*/
+idcap.request( "idcap://signage/tileinfo/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("tile mode - enabled = " + cbObject.enabled);
+        console.log("tile mode - row = " + cbObject.row);
+        console.log("tile mode - column = " + cbObject.column);
+        console.log("tile mode - tileId = " + cbObject.tileId);
+        console.log("tile mode - naturalMode = " + cbObject.naturalMode);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_property_set
+# key: idcap_property_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets a platform property.The keys of property consists of independent properties and shows the characteristics of the platform system. The group of property’s key are as follows:
+ * 
+ * 
+ * @param  * @param key String The property key to be set. Required
+ * @param value String The value of the property key to be set. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/property/set" , {
+    "parameters": {
+        "key" : "tv_volume_ui",
+        "value" : "0"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,37 @@
+# -*- mode: snippet -*-
+# name: hcap_camera_setstartchannel
+# key: hcap_camera_setstartchannel
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the start channel, which is the channel displayed every time a TV is turned on. This method does not change the current channel. Setting the start channel identical to the current start channel will call the success callback function. To deactivate using a start channel, set the channelType parameter to hcap.channel.ChannelType.UNKNOWN.
+ * 
+ * 
+ * @param  * @param audioPid Number The audio packet ID.Range: [0~(213−1)] No
+ * @param channelStatus Number The channel status. No
+ * @param frequency Number The frequency of the current channel.Range: [0~(232−1)]Unit: Hertz. (Mega-Hertz for satellite channel) Depends on channel class.
+ * @param ip String The IP address of the start channel.Format: [0~255].[0~255].[0~255].[0~255] Depends on channel class.
+ * @param logicalNumber Number The logical channel number.Range: [0~(216−1)] Depends on channel class.
+ * @param majorNumber Number The major channel number.Range: [0~(216−1)] Depends on channel class.
+ * @param minorNumber Number  The minor channel number.Range: [0~(216−1)] Depends on channel class.
+ * @param pcrPid Number The PCR (Program Clock Reference) packet ID.Range: [0~(213−1)] No
+ * @param plpId Number The PLP (Physical Layer Pipe) ID. Depends on channel class.
+ * @param polarization Number  The polarization mode. Depends on channel class.
+ * @param port Number The port number of the start channel.Range: [0~(216−1)] Depends on channel class.
+ * @param programNumber Number The program number. 0 is for analog channels.Range: [0~(216−1)] Depends on channel class.
+ * @param satelliteId Number The satellite settings ID of the start channel.Range: [0~(216−1)] Depends on channel class.
+ * @param sourceAddress String The source IP address for IGMPv3.Format: [0~255].[0~255].[0~255].[0~255] No
+ * @param symbolRate Number The symbol rate in Baud (Bd).Range: [0~(232−1)] No
+ * @param videoPid Number The video packet ID. For an audio only channel, this property is hcap.channel.NO_STREAM_PID. No
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+None

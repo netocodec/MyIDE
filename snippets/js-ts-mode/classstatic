@@ -1,0 +1,12 @@
+# key: classstatic
+# name: JavaScript class with static method
+# --
+class ${1:ClassName} {
+  static ${2:create}(${3:args}) {
+    return new ${1:ClassName}(${4:args});
+  }
+
+  constructor(${5:args}) {
+    ${6:}
+  }
+}

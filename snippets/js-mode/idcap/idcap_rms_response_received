@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_rms_response_received
+# key: idcap_rms_response_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the RMS response. Its listener will be invoked whenever the RMS response message is received.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns response String The RMS response message.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

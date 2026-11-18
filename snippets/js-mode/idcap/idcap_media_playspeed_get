@@ -1,0 +1,75 @@
+# -*- mode: snippet -*-
+# name: idcap_media_playspeed_get
+# key: idcap_media_playspeed_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc [RTSP Only] Gets the speed (rate) of the current media. The speed (rate) where the media is currently playing. If the media has not yet started playing or is stopped, this method returns 0.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns speed Number The speed (rate) of the current media. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://tv/media/startup" , {
+    "parameters": {},
+    "onSuccess" : function(s) {
+        idcap.request( "idcap://tv/media/create" , {
+            "parameters": {
+                "url" : "http://media_server_url/media_file.avi",
+                "mimeType" : "video/mp4"
+            },
+            "onSuccess" : function(s) {
+                idcap.request( "idcap://tv/media/control" , {
+                    "parameters": {
+                        "command":"play",
+                        "repeatCount" : 2,
+                    },
+                    "onSuccess" : function(s) {
+                        idcap.request( "idcap://tv/media/playspeed/get" , {
+                            "parameters": {},
+                            "onSuccess" : function(s) {
+                                console.log("onSuccess speed : " + s.speed);
+                                switch(s.speed) {
+                                    case 0 :
+                                        console.log("Playback has stopped");
+                                        break;
+                                    case 1 :
+                                        console.log("Media is playing");
+                                        break;
+                                    case 0.5 :
+                                        console.log("Media is playing at half speed");
+                                        break;
+                                    case 2 :
+                                        console.log("Media is fast-forwarding at 2x");
+                                        break;
+                                    case -2 :
+                                        console.log("Media is rewinding at 2x");
+                                        break;
+                                }
+                            },
+                            "onFailure" : function(f) {
+                                console.log("onFailure : errorMessage = " + f.errorMessage);
+                            }
+                        });
+                    },
+                    "onFailure" : function(f) {
+                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                    }
+                });
+            },
+            "onFailure" : function(f) {
+                console.log("onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});

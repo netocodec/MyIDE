@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: mysql_insert_many
+# key: mysql_insert_many
+# group: sql.mysql
+# --
+INSERT INTO \`${1:users}\` (\`email\`, \`name\`)
+VALUES
+  (?, ?),
+  (?, ?),
+  (?, ?);$0

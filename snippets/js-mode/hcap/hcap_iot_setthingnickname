@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: hcap_iot_setthingnickname
+# key: hcap_iot_setthingnickname
+# --
+/*
+ *
+ *
+ * 
+ * @desc Set the nickname of a thing.The change of the nickname of a thing causes Event - iot_thing_meta_data_changed.
+ * 
+ * 
+ * @param  * @param thingUid String The thing UID to be removed. Yes
+ * @param nickname String The nickname. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.iot.setThingNickname({
+    "thingUid": "Zigbee:01EC789805006F0D00",
+    "nickname": "NewNickname",
+    "onSuccess": function() {
+        console.log("setThingNickname onSuccess");
+    }, 
+    "onFailure" : function(f) {
+        console.log("setThingNickname onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

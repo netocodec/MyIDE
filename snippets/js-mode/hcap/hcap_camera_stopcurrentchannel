@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hcap_camera_stopcurrentchannel
+# key: hcap_camera_stopcurrentchannel
+# --
+/*
+ *
+ *
+ * 
+ * @desc Stops playing the audio and video of the current channel. Actions of this method differ depending on the channel media type (RF or IP) as follows:
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+None

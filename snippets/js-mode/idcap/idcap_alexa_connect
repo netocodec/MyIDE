@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_alexa_connect
+# key: idcap_alexa_connect
+# --
+/*
+ *
+ *
+ * 
+ * @desc Connects and Logins with Amazon Alexa Service. It will authenticate the user to using Alexa service. The room_number property is registered on the server.
+ * 
+ * 
+ * @param  * @param installationCode String The installation code for authentication. Required
+ * @param serverUrl String The server information for Sync. Optional
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://utility/alexa/connect" , {
+    "parameters" : {
+        "installationCode":"123456"
+    },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

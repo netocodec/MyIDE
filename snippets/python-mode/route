@@ -1,0 +1,12 @@
+# key: route
+# name: FastAPI route
+# --
+from fastapi import APIRouter, HTTPException
+
+
+router = APIRouter()
+
+
+@router.${1:get}("${2:/resource}")
+async def ${3:get_resource}(${4:}) -> ${5:dict}:
+    ${6:return {"message": "success"}}

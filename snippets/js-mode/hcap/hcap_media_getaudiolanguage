@@ -1,0 +1,64 @@
+# -*- mode: snippet -*-
+# name: hcap_media_getaudiolanguage
+# key: hcap_media_getaudiolanguage
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns a list of audio languages supported, and the index of the current audio language of the media content. The language list is a string, composed of language codes and delimited by a comma.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns The current audio language is the language at the index-th position in the returned audio language list. If the returned list only consists of one entry, xx, this means either one of the following two cases:
+ * 
+ *
+*/
+var media = null;
+    document.addEventListener(
+    "media_event_received",
+    function (param) {
+        // {String} param.eventType - changed event type
+            console.log("event type = " + param.eventType);
+            if (param.eventType === 'seek_done') {
+                console.log("success about media.setPlayPosition ");
+            } else if (param.eventType === 'play_start') {
+                media.setPlayPosition({
+                    "positionInMs": 1000,
+                    "onSuccess": function () {
+                        console.log("onSuccess");
+                    },
+                    "onFailure": function (f) {
+                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                    }
+                });
+            }
+        }, false
+    );
+
+    hcap.Media.startUp({
+        "onSuccess": function () {
+        console.log("onSuccess");
+        media = hcap.Media.createMedia({
+            "url": "http://media_server_url/media_file.avi",
+            "mimeType": "video/mp4",
+            "subtitleUrl": "http://media_server_url/media_file.smi"
+        });
+        media.play({
+            "onSuccess": function () {
+                console.log("onSuccess");
+            },
+            "onFailure": function (f) {
+                console.log("onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

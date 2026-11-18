@@ -1,0 +1,72 @@
+# -*- mode: snippet -*-
+# name: hcap_property_getinstallermenuitem
+# key: hcap_property_getinstallermenuitem
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the current value of the installer menu item.
+ * 
+ * 
+ * @param  * @param enable String Indicates whether to enable or disable the LG Hotel Mode.on: Enable the LG Hotel Mode.off: Disable the LG Hotel Mode. (Default) Yes
+ * @param settings Object Contains the TV settings. Yes
+ * @param poweronStatus String Indicates the TV's power status when the main power (AC) is applied.pwr: Turns the TV on when the main power is applied. To guarantee to turn on the TV, this property is automatically set to pwr when the keyManagement.irOperation property or the keyManagement.localKeyOperation property are set to blockAll.std: Sets the TV to the stand-by mode when the main power is applied. make TV stand-by status when AC is on. This property is automatically set to std when the hotelMode.enable property is set to on. (Default)lst: Sets the TV's power status to the TV's last power status when the main power is applied. Yes
+ * @param volume Object Contains the volume settings. Yes
+ * @param enable String Indicates whether the volume settings is enabled.on: The volume settings is enabled.off: The volume settings is disabled. (Default) Yes
+ * @param settings Object The settings to be applied when settings.volume.enable is on. Yes
+ * @param startVolume Object The initial volume when the TV is turned on. The initial volume determines at what volume a TV outputs the sound everytime the TV is turned on. Yes
+ * @param enable Boolean Indicates whether to enable the start volume.on: Enable the start volume.off: Disable the start volume. (Default) Yes
+ * @param level Number The start volume level.Range: [minimumVolume-maximumVolume]Default: 0 Yes
+ * @param minimumVolume Number The minimum volume level. The default is 0.Setting the volume less than the minimumVolume will be ignored.Setting the minimumVolume bigger than the current volume while in the mute state turns off the mute.Range: [0–100] Yes
+ * @param maximumVolume Number The maximum volume level. The default is 100. Setting the volume bigger than this value will be ignored.Setting the volume less than the maximumVolume will be ignored.Setting the maximumVolume bigger than the current volume level while in the mute state turns off the mute.Range: [0–100] Yes
+ * @param keyManagement Object Contains the settings for managing the local/front keys and remote control keys. Yes
+ * @param enable String Indicates whether Infrared (IR) key and local key inputs are recognized by the TV.on: IR key and local key inputs are recognized by the TV.off: IR key and local key inputs are not recognized by the TV. (Default) Yes
+ * @param settings Object Contains the key management settings. Yes
+ * @param irOperation String Indicates remote control key operation modes:normal: No blocking of local keys and front keys. (Default)usePrwOnly: Blocks all local keys and front keys except the power key. Pressing a local or the front cross key for three seconds works as a power key.blockAll: Blocks all local keys and front keys. Yes
+ * @param localKeyOperation String Indicates local and front key operation modes:normal: No blocking of local keys and front keys. (Default)usePrwOnly: Blocks all local keys and front keys except the power key. Pressing a local or the front cross key for three seconds works as a power key.blockAll: Blocks all local keys and front keys. Yes
+ * @param limitedMode Object Contains the settings for limiting TV functionalities. Yes
+ * @param enable String Indicates whether to enable or disable the limited mode.on: Enable the limited mode.off: Disable the limited mode. (Default) Yes
+ * @param settings Object Contains the settings of the limited mode. Yes
+ * @param setupMenu String Indicates whether to allow entering the channel setup menu.on: Entering the Setup menu is allowed. (Default)off: Entering the Setup menu is not allowed. Yes
+ * @param programmeChange String Indicates whether to allow changing channels.on: Allow channel changing. (Default)off: Do not allow channel changing. Yes
+ * @param menuDisplay String Indicates whether to allow entering the General menu.on: Entering the General menu is allowed (Default)off: Entering the General menu is not allowed. Yes
+ * @param osdDisplay String Indicates whether to display the OSD menus. on: OSD menus are set to be displayed. (Default)off: OSD menus are set not to be displayed, except the installation menu, In-Start, Adjust and Power only OSD.MRCU cannot control TV. OSD is not displayed and settings cannot be changed for Ratio and Energysaving Hotkey.To display the volume OSD while the osdDisplay property is off, set the tv_volume_ui property to 1. Yes
+ * @param systemProviderMode String Indicates whether to enable the System Provider Mode.on: The System Provider Mode is enabled in which the followings are blocked.- Sound (Smart Sound Mode, Sound Mode, Sound Effect, Volume Mode, Sound Out, DTV Audio Setting, AV Sync Adjustment, Sound Optimizer, Sound Test),- Picture (Smart Picture Mode, Picture Mode Settings, Energy Saving, Picture Test, 3D Picture Test, HDMI Ultra HD Deep Color),- Accessibility (Pointer Options, Video Description, Audio Description, Audio Description Volume, Audio Guidance, Enlarge Focused Image, Hard of Hearing, Teletext),- General (Language, Location, Time & Date, Timers/Auto Power Off, Alarm/Timer Power On/Off, Standby Light, Home/Store Mode, Set ID, SIMPLINK, Reset to Initial Settings),- Programmes (Programme Tuning, Programme Manager, Copy Programmes, Channel Plus, My Channels)off: The System Provider Mode is disabled. (Default) Yes
+ * @param dtvProgrammeUpdate String Indicates whether to make DTV channels to be updated automatically or manually.auto: Make DTV channels updated automatically. manual: Make DTV channels updated manually. (Default) Yes
+ * @param powerOnDefault Object Contains the power-on settings which defines which input and which programme to show at what aspect ratio, when a TV is turned on. Yes
+ * @param enable String Indicates whether the power-on settings are in effect.on: The volume settings is enabled.off: The volume settings is disabled. (Default) Yes
+ * @param settings Object Contains the settings for when the TV is powered on. Yes
+ * @param input String Defines the input to display when a TV is turned on:off: Input is disabled. (Default)dtv: Digital TVatv: Analog TVcatv: Cable TVcadtv: Cable DTVca-radio: Cable Radiosdtv: Satellite DTVs-radio: Satellite Radioscart: SCARTav1: AV 1av2: AV 2av3: AV 3rgb: RGBcomp1: Component 1comp2: Component 2comp3: Component 3hdmi1: HDMI 1hdmi2: HDMI 2hdmi3: HDMI 3hdmi4: HDMI 4 Yes
+ * @param programme String Defines the program to show at a power-on when the input property is set to a TV type. Yes
+ * @param avSetting String Indicates whether to restore the internal audio and video settings at a power-on.on: Restore the internal audio and video settings at a power-on. The internal setting values are not returned.off: Do not restore the internal audio and video settings at a power-on. (Default) Yes
+ * @param aspectRatio String Indicates at what aspect ratio the screen is to be displayed at power-on.disable: Use the last aspect ratio settings used. (Default)original: Automatic aspect ratio.4:3: 4:3.16:9: 16:9. Yes
+ * @param auxSourceSetting Object Contains the auxiliary source settings. Yes
+ * @param enable String Indicates whether to enable all the auxiliary source settings or some of the auxiliary sources.on: Enable only the selected aux sources. The selected aux sources are defined in the settings array.off: Enable all available aux sources. (Default) Yes
+ * @param settings Array Defines aux sources to enable if only some of the aux settings are to be enabled. Available sources are:av1: AV 1av2: AV 2av3: AV 3rgb: RGBcomp1: Component 1comp2: Component 2comp3: Component 3hdmi1: HDMI 1hdmi2: HDMI 2hdmi3: HDMI 3hdmi4: HDMI 4 Yes
+ * @param powerManagement String The current power management mode, which defines when to turn off a TV when there has been no key input from the local keys, front keys or a remote control for some time.off: Disable power management. (Default)1hour: Turn off the TV 1 hour after no key input.2hours: Turn off the TV 2 hours after no key input.3hours: Turn off the TV 3 hours after no key input.4hours: Turn off the TV 4 hours after no key input.5hours: Turn off the TV 5 hours after no key input.6hours: Turn off the TV 6 hours after no key input.7hours: Turn off the TV 7 hours after no key input. Yes
+ * @param radioVideoBlank Object Contains the settings for the DVB analog radio channels. Yes
+ * @param enable String Indicates whether to enable the radio video mute.on: Enable the radio video mute.off: Disable the radio video mute. (Default) Yes
+ * @param settings Object Contains the configurations of the settings for DVB analog radio channels. Yes
+ * @param startOfRadioProgramme Number The start channel to apply the radio video blank.The startOfRadioProgramme value should not exceed the maximum number of the startOfRadioProgramme. This value affect the value of the countOfRadioProgramme.Range: [1-199]Default: 1 Yes
+ * @param countOfRadioProgramme Number The number of the channels to apply the radio video mute.The total number of the startOfRadioProgramme and countOfRadioProgramme can not exceed the maximum range of the startOfRadioProgramme.The value 0 implies that none of radio programs will have video mute.Range: [0-10]Default: 1 Yes
+ * @param key Number The installer menu item type. Please refer to hcap.property.InstallerMenuItem. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.property.getInstallerMenuItem({
+    "key" : hcap.property.InstallerMenuItem.INSTALLER_SEQ,
+    "onSuccess" : function(s) {
+        console.log("onSuccess : property value = " + s.value);
+    }, 
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

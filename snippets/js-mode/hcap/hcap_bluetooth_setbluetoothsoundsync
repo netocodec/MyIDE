@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: hcap_bluetooth_setbluetoothsoundsync
+# key: hcap_bluetooth_setbluetoothsoundsync
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the status of whether the Bluetooth sound sync application is enabled or disabled.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.bluetooth.setBluetoothSoundSync({
+     "enable" : true,
+     "onSuccess" : function() {
+         console.log("onSuccess");
+     }, 
+     "onFailure" : function(f) {
+         console.log("onFailure : errorMessage = " + f.errorMessage);
+     }
+});
+

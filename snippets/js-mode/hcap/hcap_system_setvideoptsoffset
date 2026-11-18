@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_system_setvideoptsoffset
+# key: hcap_system_setvideoptsoffset
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the video PTS offset. The PTS offset is used to solve AV sync issues of IP stream. A new ptsOffest value affects IP streaming after rebooting the TV.
+ * 
+ * 
+ * @param  * @param videoPtsOffset Number The video pts offset. The value must be multiples of 10 (-500 ~ 500). Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.system.setVideoPtsOffset({
+    "videoPtsOffset": 10,
+    "onSuccess": function(p) {
+        console.log("onSuccess : video pts offset = " + p.videoPtsOffset);
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

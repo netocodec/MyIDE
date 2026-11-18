@@ -1,0 +1,47 @@
+# -*- mode: snippet -*-
+# name: hcap_file_getusbstoragefilelist
+# key: hcap_file_getusbstoragefilelist
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns a list of files in the given path of a USB storage.
+ * 
+ * 
+ * @param  * @param path String The file path to a directory in a USB memory device. Acceptable file paths are as follows:Path under a mount point of a USB memory device.The root directory of a USB mount point. Yes
+ * @param position Number The start position to make file list in the directory. It starts with 0. No
+ * @param length Number The number of files to list from the given position. The default value is 100. No
+ * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.file.getUsbStorageList({
+    "onSuccess": function (s) {
+        hcap.file.getUsbStorageFileList({
+            "path": s.list[0].mountPoint,
+            "onSuccess": function (param) {
+                console.log("file list length = " + param.list.length);
+                for (var i = 0; i < param.list.length; i++) {
+                    console.log(
+                        "[" + i + "].name = " + param.list[i].name +
+                        "[" + i + "].type = " + param.list[i].type +
+                        "[" + i + "].length = " + param.list[i].length
+                    );
+                }
+            },
+            "onFailure": function (ff) {
+                console.log("onFailure : errorMessage = " + ff.errorMessage);
+            }
+        });
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

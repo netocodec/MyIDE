@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: hcap_security_unregisterclientcertificate
+# key: hcap_security_unregisterclientcertificate
+# --
+/*
+ *
+ *
+ * 
+ * @desc Unregisters a client certificate and its private key from a TV and deactivates TLS authentication.
+ * 
+ * 
+ * @param  * @param nickname String The nickname of the client certificate to unregister. Yes
+ * @param accessCode String The password for the client certificate to unregister.Format: [a-zA-Z0-9]Length: 4-10 characters Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.security.unregisterClientCertificate({
+    "nickname": "testclient",
+    "accessCode": "passCode1",
+    "onSuccess": function() {
+        console.log("onSuccess");
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

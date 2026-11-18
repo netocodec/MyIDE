@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: idcap_display_mute
+# key: idcap_display_mute
+# --
+/*
+ *
+ *
+ * 
+ * @desc Turns on/off the display panel. This only affects the panel, not the main power.
+ * 
+ * 
+ * @param  * @param displaymode String Describes the screen status. [ “screen off” / “active” ] Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/display/mute/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject) +
+            "\n displaymode : " + cbObject.displaymode );
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: mysql_alter_table_drop_column
+# key: mysql_alter_table_drop_column
+# group: sql.mysql
+# --
+"ALTER TABLE \`${1:users}\` DROP COLUMN \`${2:last_login_at}\`"$0

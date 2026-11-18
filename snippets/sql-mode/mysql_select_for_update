@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: mysql_select_for_update
+# key: mysql_select_for_update
+# group: sql.mysql
+# --
+SELECT \`id\`, \`email\`
+FROM \`${1:users}\`
+WHERE ${2:\`id\` = ?}
+FOR UPDATE SKIP LOCKED;$0

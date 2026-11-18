@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sqlite_select_cross_join
+# key: sqlite_select_cross_join
+# group: sql.sqlite
+# --
+SELECT u.id AS user_id, p.id AS plan_id
+FROM ${1:users} AS u
+CROSS JOIN ${2:plans} AS p
+WHERE ${3:p.active = 1};$0

@@ -1,0 +1,40 @@
+# -*- mode: snippet -*-
+# name: idcap_thinglist_get
+# key: idcap_thinglist_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the cached information for registered things.  Each parameter works as a filter for the result things list. If several parameters are given, only the highest priority parameter is valid. Priorities among parameters are (HIGH) > thingUidList > thingTypeId > (LOW).  If no parameter is given, it’s the same as there is no filter, so a list of all things list is returned.
+ * 
+ * 
+ * @param  * @param thingUidList Array The array of thing’s UID. (string) Optional
+
+ * 
+ * 
+ * @returns  * @returns thingList Array The information for things as a type of json array as of [ thing-0, thing-1, …, thing-n ]. For specific return values, see note below. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://iot/thinglist/get" , {
+    "parameters": {
+        "thingUidList" : ["Zigbee:ZHA"],
+        "thingType" : "ThingBridge"
+    },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject) +
+            "\n thingList : " + JSON.stringify(cbObject.thingList) +
+            "\n thingList[0] : " + JSON.stringify(cbObject.thingList[0]) +
+            "\n thingList[0].bindingId : " + cbObject.thingList[0].bindingId +
+            "\n thingList[0].thingUid : " + cbObject.thingList[0].thingUid +
+            "\n thingList[0].thingId : " + cbObject.thingList[0].thingId +
+            "\n thingList[0].thingType : " + JSON.stringify(cbObject.thingList[0].thingType) +
+            "\n thingList[0].thingMetaData : " + JSON.stringify(cbObject.thingList[0].thingMetaData) +
+            "\n thingList[0].thingComponentList : " + JSON.stringify(cbObject.thingList[0].thingComponentList));
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: react_component
+# key: react_component
+# --
+export default function ${1:MyComponent}() {
+  return (
+    <div>
+      $0
+    </div>
+  )
+}

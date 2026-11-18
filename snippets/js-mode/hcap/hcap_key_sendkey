@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: hcap_key_sendkey
+# key: hcap_key_sendkey
+# --
+/*
+ *
+ *
+ * 
+ * @desc Emulates a key press by delivering a virtual key code to a TV. Check the key table setting for where the key is set to be sent to. If a keycode is set to be sent to an HCAP app, calling this method with the keycode will keep sending the key to your app.
+ * 
+ * 
+ * @param  * @param virtualKeycode Number The virtual key code to send. Yes
+ * @param modifier Number (Japanese model) Modifier key/ virtual keycode defined in hcap.key.Code. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.key.sendKey({
+    "virtualKeycode": hcap.key.Code.MENU,
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

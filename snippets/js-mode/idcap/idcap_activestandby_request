@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_activestandby_request
+# key: idcap_activestandby_request
+# --
+/*
+ *
+ *
+ * 
+ * @desc Determines whether to do additional actions in the WARM(UPDATE) state. When power state is in activestandby WARM(UPDATE) mode and the App has an action to perform, the status value is true and records the timestamp value received from the event.When the power state in activestandby is in the WARM(UPDATE) mode and there is no action to be performed in the app, the status value is false. It records the time stamp value received from the event.If you call this API with the status set to true, you must call the power-off command in the app when the operation is complete.
+ * 
+ * 
+ * @param  * @param status boolean true: App has any additional actions before power-off  false: App doesn’t have any additional actions before power-off. Required
+ * @param timestamp string The timestamp value. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://power/activestandby/request" , {
+    "parameters": {
+        "status" : true,
+        "timestamp" : "123456"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_airplay_broker_qrcode_changed
+# key: idcap_airplay_broker_qrcode_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for "AirPlay Universal Pairing Code" (the QR code payload data) changing. Its listener will be invoked whenever a QR code date is changed in the Airplay Broker Server. Note: The supported Airplay function might vary by model.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns value String The string data for QR code.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

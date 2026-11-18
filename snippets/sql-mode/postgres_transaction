@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: postgres_transaction
+# key: postgres_transaction
+# group: sql.postgres
+# --
+BEGIN;
+
+-- statements
+$0
+COMMIT;
+-- ROLLBACK;

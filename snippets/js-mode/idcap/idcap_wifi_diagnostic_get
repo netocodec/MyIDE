@@ -1,0 +1,50 @@
+# -*- mode: snippet -*-
+# name: idcap_wifi_diagnostic_get
+# key: idcap_wifi_diagnostic_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the Wi-Fi diagnostic information.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns version String The version. Always
+ * @returns countryCodeRevision Number The country code revision. Always
+ * @returns countryCode String The country code. Always
+ * @returns channel Number The channel. Always
+ * @returns mcs Number MCS. Always
+ * @returns mimo String MIMO. Always
+ * @returns rate String The rate. Always
+ * @returns rssi String The RSSI (Received Signal Strength Indicator) in dbm. Always
+ * @returns noise String The noise level. Always
+ * @returns transimissionPower String The transimission power. Always
+ * @returns bandWidth String The band-width. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://network/wifi/diagnostic/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("onSuccess  :" +
+            "\n version                 : " + cbObject.version +
+            "\n country code revision   : " + cbObject.countryCodeRevision +
+            "\n country code            : " + cbObject.countryCode +
+            "\n channel                 : " + cbObject.channel +
+            "\n mcs                     : " + cbObject.mcs +
+            "\n mimo                    : " + cbObject.mimo +
+            "\n rate                    : " + cbObject.rate +
+            "\n rssi                    : " + cbObject.rssi +
+            "\n noise                   : " + cbObject.noise +
+            "\n transimission power     : " + cbObject.transimissionPower +
+            "\n band width              : " + cbObject.bandWidth);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,42 @@
+# -*- mode: snippet -*-
+# name: idcap_softap_advanced_get
+# key: idcap_softap_advanced_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the advanced configuration of a Soft AP (Access Point).  This API is available when the Soft AP is enabled and works only for commercial TV.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns ip String The IP address of the Soft AP. [ “XXX.XXX.XXX.XXX” ]. Always
+ * @returns mac String The MAC address of the Soft AP. [ “XX:XX:XX:XX:XX:XX” ]. Always
+ * @returns connectedDeviceNumber Number The number of connected devices to the Soft AP. Always
+ * @returns channel Number The wireless channel. [ 0: random default, 1 ~ 165 (Supported values are dependent on the TV model.) ]For more information, see the channel number chart. Always
+ * @returns channelWidth Number The WiFi channel bandwidth options for a 5GHz softAP. A reboot is required to apply changes. (Since IDPN 114)20: 20MHz40: 40MHz80: 80MHz Optional
+ * @returns signalStrength Number The signal strength according to the country setting. [ 1 ~ 5 (1: min Tx power, 5: max Tx power), 0: default ] Always
+ * @returns vlanId Number The VLAN ID. [ 1 ~ 4094, 0: VLAN off ] Always
+ * @returns vlanIp String The VLAN IP address. [ “XXX.XXX.XXX.XXX” ] Always
+ * @returns vlanSubnet String The VLAN subnet mask. [ “XXX.XXX.XXX.XXX” ] Always
+ * @returns vlanGateway String The VLAN gateway. [ “XXX.XXX.XXX.XXX” ] Always
+ * @returns mode String The mode. [ “XXXX” ] Always
+ * @returns radiusServerIp String The radius server IP address. [ “XXX.XXX.XXX.XXX” ] Always
+ * @returns radiusServerPort String The radius server port. [ “XXXX” ] Always
+ * @returns radiusServerKey String The radius server key. [ “XXXXXXX” ] Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://network/softap/advanced/get" , {
+    "parameters": {},
+    "onSuccess": function (s) {
+        console.log("cbObject : " + JSON.stringify(s));
+        console.log("onSuccess : ip = " + s.ip + ", mac = " + s.mac + ", connected device = " + s.connectedDeviceNumber + ", channel = " + s.channel + ", signal strength = " + s.signalStrength + ", vland id = " + s.vlanId + ", vlan subnet = " + s.vlanSubnet + ", vlan gateway = " + s.vlanGateway);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

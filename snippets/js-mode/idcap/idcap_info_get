@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: idcap_info_get
+# key: idcap_info_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the internal memory status. It returns free space and total space in kilobytes.  For external devices, see the idcap://storage/usbinfo/get.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns internal Object The disk space information. [ “total”, “free”, “used” ] Always
+ * @returns internal.total Number Total space in internal memory, in KB. Always
+ * @returns internal.free Number Free space in internal memory, in KB. Always
+ * @returns internal.used Number Used space in internal memory, in KB. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://storage/info/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("\ncbObject.internal : " + JSON.stringify(cbObject.internal));
+        console.log("\ncbObject.internal.total: " + cbObject.internal.total);
+        console.log("\ncbObject.internal.free: " + cbObject.internal.free);
+        console.log("\ncbObject.internal.used: " + cbObject.internal.used);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

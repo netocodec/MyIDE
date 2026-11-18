@@ -1,0 +1,39 @@
+# -*- mode: snippet -*-
+# name: idcap_app_list
+# key: idcap_app_list
+# --
+/*
+ * @desc Lists all of the available applications on your device
+ *
+ * @param extraInfo	String	Sets it to "true" to view all the details on the return lists. (Since IDPN 113, IDPN 206, IDPN 305)	Optional
+ *
+ * @returns
+ * list	String	The app list.	Always
+ * list.title	String	An app title.	Always
+ * list.appId	String	An app ID.	Always
+ * list.iconPath	String	An icon path.	Optional
+ * list.largeIconPath	String	A large icon path.(Since IDPN 117)	Optional
+ * list.version	String	The version of installed app.	Optional
+ * list.installed	Bool	Whether an app is installed.	Optional
+ * list.type	String	An app type. (downloadable, system)	Always
+ * list.removable	Bool	Indicates whether the application is removable or not.	Optional
+ * list.token	String	Optional
+ * * notRequired: No authentication required or already authentication.
+ * * authSuccess: Authentication success.
+ * * authNeeded: Authentication required.
+ * 
+ */
+idcap.request( "idcap://application/list" , {
+    "parameters": {
+        "extraInfo": ${1:arg}
+    },
+    "onSuccess": function (s) {
+        console.log("onSuccess : list length = " + s.list.length);
+        $0
+    },
+
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${2:error_msg}
+    }
+});

@@ -1,0 +1,37 @@
+# -*- mode: snippet -*-
+# name: idcap_screen_capture
+# key: idcap_screen_capture
+# --
+/*
+ *
+ *
+ * 
+ * @desc Takes a screenshot and returns the URI of the screenshot image.NoteIf you need to see how to specify a URI scheme for the API method and how to access the file path, see the Handle file path.
+ * 
+ * 
+ * @param  * @param width Number The width size for the screen capture image. (Support Range: 128~1920) (Since: IDPN 107) Optional
+ * @param height Number The height size for the screen capture image. (Support Range: 72~1080) (Since: IDPN 107) Optional
+ * @param format String The file format for the screen capture image. (Support format: PNG or JEPG) (Since: IDPN 107) Optional
+
+ * 
+ * 
+ * @returns  * @returns uri String The URI for the screen capture image. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://utility/screen/capture" , {
+    "parameters": {
+        width: 1920,
+        height: 1080,
+        format: "JPEG"
+    },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("cbObject.uri : " + cbObject.uri);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});
+

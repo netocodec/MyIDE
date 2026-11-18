@@ -1,0 +1,27 @@
+# -*- mode: snippet -*-
+# name: idcap_forcesfirmware_upgrade_cancel
+# key: idcap_forcesfirmware_upgrade_cancel
+# --
+/*
+ *
+ *
+ * 
+ * @desc Cancels the upgrade of the forced firmware. It is available only on the models that provide the NSU (Network Software Update) function.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/forcesfirmware/upgrade/cancel" , {
+    "parameters": {},
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: idcap_bindingid_get
+# key: idcap_bindingid_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the binding ID list.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns bindingIdList Array The binding ID list. (e.g., “bindingIdList”: [“Zigbee”]) Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://iot/bindingid/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject) +
+            "\n bindingIdList : " + JSON.stringify(cbObject.bindingIdList));
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

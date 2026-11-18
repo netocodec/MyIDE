@@ -1,0 +1,65 @@
+# -*- mode: snippet -*-
+# name: idcap_app_register
+# key: idcap_app_register
+# --
+/*
+ * @desc Some applications need to register the token issued by the contract to activate before launching or installing. 
+ * If the application token is not registered properly, the application may not appear on the list of available applications.
+ *
+ * @param tokenList	Array	The array of an object includes application ID and token.	Optional
+ * @param tokenList[].id	String	The app ID of the application.	Optional
+ * @param tokenList[].token	String	The token information for activation.	Optional
+ * @param accountNumber	String	The account number for the application activation. (Since IDPN 114, 207, 306, 401)	Optional
+ *
+ *
+ * @returns none
+ *
+ *
+ *
+ * ---------------------------------------------------------
+ * 				APP List
+ * ---------------------------------------------------------
+ * 
+ * AccuWeather	“id” : “accuweather”
+ * AR Browser	“id” : “com.zenith.app.arbrowser”
+ *  * “target” : “www.lge.com”
+ * Arirang TV	“id” : “arirang.tv”
+ * Audio Channel	“id” : “com.webos.app.commercial.audiochannel”
+ * Bluetooth Sound Sync	“id” : “com.webos.app.btspeakerapp”
+ * Browser	“id” : “com.webos.app.browser”
+ *  * “target”: “string” //(ex “www.lge.com”)
+ *  * “fullMode”: false
+ *  * “newtab”: true
+ * Clock	“id” : “com.webos.app.commercial.clock”
+ * Gallery	“id” : “com.webos.app.igallery”
+ * Hotel Directory	“id” : “com.webos.app.commercial.hoteldirectory”
+ * Live Tv	“id” : “com.webos.app.livetv”
+ * Media Player	“id” : “com.webos.app.mediadiscovery”
+ * Mobile Remote	“id” : “com.webos.app.commercial.mobileremote”
+ * Music	“id” : “com.webos.app.music”
+ * Photo & Video	“id” : “com.webos.app.photovideo”
+ * Screen Share	“id” : “com.webos.app.commercial.miracastguide”
+ * TV Guide	“id” : “com.webos.app.livemenu”
+ * YouTube	“id” : “youtube.leanback.v4”
+ * YouTube Kids	“id” : “youtube.leanback.kids.v4”
+ * Wi-Fi Service	“id” : “com.webos.app.wifiservice”
+ * 
+ * 
+ * 
+ */
+idcap.request("idcap://application/register" , {
+    "parameters": {
+      "tokenList":[
+             ${1:id_app}
+      ]
+    },
+    "onSuccess": function () {
+          console.log("onSuccess :");
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${2:error_msg}
+    }
+});
+

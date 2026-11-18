@@ -1,0 +1,44 @@
+# -*- mode: snippet -*-
+# name: hcap_network_setnetworkdevice
+# key: hcap_network_setnetworkdevice
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the network configurations of a network device.
+ * 
+ * 
+ * @param  * @param dhcp Boolean Indicates whether to enable DHCP service or not.true: Enable DHCP service.false: Disable DHCP service. Yes
+ * @param gateway String The gateway of the network device. This property is required when the dhcp property is false. e.g. "192.168.100.1" No
+ * @param index Number Identifies the network device to change the configurations. Yes
+ * @param ip String The IP address allocated for the network device. e.g. "192.168.100.1" No
+ * @param netmask String The netmask of the network device. e.g. "255.255.255.0" No
+ * @param primaryDns String The primary DNS address for the network device. e.g. "8.8.8.8" No
+ * @param secondaryDns String The secondary DNS address for the network device. e.g. "8.8.8.8" No
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.network.setNetworkDevice({
+    "index": 0,
+    "dhcp": false,
+    "ip": "192.168.100.2",
+    "gateway": "192.168.100.1",
+    "netmask": "255.255.255.0",
+    "primaryDns": "192.168.100.1",
+    "secondaryDns": "8.8.8.8",
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+
+

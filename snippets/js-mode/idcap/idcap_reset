@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_reset
+# key: idcap_reset
+# --
+/*
+ *
+ *
+ * 
+ * @desc Does the factory reset or soft reset.
+ * 
+ * 
+ * @param  * @param exceptionNetwork Boolean The network settings not to be reset. [ true / false ] *Commercial TV only Optional
+ * @param exceptionServer Boolean The server settings not to be reset. [ true / false ] *Commercial TV only Optional
+ * @param reboot Boolean Indicates whether the device reboots. [ true / false ] *Commercial TV and “factoryReset” only Optional
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/reset" , {
+    "parameters": {
+        "resetType" : "softReset"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

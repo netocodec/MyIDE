@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_volume_setexternalspeakervolumelevel
+# key: hcap_volume_setexternalspeakervolumelevel
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the external speaker volume level.
+ * 
+ * 
+ * @param  * @param level Number The external speaker volume level.Range: [0~100] Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.volume.setExternalSpeakerVolumeLevel({
+    "level": 50, 
+    "onSuccess": function() {
+        console.log("onSuccess");
+    }, 
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

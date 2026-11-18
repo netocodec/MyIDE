@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: sqlite_select_window
+# key: sqlite_select_window
+# group: sql.sqlite
+# --
+SELECT *
+FROM (
+  SELECT
+    id,
+    user_id,
+    total,
+    ROW_NUMBER() OVER (
+      PARTITION BY user_id
+      ORDER BY created_at DESC
+    ) AS rn
+  FROM ${1:orders}
+) AS ranked
+WHERE ${2:rn = 1};$0

@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_carouseldatacache_request
+# key: idcap_carouseldatacache_request
+# --
+/*
+ *
+ *
+ * 
+ * @desc Requests that the carousel data file to be cached for the given URL. The carousel data are cached internally. When the carousel data is cached, an app receives the {Event} idcap::carousel_data_cached.The carousel data can be broadcasted in two ways. One is through the RF channel, and the other is through the IP multicast channel.
+ * 
+ * 
+ * @param  * @param url String The carousel data URL.The format should be “idcap://[frequency (Hz, and MHz for satellite)].[program number].[component tag]/[path]/[content name]”.‘frequency 1’ means that the Pro:Centric server is same as the data channel of the RF frequency or IP multicast address. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+// Request to cache xait.xml from the channel (frequency : 513MHz) with program number 1 and component tag 1.
+    idcap.request( "idcap://system/carouseldatacache/request" , {
+        "parameters": {
+            "url" : "idcap://513000000.1.1/xait.xml"
+        },
+        "onSuccess": function () {
+            console.log("onSuccess");
+        },
+        "onFailure": function (err) {
+            console.log("onFailure : errorMessage = " + err.errorMessage);
+        }
+});

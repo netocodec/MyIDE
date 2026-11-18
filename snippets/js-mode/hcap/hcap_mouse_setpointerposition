@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: hcap_mouse_setpointerposition
+# key: hcap_mouse_setpointerposition
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the pointer position of a pointing device. The position is returned as a coordinate within the resolution defined by the display_resolution property.
+ * 
+ * 
+ * @param  * @param x  Number The x coordinate of the position.Range: [0~(display_resolution width - 1)] Yes
+ * @param y Number  The y coordinate of the position.Range: [0~(display_resolution height - 1)] Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.mouse.setPointerPosition({
+    "x" : 200,
+    "y" : 100,
+    "onSuccess" : function() {
+        console.log("onSuccess");
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_property_getpictureproperty
+# key: hcap_property_getpictureproperty
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the value of the given picture property for the current input source.
+ * 
+ * 
+ * @param  * @param key Number The picture property key. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.property.getPictureProperty({
+    "key": hcap.property.PicturePropertyKey.COLOR_TEMPERATURE,
+    "onSuccess": function (s) {
+        console.log("onSuccess : property value = " + s.value);
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

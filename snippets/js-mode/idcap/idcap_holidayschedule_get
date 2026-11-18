@@ -1,0 +1,44 @@
+# -*- mode: snippet -*-
+# name: idcap_holidayschedule_get
+# key: idcap_holidayschedule_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the holiday schedule.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns holidayScheduleList Array The holiday schedule list. The array of the object. Always
+ * @returns holidayScheduleList[].name String The holiday schedule name. Optionally
+ * @returns holidayScheduleList[].year Number The holiday setting – the year. Optionally
+ * @returns holidayScheduleList[].month Number The holiday setting – the month. Optionally
+ * @returns holidayScheduleList[].date Number The holiday setting – the date. Optionally
+ * @returns holidayScheduleList[].days Number The holiday setting – the days. Optionally
+ * @returns holidayScheduleList[].repeat String The holiday setting – the repeat cycle [“none” / “monthly” / “yearly”]. Optionally
+ * @returns holidayScheduleList[].repeatby String The holiday setting - repeated by [“none” / “dayOfMonth” / “dayOfWeek”]. Optionally
+
+ * 
+ *
+*/
+idcap.request( "idcap://time/holidayschedule/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        for (var i = cbObject.holidayScheduleList.length-1; i>=0; i--) {
+            console.log("holidayScheduleList[" + i + "].name : " + cbObject.holidayScheduleList[i].name);
+            console.log("holidayScheduleList[" + i + "].month : " + cbObject.holidayScheduleList[i].month);
+            console.log("holidayScheduleList[" + i + "].year : " + cbObject.holidayScheduleList[i].year);
+            console.log("holidayScheduleList[" + i + "].date : " + cbObject.holidayScheduleList[i].date);
+            console.log("holidayScheduleList[" + i + "].repeatBy : " + cbObject.holidayScheduleList[i].repeatBy);
+            console.log("holidayScheduleList[" + i + "].days : " + cbObject.holidayScheduleList[i].days);
+            console.log("holidayScheduleList[" + i + "].repeat : " + cbObject.holidayScheduleList[i].repeat);
+        }
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

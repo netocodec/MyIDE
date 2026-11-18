@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: idcap_brightnesscontrol_get
+# key: idcap_brightnesscontrol_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets brightness control values such as min, max backlight, and brightness control.It supports Smart Brightness Control for special outdoor models. For the details, check the below.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns mode String The BrightnessControl modes. [ "auto", "off" , "min", "max", "med" ] Always
+ * @returns smartBrightnessControlPreset String This is only for special outdoor models. smartBrightnessControlPreset can be get when the mode is auto. [ "manual", "highlight" , "basic", "nearby" ]. Optional
+ * @returns minBacklight Number Available Range [5 ~ 95].This appears when the mode is auto and minBacklight is available on the system. For special outdoor models, smartBrightnessControlPreset also should be "manual". Optional
+ * @returns maxBacklight Number Available Range [10 ~ 100]. This appears when the mode is auto and maxBacklight is available on the system. For special outdoor models, smartBrightnessControlPreset also should be "manual". Optional
+
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/brightnesscontrol/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("onSuccess cbObject = " + JSON.stringify(cbObject));
+        console.log("\n mode : " + cbObject.mode );
+        console.log("\n smartBrightnessControlPreset : " + cbObject.smartBrightnessControlPreset ); // For special outdoor models only
+        console.log("\n minBacklight : " + cbObject.minBacklight );
+        console.log("\n maxBacklight : " + cbObject.maxBacklight );
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

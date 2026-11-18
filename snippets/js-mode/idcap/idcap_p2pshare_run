@@ -1,0 +1,56 @@
+# -*- mode: snippet -*-
+# name: idcap_p2pshare_run
+# key: idcap_p2pshare_run
+# --
+/*
+ *
+ *
+ * 
+ * @desc Runs p2p file share. The result of API is an event called {Evnet} idcap::p2p_result_received.
+ * 
+ * 
+ * @param  * @param files Array of Object The object includes below. Required
+ * @param files[].pathname String The file name to be saved. (e.g., "Horse.mp4") Required
+ * @param files[].size Number The file size to be saved. (e.g., 12917485) Required
+ * @param files[].selfDownload Object It includes url, httpOption. Required
+ * @param files[].selfDownload.url String The url is for when there is no file on the device and if it is seeder, it downloads file directly. It is required for every seeder and peer. Required
+ * @param files[].selfDownload.httpOption String If there is an httpOption when download directly. Required
+ * @param peerList Array of String The first peer is the seeder. e.g., '["192.168.0.2","192.168.0.3"] Required
+ * @param targetPath String The target path where the shared file will be stored. Required
+
+ * 
+ * 
+ * @returns See the {Event} idcap::p2p_result_received
+ * 
+ *
+*/
+idcap.request("idcap://utility/p2pshare/run", {
+    "parameters": {
+        "files":[
+          {
+              "pathname": "ForBiggerFun.mp4"
+              "size":12917485,
+              "selfDownload" : {
+                  "url": "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"
+              }
+          },
+          {
+              "pathname": "ElephantsDream.mp4"
+              "size":169612362,
+              "selfDownload" : {
+                  "url": "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+              }
+          },
+        ],
+        "peerList":["192.168.0.2","192.168.0.3"],
+        "targetPath": "file://internal"
+    },
+    "onSuccess": function () {
+        console.log("Success. Return refer to an Event idcap::p2p_result_received ");
+    },
+    "onFailure": function (cbObject) {
+        var errorCode = cbObject.errorCode;
+        var errorText = cbObject.errorMessage;
+        console.log("Failure : " + "Error Code [" + errorCode + "]: " + errorText);
+    }
+});

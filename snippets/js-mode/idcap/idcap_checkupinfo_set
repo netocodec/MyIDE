@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_checkupinfo_set
+# key: idcap_checkupinfo_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the network checkup information.
+ * 
+ * 
+ * @param  * @param mode String The checkup mode. [ “default” / “manual” ] Required
+ * @param url String The checkup URL. It is set only when ‘mode’ is “manual”. Optional
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://network/checkupinfo/set" , {
+    "parameters": {
+        "mode": "default",
+        "url": ""
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

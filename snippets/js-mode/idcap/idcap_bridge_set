@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_bridge_set
+# key: idcap_bridge_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Requests to set the bridge status.  If the bridge status is changed, {Event} idcap::iot_bridge_status_changed is delivered.  In “scan” mode, a bridge can terminate “scan” mode and change to “normal” mode by the timeout. (The timeout depends on the binding.)
+ * 
+ * 
+ * @param  * @param bridgeUid String The bridge UID. Required
+ * @param status String The bridge status. [ scan: scan / normal: normal (non-scan) ] Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://iot/bridge/set" , {
+    "parameters": {
+        "bridgeUid" : "Zigbee:ZHA",
+        "status" : "scan"
+    },
+    "onSuccess": function () {
+        console.log("onSuccss");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

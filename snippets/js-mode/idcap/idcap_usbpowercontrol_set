@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_usbpowercontrol_set
+# key: idcap_usbpowercontrol_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the status of the USB power control.
+ * 
+ * 
+ * @param  * @param portNumber Number The port number to set the status of the USB power control. Required
+ * @param status Boolean The status of the USB power control. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request("idcap://utility/usbpowercontrol/set" , {
+    "parameters": {
+        "portNumber" : 2,
+        "status" : true
+    },
+    "onSuccess": function () {
+        console.log("Success");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

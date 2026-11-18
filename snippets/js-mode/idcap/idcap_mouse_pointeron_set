@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_mouse_pointeron_set
+# key: idcap_mouse_pointeron_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Switches the pointer of the pointing devices (MMR) on or off.
+ * 
+ * 
+ * @param  * @param isOn Boolean Indicates whether the pointer is on. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/mouse/pointeron/set" , {
+    "parameters": {
+        "isOn" : true,
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_dpm_set
+# key: idcap_dpm_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the DPM mode and the DPM wake-up. Each DPM mode and DPM signal type returns the current status of DPM.
+ * 
+ * 
+ * @param  * @param dpmMode String The monitor power-off time when there are no signal, no user input, and no app on the monitor.  [ “off” / “10sec” / “1min” / “3min” / “5min” / “10min” ] Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://power/dpm/set" , {
+    "parameters": {
+        "dpmMode" : "10min",
+        "dpmSignalType" : "clockAndData"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

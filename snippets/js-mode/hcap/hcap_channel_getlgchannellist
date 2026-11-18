@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: hcap_channel_getlgchannellist
+# key: hcap_channel_getlgchannellist
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the list of the LG Channels.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.channel.getLGChannelList({
+    "onSuccess" : function(s) {
+        console.log("onSuccess : list length = " + s.list.length);
+        for (var i = 0; i < s.list.length; i++) {
+            console.log( 
+                "[" + i + "].channelCode = " + s.list[i].channelCode +
+                ", [" + i + "].majorNumber = " + s.list[i].majorNumber
+                );
+          } 
+    }, 
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

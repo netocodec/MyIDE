@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_mpi_slave_power_set
+# key: idcap_mpi_slave_power_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Controls the power status of the MPI slave card.
+ * 
+ * 
+ * @param  * @param command String The power command to the MPI slave card. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/mpi/slave/power/set" , {
+    "parameters": {
+        "command" : "0x01"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

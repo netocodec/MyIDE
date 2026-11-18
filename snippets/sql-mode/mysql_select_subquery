@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: mysql_select_subquery
+# key: mysql_select_subquery
+# group: sql.mysql
+# --
+SELECT \`id\`, \`email\`
+FROM \`${1:users}\`
+WHERE ${2:\`id\` IN (
+  SELECT \`user_id\`
+  FROM \`orders\`
+  WHERE \`total\` > ?
+)};$0

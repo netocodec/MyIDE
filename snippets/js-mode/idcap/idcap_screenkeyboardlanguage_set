@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_screenkeyboardlanguage_set
+# key: idcap_screenkeyboardlanguage_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the screen keyboard language.
+ * 
+ * 
+ * @param  * @param keyboardLanguage String The keyboard language. Always
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/screenkeyboardlanguage/set" , {
+    "parameters": {
+        "keyboardLanguage" : "en"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

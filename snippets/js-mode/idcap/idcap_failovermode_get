@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: idcap_failovermode_get
+# key: idcap_failovermode_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the failover mode and the priority of inputs.  According to the failover setting value, the signage device switches to the next priority input source automatically when no input signal is detected.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+idcap.request( "idcap://signage/failovermode/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("Failover Mode " + cbObject.mode);
+        console.log("Failover priority (only for MANUAL mode) = " + JSON.stringify(cbObject.priority));
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

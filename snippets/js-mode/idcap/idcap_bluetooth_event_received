@@ -1,0 +1,51 @@
+# -*- mode: snippet -*-
+# name: idcap_bluetooth_event_received
+# key: idcap_bluetooth_event_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the Bluetooth notification.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns btGapFindDevicesResult.scanState String The scan state. (“found_devices”: devices are found / “done”: scanning is done with no device found)
+ * @returns btGapFindDevicesResult.list Array The device list.
+ * @returns btGapFindDevicesResult.list[].name String The device name.
+ * @returns btGapFindDevicesResult.list[].class String The device class.
+ * @returns btGapFindDevicesResult.list[].address String The BD (Bluetooth Device) address.
+ * @returns btGapFindDevicesResult.list[].rssi String The RSSI value of device.
+ * @returns btServiceStatusChanged.state String The device connection state. [ “connected” / “disconnected” / “connecting” / “disconnecting” / “none” ]
+ * @returns btServiceStatusChanged.address String The BD (Bluetooth Device) address.
+ * @returns btServiceStatusChanged.service String The service profile.  [ “hid”: HID profile / “audio”: audio src (A2DP) profile / “opc”: OPC profile / “audio_sink”: audio sink (A2DP) profile ]
+ * @returns btServiceStatusChanged.name String The device name.
+ * @returns device Object event data for the event type “bt_audio_device_discovered”.
+ * @returns device.deviceClass Number The class of device.
+ * @returns device.address String The mac address of device.
+ * @returns device.rssi String The RSSI value of device.
+ * @returns device.name String The name of device.
+ * @returns device.type String The type of device.
+ * @returns deviceMessage Object The event data for the event type "bt_peripheral_device_connection_status".
+ * @returns deviceMessage.address String The mac address of device.
+ * @returns deviceMessage.reason String The reason of device event.[normal: TV requests connection. / incoming: A registered peripheral device requests connection.]
+ * @returns deviceMessage.status String The status of device.["connected"/"disconnected"]
+ * @returns deviceMessage.deviceName String The name of device.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

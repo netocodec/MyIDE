@@ -1,0 +1,101 @@
+# -*- mode: snippet -*-
+# name: shadcn_delete_dialog
+# key: shadcn_delete_dialog
+# group: shadcn
+# --
+"use client"
+
+import * as React from "react"
+import { Trash2Icon } from "lucide-react"
+
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
+import { Button } from "@/components/ui/button"
+
+export type DeleteTarget = {
+  id: string
+  label?: string
+}
+
+type DeleteRecordsDialogProps = {
+  records: DeleteTarget[]
+  onConfirm: (ids: string[]) => void | Promise<void>
+  trigger?: React.ReactElement
+}
+
+export function DeleteRecordsDialog({
+  records,
+  onConfirm,
+  trigger,
+}: DeleteRecordsDialogProps) {
+  const [open, setOpen] = React.useState(false)
+  const [isDeleting, setIsDeleting] = React.useState(false)
+  const count = records.length
+  const isBulk = count > 1
+  const label = records[0]?.label
+
+  async function handleConfirm(event: React.MouseEvent<HTMLButtonElement>) {
+    event.preventDefault()
+
+    if (count === 0) {
+      return
+    }
+
+    setIsDeleting(true)
+
+    try {
+      await onConfirm(records.map((record) => record.id))
+      setOpen(false)
+    } finally {
+      setIsDeleting(false)
+    }
+  }
+
+  return (
+    <AlertDialog open={open} onOpenChange={setOpen}>
+      <AlertDialogTrigger asChild>
+        {trigger ?? (
+          <Button variant="destructive" disabled={count === 0}>
+            <Trash2Icon />
+            Delete {isBulk ? "records" : "record"}
+          </Button>
+        )}
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>
+            {isBulk ? "Delete " + count + " records?" : "Delete this record?"}
+          </AlertDialogTitle>
+          <AlertDialogDescription>
+            {isBulk
+              ? "This will permanently delete the " +
+                count +
+                " selected records. This action cannot be undone."
+              : "This will permanently delete " +
+                (label ?? "this record") +
+                ". This action cannot be undone."}
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+          <AlertDialogAction
+            onClick={handleConfirm}
+            disabled={isDeleting || count === 0}
+            className="bg-destructive text-white hover:bg-destructive/90"
+          >
+            {isDeleting ? "Deleting..." : "Delete"}
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  )
+}

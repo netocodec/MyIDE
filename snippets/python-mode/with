@@ -1,7 +1,6 @@
-# -*- mode: snippet -*-
-# name: with
 # key: with
-# group : control structure
+# name: Python context manager
 # --
-with ${1:expr}${2: as ${3:alias}}:
+with ${1:resource} as ${2:value}:
+    ${3:operation}
     $0

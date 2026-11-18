@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: idcap_iswarmupdate
+# key: idcap_iswarmupdate
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets whether the commercial TV power is in the warm update or not.  The “warm update” means the duration from the start of the IDCAP app upgrade and EZ-I upgrade in the WARM state of power to the STANDBY state of power.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns isWarmUpdate Boolean The status of isWarmUpdate. [ true: TV power is in warm update, otherwise false. ] Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://power/iswarmupdate" , {
+    "parameters": {},
+    "onSuccess":function(s) {
+        console.log("onSuccess : is warm update = " + s.isWarmUpdate);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

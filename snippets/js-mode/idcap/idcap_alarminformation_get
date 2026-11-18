@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_alarminformation_get
+# key: idcap_alarminformation_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the alarm time, alarm channel, and alarm volume level of the TV. These settings are applied only once at the alarm time and are disabled. At the alarm time, if the TV is off, it is turned on automatically with the alarm volume level and tune to the alarm channel. And, if the TV is on at the alarm time, nothing happens. If the alarm time is disabled, param.hour = -1 and param.minute = -1 is returned. And, if the alarm channel is disabled, param.channelType = UNKNOWN is returned.  If the alarm volume is disabled, param.volumeLevel = -1 is returned.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns hour Number The hour of alarm time (-1 ~ 23), -1 if the setting is disabled. Always
+ * @returns minute Number The minute of alarm time (-1 ~ 59), -1 if the setting is disabled. Always
+ * @returns volumeLevel Number The alarm volume level (-1 ~ 100) applied only once for the first alarm booting. This value is -1 if the setting is disabled. Always
+ * @returns alarm channel Channel Properties The alarm channel property. It is applied only once for the first alarm booting. optionally
+
+ * 
+ *
+*/
+idcap.request( "idcap://time/alarminformation/get" , {
+    "parameters": {},
+    "onSuccess" : function(s) {
+        console.log("onSuccess :" + JSON.stringify(s));
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

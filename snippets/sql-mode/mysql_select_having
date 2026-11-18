@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: mysql_select_having
+# key: mysql_select_having
+# group: sql.mysql
+# --
+SELECT \`user_id\`, COUNT(*) AS \`order_count\`
+FROM \`${1:orders}\`
+GROUP BY \`user_id\`
+HAVING ${2:COUNT(*) >= ?}
+ORDER BY \`order_count\` DESC;$0

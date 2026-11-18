@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: idcap_usagetime_get
+# key: idcap_usagetime_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the device’s uptime and the total used hours.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns Parameters
+ * 
+ *
+*/
+idcap.request( "idcap://system/usagetime/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("uptime = " + cbObject.uptime);
+        console.log("Total usage hours. = " + cbObject.totalUsed);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

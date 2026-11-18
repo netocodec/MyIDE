@@ -1,0 +1,39 @@
+# -*- mode: snippet -*-
+# name: idcap_iot_thing_meta_data_changed
+# key: idcap_iot_thing_meta_data_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the change of thing metadata.  Its listener will be invoked whenever metadata of a thing is changed.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns thingUid String The UID of the changed thing.
+ * @returns thingMetaData Object The JSON object of the changed metadata.
+ * @returns thingMetaData.hardwareVersion String The thing hardware version.
+ * @returns thingMetaData.softwareVersion String The thing software version.
+ * @returns thingMetaData.registrationDate String The date the thing was registered.
+ * @returns thingMetaData.label String The thing label.
+ * @returns thingMetaData.modelName String The thing model name.
+ * @returns thingMetaData.manufacturer String The thing manufacturer.
+ * @returns thingMetaData.nickname String The thing nickname.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

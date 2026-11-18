@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: postgres_explain
+# key: postgres_explain
+# group: sql.postgres
+# --
+"EXPLAIN (ANALYZE, BUFFERS, FORMAT TEXT) SELECT * FROM ${1:orders} WHERE ${2:user_id} = %s"$0

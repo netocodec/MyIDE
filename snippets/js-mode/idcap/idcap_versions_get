@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: idcap_versions_get
+# key: idcap_versions_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets versions of the IoT service, the core, and bindings.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns versions Object The IoT Framework version information object. Always
+ * @returns versions.iotservice String The IoT Framework service version. Always
+ * @returns versions.core String The IoT Framework core version. Always
+ * @returns versions.bindings Object The object contains each binding’s version. (e.g., versions.bindings.Zigbee) Optionally
+
+ * 
+ *
+*/
+idcap.request( "idcap://iot/versions/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject) +
+            "\n versions : " + JSON.stringify(cbObject.verions) +
+            "\n iotservice : " + cbObject.version.iotservice +
+            "\n core : " + cbObject.version.core +
+            "\n versions.bindings : " + JSON.stringify(cbObject.verions.bindings));
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

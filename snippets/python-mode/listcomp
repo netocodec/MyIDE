@@ -1,0 +1,4 @@
+# key: listcomp
+# name: Python list comprehension
+# --
+[${1:expression} for ${2:item} in ${3:items}${4: if condition}]

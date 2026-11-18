@@ -1,0 +1,27 @@
+# -*- mode: snippet -*-
+# name: idcap_onofftimer_reset
+# key: idcap_onofftimer_reset
+# --
+/*
+ *
+ *
+ * 
+ * @desc Resets all on/off timers.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://time/onofftimer/reset" , {
+    "parameters": {},
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

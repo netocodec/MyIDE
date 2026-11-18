@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: postgres_upsert
+# key: postgres_upsert
+# group: sql.postgres
+# --
+"INSERT INTO ${1:users} (${2:id}, ${3:email}, ${4:name}) VALUES (%s, %s, %s) ON CONFLICT ($2) DO UPDATE SET $3 = EXCLUDED.$3, $4 = EXCLUDED.$4 RETURNING *"$0

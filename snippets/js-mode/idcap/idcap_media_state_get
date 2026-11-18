@@ -1,0 +1,60 @@
+# -*- mode: snippet -*-
+# name: idcap_media_state_get
+# key: idcap_media_state_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the player status. Status can be ‘play’, ‘pause’, or ‘stop’. 
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns state String A human-readable status of the current media. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://tv/media/startup" , {
+    "parameters": {},
+    "onSuccess" : function(s) {
+        idcap.request( "idcap://tv/media/create" , {
+            "parameters": {
+                "url" : "http://media_server_url/media_file.avi",
+                "mimeType" : "video/mp4"
+            },
+            "onSuccess" : function(s) {
+                idcap.request( "idcap://tv/media/control" , {
+                    "parameters": {
+                        "command":"play",
+                        "repeatCount" : 2,
+                    },
+                    "onSuccess" : function(s) {
+                        idcap.request( "idcap://tv/media/state/get" , {
+                            "parameters": {
+                            },
+                            "onSuccess" : function(s) {
+                                console.log("onSuccess state : " + s.state);
+                                //     It can be 'play', 'pause' or 'stop'.
+                            },
+                            "onFailure" : function(f) {
+                                console.log("onFailure : errorMessage = " + f.errorMessage);
+                            }
+                        });
+                    },
+                    "onFailure" : function(f) {
+                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                    }
+                });
+            },
+            "onFailure" : function(f) {
+                console.log("onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});

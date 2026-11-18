@@ -1,0 +1,10 @@
+# key: effect
+# name: React useEffect
+# --
+useEffect(() => {
+  ${1:}
+  
+  return () => {
+    ${2:cleanup}
+  };
+}, [${3:dependencies}]);

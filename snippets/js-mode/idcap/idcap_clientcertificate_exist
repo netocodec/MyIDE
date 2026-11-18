@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: idcap_clientcertificate_exist
+# key: idcap_clientcertificate_exist
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns whether a client certificate was registered or not.
+ * 
+ * 
+ * @param  * @param nickname String The nickname for the client certificate. Required
+ * @param accessCode String The password to be used for the registration of the client certificate before. Required
+
+ * 
+ * 
+ * @returns Parameters
+ * 
+ *
+*/
+idcap.request( "idcap://security/clientcertificate/exist" , {
+    "parameters": {
+        "nickname" : "testclient",
+        "accessCode" : "passCode1"
+    },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("nickname : " + cbObject.nickname + " exist : " + cbObject.exist);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: idcap_master_set
+# key: idcap_master_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the master device. The master device manages itself and all synchronization of slave devices.
+ * 
+ * 
+ * @param  * @param ip String The IP address. Defines the master’s IP address for synchronizing the content. Required
+ * @param port Number The port number. Defines the master’s port for synchronizing the content. Required
+
+ * 
+ * 
+ * @returns  * @returns basetime String Defines the master’s IP address for synchronizing the content. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://video/master/set" , {
+    "parameters": {
+        "ip": "192.168.0.11",
+        "port" : 12321
+    },
+    "onSuccess": function (cbObject) {
+        console.log("onSuccess : basetime = " + cbObject.basetime);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

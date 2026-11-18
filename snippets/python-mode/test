@@ -1,0 +1,12 @@
+# key: test
+# name: Pytest test
+# --
+def test_${1:behavior}():
+    # Arrange
+    ${2:given}
+
+    # Act
+    ${3:result = operation()}
+
+    # Assert
+    assert ${4:result == expected}

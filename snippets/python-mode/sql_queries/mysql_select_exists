@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: mysql_select_exists
+# key: mysql_select_exists
+# group: sql.mysql
+# --
+"SELECT u.\`${1:id}\`, u.\`${2:email}\` FROM \`${3:users}\` AS u WHERE EXISTS (SELECT 1 FROM \`${4:orders}\` AS o WHERE o.\`${5:user_id}\` = u.\`$1\` AND o.\`${6:total}\` > %s)"$0

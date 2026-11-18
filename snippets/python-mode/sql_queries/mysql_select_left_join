@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: mysql_select_left_join
+# key: mysql_select_left_join
+# group: sql.mysql
+# --
+"SELECT u.\`${1:id}\`, u.\`${2:email}\`, COUNT(o.\`${3:id}\`) AS \`${4:order_count}\` FROM \`${5:users}\` AS u LEFT JOIN \`${6:orders}\` AS o ON o.\`${7:user_id}\` = u.\`$1\` GROUP BY u.\`$1\`, u.\`$2\` ORDER BY \`$4\` DESC"$0

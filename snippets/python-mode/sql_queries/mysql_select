@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: mysql_select
+# key: mysql_select
+# group: sql.mysql
+# --
+"SELECT \`${1:id}\`, \`${2:email}\`, \`${3:name}\`, \`${4:created_at}\` FROM \`${5:users}\` WHERE \`$2\` = %s ORDER BY \`$4\` DESC LIMIT %s OFFSET %s"$0

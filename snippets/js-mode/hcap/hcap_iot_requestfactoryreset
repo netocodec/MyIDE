@@ -1,0 +1,46 @@
+# -*- mode: snippet -*-
+# name: hcap_iot_requestfactoryreset
+# key: hcap_iot_requestfactoryreset
+# --
+/*
+ *
+ *
+ * 
+ * @desc Requests to do the factory reset for core DB and binding DBs.If factory reset is successful, Event - iot_factory_reset_result_received is delivered.
+ * 
+ * 
+ * @param  * @param bindingIdList Array The binding ID list to do a factory reset.If bindingIdList is undefined, core and all bindings will remove the DB file.If bindingIdList is defined, the bindings in bindingIdList remove DB files, and core removes bindings in binidngIdList and their information in core DB but the core doesn't remove the core DB file.For core or bindings to delete its DB file, its factory reset result will be included in factoryResetResultList of iot_factory_reset_result_received. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "iot_thing_discovered",
+    function (param) {
+        // {String} param.bindingId - binding ID.
+        // {String} param.thingUid : thing UID.
+        console.log(
+            "Event 'iot_thing_discovered' is received.
+" +
+            "bindingId = " + param.bindingId + "
+" +
+            "thingUid = " + param.thingUid
+        );
+        hcap.iot.requestRegisterThing({
+            "thingUid": param.thingUid,
+            "onSuccess": function() {
+                console.log("requestRegisterThing onSuccess");
+            },
+            "onFailure": function(f) {
+                console.log("requestRegisterThing onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    false
+);
+

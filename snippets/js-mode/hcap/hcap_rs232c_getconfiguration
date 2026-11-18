@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_rs232c_getconfiguration
+# key: hcap_rs232c_getconfiguration
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the current RS232C configuration. Before calling this method, check that the rs232c property is set to "1", i.e. the RS232C port is enabled for use. Otherwise, this method will fail.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.rs232c.getConfiguration({
+    "onSuccess": function(p) {
+        console.log("onSuccess : port = " + p.port + ", baud rate = " + p.baudRate + ", data bit = " + p.dataBit + ", parity = " + p.parity + ", stop bit = " + p.stopBit + ", flow control = " + p.flowControl + ", Rx timeout (ms) = " + p.rxTimeoutInMs);
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

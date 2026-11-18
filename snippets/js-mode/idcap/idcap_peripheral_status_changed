@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_peripheral_status_changed
+# key: idcap_peripheral_status_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the peripherals status changes.Its listener will be invoked when the peripheral status of the system is changed. It can be use idcap://system/peripheral/information/get to get detailed information on the system peripherals.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns status String The status of the event.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

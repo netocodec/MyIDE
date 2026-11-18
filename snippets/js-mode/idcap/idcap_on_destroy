@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_on_destroy
+# key: idcap_on_destroy
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event called when the TV is turned off (“turn off” means the TV moves on the power STANDBY). The Pro:Centric HTML app has a chance to clean up its resource in this event listener by calling idcap://application/destroysignal/begin. The TV will wait for idcap://application/destroysignal/end up to one second. And, once beginDestroy is called, endDestroy should be called. Or TV will be turned off after ten minutes automatically.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

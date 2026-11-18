@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: mysql_select_cross_join
+# key: mysql_select_cross_join
+# group: sql.mysql
+# --
+"SELECT u.\`${1:id}\` AS \`${2:user_id}\`, p.\`${3:id}\` AS \`${4:plan_id}\` FROM \`${5:users}\` AS u CROSS JOIN \`${6:plans}\` AS p WHERE p.\`${7:active}\` = %s"$0

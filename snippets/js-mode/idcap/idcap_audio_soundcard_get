@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_audio_soundcard_get
+# key: idcap_audio_soundcard_get
+# --
+/*
+ * @desc Gets the soundcard list for the system's sound output.
+ *
+ *
+ * @param none
+ *
+ *
+ * @returns
+ * soundCards[]	Array	The information list of soundcards.	Always
+ * soundCards[].name	String	The soundcard name.	Always
+ * soundCards[].soundCardNumber	Number	The soundcard numbers.	Always
+ * soundCards[].state	String	The connection state of soundcards.	Always
+ *
+ *  
+ */
+idcap.request("idcap://audio/soundcard/get", {
+    "parameters" : {},
+	"onSuccess": function (cbObject) {
+        console.log("onSuccess");
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${1:error_msg}
+    }
+});
+

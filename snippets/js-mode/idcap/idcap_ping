@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_ping
+# key: idcap_ping
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sends a ping command to the specified IP.
+ * 
+ * 
+ * @param  * @param hostname String The IP address or URL of the ping target. Required
+
+ * 
+ * 
+ * @returns  * @returns roundTripTimeInMs Number The round trip time to the target in milliseconds. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://network/ping" , {
+    "parameters": {
+        "hostname" : "fe80::a8bb:ccff:fedd:ee01"
+    },
+    "onSuccess" : function(s) {
+        console.log("onSuccess : round trip time = " + s.roundTripTimeInMs);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

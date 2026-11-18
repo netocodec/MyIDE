@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: idcap_usage_get
+# key: idcap_usage_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the device’s usage information, including CPU and memory information.
+ * 
+ * 
+ * @param  * @param keys Array The array of required system information. [ “cpu” / “memory” ] Required
+
+ * 
+ * 
+ * @returns Parameters
+ * 
+ *
+*/
+idcap.request( "idcap://system/usage/get" , {
+    "parameters": {
+        "keys": ["cpu", "memory"]
+    },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("percentage of used CPU = " + cbObject.cpuUsage);
+        console.log("percentage of used memory = " + cbObject.memoryUsage);
+        console.log("value of total memory = " + cbObject.totalmemory);
+        console.log("value of free memory = " + cbObject.freememory);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

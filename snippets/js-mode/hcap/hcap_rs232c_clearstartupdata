@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_rs232c_clearstartupdata
+# key: hcap_rs232c_clearstartupdata
+# --
+/*
+ *
+ *
+ * 
+ * @desc Clears the start up command which is fired to the RS232C port everytime the STB is turned on. Before calling this method, check that the rs232c property is set to "1", i.e. the RS232C port is enabled for use. Otherwise, this method will fail.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.rs232c.clearStartupData({
+    "onSuccess": function() {
+        console.log("onSuccess");
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

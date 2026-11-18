@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: shadcn_base_toggle
+# key: shadcn_base_toggle
+# group: shadcn.base
+# --
+import { BookmarkIcon } from "lucide-react"
+
+import { Toggle } from "@/components/ui/toggle"
+
+export function ToggleDemo() {
+  return (
+    <Toggle aria-label="Toggle bookmark" size="sm" variant="outline">
+      <BookmarkIcon className="group-aria-pressed/toggle:fill-foreground" />
+      Bookmark
+    </Toggle>
+  )
+}

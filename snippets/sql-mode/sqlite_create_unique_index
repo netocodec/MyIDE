@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: sqlite_create_unique_index
+# key: sqlite_create_unique_index
+# group: sql.sqlite
+# --
+CREATE UNIQUE INDEX IF NOT EXISTS ${1:users_email_lower_idx}
+ON ${2:users} (LOWER(email));$0

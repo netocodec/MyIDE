@@ -1,0 +1,26 @@
+# -*- mode: snippet -*-
+# name: idcap_powerofftimer_get
+# key: idcap_powerofftimer_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the sleep time to power off.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns minute Number The remaining time (Minute: 0 ~ 240, -1: off) of the sleep timer. Always
+ * @returns second Number The remaining time (second: 0 ~ 59) of the sleep timer. Optionally
+
+ * 
+ *
+*/
+idcap.request( "idcap://time/powerofftimer/get" , {
+    "parameters": {},
+    "onSuccess" : function(s) {
+        console.log("onSuccess : remaining time (min:second) = " + s.minute + " : " + s.second);
+    },
+});

@@ -1,0 +1,43 @@
+# -*- mode: snippet -*-
+# name: idcap_currenttime_get
+# key: idcap_currenttime_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the current time.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns year Number The year. (YYYY, e.g., 2020 ) Always
+ * @returns month Number The month. (M, e.g., Feb = 2 ) Always
+ * @returns day Number The day. Always
+ * @returns hour Number The hour. (24-hour clock, e.g., 5:00 PM = 17 ) Always
+ * @returns minute Number The Minute. Always
+ * @returns second Number The second. Always
+ * @returns ntp Boolean The NTP usage.true: Using the NTP server.false: Manual time setting. Always
+ * @returns ntpServer String The NTP server. It is returned if it is not the default NTP server. (Signage Only) Optional
+
+ * 
+ *
+*/
+idcap.request( "idcap://time/currenttime/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("year : " + cbObject.year);
+        console.log("month : " + cbObject.month);
+        console.log("day : " + cbObject.day);
+        console.log("hour : " + cbObject.hour);
+        console.log("minute : " + cbObject.minute);
+        console.log("second : " + cbObject.second);
+        console.log("ntp : " + cbObject.ntp);
+        console.log("ntpServer : " + cbObject.ntpServer);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

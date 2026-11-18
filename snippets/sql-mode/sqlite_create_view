@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sqlite_create_view
+# key: sqlite_create_view
+# group: sql.sqlite
+# --
+CREATE VIEW IF NOT EXISTS ${1:active_users} AS
+SELECT id, email, name, created_at
+FROM ${2:users}
+WHERE ${3:deleted_at IS NULL};$0

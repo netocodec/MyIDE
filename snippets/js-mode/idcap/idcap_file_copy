@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_file_copy
+# key: idcap_file_copy
+# --
+/*
+ *
+ *
+ * 
+ * @desc Copies a file or directory. If a file with the same name already exists, it will be replaced. If ‘to’ and ‘from’ refer to the same file, it returns success but does nothing. If ‘from’ is a directory, the new path must be either a non-existing or empty directory.file://internal/external and file://usb/content are the predefined directory for the special use, and cannot be moved.NoteIf you need to see how to specify a URI scheme for the API method and how to access the file path, see the Handle file paths.Note that examine the sufficient free space left on the target path before copying it.
+ * 
+ * 
+ * @param  * @param from String The URI of the original file path. [ “file://usb”, “file://internal” ] Required
+ * @param to String The URI of the copied file path. [ “file://usb”, “file://internal” ] Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://storage/file/copy" , {
+    "parameters": {
+        "from" : "file://usb/copy_original",
+        "to" : "file://usb/copy_copied"
+    },
+    "onSuccess": function () {
+        console.log("Success");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

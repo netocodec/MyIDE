@@ -1,0 +1,40 @@
+# -*- mode: snippet -*-
+# name: hcap_network_getwifidiagnostics
+# key: hcap_network_getwifidiagnostics
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the wifi diagnostic information.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.network.getWifiDiagnostics({
+    "onSuccess" : function(s) {
+        console.log("onSuccess  :" + 
+            "\n version                 : " + s.version +
+            "\n country code revision   : " + s.countryCodeRevision +
+            "\n country code            : " + s.countryCode +
+            "\n channel                 : " + s.channel +
+            "\n mcs                     : " + s.mcs +
+            "\n mimo                    : " + s.mimo +
+            "\n rate                    : " + s.rate +
+            "\n rssi                    : " + s.rssi +
+            "\n noise                   : " + s.noise +
+            "\n transimission power     : " + s.transimissionPower +
+            "\n band width              : " + s.bandWidth);
+    }, 
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

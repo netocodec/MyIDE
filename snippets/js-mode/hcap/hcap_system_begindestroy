@@ -1,0 +1,47 @@
+# -*- mode: snippet -*-
+# name: hcap_system_begindestroy
+# key: hcap_system_begindestroy
+# --
+/*
+ *
+ *
+ * 
+ * @desc Informs the TV that the app (the method caller) will start cleaning up its resource. Call this method within one second the moment the on_destroy event is received. Otherwise, this method will fail and the TV will not wait for the hcap.system.endDestroy() method to be called and turn itself off.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+document.addEventListener(
+    "on_destroy",
+    function() {
+    console.log("Event 'on_destroy' is received");
+    hcap.system.beginDestroy({
+        "onSuccess": function() {
+            console.log("beginDestroy onSuccess");
+
+            // clean up app resources
+
+            hcap.system.endDestroy({
+                "onSuccess": function() {
+                  console.log("endDestroy onSuccess");
+                },
+                "onFailure": function(e) {
+                  console.log("endDestroy onFailure : errorMessage = " + e.errorMessage);
+                }
+            });
+        },
+        "onFailure": function(f) {
+            console.log("beginDestroy onFailure : errorMessage = " + f.errorMessage);
+        }
+    });
+},
+false
+);
+

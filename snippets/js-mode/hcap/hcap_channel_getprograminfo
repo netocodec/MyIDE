@@ -1,0 +1,45 @@
+# -*- mode: snippet -*-
+# name: hcap_channel_getprograminfo
+# key: hcap_channel_getprograminfo
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the information of the current program and the next program on the current channel.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.channel.getProgramInfo({
+    "onSuccess": function (s) {
+        console.log("onSuccess :" +
+            "\n currentProgram title = " + s.currentProgram.title +
+            "\n currentProgram startTime = " + s.currentProgram.startTime.year +
+            "-" + s.currentProgram.startTime.month +
+            "-" + s.currentProgram.startTime.day +
+            " " + s.currentProgram.startTime.hour +
+            " : " + s.currentProgram.startTime.minute +
+            " : " + s.currentProgram.startTime.second +
+            "\n currentProgram length = " + s.currentProgram.lengthInSeconds + "second(s)" +
+            "\n nextProgram title = " + s.nextProgram.title +
+            "\n nextProgram startTime = " + s.nextProgram.startTime.year +
+            "-" + s.nextProgram.startTime.month +
+            "-" + s.nextProgram.startTime.day +
+            " " + s.nextProgram.startTime.hour +
+            " : " + s.nextProgram.startTime.minute +
+            " : " + s.nextProgram.startTime.second +
+            "\n nextProgram length = " + s.nextProgram.lengthInSeconds + "second(s)"); 
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

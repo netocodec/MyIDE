@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hcap_system_getservicecountry
+# key: hcap_system_getservicecountry
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the location code of the LG service country.Note that "ZZ" is an unknown or invalid territory code.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.system.getServiceCountry({
+    "onSuccess": function(p) {
+        console.log("onSuccess : country code  = " + p.countryCode);
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});

@@ -1,0 +1,27 @@
+# -*- mode: snippet -*-
+# name: idcap_holidayschedule_reset
+# key: idcap_holidayschedule_reset
+# --
+/*
+ *
+ *
+ * 
+ * @desc Resets the holiday schedule.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://time/holidayschedule/reset" , {
+    "parameters": {},
+    "onSuccess": function () {
+        console.log("Success");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

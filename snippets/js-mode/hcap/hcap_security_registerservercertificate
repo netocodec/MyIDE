@@ -1,0 +1,36 @@
+# -*- mode: snippet -*-
+# name: hcap_security_registerservercertificate
+# key: hcap_security_registerservercertificate
+# --
+/*
+ *
+ *
+ * 
+ * @desc Registers a server certificate to validate the keys from the Pro:Centric IP server as a part of PKI (Public Key Infrastructure).
+ * 
+ * 
+ * @param  * @param nickname String The nickname of the server certificate.Format: [a–zA–Z0–9]Length: 4–10 characters Yes
+ * @param certificate String The full content of a server certificate file in PEM (Privacy Enhanced Mail) format. Yes
+ * @param enableVerifyHost String Indicates whether to verify a hostname in the server certificate.true: The hostname is verified in the server certificate.false: The hostname is not verified in the server certificate. Yes
+ * @param isSelfSigned Boolean Indicates whether the server certificate is self-signed.true: The client certificate is self-signed.false: The client certificate is not self-signed. Yes
+ * @param accessCode String The password to be used to check if this server certificate is registered on the TV, and to be used for unregistering this server certificate.Format: [a–zA–Z0–9]Length: 4–10 characters Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.security.unregisterServerCertificate({
+    "nickname": "testserver",
+    "accessCode": "passCode1",
+    "onSuccess": function() {
+        console.log("onSuccess");
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

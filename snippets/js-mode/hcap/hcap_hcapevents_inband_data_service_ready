@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hcap_hcapevents_inband_data_service_ready
+# key: hcap_hcapevents_inband_data_service_ready
+# --
+/*
+ *
+ *
+ * 
+ * @desc Fired to inform the readiness of inband data service in the current channel.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "volume_level_changed",
+    function yourEventListener() {
+        console.log(
+            "Event 'volume_level_changed' is received"
+        );
+    },
+    false
+);
+

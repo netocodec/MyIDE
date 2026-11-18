@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_mouse_getpointerposition
+# key: hcap_mouse_getpointerposition
+# --
+/*
+ *
+ *
+ * 
+ * @desc Returns the pointer position of a pointing device. The position is returned as a coordinate within the resolution defined by the display_resolution property.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.mouse.getPointerPosition({
+    "onSuccess": function (s) {
+        console.log("onSuccess : pointer position (" + s.x + "," + s.y + ")");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

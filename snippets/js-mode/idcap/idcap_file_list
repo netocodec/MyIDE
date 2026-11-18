@@ -1,0 +1,43 @@
+# -*- mode: snippet -*-
+# name: idcap_file_list
+# key: idcap_file_list
+# --
+/*
+ *
+ *
+ * 
+ * @desc Lists files in a directory stored in the external or internal memory. The directory location is in the URI format.  Listing the directory beyond the app root path is not allowed.NoteIf you need to see how to specify a URI scheme for the API method and how to access the file path, see the Handle file path.
+ * 
+ * 
+ * @param  * @param path String The URI to the directory to look for. [ “file://usb”, “file://internal” ] Required
+
+ * 
+ * 
+ * @returns  * @returns totalCount Number The number of total items. Always
+ * @returns fileList Array The file list information including [ name / type / size ]. Always
+ * @returns fileList[].name String A file name. Always
+ * @returns fileList[].type String The File type. [ “D”: directory , “F”: file ] Always
+ * @returns fileList[].size String The file size. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://storage/file/list" , {
+    "parameters": {
+        "path" : "file://usb"
+        // List files in the internal memory
+    },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("\ncbObject.fileList : " + JSON.stringify(cbObject.fileList));
+        console.log("\ncbObject.totalCount : " + JSON.stringify(cbObject.totalCount));
+        for (var i = 0; i < cbObject.fileList.length; i++) {
+            console.log("\ncbObject.fileList[i].name: " + cbObject.fileList[i].name);
+            console.log(" / cbObject.fileList[i].type: " + cbObject.fileList[i].type);
+            console.log(" / cbObject.fileList[i].size: " + cbObject.fileList[i].size);
+        }
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_nosignalimage_set
+# key: idcap_nosignalimage_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Turns the NO signal image on or off. See the Note for detailed information of the “downloaded” state.
+ * 
+ * 
+ * @param  * @param mode String Sets the state of the NO signal image mode. [ “off” / “default” / “downloaded”**] Required
+ * @param format String The image format for the downloaded mode. (Default: “jpg”) Optional
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/nosignalimage/set" , {
+    "parameters": {
+        "mode" : "downloaded",
+        "format" : "jpg"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

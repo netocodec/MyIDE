@@ -1,0 +1,27 @@
+# -*- mode: snippet -*-
+# name: idcap_screenkeyboardlanguagelist_get
+# key: idcap_screenkeyboardlanguagelist_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the list of the supported screen keyboard languages. The screen keyboard language list consists of language codes and delimiter comma (‘,’).
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns list List The list of keyboard language. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://system/screenkeyboardlanguagelist/get" , {
+    "onSuccess": function (p) {
+        console.log("onSuccess : list = " + p.list);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

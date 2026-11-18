@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: sqlite_select_full_outer_join
+# key: sqlite_select_full_outer_join
+# group: sql.sqlite
+# Requires SQLite 3.39+ for FULL OUTER JOIN.
+# --
+"SELECT u.${1:id} AS ${2:user_id}, o.${3:id} AS ${4:order_id} FROM ${5:users} AS u FULL OUTER JOIN ${6:orders} AS o ON o.${7:user_id} = u.$1 WHERE u.$1 IS NULL OR o.$3 IS NULL"$0

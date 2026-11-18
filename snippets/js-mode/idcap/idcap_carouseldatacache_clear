@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: idcap_carouseldatacache_clear
+# key: idcap_carouseldatacache_clear
+# --
+/*
+ *
+ *
+ * 
+ * @desc Clears the cache storage for the carousel data. All carousel caches are deleted.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/carouseldatacache/clear" , {
+    "parameters": {
+    },
+    "onSuccess" : function() {
+        console.log("onSuccess");
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});

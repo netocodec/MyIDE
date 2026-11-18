@@ -1,0 +1,27 @@
+# -*- mode: snippet -*-
+# name: idcap_wifi_wps_stop
+# key: idcap_wifi_wps_stop
+# --
+/*
+ *
+ *
+ * 
+ * @desc Stops WPS (Wi-Fi Protected Setup) operation.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://network/wifi/wps/stop" , {
+    "parameters": {},
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: idcap_iot_factory_reset_result_received
+# key: idcap_iot_factory_reset_result_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the action result of IoT factory reset status. Its listener will be invoked whenever the factory reset for core DB, and binding DBs is requested.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns factoryResetResultList Array The array of [ FactoryResetResult ].
+ * @returns FactoryResetResult Object The JSON object of a factory reset result.
+ * @returns FactoryResetResult.id String “Core” or the binding ID.
+ * @returns FactoryResetResult.factoryResetResult Boolean The factory reset result.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

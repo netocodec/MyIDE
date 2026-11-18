@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: sqlite_update_join
+# key: sqlite_update_join
+# group: sql.sqlite
+# Requires SQLite 3.33+ for UPDATE ... FROM.
+# --
+"UPDATE ${1:orders} AS o SET ${2:status} = ? FROM ${3:users} AS u WHERE o.${4:user_id} = u.${5:id} AND u.${6:email} = ? RETURNING ${7:id}, $2"$0

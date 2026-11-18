@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: idcap_servicecountry_get
+# key: idcap_servicecountry_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the location code of the LG service country."ZZ" is Unknown or Invalid Territory code.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns countryCode String 2-digit country code according to ISO 3166-1 alpha-2. Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/servicecountry/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("onSuccess cbObject = " + JSON.stringify(cbObject));
+        console.log("onSuccess : countryCode = " + cbObject.countryCode);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

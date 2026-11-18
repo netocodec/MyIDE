@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: idcap_mpidata_send
+# key: idcap_mpidata_send
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sends the vendor-specific data to the MPI card.The MPI data is received by {Event} mpi_data_received.
+ * 
+ * 
+ * @param  * @param id Number The request ID defined between app and headend. [0-255] Required
+ * @param sequence Number The sequence number of the packet. [0-255] Required
+ * @param packet String The packet data to the MPI card. [0-32] The packet format is a character array. (e.g., “ABC0x123”) Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/mpidata/send" , {
+    "parameters": {
+        "id" : 0,
+        "sequence" : 0,
+        "packet" : "ABC0x123"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

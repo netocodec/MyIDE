@@ -1,7 +1,6 @@
-# -*- mode: snippet -*-
-# name: for ... in ... : ...
 # key: for
-# group : control structure
+# name: Python for loop
 # --
-for ${var} in ${collection}:
+for ${1:item} in ${2:items}:
+    ${3:pass}
     $0

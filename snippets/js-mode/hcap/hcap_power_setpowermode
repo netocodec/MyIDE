@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_power_setpowermode
+# key: hcap_power_setpowermode
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the power mode of a TV. hcap.power.PowerMode.WARMcan be set when the property ‘instant_power’ is not 0.
+ * 
+ * 
+ * @param  * @param mode Number The power mode.  
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.power.setPowerMode({
+    "mode": hcap.power.PowerMode.WARM,
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

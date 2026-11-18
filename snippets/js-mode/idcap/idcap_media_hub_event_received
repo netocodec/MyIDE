@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_media_hub_event_received
+# key: idcap_media_hub_event_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for Media Hub status change. Its listener will be invoked whenever the Media Hub event is received.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

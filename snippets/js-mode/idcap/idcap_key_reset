@@ -1,0 +1,27 @@
+# -*- mode: snippet -*-
+# name: idcap_key_reset
+# key: idcap_key_reset
+# --
+/*
+ *
+ *
+ * 
+ * @desc Clears the key table and restores it to the factory default.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/key/reset" , {
+    "parameters": {},
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

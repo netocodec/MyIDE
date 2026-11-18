@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_idcapmode_set
+# key: idcap_idcapmode_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the IDCAP mode. For more information about IDCAP mode, see the idcap://configuration/idcapmode/get.
+ * 
+ * 
+ * @param  * @param mode Number The IDCAP mode is related to the application visibility and the key control. (0/1/2/3/4) Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/idcapmode/set" , {
+    "parameters" :{
+        "mode" : 1
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_mouse_setpointersize
+# key: hcap_mouse_setpointersize
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the pointer size.
+ * 
+ * 
+ * @param  * @param size  Number The size of the pointer:1: Small2: Medium3: Large Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.mouse.setPointerSize({
+    "size": 2,
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

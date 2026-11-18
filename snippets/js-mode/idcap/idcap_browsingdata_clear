@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_browsingdata_clear
+# key: idcap_browsingdata_clear
+# --
+/*
+ *
+ *
+ * 
+ * @desc Clears the browsing data on the signage monitor.
+ * 
+ * 
+ * @param  * @param type String Clears the browsing data. Available parameters are“all” “appcache” (dropped since Chromium 85)“cache”“cookies”“fileSystems”“localStorage”“channelIDs”“serviceWorkers”“cacheStorage” Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://system/browsingdata/clear" , {
+    "parameters": {
+        "type" : "all"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_powerontime_set
+# key: idcap_powerontime_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the wake-up time of the TV. This setting is applied only once at the wake-up time and is disabled. This method sets parm.hour to -1 and param.minute to -1 to disable the wake-up time.
+ * 
+ * 
+ * @param  * @param hour Number The hour of the wake-up time. The range is 0 ~ 23 or -1 if the setting is disabled. Required
+ * @param minute Number The minute of the wake-up time. The range is 0 ~ 59 or -1 if the setting is disabled. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://time/powerontime/set" , {
+    "parameters": {
+        "hour" : 1,
+        "minute" : 0
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

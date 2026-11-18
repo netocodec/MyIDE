@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hcap_video_setvideomute
+# key: hcap_video_setvideomute
+# --
+/*
+ *
+ *
+ * 
+ * @desc Mutes or unmutes the video on the screen. Video mute displays a black screen. If a channel is changed, video mute is automatically turned off regardless of the video mute settings. Muting the video while the video is already muted, or unmuting the video while the video is not muted will invoke the success callback function.
+ * 
+ * 
+ * @param  * @param videoMute Boolean Indicates whether to mute or unmute the video on the screen.true: Mute the video on the screen.false: Unmute the video on the screen. Yes
+ * @param onSuccess Function The callback function called when the method succeeds. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+hcap.video.setVideoMute({
+    "videoMute": true, 
+    "onSuccess": function() {
+        console.log("onSuccess");
+    }, 
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

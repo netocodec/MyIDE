@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_tcpdaemon_open
+# key: idcap_tcpdaemon_open
+# --
+/*
+ *
+ *
+ * 
+ * @desc Opens the TCP socket daemon. If you try to open a TCP socket daemon with a port that has already been opened, it fails. In this case, close the previous daemon and try to open the daemon again.  If the app is unloaded, all opened TCP socket daemons are destroyed.
+ * 
+ * 
+ * @param  * @param port Number The socket port number to open its TCP socket daemon. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://network/tcpdaemon/open" , {
+    "parameters": {
+        "port" : 9312
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

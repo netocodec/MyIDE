@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: idcap_speech_to_text_status_changed
+# key: idcap_speech_to_text_status_changed
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the change of STT (Speech-To-Text) status. Its listener will be invoked whenever STT status is changed.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns status String The status of STT. [ “processing”: STT is processing. / “ready”: STT is completed. ]
+ * @returns actionData String The STT intent parameter when STT status is changed from “processing” to “ready”.
+ * @returns userUtterance String The STT result text when STT status is changed from “processing” to “ready”.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

@@ -1,0 +1,43 @@
+# -*- mode: snippet -*-
+# name: idcap_application_manual_disable
+# key: idcap_application_manual_disable
+# --
+/*
+ *
+ *
+ * 
+ * @desc Deletes the downloaded app using idcap://application/manual/download. After using this API, when turning off TV, the app is downloaded according to the Pro:Centric server setting. (For details on setting information, see the idcap:///procentric/server/set.)
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::on_destroy",
+    function() {
+        idcap.request( "idcap://procentric/application/destroysignal/begin" , {
+            "parameters" : {},
+            "onSuccess" : function() {
+                console.log("beginDestroy onSuccess");
+                // clean up resources
+                idcap.request( "idcap://application/destroysignal/end" , {
+                    "parameters" : {},
+                    "onSuccess" : function() {
+                        console.log("endDestroy onSuccess");
+                    },
+                    "onFailure" : function(e) {
+                        console.log("endDestroy onFailure : errorMessage = " + e.errorMessage);
+                    }
+                });
+            },
+            "onFailure" : function(f) {
+                console.log("beginDestroy onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    false
+);

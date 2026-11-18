@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: sqlite_delete_join
+# key: sqlite_delete_join
+# group: sql.sqlite
+# --
+-- Requires SQLite 3.35+ for RETURNING.
+DELETE FROM ${1:orders}
+WHERE ${2:user_id IN (
+  SELECT id
+  FROM users
+  WHERE email = ?
+)}
+RETURNING id;$0

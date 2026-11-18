@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_network_event_received
+# key: idcap_network_event_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the network status change. Its listener will be invoked whenever the network status is changed.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns event Number The network event code.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

@@ -1,0 +1,97 @@
+# -*- mode: snippet -*-
+# name: idcap_hotelmode_set
+# key: idcap_hotelmode_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the hotel mode.  If this method is called while the installation menu is being shown, the menu is destroyed automatically.  The reboot is strongly recommended after the call is succeeded because some changes in the hotel mode require the reboot to be applied.
+ * 
+ * 
+ * @param  * @param hotelMode Object The hotel mode settings to be set.This property must have all items in the success callback parameter, hotelMode of idcap://configuration/hotelmode/get, we strongly recommend changing the setting values based on the result of idcap://configuration/hotelmode/get. If the property misses some items, setting the hotel mode fails. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/hotelmode/set" , {
+    "parameters" :{
+        "hotelMode" : "{ \
+            'enable':'off', \
+            'settings':{ \
+                'powerOnStatus':'power_on', \
+                'volume':{ \
+                    'enable':'off', \
+                    'settings':{ \
+                        'startVolume':{ \
+                            'enable':'off', \
+                            'level':0 \
+                        }, \
+                        'minimumVolume':0, \
+                        'maximumVolume':100 \
+                    } \
+                }, \
+                'keyManagement':{ \
+                    'enable':'off', \
+                    'settings':{ \
+                        'irOperation':'normal', \
+                        'localKeyOperation':'normal' \
+                    } \
+                }, \
+                'limitedMode':{ \
+                    'enable':'off', \
+                    'settings':{ \
+                        'setupMenu':'on', \
+                        'programmeChange':'on', \
+                        'menuDisplay':'on', \
+                        'osdDisplay':'on', \
+                        'systemProviderMode':'off' \
+                    } \
+                }, \
+                'dtvProgrammeUpdate':'Manual', \
+                'powerOnDefault': { \
+                    'enable':'off', \
+                    'settings':{ \
+                        'input':'off', \
+                        'programme':'2', \
+                        'avSetting':'off', \
+                        'aspectRatio':'disable' \
+                    } \
+                }, \
+                'auxSourceSetting':{ \
+                    'enable':'off', \
+                    'settings':[ \
+                        {'av1':'on'}, \
+                        {'av2':'on'}, \
+                        {'av3':'on'}, \
+                        {'rgb':'on'}, \
+                        {'comp1':'on'}, \
+                        {'comp2':'on'}, \
+                        {'comp3':'on'}, \
+                        {'hdmi1':'on'}, \
+                        {'hdmi2':'on'}, \
+                        {'hdmi3':'on'}, \
+                        {'hdmi4':'on'} \
+                    ] \
+                }, \
+                'powerManagement':'off', \
+                'radioVideoBlank':{ \
+                    'enable':'off', \
+                    'settings':{ \
+                        'startOfRadioProgramme':1, \
+                        'countOfRadioProgramme':1 \
+                    } \
+                } \
+            } \
+        }",
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

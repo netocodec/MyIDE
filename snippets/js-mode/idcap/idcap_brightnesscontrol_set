@@ -1,0 +1,36 @@
+# -*- mode: snippet -*-
+# name: idcap_brightnesscontrol_set
+# key: idcap_brightnesscontrol_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets brightness control values such as min, max backlight, and brightness control.It supports Smart Brightness Control for special outdoor models. For the details, check the below.
+ * 
+ * 
+ * @param  * @param mode String The BrightnessControl modes. [ "auto", "off" , "min", "max", "med" ]If mode is not "off" and tileinfo is disabled, "smart_energy_saving" will be set as "0" (off). Required
+ * @param smartBrightnessControlPreset String This is only for special outdoor models. Setting smartBrightnessControlPreset is available when the mode is auto. [ "manual", "highlight" , "basic", "nearby" ] Optional
+ * @param minBacklight Number Available Range [5 ~ 95].When the mode is auto and minBacklight is available on the system, "minBacklight" will be set. For special outdoor models, smartBrightnessControlPreset also should be "manual". Optional
+ * @param maxBacklight Number Available Range [10 ~ 100].When the mode is auto and maxBacklight is available on the system. "maxBacklight" will be set. For special outdoor models, smartBrightnessControlPreset also should be "manual". Optional
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/brightnesscontrol/set" , {
+    "parameters": {
+        "mode" : "auto",
+        "smartBrightnessControlPreset" : "manual", // For special outdoor models only
+        "minBacklight" : 30,
+        "maxBacklight" : 50
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

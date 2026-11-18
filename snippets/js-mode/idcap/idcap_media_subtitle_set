@@ -1,0 +1,61 @@
+# -*- mode: snippet -*-
+# name: idcap_media_subtitle_set
+# key: idcap_media_subtitle_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the subtitle type and track number.
+ * 
+ * 
+ * @param  * @param index Number The subtitle index to be set. The index starts with 0. In the case of an external subtitle, this value is not considered. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://tv/media/startup" , {
+    "parameters": {},
+    "onSuccess" : function(s) {
+        idcap.request( "idcap://tv/media/create" , {
+            "parameters": {
+                "url" : "http://media_server_url/media_file.avi",
+                "mimeType" : "video/mp4"
+            },
+            "onSuccess" : function(s) {
+                idcap.request( "idcap://tv/media/control" , {
+                    "parameters": {
+                        "command":"play",
+                        "repeatCount" : 2,
+                    },
+                    "onSuccess" : function(s) {
+                        idcap.request( "idcap://tv/media/subtitle/set" , {
+                            "parameters": {
+                                "type": "closed_caption",
+                                "index": 0
+                            },
+                            "onSuccess" : function(s) {
+                                console.log("onSuccess : " );
+                            },
+                            "onFailure" : function(f) {
+                                console.log("onFailure : errorMessage = " + f.errorMessage);
+                            }
+                        });
+                    },
+                    "onFailure" : function(f) {
+                        console.log("onFailure : errorMessage = " + f.errorMessage);
+                    }
+                });
+            },
+            "onFailure" : function(f) {
+                console.log("onFailure : errorMessage = " + f.errorMessage);
+            }
+        });
+    },
+    "onFailure" : function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});

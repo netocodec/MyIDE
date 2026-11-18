@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: sqlite_json_query
+# key: sqlite_json_query
+# group: sql.sqlite
+# --
+SELECT id, json_extract(metadata, '\$.plan') AS plan
+FROM ${1:users}
+WHERE ${2:json_extract(metadata, '\$.active') = 1};$0

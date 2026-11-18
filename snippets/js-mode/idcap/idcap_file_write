@@ -1,0 +1,45 @@
+# -*- mode: snippet -*-
+# name: idcap_file_write
+# key: idcap_file_write
+# --
+/*
+ *
+ *
+ * 
+ * @desc Writes a file.
+ * 
+ * 
+ * @param  * @param path String The URI to the resource. [ “usb”, “internal” ] Required
+ * @param data String / byte array The data to be written to the file. The data type should be byte array if the encoding is ‘binary’ or string otherwise. Required
+ * @param mode String Writes mode. The default is ‘truncate’.truncate: Truncates the file and starts writing on it. The file is created if it doesn’t exist.append: Appends to the file. The file is created if it doesn’t exist.position: Writes from the position given by option.position. The file must exist for this mode. Optional
+ * @param position Number The position where this file is written. The default value is 0. This option is valid only if the mode is ‘position’. If the position is bigger than the existing file for positional write, the gap between the file contents and write position is filled with ‘\00’ character. Optional
+ * @param length Number The buffer length. It writes the buffer length in bytes. The maximum buffer size is 10KB. The default value is data.length or 10KB if data.length-offset > 10KB. Optional
+ * @param offset Number The offset from the buffer. The default value is 0. If offset+length > data.length, the error will be returned. Optional
+ * @param encoding String The encoding to be applied to input data. The default value is “text”. (text, binary) Optional
+
+ * 
+ * 
+ * @returns  * @returns written Number The number of bytes written. Always
+
+ * 
+ *
+*/
+// write Text data, use utf-8 encoding, write all text.
+idcap.request( "idcap://storage/file/write" , {
+    "parameters": {
+        "data" : [32,120,24,24,53,73,23],
+        "path" : 'file://internal/file.bin',
+        "position" : 0,
+        "mode" :'truncate',
+        "offset" :0,
+        "encoding": "binary",
+        "length" : textData.length,
+    },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+        console.log("\nThe file written: " + cbObject.written + " bytes" );
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

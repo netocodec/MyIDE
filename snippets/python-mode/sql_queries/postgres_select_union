@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: postgres_select_union
+# key: postgres_select_union
+# group: sql.postgres
+# --
+"SELECT ${1:id}, ${2:email} FROM ${3:users} WHERE ${4:created_at} >= %s UNION SELECT ${5:id}, ${6:email} FROM ${7:archived_users} WHERE ${8:created_at} >= %s ORDER BY $2"$0

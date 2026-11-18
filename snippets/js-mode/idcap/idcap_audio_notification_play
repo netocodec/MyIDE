@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_audio_notification_play
+# key: idcap_audio_notification_play
+# --
+/*
+ * @desc Plays the various system alert sounds based on the name passed to it. The API is used to play audio feedback in response to user interaction. The sounds will be played as soon as the message is played, with low latency.
+ *
+ *
+ * @param name	String	The name* of the system sound.	Required
+ *
+ *
+ * @returns none
+ *
+ *
+ *  
+ */
+idcap.request( "idcap://audio/notification/play" , {
+    "parameters" : {
+        "name" : "${1:set_mute_flag}"
+    },
+	"onSuccess": function () {
+        console.log("onSuccess");
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${2:error_msg}
+    }
+});
+

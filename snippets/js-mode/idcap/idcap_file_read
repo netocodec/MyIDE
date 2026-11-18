@@ -1,0 +1,41 @@
+# -*- mode: snippet -*-
+# name: idcap_file_read
+# key: idcap_file_read
+# --
+/*
+ *
+ *
+ * 
+ * @desc Reads a file.
+ * 
+ * 
+ * @param  * @param path String The URI to the resource. [ “file://usb”, “file://internal” ] Required
+ * @param position Number The position which this file is read from. The default value is 0.  If the position parameter value is out of the range of the input file, the error is returned. Optional
+ * @param length Number The length of the read buffer.  The default value is file size.  If the size of the file intended to be read is smaller than the length parameter, the return data includes the content of the file. Optional
+ * @param encoding String The encoding to be applied to the input data. The default value is “text”. (text, binary) Optional
+
+ * 
+ * 
+ * @returns  * @returns data String or byte array A string containing the file data. If the encoding is ‘binary’, a byte array is returned. Always
+
+ * 
+ *
+*/
+// This example will read file as text.
+idcap.request( "idcap://storage/file/read" , {
+    "parameters": {
+        "path" : "file://internal/text.txt",
+        "position" : 0,
+    },
+    "onSuccess": function (cbObject) {
+        // If file is read as text, utf encoded string will be returned.
+        // Create an image element, and set the source as the binary data.
+        var data_text = cbObject.data;
+        var ele = document.createElement('div');
+        ele.innerHTML = "Text is read: " + data_text;
+        document.body.appendChild(ele);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

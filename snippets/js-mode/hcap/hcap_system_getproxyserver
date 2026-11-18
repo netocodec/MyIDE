@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hcap_system_getproxyserver
+# key: hcap_system_getproxyserver
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the current configuration of a proxy server.
+ * 
+ * 
+ * @param  * @param onSuccess Function The callback function called when the method succeeds. This callback function's parameter object contains the method return values. No
+ * @param onFailure Function The callback function called when the method fails. This callback function's parameter object contains an error message. No
+
+ * 
+ * 
+ * @returns Since
+ * 
+ *
+*/
+hcap.system.getProxyServer({
+    "onSuccess": function(p) {
+        console.log("onSuccess : proxy server ip address= " + p.ip + ", port = " + p.port);
+    },
+    "onFailure": function(f) {
+        console.log("onFailure : errorMessage = " + f.errorMessage);
+    }
+});
+

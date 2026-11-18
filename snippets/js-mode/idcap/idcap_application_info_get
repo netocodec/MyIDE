@@ -1,0 +1,44 @@
+# -*- mode: snippet -*-
+# name: idcap_application_info_get
+# key: idcap_application_info_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the information of the IPK type app from appinfo.json. If current app type is not an IPK type, a failure callback is called. This method is called successfully only when the current location is app’s root directory.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns id String An app ID. On webOS Signage, the “id” property is fixed to a value of “com.lg.app.signage”. Always
+ * @returns main String The launch point for the app in the form of a relative file path to the appinfo.json file. Always
+ * @returns title String An app name. It is displayed on the launcher and the app window. Always
+ * @returns icon String The path of the image icon representing your app, displayed on the launcher. Always
+ * @returns version String An app version number. Always
+ * @returns allowAudioCapture Boolean Indicates whether audio is captured using a webcam through the navigator.mediaDevices API, one of the Web APIs. Optional
+ * @returns allowVideoCapture Boolean Indicates whether a video is captured using a webcam through the navigator.mediaDevices API, one of the Web APIs. Optional
+ * @returns appDescription String Provides brief information of an app. Optional
+ * @returns crossDomainSecurity String The security level of the cross-domain policy. Optional
+ * @returns disableBackHistoryAPI Boolean Indicates whether an app can receive a back key event when the back button is pressed. Optional
+ * @returns inspectable Boolean Indicates whether to enable debugging apps on signage devices. Optional
+ * @returns largeIcon String The path of the image icon representing your app, displayed on the Active Application Info bar. Optional
+ * @returns splashBackground String The path of the background image shown while the app is loading. Optional
+ * @returns supportedOrientations Array of String Identifies the display modes for the native portrait feature. Optional
+ * @returns useVideoTexture Boolean Indicates whether to enable VTG (Video Texture for Graphics) feature on signage devices. Optional
+ * @returns useVirtualKeyboard Boolean Indicates whether to enable virtual keyboard feature on signage devices. Optional
+ * @returns vendor String An app owner. Write your company name. Optional
+
+ * 
+ *
+*/
+idcap.request( "idcap://signage/application/info/get" , {
+    "parameters": { },
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject));
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

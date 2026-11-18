@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: postgres_update
+# key: postgres_update
+# group: sql.postgres
+# --
+UPDATE ${1:users}
+SET email = \$1, name = \$2
+WHERE ${2:id = \$3}
+RETURNING *;$0

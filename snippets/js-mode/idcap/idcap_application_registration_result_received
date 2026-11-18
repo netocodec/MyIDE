@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: idcap_application_registration_result_received
+# key: idcap_application_registration_result_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for the result of the application token registration. Its listener will be invoked when the action requested by idcap://application/register is successful or fails.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns  * @returns id String The ID of the app that requested.
+ * @returns tokenResult String The result of the app is registered.
+
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+

@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_airplay_captiveportal_set
+# key: idcap_airplay_captiveportal_set
+# --
+/*
+ *
+ *
+ * 
+ * @desc Sets the access token value of the Airplay's captive portal.
+ * 
+ * 
+ * @param  * @param accessToken String The access token for Captive Portal Authentication of AirPlay Pairing. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://configuration/airplay/captiveportal/set" , {
+    "parameters": {
+        "accessToken" : "data of access token"
+    },
+    "onSuccess": function () {
+        console.log("onSuccess");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

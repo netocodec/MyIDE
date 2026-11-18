@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: idcap_frameworkstatus_get
+# key: idcap_frameworkstatus_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the current IoT framework status.
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns status String The IoT framework status. [ “off” / “initializing” / “ready” ] Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://iot/frameworkstatus/get" , {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("cbObject : " + JSON.stringify(cbObject) +
+            "\n status : " + cbObject.status);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

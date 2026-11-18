@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: idcap_usb_format
+# key: idcap_usb_format
+# --
+/*
+ *
+ *
+ * 
+ * @desc Formats a USB flash drive. The supported file system is FAT32.The result can be obtained by registering the {Event} idcap::usb_formatted.
+ * 
+ * 
+ * @param  * @param deviceId String The device ID of target USB drive. It can be acquired by idcap://storage/usbinfo/get. Required
+
+ * 
+ * 
+ * @returns None
+ * 
+ *
+*/
+idcap.request( "idcap://storage/usb/format" , {
+    "parameters": {
+        "deviceId" : "41413034303132373030303335353631"
+        // the above is an example. Each deviceID is unique for each USB device.
+    },
+    "onSuccess": function () {
+        console.log("Success");
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: idcap_audio_soundcast_get
+# key: idcap_audio_soundcast_get
+# --
+/*
+ * @desc Retrieves the current configuration state of the SoundCast feature.
+ *
+ *
+ * @param none
+ *
+ *
+ * @returns
+ * soundCast	String	Indicates whether the SoundCast feature is enabled or disabled. Possible values: [on / off]	Always
+ * id	Number	The unique identifier of the active SoundCast device, Available range : [1, 65535]	Always
+ * range	Number	The audio distribution range for the SoundCast feature, Available range : [1, 100]	Always
+ * contentSound	String	Indicates whether content-specific audio is enabled or disabled Possible values: [on / off]	Always
+ *
+ *  
+ */
+idcap.request("idcap://audio/soundcast/get", {
+    "parameters": {},
+    "onSuccess": function (cbObject) {
+        console.log("Success : " + JSON.stringify(cbObject));
+        console.log("soundCast : " + cbObject.soundCast);
+        console.log("id : " + cbObject.id);
+        console.log("range : " + cbObject.range);
+        console.log("contentSound : " + cbObject.contentSound);
+		$0
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+		${1:error_msg}
+    }
+});
+

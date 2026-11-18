@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hcap_preloadedapplication_destroypreloadedapplication
+# key: hcap_preloadedapplication_destroypreloadedapplication
+# --
+/*
+ *
+ *
+ * 
+ * @desc Terminates a preloaded application.
+ * 
+ * 
+ * @param  * @param id String A preloaded application id to destroy (0 ~ 2^64 - 1). No
+
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+None

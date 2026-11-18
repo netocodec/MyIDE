@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: idcap_powermode_get
+# key: idcap_powermode_get
+# --
+/*
+ *
+ *
+ * 
+ * @desc Gets the current power mode state of the device. "mode" can be "NORMAL" or "WARM".
+ * 
+ * 
+ * @param None
+ * 
+ * 
+ * @returns  * @returns mode String The power mode of the the TV.  [ “NORMAL”: The board and the panel are on / “WARM”: The board is alive, but the panel is off ] Always
+
+ * 
+ *
+*/
+idcap.request( "idcap://power/powermode/get" , {
+    "parameters": {},
+    "onSuccess" : function(s) {
+        console.log("onSuccess power mode " + s.mode);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

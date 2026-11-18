@@ -1,0 +1,45 @@
+# -*- mode: snippet -*-
+# name: idcap_file_download
+# key: idcap_file_download
+# --
+/*
+ *
+ *
+ * 
+ * @desc Downloads the file given by URI to the path in the USB storage or local storage.If a file with the same name already exists, it is replaced.The result for the download can be obtained by registering the {Event} idcap::file_downloaded.file://internal/ and file://usb/content are the predefined directory for the special use, and cannot be moved.NoteIf you need to see how to specify a URI scheme for the API method and how to access the file path, see the Handle file paths.Note that examine the sufficient free space left on the target path before downloading it.
+ * 
+ * 
+ * @param  * @param action String The actions of the file download. [ “start” / “pause” / “resume” / “cancel” / “cancelAll” ]start: Starts a download. A file is downloaded as a hidden file and changed to the target file name when completed. It overwrites if the same file name exists in the destination.pause: Pauses a download. Use the ticket returned by the “start” action.resume: Resumes a download. Use the ticket returned by the “start” action.  (The user has to pause the download before the resume.)cancel: Cancels a download. Use the ticket returned by the “start” action.  (The hidden file is removed if canceled while downloading.)cancelAll: Cancels all downloads that are in progress.(Since IDPN 107) Required
+ * @param source String The URI to the source file. (Required if the action value is “start”.) Optional
+ * @param destination String The URI to the destination file. (Required if action value is “start”.) Optional
+ * @param ticket Number The ticket of the download returned by the“start” action. (Required if action is “pause/resume/cancel”.) Optional
+ * @param ftpOption Object FTP/FTPS options. (Only supported in ‘explicit’ mode) Optional
+ * @param ftpOption.connTimeout Number The amount of time to wait for the control connection to be established. (in milliseconds) (Default: 10000 ms) Optional
+ * @param ftpOption.keepalive Number The number of times how often to send the ‘dummy’ (NOOP) command to keep the connection alive. (in milliseconds) (Default: 10000 ms) Optional
+ * @param httpOption Object HTTP/HTTPS file copy options. Optional
+ * @param httpOption.maxRedirection Number The maximum number of allowed redirections.  The default value is 0, which means no redirection is allowed.  The request is redirected if the response code was 301, 302, 303, or 307, and a valid location is found in the response header.  The maximum number of redirection is 5. Optional
+ * @param httpOption.headers Object The [name: value] pairs are included in the HTTP request header for remote file requests.  This header data is cascaded during redirection.  The maximum size of header data that can be contained is 1KB. Optional
+ * @param httpOption.timeout Number Milliseconds before the underlying TCP connection times out. 0 is for no time out. The default value is 0.  Note that if there is a server-side timeout, the copy file can timeout before the timeout value is set by this option. Optional
+ * @param httpOption.cacertDomain String When connecting to the HTTPS site, use the registered server certificate domain name to verify the peer. (See idcap://security/certificatelist/get)  Server certificate has to be registered beforehand by using idcap://security/certificatelist/register. Optional
+ * @param httpOption.insecure Boolean If true, connects to the HTTPS site without the SSL certificate validation. (Default: false) Optional
+
+ * 
+ * 
+ * @returns  * @returns ticket Number The ticket of the download. It is returned only if the action value is “start”. Optional
+
+ * 
+ *
+*/
+idcap.request( "idcap://storage/file/downloadstatus" , {
+    "parameters": {
+        "ticket" : 1
+    },
+    "onSuccess": function (cbObject) {
+        console.log("status " + cbObject.status);
+        console.log("amountReceived " + cbObject.amountReceived);
+        console.log("amountTotal " + cbObject.amountTotal);
+    },
+    "onFailure": function (err) {
+        console.log("onFailure : errorMessage = " + err.errorMessage);
+    }
+});

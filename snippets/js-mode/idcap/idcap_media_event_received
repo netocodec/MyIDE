@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: idcap_media_event_received
+# key: idcap_media_event_received
+# --
+/*
+ *
+ *
+ * 
+ * @desc The event for media player’s status change. Its listener will be invoked whenever the media player’s status is changed.
+ * 
+ * 
+ * @param 
+ * 
+ * 
+ * @returns 
+ * 
+ *
+*/
+document.addEventListener(
+    "idcap::application_registration_result_received",
+    function (param) {
+        console.log(
+            "Event 'application_registration_result_received' is received.\n" +
+            "App Id = " + param.id + "\nToken result = " + param.tokenResult + "\n"
+        );
+
+    },
+    false
+);
+
