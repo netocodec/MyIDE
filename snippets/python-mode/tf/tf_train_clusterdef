@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_clusterdef
+# key: tf_train_clusterdef
+# group: tf.train
+# --
+tf.train.ClusterDef(job=[${1:job_def}])$0

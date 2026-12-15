@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_quantizers_compute_float8_amax_history
+# key: tf_keras_quantizers_compute_float8_amax_history
+# group: tf.keras.quantizers
+# --
+tf.keras.quantizers.compute_float8_amax_history(${1:x}, ${2:amax_history})$0

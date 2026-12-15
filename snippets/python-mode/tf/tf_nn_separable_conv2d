@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_separable_conv2d
+# key: tf_nn_separable_conv2d
+# group: tf.nn
+# --
+tf.nn.separable_conv2d(${1:input}, ${2:depthwise_filter}, ${3:pointwise_filter}, ${4:strides}, ${5:padding})$0

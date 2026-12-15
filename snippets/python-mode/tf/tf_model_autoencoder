@@ -1,0 +1,27 @@
+# -*- mode: snippet -*-
+# name: tf_model_autoencoder
+# key: tf_model_autoencoder
+# group: tf.model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Autoencoder}(tf.keras.Model):
+    def __init__(self, latent_dim, shape):
+        super().__init__()
+        self.latent_dim = latent_dim
+        self.encoder = tf.keras.Sequential([
+            tf.keras.layers.Flatten(),
+            tf.keras.layers.Dense(latent_dim, activation="relu"),
+        ])
+        self.decoder = tf.keras.Sequential([
+            tf.keras.layers.Dense(int(tf.math.reduce_prod(shape)), activation="sigmoid"),
+            tf.keras.layers.Reshape(shape),
+        ])
+
+    def call(self, x):
+        encoded = self.encoder(x)
+        decoded = self.decoder(encoded)
+        return decoded
+
+
+${2:autoencoder} = $1(latent_dim=${3:64}, shape=${4:(28, 28)})
+$2.compile(optimizer="adam", loss=tf.keras.losses.MeanSquaredError())$0

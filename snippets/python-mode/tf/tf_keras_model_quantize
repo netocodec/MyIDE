@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_model_quantize
+# key: tf_keras_model_quantize
+# group: tf.keras.Model
+# --
+${1:model}.quantize(${2:"int8"})$0

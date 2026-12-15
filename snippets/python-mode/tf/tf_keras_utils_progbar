@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_progbar
+# key: tf_keras_utils_progbar
+# group: tf.keras.utils
+# --
+tf.keras.utils.Progbar(${1:target})$0

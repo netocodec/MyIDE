@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_non_max_suppression_overlaps
+# key: tf_image_non_max_suppression_overlaps
+# group: tf.image
+# --
+tf.image.non_max_suppression_overlaps(${1:overlaps}, ${2:scores}, ${3:max_output_size})$0

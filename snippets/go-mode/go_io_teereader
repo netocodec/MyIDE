@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_io_teereader
+# key: go_io_teereader
+# --
+io.TeeReader($1)$0

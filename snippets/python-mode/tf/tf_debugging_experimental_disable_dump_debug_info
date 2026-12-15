@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_debugging_experimental_disable_dump_debug_info
+# key: tf_debugging_experimental_disable_dump_debug_info
+# group: tf.debugging.experimental
+# --
+tf.debugging.experimental.disable_dump_debug_info()$0

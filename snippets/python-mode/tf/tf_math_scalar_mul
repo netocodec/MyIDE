@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_scalar_mul
+# key: tf_math_scalar_mul
+# group: tf.math
+# --
+tf.math.scalar_mul(${1:scalar}, ${2:x})$0

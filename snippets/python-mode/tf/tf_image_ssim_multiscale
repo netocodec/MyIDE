@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_ssim_multiscale
+# key: tf_image_ssim_multiscale
+# group: tf.image
+# --
+tf.image.ssim_multiscale(${1:img1}, ${2:img2}, max_val=${3:1.0})$0

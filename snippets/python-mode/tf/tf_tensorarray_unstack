@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tensorarray_unstack
+# key: tf_tensorarray_unstack
+# group: tf.TensorArray
+# --
+${1:array} = $1.unstack(${2:value})$0

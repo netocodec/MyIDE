@@ -1,0 +1,75 @@
+# -*- mode: snippet -*-
+# name: vuetify_otp_input
+# key: vuetify_otp_input
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-form class="d-flex flex-column align-center ga-4" @submit.prevent="verify">
+    <div class="text-center">
+      <h2 class="text-title-large ma-0">Check your email</h2>
+      <p class="text-body-medium text-medium-emphasis mt-1 mb-0">
+        Enter the {{ length }}-digit code we sent to {{ email }}.
+      </p>
+    </div>
+
+    <!-- finish fires as soon as the last digit is entered -->
+    <v-otp-input
+      v-model="code"
+      aria-label="Verification code"
+      autofocus
+      :disabled="verifying"
+      :error="!!error"
+      :length="length"
+      type="number"
+      @finish="verify"
+    />
+
+    <p v-if="error" class="text-body-small text-error ma-0" role="alert">{{ error }}</p>
+
+    <v-btn
+      color="primary"
+      :disabled="code.length < length"
+      :loading="verifying"
+      min-width="200"
+      type="submit"
+    >
+      Verify
+    </v-btn>
+
+    <v-btn size="small" variant="text" @click="emit('resend')">Send a new code</v-btn>
+  </v-form>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const emit = defineEmits<{
+  resend: []
+  verified: [code: string]
+}>()
+
+const length = 6
+const email = 'ada@example.com'
+
+const code = ref('')
+const error = ref('')
+const verifying = ref(false)
+
+async function verify () {
+  if (verifying.value || code.value.length < length) return
+
+  verifying.value = true
+  error.value = ''
+  try {
+    // replace with a request to your API
+    await new Promise<void>((resolve) => setTimeout(resolve, 800))
+    emit('verified', code.value)
+  } catch {
+    error.value = 'That code is not valid. Check it and try again.'
+    code.value = ''
+  } finally {
+    verifying.value = false
+  }
+}
+</script>

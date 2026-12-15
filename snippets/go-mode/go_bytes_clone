@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_clone
+# key: go_bytes_clone
+# --
+bytes.Clone($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_checkpoint_write
+# key: tf_train_checkpoint_write
+# group: tf.train.Checkpoint
+# --
+${1:checkpoint}.write(file_prefix=${2:"checkpoints/ckpt"})$0

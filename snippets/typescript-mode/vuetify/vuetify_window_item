@@ -1,0 +1,121 @@
+# -*- mode: snippet -*-
+# name: vuetify_window_item
+# key: vuetify_window_item
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="420" title="Shipping address">
+    <!-- two panes, switched by name. touch is off, so a swipe cannot leave
+         the edit pane and silently drop what was typed. -->
+    <v-window v-model="mode" :touch="false">
+      <v-window-item value="view">
+        <v-card-text>
+          <address class="text-body-large font-style-normal">
+            {{ address.name }}<br>
+            {{ address.street }}<br>
+            {{ address.postcode }} {{ address.city }}
+          </address>
+        </v-card-text>
+
+        <v-card-actions>
+          <v-spacer />
+          <v-btn prepend-icon="mdi-pencil-outline" variant="text" @click="edit">Edit</v-btn>
+        </v-card-actions>
+      </v-window-item>
+
+      <v-window-item value="edit">
+        <v-form @submit.prevent="save">
+          <v-card-text class="d-flex flex-column ga-2">
+            <v-text-field
+              v-model="draft.name"
+              autocomplete="name"
+              label="Full name"
+              :rules="[required]"
+            />
+            <v-text-field
+              v-model="draft.street"
+              autocomplete="street-address"
+              label="Street and number"
+              :rules="[required]"
+            />
+            <div class="d-flex ga-4">
+              <v-text-field
+                v-model="draft.postcode"
+                autocomplete="postal-code"
+                label="Postcode"
+                max-width="140"
+                :rules="[required]"
+              />
+              <v-text-field
+                v-model="draft.city"
+                autocomplete="address-level2"
+                label="City"
+                :rules="[required]"
+              />
+            </div>
+          </v-card-text>
+
+          <v-card-actions>
+            <v-spacer />
+            <v-btn variant="text" @click="mode = 'view'">Cancel</v-btn>
+            <v-btn color="primary" type="submit" variant="flat">Save</v-btn>
+          </v-card-actions>
+        </v-form>
+      </v-window-item>
+    </v-window>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { reactive, ref } from 'vue'
+import type { SubmitEventPromise } from 'vuetify'
+
+interface Address {
+  name: string
+  street: string
+  postcode: string
+  city: string
+}
+
+const emit = defineEmits<{
+  save: [address: Address]
+}>()
+
+const mode = ref<'view' | 'edit'>('view')
+
+const address = reactive<Address>({
+  name: 'Ada Lovelace',
+  street: '12 Analytical Row',
+  postcode: 'N1 9GU',
+  city: 'London',
+})
+
+// the form edits a copy, so Cancel leaves the address untouched
+const draft = reactive<Address>({ ...address })
+
+function required (value: string | null) {
+  return !!value?.trim() || 'This field is required'
+}
+
+function edit () {
+  Object.assign(draft, address)
+  mode.value = 'edit'
+}
+
+async function save (event: SubmitEventPromise) {
+  const { valid } = await event
+  if (!valid) return
+
+  Object.assign(address, draft)
+  emit('save', { ...address })
+  mode.value = 'view'
+}
+</script>
+
+<style scoped>
+/* browsers print addresses in italics */
+.font-style-normal {
+  font-style: normal;
+}
+</style>

@@ -1,0 +1,96 @@
+# -*- mode: snippet -*-
+# name: vuetify_data_table_row
+# key: vuetify_data_table_row
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat>
+    <v-data-table
+      :headers="headers"
+      hide-default-footer
+      item-value="id"
+      :items="expenses"
+    >
+      <!-- the item slot replaces a whole row; binding its props to
+           v-data-table-row brings the default cells back, so the row can be
+           followed by extra markup: here a note that is always visible -->
+      <template #item="{ columns, item, props: rowProps }">
+        <v-data-table-row v-bind="rowProps" :class="{ 'expense--with-note': item.note }">
+          <template #item.amount>
+            {{ currency.format(item.amount) }}
+          </template>
+
+          <template #item.status>
+            <v-chip :color="item.status === 'approved' ? 'success' : 'error'" size="small" variant="tonal">
+              {{ item.status === 'approved' ? 'Approved' : 'Rejected' }}
+            </v-chip>
+          </template>
+        </v-data-table-row>
+
+        <tr v-if="item.note">
+          <td class="expense-note text-body-small text-medium-emphasis" :colspan="columns.length">
+            <v-icon class="me-1" icon="mdi-information-outline" size="small" />
+            {{ item.note }}
+          </td>
+        </tr>
+      </template>
+    </v-data-table>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import type { DataTableHeader } from 'vuetify'
+
+interface Expense {
+  id: number
+  description: string
+  employee: string
+  amount: number
+  status: 'approved' | 'rejected'
+  note?: string
+}
+
+const headers: DataTableHeader[] = [
+  { title: 'Description', key: 'description' },
+  { title: 'Employee', key: 'employee' },
+  { title: 'Amount', key: 'amount', align: 'end' },
+  { title: 'Status', key: 'status' },
+]
+
+const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
+
+const expenses: Expense[] = [
+  { id: 1, description: 'Flight to Lisbon', employee: 'Ada Lovelace', amount: 420, status: 'approved' },
+  {
+    id: 2,
+    description: 'Team dinner',
+    employee: 'Alan Turing',
+    amount: 318.4,
+    status: 'rejected',
+    note: 'The receipt is missing. Attach it and submit the expense again.',
+  },
+  { id: 3, description: 'Conference ticket', employee: 'Grace Hopper', amount: 899, status: 'approved' },
+  {
+    id: 4,
+    description: 'Taxi',
+    employee: 'Katherine Johnson',
+    amount: 64.9,
+    status: 'rejected',
+    note: 'Above the limit for local travel.',
+  },
+]
+</script>
+
+<style scoped>
+/* join a row and its note: no line between them, and the note cell is only
+   as tall as its text */
+.expense--with-note :deep(td) {
+  border-bottom: 0;
+}
+
+.expense-note {
+  height: auto;
+  padding-bottom: 12px;
+}
+</style>

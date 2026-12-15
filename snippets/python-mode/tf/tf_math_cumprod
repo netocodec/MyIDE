@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_cumprod
+# key: tf_math_cumprod
+# group: tf.math
+# --
+tf.math.cumprod(${1:x}, axis=${2:0}, exclusive=${3:False})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_visualization_plot_image_gallery
+# key: tf_keras_visualization_plot_image_gallery
+# group: tf.keras.visualization
+# --
+tf.keras.visualization.plot_image_gallery(${1:images})$0

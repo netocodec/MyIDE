@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_backend_image_data_format
+# key: tf_keras_backend_image_data_format
+# group: tf.keras.backend
+# --
+tf.keras.backend.image_data_format()$0

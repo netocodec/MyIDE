@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_softmax
+# key: tf_sparse_softmax
+# group: tf.sparse
+# --
+tf.sparse.softmax(${1:sp_input})$0

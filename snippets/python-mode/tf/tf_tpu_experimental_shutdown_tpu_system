@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tpu_experimental_shutdown_tpu_system
+# key: tf_tpu_experimental_shutdown_tpu_system
+# group: tf.tpu.experimental
+# --
+tf.tpu.experimental.shutdown_tpu_system($1)$0

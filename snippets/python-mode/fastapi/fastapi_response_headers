@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Set response headers / cookies via Response parameter
+# key: fastapi_response_headers
+# group: FastAPI.Responses
+# expand-env: ((yas-indent-line 'fixed))
+# --
+async def ${1:handler}(response: Response):
+    response.headers["${2:X-Custom}"] = "${3:value}"
+    response.set_cookie(
+        key="${4:session}",
+        value=${5:token},
+        httponly=True,
+        secure=True,
+        samesite="lax",
+        max_age=${6:3600},
+    )
+    $0

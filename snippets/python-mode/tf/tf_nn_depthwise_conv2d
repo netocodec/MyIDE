@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_depthwise_conv2d
+# key: tf_nn_depthwise_conv2d
+# group: tf.nn
+# --
+tf.nn.depthwise_conv2d(${1:input}, ${2:filter}, strides=${3:[1, 1, 1, 1]}, padding=${4:"SAME"})$0

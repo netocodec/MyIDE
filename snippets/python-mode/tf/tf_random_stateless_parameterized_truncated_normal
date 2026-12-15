@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_stateless_parameterized_truncated_normal
+# key: tf_random_stateless_parameterized_truncated_normal
+# group: tf.random
+# --
+tf.random.stateless_parameterized_truncated_normal(${1:shape}, ${2:seed})$0

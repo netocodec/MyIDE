@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_queue_queuebase
+# key: tf_queue_queuebase
+# group: tf.queue
+# --
+isinstance(${1:queue}, tf.queue.QueueBase)$0

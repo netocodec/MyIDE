@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_context_background
+# key: go_context_background
+# --
+context.Background($1)$0

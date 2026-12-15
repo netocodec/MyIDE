@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_initializers_identityinitializer
+# key: tf_keras_initializers_identityinitializer
+# group: tf.keras.initializers
+# --
+tf.keras.initializers.IdentityInitializer($1)$0

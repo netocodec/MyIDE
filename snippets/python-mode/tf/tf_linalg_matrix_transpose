@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_matrix_transpose
+# key: tf_linalg_matrix_transpose
+# group: tf.linalg
+# --
+tf.linalg.matrix_transpose(${1:a})$0

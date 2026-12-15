@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_debugging_assert_positive
+# key: tf_debugging_assert_positive
+# group: tf.debugging
+# --
+tf.debugging.assert_positive(${1:x}, message=${2:None})$0

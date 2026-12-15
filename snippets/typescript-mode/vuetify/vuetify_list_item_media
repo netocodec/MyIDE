@@ -1,0 +1,63 @@
+# -*- mode: snippet -*-
+# name: vuetify_list_item_media
+# key: vuetify_list_item_media
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-list aria-label="Recently viewed" lines="two" max-width="480">
+    <v-list-item
+      v-for="article in articles"
+      :key="article.id"
+      :subtitle="article.meta"
+      :title="article.title"
+    >
+      <template #prepend>
+        <v-list-item-media start>
+          <v-img
+            :alt="article.imageAlt"
+            cover
+            height="56"
+            rounded
+            :src="article.image"
+            width="96"
+          />
+        </v-list-item-media>
+      </template>
+    </v-list-item>
+  </v-list>
+</template>
+
+<script setup lang="ts">
+interface Article {
+  id: number
+  title: string
+  meta: string
+  image: string
+  imageAlt: string
+}
+
+const articles: Article[] = [
+  {
+    id: 1,
+    title: 'Planning a river trip',
+    meta: '6 min read · Travel',
+    image: 'https://picsum.photos/id/1015/192/112',
+    imageAlt: 'River running through a canyon',
+  },
+  {
+    id: 2,
+    title: 'Hiking with your dog',
+    meta: '4 min read · Outdoors',
+    image: 'https://picsum.photos/id/1025/192/112',
+    imageAlt: 'Dog wrapped in a blanket outdoors',
+  },
+  {
+    id: 3,
+    title: 'Chasing waterfalls',
+    meta: '8 min read · Photography',
+    image: 'https://picsum.photos/id/1035/192/112',
+    imageAlt: 'Waterfall seen from a cliff',
+  },
+]
+</script>

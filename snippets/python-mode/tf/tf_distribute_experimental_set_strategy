@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_experimental_set_strategy
+# key: tf_distribute_experimental_set_strategy
+# group: tf.distribute
+# --
+tf.distribute.experimental_set_strategy(${1:strategy})$0

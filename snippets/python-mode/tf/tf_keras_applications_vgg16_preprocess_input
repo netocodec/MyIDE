@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_applications_vgg16_preprocess_input
+# key: tf_keras_applications_vgg16_preprocess_input
+# group: tf.keras.applications.vgg16
+# --
+tf.keras.applications.vgg16.preprocess_input(${1:x})$0

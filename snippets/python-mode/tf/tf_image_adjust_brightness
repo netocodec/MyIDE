@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_adjust_brightness
+# key: tf_image_adjust_brightness
+# group: tf.image
+# --
+tf.image.adjust_brightness(${1:image}, delta=${2:0.1})$0

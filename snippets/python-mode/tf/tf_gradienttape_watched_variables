@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_gradienttape_watched_variables
+# key: tf_gradienttape_watched_variables
+# group: tf.GradientTape
+# --
+${1:tape}.watched_variables()$0

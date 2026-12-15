@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_textlinedataset
+# key: tf_data_textlinedataset
+# group: tf.data
+# --
+tf.data.TextLineDataset(${1:filenames})$0

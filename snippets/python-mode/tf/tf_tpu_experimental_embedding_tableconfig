@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tpu_experimental_embedding_tableconfig
+# key: tf_tpu_experimental_embedding_tableconfig
+# group: tf.tpu.experimental.embedding
+# --
+tf.tpu.experimental.embedding.TableConfig(${1:vocabulary_size}, ${2:dim}, dtype=${3:tf.float32})$0

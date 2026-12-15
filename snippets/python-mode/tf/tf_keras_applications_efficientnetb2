@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: tf_keras_applications_efficientnetb2
+# key: tf_keras_applications_efficientnetb2
+# group: tf.keras.applications
+# expand-env: ((yas-indent-line 'fixed))
+# --
+tf.keras.applications.EfficientNetB2(
+    input_shape=${1:(260, 260, 3)},
+    include_top=${2:False},
+    weights=${3:"imagenet"},
+)$0

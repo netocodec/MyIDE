@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_required_space_to_batch_paddings
+# key: tf_required_space_to_batch_paddings
+# group: tf
+# --
+tf.required_space_to_batch_paddings(${1:input_shape}, ${2:block_shape})$0

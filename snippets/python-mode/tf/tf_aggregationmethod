@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_aggregationmethod
+# key: tf_aggregationmethod
+# group: tf
+# --
+tf.AggregationMethod.${1:ADD_N}$0

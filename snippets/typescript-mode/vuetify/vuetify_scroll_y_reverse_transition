@@ -1,0 +1,75 @@
+# -*- mode: snippet -*-
+# name: vuetify_scroll_y_reverse_transition
+# key: vuetify_scroll_y_reverse_transition
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="420">
+    <!-- a new message rises from below while it fades in; group animates each
+         element of the list on its own, so each needs a key -->
+    <div aria-label="Conversation" aria-live="polite" class="d-flex flex-column ga-2 pa-4" role="log">
+      <v-scroll-y-reverse-transition group>
+        <v-sheet
+          v-for="message in messages"
+          :key="message.id"
+          class="message px-3 py-2"
+          color="surface-light"
+          rounded="lg"
+        >
+          {{ message.text }}
+        </v-sheet>
+      </v-scroll-y-reverse-transition>
+    </div>
+
+    <v-divider />
+
+    <v-form class="d-flex align-center ga-2 pa-2" @submit.prevent="send">
+      <v-text-field
+        v-model="draft"
+        density="compact"
+        hide-details
+        label="Message"
+        single-line
+      />
+      <v-btn
+        aria-label="Send"
+        :disabled="!draft.trim()"
+        icon="mdi-send-outline"
+        size="small"
+        type="submit"
+        variant="text"
+      />
+    </v-form>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+interface Message {
+  id: number
+  text: string
+}
+
+const messages = ref<Message[]>([
+  { id: 1, text: 'Hi! How can we help?' },
+])
+
+const draft = ref('')
+
+function send () {
+  const text = draft.value.trim()
+  if (!text) return
+
+  messages.value.push({ id: messages.value.length + 1, text })
+  draft.value = ''
+}
+</script>
+
+<style scoped>
+.message {
+  align-self: flex-start;
+  max-width: 80%;
+}
+</style>

@@ -1,0 +1,64 @@
+# -*- mode: snippet -*-
+# name: vuetify_lazy
+# key: vuetify_lazy
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- the content is not rendered until it scrolls into view, which keeps
+       costly parts further down the page from slowing its start. min-height
+       reserves the room meanwhile, so the page does not jump, and the model
+       tells when it has happened: here that is the moment to fetch the data.
+       rootMargin starts a little before the content is reached. -->
+  <v-lazy
+    v-model="shown"
+    min-height="200"
+    :options="{ rootMargin: '200px' }"
+    transition="fade-transition"
+  >
+    <v-card border flat title="Comments">
+      <v-skeleton-loader :loading="loading" type="list-item-two-line@2">
+        <v-list aria-label="Comments" lines="two">
+          <v-list-item
+            v-for="comment in comments"
+            :key="comment.id"
+            :subtitle="comment.text"
+            :title="comment.author"
+          />
+        </v-list>
+      </v-skeleton-loader>
+    </v-card>
+  </v-lazy>
+</template>
+
+<script setup lang="ts">
+import { ref, watch } from 'vue'
+
+interface Comment {
+  id: number
+  author: string
+  text: string
+}
+
+const shown = ref(false)
+const loading = ref(true)
+const comments = ref<Comment[]>([])
+
+watch(shown, async (visible) => {
+  if (!visible) return
+  try {
+    comments.value = await fetchComments()
+  } finally {
+    loading.value = false
+  }
+})
+
+// Stand-in for the API: replace with a request to your server.
+async function fetchComments (): Promise<Comment[]> {
+  await new Promise<void>((resolve) => setTimeout(resolve, 800))
+  return [
+    { id: 1, author: 'Grace Hopper', text: 'The new export is exactly what we needed.' },
+    { id: 2, author: 'Alan Turing', text: 'Could the report include last quarter as well?' },
+  ]
+}
+</script>

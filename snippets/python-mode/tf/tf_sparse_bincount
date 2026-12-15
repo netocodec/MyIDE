@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_bincount
+# key: tf_sparse_bincount
+# group: tf.sparse
+# --
+tf.sparse.bincount(${1:values}, axis=${2:0})$0

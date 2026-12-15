@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_import_graph_def
+# key: tf_import_graph_def
+# group: tf
+# --
+tf.import_graph_def(${1:graph_def})$0

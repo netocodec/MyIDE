@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: Generic model (Python 3.12+ syntax)
+# key: pydantic_generic_model_pep695
+# group: pydantic.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Response}[${2:DataT}](BaseModel):
+    ${3:data}: $2
+    $0

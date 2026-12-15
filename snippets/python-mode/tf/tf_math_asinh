@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_asinh
+# key: tf_math_asinh
+# group: tf.math
+# --
+tf.math.asinh(${1:x})$0

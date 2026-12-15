@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_maximum
+# key: tf_sparse_maximum
+# group: tf.sparse
+# --
+tf.sparse.maximum(${1:sp_a}, ${2:sp_b})$0

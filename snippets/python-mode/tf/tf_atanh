@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_atanh
+# key: tf_atanh
+# group: tf
+# --
+tf.atanh(${1:x})$0

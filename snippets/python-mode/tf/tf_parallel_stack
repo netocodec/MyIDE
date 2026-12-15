@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_parallel_stack
+# key: tf_parallel_stack
+# group: tf
+# --
+tf.parallel_stack(${1:values})$0

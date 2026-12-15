@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strconv_isgraphic
+# key: go_strconv_isgraphic
+# --
+strconv.IsGraphic($1)$0

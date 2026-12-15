@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_containsfunc
+# key: go_bytes_containsfunc
+# --
+bytes.ContainsFunc($1)$0

@@ -1,0 +1,72 @@
+# -*- mode: snippet -*-
+# name: vuetify_validation
+# key: vuetify_validation
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-validation runs rules for a control you render yourself and joins the
+       surrounding v-form. Its slot values are refs (read them with .value);
+       errors are only shown once the control is no longer pristine. -->
+  <v-validation v-model="color" :rules="rules">
+    <template #default="{ errorMessages, isPristine, isValid, validate }">
+      <div class="d-flex flex-column align-start ga-2">
+        <v-label :id="labelId" :class="{ 'text-error': isValid.value === false }">
+          Label colour
+        </v-label>
+
+        <div :aria-labelledby="labelId" class="d-flex ga-2" role="group">
+          <v-btn
+            v-for="option in colors"
+            :key="option.value"
+            :aria-label="option.label"
+            :aria-pressed="color === option.value"
+            :color="option.value"
+            icon
+            size="small"
+            @click="color = option.value"
+          >
+            <v-icon v-if="color === option.value" icon="mdi-check" />
+          </v-btn>
+        </div>
+
+        <div aria-live="polite" role="status">
+          <v-messages
+            :active="!isPristine.value && errorMessages.value.length > 0"
+            color="error"
+            :messages="errorMessages.value"
+          />
+        </div>
+
+        <v-btn color="primary" @click="validate()">Continue</v-btn>
+      </div>
+    </template>
+  </v-validation>
+</template>
+
+<script setup lang="ts">
+import { ref, useId } from 'vue'
+import type { ValidationRule } from 'vuetify'
+
+interface ColorOption {
+  value: string
+  label: string
+}
+
+const colors: ColorOption[] = [
+  { value: 'red', label: 'Red' },
+  { value: 'orange', label: 'Orange' },
+  { value: 'green', label: 'Green' },
+  { value: 'blue', label: 'Blue' },
+  { value: 'purple', label: 'Purple' },
+]
+
+const labelId = useId()
+
+// null until a colour is chosen (and again after a form reset)
+const color = ref<string | null>(null)
+
+const rules: ValidationRule[] = [
+  (value: string | null) => !!value || 'Choose a colour for the label',
+]
+</script>

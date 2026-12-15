@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_floor
+# key: tf_math_floor
+# group: tf.math
+# --
+tf.math.floor(${1:x})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_timedistributed
+# key: tf_keras_layers_timedistributed
+# group: tf.keras.layers
+# --
+tf.keras.layers.TimeDistributed(${1:tf.keras.layers.Dense(64)})$0

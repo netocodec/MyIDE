@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_extension_type_as_dict
+# key: tf_experimental_extension_type_as_dict
+# group: tf.experimental.extension_type
+# --
+tf.experimental.extension_type.as_dict(${1:value})$0

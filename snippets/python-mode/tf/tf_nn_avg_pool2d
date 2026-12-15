@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_avg_pool2d
+# key: tf_nn_avg_pool2d
+# group: tf.nn
+# --
+tf.nn.avg_pool2d(${1:input}, ksize=${2:2}, strides=${3:2}, padding=${4:"VALID"})$0

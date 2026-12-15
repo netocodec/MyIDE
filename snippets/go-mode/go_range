@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: range
+# key: go_range
+# --
+for ${1:i}, ${2:v} := range ${3:items} {
+	$0
+}

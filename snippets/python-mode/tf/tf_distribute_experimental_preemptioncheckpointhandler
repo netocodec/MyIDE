@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_experimental_preemptioncheckpointhandler
+# key: tf_distribute_experimental_preemptioncheckpointhandler
+# group: tf.distribute.experimental
+# --
+tf.distribute.experimental.PreemptionCheckpointHandler(${1:cluster_resolver}, ${2:checkpoint_or_checkpoint_manager})$0

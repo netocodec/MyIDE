@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: tf_keras_model_test_step
+# key: tf_keras_model_test_step
+# group: tf.keras.Model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def test_step(self, data):
+    x, y = data
+
+    y_pred = self(x, training=False)
+    loss = self.compute_loss(y=y, y_pred=y_pred)
+
+    for metric in self.metrics:
+        if metric.name == "loss":
+            metric.update_state(loss)
+        else:
+            metric.update_state(y, y_pred)
+    return {m.name: m.result() for m in self.metrics}$0

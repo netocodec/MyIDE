@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_fractional_max_pool
+# key: tf_nn_fractional_max_pool
+# group: tf.nn
+# --
+tf.nn.fractional_max_pool(${1:value}, ${2:pooling_ratio})$0

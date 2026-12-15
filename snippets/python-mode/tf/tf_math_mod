@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_mod
+# key: tf_math_mod
+# group: tf.math
+# --
+tf.math.mod(${1:x}, ${2:y})$0

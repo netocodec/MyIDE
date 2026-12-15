@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_signal_stft
+# key: tf_signal_stft
+# group: tf.signal
+# --
+tf.signal.stft(${1:signals}, frame_length=${2:255}, frame_step=${3:128})$0

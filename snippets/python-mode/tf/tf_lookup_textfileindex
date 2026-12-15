@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lookup_textfileindex
+# key: tf_lookup_textfileindex
+# group: tf.lookup
+# --
+tf.lookup.TextFileIndex.${1:WHOLE_LINE}$0

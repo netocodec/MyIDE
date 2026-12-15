@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_gradienttape_stop_recording
+# key: tf_gradienttape_stop_recording
+# group: tf.GradientTape
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with ${1:tape}.stop_recording():
+    ${2:pass}$0

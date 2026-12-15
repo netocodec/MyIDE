@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Cookie parameter model
+# key: fastapi_cookie_model
+# group: FastAPI.Parameters
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Session}Cookies(BaseModel):
+    model_config = {"extra": "forbid"}
+
+    ${2:session_id}: str
+    ${3:tracker}: str | None = None
+    $0
+
+
+async def ${4:handler}(cookies: Annotated[$1Cookies, Cookie()]):
+    ...

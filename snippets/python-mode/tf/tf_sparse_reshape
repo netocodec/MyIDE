@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_reshape
+# key: tf_sparse_reshape
+# group: tf.sparse
+# --
+tf.sparse.reshape(${1:sp_input}, ${2:shape})$0

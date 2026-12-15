@@ -1,0 +1,42 @@
+# -*- mode: snippet -*-
+# name: vuetify_tab
+# key: vuetify_tab
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-tabs v-model="filter" color="primary" show-arrows>
+    <v-tab
+      v-for="item in filters"
+      :key="item.value"
+      :disabled="item.count === 0"
+      :prepend-icon="item.icon"
+      :value="item.value"
+    >
+      {{ item.title }}
+      <v-chip class="ms-2" size="x-small" variant="tonal">{{ item.count }}</v-chip>
+    </v-tab>
+  </v-tabs>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+type Filter = 'all' | 'unread' | 'flagged' | 'archived'
+
+interface FilterTab {
+  value: Filter
+  title: string
+  icon: string
+  count: number
+}
+
+const filters: FilterTab[] = [
+  { value: 'all', title: 'All', icon: 'mdi-inbox-outline', count: 128 },
+  { value: 'unread', title: 'Unread', icon: 'mdi-email-outline', count: 12 },
+  { value: 'flagged', title: 'Flagged', icon: 'mdi-flag-outline', count: 3 },
+  { value: 'archived', title: 'Archived', icon: 'mdi-archive-outline', count: 0 },
+]
+
+const filter = ref<Filter>('all')
+</script>

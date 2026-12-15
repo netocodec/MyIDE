@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_tfrecordwriter_close
+# key: tf_io_tfrecordwriter_close
+# group: tf.io.TFRecordWriter
+# --
+${1:writer}.close()$0

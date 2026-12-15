@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_config_set_image_data_format
+# key: tf_keras_config_set_image_data_format
+# group: tf.keras.config
+# --
+tf.keras.config.set_image_data_format(${1:"channels_last"})$0

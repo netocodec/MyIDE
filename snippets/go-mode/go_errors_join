@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_errors_join
+# key: go_errors_join
+# --
+errors.Join($1)$0

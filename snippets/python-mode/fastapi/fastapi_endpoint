@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Fully documented endpoint (summary, responses, response_model)
+# key: fastapi_endpoint
+# group: FastAPI.Routing
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@${1:router}.${2:get}(
+    "/{${3:item_id}}",
+    response_model=${4:ItemPublic},
+    status_code=status.HTTP_${5:200_OK},
+    summary="${6:Get an item}",
+    response_description="${7:The requested item}",
+    responses={
+        status.HTTP_404_NOT_FOUND: {"model": ${8:ErrorResponse}, "description": "Not found"},
+    },
+)
+async def ${9:get_item}(${10:item_id: int}):
+    """${11:Long description rendered in the OpenAPI docs.}"""
+    $0

@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: tf_model_gru
+# key: tf_model_gru
+# group: tf.model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:CharRNN}(tf.keras.Model):
+    def __init__(self, vocab_size, embedding_dim, rnn_units):
+        super().__init__()
+        self.embedding = tf.keras.layers.Embedding(vocab_size, embedding_dim)
+        self.gru = tf.keras.layers.GRU(rnn_units, return_sequences=True, return_state=True)
+        self.dense = tf.keras.layers.Dense(vocab_size)
+
+    def call(self, inputs, states=None, return_state=False, training=False):
+        x = self.embedding(inputs, training=training)
+        x, states = self.gru(x, initial_state=states, training=training)
+        x = self.dense(x, training=training)
+
+        if return_state:
+            return x, states
+        return x
+
+
+${2:model} = $1(vocab_size=${3:66}, embedding_dim=${4:256}, rnn_units=${5:1024})
+$2.compile(
+    optimizer="adam",
+    loss=tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True),
+)$0

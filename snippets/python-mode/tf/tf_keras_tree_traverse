@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_tree_traverse
+# key: tf_keras_tree_traverse
+# group: tf.keras.tree
+# --
+tf.keras.tree.traverse(${1:func}, ${2:structure})$0

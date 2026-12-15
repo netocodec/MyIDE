@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: @computed_field with setter
+# key: pydantic_computed_field_setter
+# group: pydantic.fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@computed_field
+@property
+def ${1:name}(self) -> ${2:float}:
+    return ${3:self._$1}
+
+@$1.setter
+def $1(self, value: $2) -> None:
+    ${0:self._$1 = value}

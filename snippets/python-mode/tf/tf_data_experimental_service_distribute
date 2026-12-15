@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_service_distribute
+# key: tf_data_experimental_service_distribute
+# group: tf.data.experimental.service
+# --
+${1:dataset} = $1.apply(tf.data.experimental.service.distribute(processing_mode=${2:"parallel_epochs"}, service=${3:"grpc://dispatcher:5000"}))$0

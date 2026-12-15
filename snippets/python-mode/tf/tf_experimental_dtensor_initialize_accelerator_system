@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_initialize_accelerator_system
+# key: tf_experimental_dtensor_initialize_accelerator_system
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.initialize_accelerator_system($1)$0

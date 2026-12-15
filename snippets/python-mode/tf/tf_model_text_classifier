@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: tf_model_text_classifier
+# key: tf_model_text_classifier
+# group: tf.model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model} = tf.keras.Sequential([
+    tf.keras.Input(shape=(None,), dtype="int64"),
+    tf.keras.layers.Embedding(${2:10000}, ${3:16}),
+    tf.keras.layers.Dropout(0.2),
+    tf.keras.layers.GlobalAveragePooling1D(),
+    tf.keras.layers.Dropout(0.2),
+    tf.keras.layers.Dense(1, activation="sigmoid"),
+])
+$1.compile(
+    loss=tf.keras.losses.BinaryCrossentropy(),
+    optimizer="adam",
+    metrics=[tf.keras.metrics.BinaryAccuracy(threshold=0.5)],
+)$0

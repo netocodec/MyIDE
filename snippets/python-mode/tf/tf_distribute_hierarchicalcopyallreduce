@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_hierarchicalcopyallreduce
+# key: tf_distribute_hierarchicalcopyallreduce
+# group: tf.distribute
+# --
+tf.distribute.HierarchicalCopyAllReduce($1)$0

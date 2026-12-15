@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_segment_prod
+# key: tf_math_segment_prod
+# group: tf.math
+# --
+tf.math.segment_prod(${1:data}, ${2:segment_ids})$0

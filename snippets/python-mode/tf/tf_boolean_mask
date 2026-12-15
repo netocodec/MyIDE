@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_boolean_mask
+# key: tf_boolean_mask
+# group: tf
+# --
+tf.boolean_mask(${1:tensor}, ${2:mask}, axis=${3:None})$0

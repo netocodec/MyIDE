@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_all_candidate_sampler
+# key: tf_nn_all_candidate_sampler
+# group: tf.nn
+# --
+tf.nn.all_candidate_sampler(${1:true_classes}, ${2:num_true}, ${3:num_sampled}, ${4:unique})$0

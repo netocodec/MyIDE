@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_call_with_layout
+# key: tf_experimental_dtensor_call_with_layout
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.call_with_layout(${1:fn}, ${2:layout})$0

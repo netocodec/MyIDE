@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_minimum
+# key: tf_keras_layers_minimum
+# group: tf.keras.layers
+# --
+tf.keras.layers.Minimum()([${1:x1}, ${2:x2}])$0

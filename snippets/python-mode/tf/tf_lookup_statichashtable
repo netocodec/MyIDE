@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: tf_lookup_statichashtable
+# key: tf_lookup_statichashtable
+# group: tf.lookup
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:table} = tf.lookup.StaticHashTable(
+    tf.lookup.KeyValueTensorInitializer(${2:keys}, ${3:values}),
+    default_value=${4:-1},
+)$0

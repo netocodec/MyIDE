@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_globalmaxpooling2d
+# key: tf_keras_layers_globalmaxpooling2d
+# group: tf.keras.layers
+# --
+tf.keras.layers.GlobalMaxPooling2D()$0

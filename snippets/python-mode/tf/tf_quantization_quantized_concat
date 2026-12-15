@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_quantization_quantized_concat
+# key: tf_quantization_quantized_concat
+# group: tf.quantization
+# --
+tf.quantization.quantized_concat(${1:concat_dim}, ${2:values}, ${3:input_mins}, ${4:input_maxes})$0

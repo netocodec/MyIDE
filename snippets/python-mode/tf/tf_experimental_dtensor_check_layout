@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_check_layout
+# key: tf_experimental_dtensor_check_layout
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.check_layout(${1:tensor}, ${2:layout})$0

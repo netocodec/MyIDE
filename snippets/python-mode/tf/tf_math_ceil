@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_ceil
+# key: tf_math_ceil
+# group: tf.math
+# --
+tf.math.ceil(${1:x})$0

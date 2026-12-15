@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_profiler_experimental_client_monitor
+# key: tf_profiler_experimental_client_monitor
+# group: tf.profiler.experimental.client
+# --
+tf.profiler.experimental.client.monitor(${1:service_addr}, ${2:duration_ms})$0

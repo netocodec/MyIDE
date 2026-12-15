@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: tf_keras_optimizers_optimizer
+# key: tf_keras_optimizers_optimizer
+# group: tf.keras.optimizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:PlainSGD}(tf.keras.optimizers.Optimizer):
+    def __init__(self, learning_rate=${2:0.01}, name=${3:"plain_sgd"}, **kwargs):
+        super().__init__(learning_rate=learning_rate, name=name, **kwargs)
+
+    def update_step(self, gradient, variable, learning_rate):
+        learning_rate = tf.cast(learning_rate, variable.dtype)
+        self.assign_sub(variable, learning_rate * gradient)$0

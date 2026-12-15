@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Offload blocking code from an async endpoint
+# key: fastapi_run_in_threadpool
+# group: FastAPI.Dependencies
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from fastapi.concurrency import run_in_threadpool
+
+${1:result} = await run_in_threadpool(${2:blocking_function}, ${3:arg})$0

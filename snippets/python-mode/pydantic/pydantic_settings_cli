@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: BaseSettings with CLI parsing
+# key: pydantic_settings_cli
+# group: pydantic.settings
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Settings}(BaseSettings, cli_parse_args=True):
+    ${2:name}: ${3:str} = ${4:'default'}
+    $0

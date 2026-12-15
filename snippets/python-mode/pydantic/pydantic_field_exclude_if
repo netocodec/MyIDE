@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Field with exclude_if
+# key: pydantic_field_exclude_if
+# group: pydantic.fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:value}: ${2:int} = Field(default=${3:0}, exclude_if=lambda v: ${4:v == 0})
+$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_floatlist
+# key: tf_train_floatlist
+# group: tf.train
+# --
+tf.train.FloatList(value=[${1:value}])$0

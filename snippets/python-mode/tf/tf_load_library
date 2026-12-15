@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_load_library
+# key: tf_load_library
+# group: tf
+# --
+tf.load_library(${1:library_location})$0

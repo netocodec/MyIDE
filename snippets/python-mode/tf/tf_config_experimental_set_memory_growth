@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_config_experimental_set_memory_growth
+# key: tf_config_experimental_set_memory_growth
+# group: tf.config.experimental
+# expand-env: ((yas-indent-line 'fixed))
+# --
+for ${1:gpu} in tf.config.list_physical_devices("GPU"):
+    tf.config.experimental.set_memory_growth($1, ${2:True})$0

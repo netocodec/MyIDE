@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_timestamp
+# key: tf_timestamp
+# group: tf
+# --
+tf.timestamp($1)$0

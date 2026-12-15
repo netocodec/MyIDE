@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_queue_paddingfifoqueue
+# key: tf_queue_paddingfifoqueue
+# group: tf.queue
+# --
+tf.queue.PaddingFIFOQueue(${1:capacity}, ${2:dtypes}, ${3:shapes})$0

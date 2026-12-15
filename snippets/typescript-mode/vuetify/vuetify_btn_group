@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: vuetify_btn_group
+# key: vuetify_btn_group
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-btn-group
+    aria-label="Message actions"
+    color="primary"
+    density="comfortable"
+    divided
+    role="group"
+    variant="outlined"
+  >
+    <v-btn prepend-icon="mdi-reply-outline">Reply</v-btn>
+    <v-btn prepend-icon="mdi-reply-all-outline">Reply all</v-btn>
+    <v-btn prepend-icon="mdi-share-outline">Forward</v-btn>
+  </v-btn-group>
+</template>

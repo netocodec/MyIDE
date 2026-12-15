@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_textvectorization_adapt
+# key: tf_keras_layers_textvectorization_adapt
+# group: tf.keras.layers.TextVectorization
+# --
+${1:vectorizer}.adapt(${2:text_dataset})$0

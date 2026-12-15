@@ -1,0 +1,119 @@
+# -*- mode: snippet -*-
+# name: vuetify_stepper
+# key: vuetify_stepper
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- the items prop builds the header; each step's content goes in the slot
+       named after its number (item.1, item.2, ...). mobile removes the step
+       titles, which do not fit on a phone. -->
+  <v-stepper v-model="step" :items="steps" :mobile="mobile">
+    <template #item.1>
+      <v-list aria-label="Items in your cart" lines="two">
+        <v-list-item
+          v-for="item in cart"
+          :key="item.id"
+          :subtitle="\`Quantity: \${item.quantity}\`"
+          :title="item.name"
+        >
+          <template #append>{{ currency.format(item.price * item.quantity) }}</template>
+        </v-list-item>
+      </v-list>
+    </template>
+
+    <template #item.2>
+      <v-radio-group v-model="shipping" hide-details label="Shipping method">
+        <v-radio
+          v-for="method in shippingMethods"
+          :key="method.id"
+          :label="\`\${method.name} (\${currency.format(method.price)})\`"
+          :value="method.id"
+        />
+      </v-radio-group>
+    </template>
+
+    <template #item.3>
+      <p class="text-body-large mt-0 mb-2">
+        Total to pay: <strong>{{ currency.format(total) }}</strong>
+      </p>
+      <p class="text-body-medium text-medium-emphasis ma-0">
+        Check the amount, then place your order.
+      </p>
+    </template>
+
+    <!-- the built-in buttons stop at the last step. The actions slot swaps in
+         a v-stepper-actions of our own, whose last button places the order;
+         prev and next move between the steps. -->
+    <template #actions="{ prev, next }">
+      <v-stepper-actions
+        :disabled="step === 1 ? 'prev' : false"
+        :next-text="isLastStep ? 'Place order' : undefined"
+        @click:next="isLastStep ? placeOrder() : next()"
+        @click:prev="prev"
+      />
+    </template>
+  </v-stepper>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { useDisplay } from 'vuetify'
+
+interface CartItem {
+  id: number
+  name: string
+  quantity: number
+  price: number
+}
+
+interface ShippingMethod {
+  id: string
+  name: string
+  price: number
+}
+
+const emit = defineEmits<{
+  order: [order: { shipping: string, total: number }]
+}>()
+
+const titles = ['Cart', 'Shipping', 'Review']
+
+const cart: CartItem[] = [
+  { id: 1, name: 'Wireless keyboard', quantity: 1, price: 79 },
+  { id: 2, name: 'USB-C cable, 2 m', quantity: 2, price: 12.5 },
+]
+
+const shippingMethods: ShippingMethod[] = [
+  { id: 'standard', name: 'Standard, 3 to 5 days', price: 4.9 },
+  { id: 'express', name: 'Express, next day', price: 12.9 },
+]
+
+const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
+
+const { mobile } = useDisplay()
+
+// steps are numbered from 1
+const step = ref(1)
+const shipping = ref('standard')
+
+// props of an item are passed on to its step. The stepper does not mark
+// finished steps by itself, hence complete. With mobile the titles are not
+// rendered at all, so every step also carries its title as an accessible name.
+const steps = computed(() => titles.map((title, index) => ({
+  title,
+  props: { 'aria-label': title, complete: step.value > index + 1 },
+})))
+
+const isLastStep = computed(() => step.value === titles.length)
+
+const total = computed(() => {
+  const goods = cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
+  const delivery = shippingMethods.find((method) => method.id === shipping.value)?.price ?? 0
+  return goods + delivery
+})
+
+function placeOrder () {
+  emit('order', { shipping: shipping.value, total: total.value })
+}
+</script>

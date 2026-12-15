@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_optimizers_sgd
+# key: tf_keras_optimizers_sgd
+# group: tf.keras.optimizers
+# --
+tf.keras.optimizers.SGD(learning_rate=${1:0.01}, momentum=${2:0.9})$0

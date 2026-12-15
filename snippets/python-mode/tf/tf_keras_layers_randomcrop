@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_randomcrop
+# key: tf_keras_layers_randomcrop
+# group: tf.keras.layers
+# --
+tf.keras.layers.RandomCrop(${1:224}, ${2:224})$0

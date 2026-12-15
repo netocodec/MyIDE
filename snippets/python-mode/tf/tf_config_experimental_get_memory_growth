@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_experimental_get_memory_growth
+# key: tf_config_experimental_get_memory_growth
+# group: tf.config.experimental
+# --
+tf.config.experimental.get_memory_growth(${1:device})$0

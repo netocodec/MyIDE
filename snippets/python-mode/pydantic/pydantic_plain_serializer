@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Annotated PlainSerializer
+# key: pydantic_plain_serializer
+# group: pydantic.serializers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:MyType} = Annotated[${2:float}, PlainSerializer(${3:lambda x: str(x)}, return_type=${4:str})]
+$0

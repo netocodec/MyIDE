@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_matrix_rank
+# key: tf_linalg_matrix_rank
+# group: tf.linalg
+# --
+tf.linalg.matrix_rank(${1:a})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_service_from_dataset_id
+# key: tf_data_experimental_service_from_dataset_id
+# group: tf.data.experimental.service
+# --
+tf.data.experimental.service.from_dataset_id(${1:processing_mode}, ${2:service}, ${3:dataset_id})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_atrous_conv2d_transpose
+# key: tf_nn_atrous_conv2d_transpose
+# group: tf.nn
+# --
+tf.nn.atrous_conv2d_transpose(${1:value}, ${2:filters}, ${3:output_shape}, ${4:rate}, ${5:padding})$0

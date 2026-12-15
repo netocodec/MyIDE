@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Parametrized validation (422) test
+# key: fastapi_test_parametrize
+# group: FastAPI.Testing
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@pytest.mark.parametrize(
+    "payload",
+    [
+        pytest.param({}, id="missing-fields"),
+        pytest.param({${1:"name": ""}}, id="${2:empty-name}"),
+        pytest.param({${3:"name": "x" * 300}}, id="${4:name-too-long}"),
+    ],
+)
+def test_${5:create_item}_rejects_invalid_payload(client: TestClient, payload: dict) -> None:
+    response = client.post("${6:/items/}", json=payload)
+    assert response.status_code == 422
+$0

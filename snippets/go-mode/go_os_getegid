@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_getegid
+# key: go_os_getegid
+# --
+os.Getegid($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_barrier
+# key: tf_experimental_dtensor_barrier
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.barrier(${1:mesh})$0

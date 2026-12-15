@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_multiply
+# key: tf_multiply
+# group: tf
+# --
+tf.multiply(${1:x}, ${2:y})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_recover
+# key: go_recover
+# --
+recover()$0

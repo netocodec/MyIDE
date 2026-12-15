@@ -1,0 +1,60 @@
+# -*- mode: snippet -*-
+# name: vuetify_icon_btn
+# key: vuetify_icon_btn
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div class="d-flex align-center ga-2">
+    <v-icon-btn
+      v-model:active="favorite"
+      active-color="error"
+      active-icon="mdi-heart"
+      :aria-label="favorite ? 'Remove from favourites' : 'Add to favourites'"
+      :aria-pressed="favorite"
+      icon="mdi-heart-outline"
+      variant="text"
+    />
+
+    <v-icon-btn
+      aria-controls="details-panel"
+      :aria-expanded="expanded"
+      :aria-label="expanded ? 'Hide details' : 'Show details'"
+      icon="mdi-chevron-down"
+      :rotate="expanded ? 180 : 0"
+      variant="text"
+      @click="expanded = !expanded"
+    />
+
+    <v-icon-btn
+      aria-label="Refresh"
+      icon="mdi-refresh"
+      :loading="refreshing"
+      variant="tonal"
+      @click="refresh"
+    />
+  </div>
+
+  <v-expand-transition>
+    <p v-show="expanded" id="details-panel" class="text-body-medium text-medium-emphasis mt-2 mb-0">
+      Last synced a few seconds ago.
+    </p>
+  </v-expand-transition>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const favorite = ref(false)
+const expanded = ref(false)
+const refreshing = ref(false)
+
+async function refresh () {
+  refreshing.value = true
+  try {
+    await new Promise<void>((resolve) => setTimeout(resolve, 1000))
+  } finally {
+    refreshing.value = false
+  }
+}
+</script>

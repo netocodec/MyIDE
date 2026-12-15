@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: tf_keras_constraints_constraint
+# key: tf_keras_constraints_constraint
+# group: tf.keras.constraints
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:ClipWeights}(tf.keras.constraints.Constraint):
+    def __init__(self, ${2:limit}=${3:1.0}):
+        self.$2 = $2
+
+    def __call__(self, w):
+        return tf.clip_by_value(w, -self.$2, self.$2)
+
+    def get_config(self):
+        return {"$2": self.$2}$0

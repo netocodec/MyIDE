@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_proxyfromenvironment
+# key: go_http_proxyfromenvironment
+# --
+http.ProxyFromEnvironment($1)$0

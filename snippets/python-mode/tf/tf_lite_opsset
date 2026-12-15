@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lite_opsset
+# key: tf_lite_opsset
+# group: tf.lite
+# --
+tf.lite.OpsSet.${1:TFLITE_BUILTINS}$0

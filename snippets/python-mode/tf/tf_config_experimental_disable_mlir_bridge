@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_experimental_disable_mlir_bridge
+# key: tf_config_experimental_disable_mlir_bridge
+# group: tf.config.experimental
+# --
+tf.config.experimental.disable_mlir_bridge()$0

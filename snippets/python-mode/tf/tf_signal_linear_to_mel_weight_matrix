@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_signal_linear_to_mel_weight_matrix
+# key: tf_signal_linear_to_mel_weight_matrix
+# group: tf.signal
+# --
+tf.signal.linear_to_mel_weight_matrix(num_mel_bins=${1:80}, num_spectrogram_bins=${2:num_spectrogram_bins}, sample_rate=${3:16000}, lower_edge_hertz=${4:80.0}, upper_edge_hertz=${5:7600.0})$0

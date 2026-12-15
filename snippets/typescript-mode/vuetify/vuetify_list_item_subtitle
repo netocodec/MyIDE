@@ -1,0 +1,56 @@
+# -*- mode: snippet -*-
+# name: vuetify_list_item_subtitle
+# key: vuetify_list_item_subtitle
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- lines="three" lets each subtitle wrap onto three lines before it is truncated -->
+  <v-list aria-label="Inbox" lines="three" max-width="520">
+    <v-list-item v-for="message in messages" :key="message.id">
+      <template #prepend>
+        <v-avatar color="secondary" variant="tonal">
+          <span class="text-label-large">{{ message.sender.charAt(0) }}</span>
+        </v-avatar>
+      </template>
+
+      <v-list-item-title>{{ message.subject }}</v-list-item-title>
+
+      <v-list-item-subtitle>
+        <span class="text-high-emphasis">{{ message.sender }}</span>
+        &mdash; {{ message.preview }}
+      </v-list-item-subtitle>
+
+      <template #append>
+        <span class="text-body-small text-medium-emphasis">{{ message.time }}</span>
+      </template>
+    </v-list-item>
+  </v-list>
+</template>
+
+<script setup lang="ts">
+interface Message {
+  id: number
+  sender: string
+  subject: string
+  preview: string
+  time: string
+}
+
+const messages: Message[] = [
+  {
+    id: 1,
+    sender: 'Grace Hopper',
+    subject: 'Quarterly planning',
+    preview: 'I have added the draft agenda to the shared folder. Could you review the budget section before Thursday so we can send it to the wider team? I have also attached the numbers from last quarter for comparison.',
+    time: '09:24',
+  },
+  {
+    id: 2,
+    sender: 'Alan Turing',
+    subject: 'Re: Deployment window',
+    preview: 'Saturday night works for the migration. We will need about two hours of read-only mode, and I will post status updates in the incident channel.',
+    time: 'Yesterday',
+  },
+]
+</script>

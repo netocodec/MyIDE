@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_totitlespecial
+# key: go_bytes_totitlespecial
+# --
+bytes.ToTitleSpecial($1)$0

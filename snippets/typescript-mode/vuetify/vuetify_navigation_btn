@@ -1,0 +1,51 @@
+# -*- mode: snippet -*-
+# name: vuetify_navigation_btn
+# key: vuetify_navigation_btn
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-sheet
+    aria-label="Primary"
+    border
+    class="d-flex flex-column ga-1 pa-2"
+    role="navigation"
+    rounded="lg"
+    width="240"
+  >
+    <v-navigation-btn
+      v-for="destination in destinations"
+      :key="destination.value"
+      :active="current === destination.value"
+      :active-icon="destination.activeIcon"
+      :badge="destination.badge ?? false"
+      color="primary"
+      :icon="destination.icon"
+      :text="destination.title"
+      :value="destination.value"
+      @click="current = destination.value"
+    />
+  </v-sheet>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import { VNavigationBtn } from 'vuetify/labs/VNavigationBtn'
+
+interface Destination {
+  value: string
+  title: string
+  icon: string
+  activeIcon: string
+  badge?: number
+}
+
+const destinations: Destination[] = [
+  { value: 'inbox', title: 'Inbox', icon: 'mdi-inbox-outline', activeIcon: 'mdi-inbox', badge: 4 },
+  { value: 'starred', title: 'Starred', icon: 'mdi-star-outline', activeIcon: 'mdi-star' },
+  { value: 'sent', title: 'Sent', icon: 'mdi-send-outline', activeIcon: 'mdi-send' },
+  { value: 'archive', title: 'Archive', icon: 'mdi-archive-outline', activeIcon: 'mdi-archive' },
+]
+
+const current = ref('inbox')
+</script>

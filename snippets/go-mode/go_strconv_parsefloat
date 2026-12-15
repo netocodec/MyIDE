@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strconv_parsefloat
+# key: go_strconv_parsefloat
+# --
+strconv.ParseFloat($1)$0

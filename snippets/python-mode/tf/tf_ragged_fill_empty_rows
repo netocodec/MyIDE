@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_ragged_fill_empty_rows
+# key: tf_ragged_fill_empty_rows
+# group: tf
+# --
+tf.ragged_fill_empty_rows(${1:value_rowids}, ${2:values}, ${3:nrows}, ${4:default_value})$0

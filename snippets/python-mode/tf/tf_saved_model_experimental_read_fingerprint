@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_saved_model_experimental_read_fingerprint
+# key: tf_saved_model_experimental_read_fingerprint
+# group: tf.saved_model.experimental
+# --
+tf.saved_model.experimental.read_fingerprint(${1:export_dir})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_count
+# key: go_strings_count
+# --
+strings.Count($1)$0

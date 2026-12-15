@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lite_interpreter_resize_tensor_input
+# key: tf_lite_interpreter_resize_tensor_input
+# group: tf.lite.Interpreter
+# --
+${1:interpreter}.resize_tensor_input(${2:input_details}[0]["index"], ${3:[batch_size, 224, 224, 3]})$0

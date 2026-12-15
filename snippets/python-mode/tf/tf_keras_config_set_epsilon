@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_config_set_epsilon
+# key: tf_keras_config_set_epsilon
+# group: tf.keras.config
+# --
+tf.keras.config.set_epsilon(${1:1e-7})$0

@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: vuetify_ligature_icon
+# key: vuetify_ligature_icon
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-ligature-icon writes the name of the icon as text, which a ligature
+       font draws as a glyph. The class selects that font (Material Icons
+       here), and the application has to load it: without the font the name
+       itself is shown. v-icon uses this component for ligature icon sets
+       such as md; tag is required. -->
+  <v-btn>
+    <v-ligature-icon
+      aria-hidden="true"
+      class="material-icons me-2"
+      icon="download"
+      tag="span"
+    />
+    Download
+  </v-btn>
+</template>

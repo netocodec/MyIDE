@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_time_unixmilli
+# key: go_time_unixmilli
+# --
+time.UnixMilli($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_saved_model_experimental_fingerprint
+# key: tf_saved_model_experimental_fingerprint
+# group: tf.saved_model.experimental
+# --
+tf.saved_model.experimental.Fingerprint($1)$0

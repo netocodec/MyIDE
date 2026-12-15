@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lite_interpreter_get_tensor
+# key: tf_lite_interpreter_get_tensor
+# group: tf.lite.Interpreter
+# --
+${1:output_data} = ${2:interpreter}.get_tensor(${3:output_details}[0]["index"])$0

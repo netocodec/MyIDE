@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_time_fixedzone
+# key: go_time_fixedzone
+# --
+time.FixedZone($1)$0

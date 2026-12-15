@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_zeta
+# key: tf_math_zeta
+# group: tf.math
+# --
+tf.math.zeta(${1:x}, ${2:q})$0

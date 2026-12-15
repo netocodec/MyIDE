@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Parameterized (callable class) dependency
+# key: fastapi_depends_class
+# group: FastAPI.Dependencies
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:RoleChecker}:
+    def __init__(self, ${2:allowed_roles}: ${3:set[str]}) -> None:
+        self.$2 = $2
+
+    def __call__(self, ${4:user}: ${5:CurrentUserDep}) -> None:
+        if $4.role not in self.$2:
+            raise HTTPException(status.HTTP_403_FORBIDDEN, detail="Not enough permissions")
+        $0
+
+
+${6:require_admin} = $1({"${7:admin}"})
+
+# Usage: @router.delete("/{id}", dependencies=[Depends($6)])

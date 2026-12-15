@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_linearoperatoridentity
+# key: tf_linalg_linearoperatoridentity
+# group: tf.linalg
+# --
+tf.linalg.LinearOperatorIdentity(${1:num_rows})$0

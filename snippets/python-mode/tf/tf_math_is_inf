@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_is_inf
+# key: tf_math_is_inf
+# group: tf.math
+# --
+tf.math.is_inf(${1:x})$0

@@ -1,0 +1,46 @@
+# -*- mode: snippet -*-
+# name: vuetify_progress_linear
+# key: vuetify_progress_linear
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-sheet max-width="360">
+    <div class="d-flex justify-space-between text-body-small mb-1">
+      <span :id="labelId" class="font-weight-medium">Storage</span>
+      <span class="text-medium-emphasis">{{ summary }}</span>
+    </div>
+
+    <!-- the bar has no text of its own: aria-labelledby names it, and
+         aria-valuetext gives the amount in words instead of a bare number -->
+    <v-progress-linear
+      :aria-labelledby="labelId"
+      :aria-valuetext="summary"
+      :color="color"
+      height="8"
+      :max="total"
+      :model-value="used"
+      rounded
+    />
+  </v-sheet>
+</template>
+
+<script setup lang="ts">
+import { computed, ref, useId } from 'vue'
+
+// gigabytes
+const total = 50
+const used = ref(41.5)
+
+const labelId = useId()
+
+const summary = computed(() => \`\${used.value} GB of \${total} GB used\`)
+
+// the colour warns as the space runs out
+const color = computed(() => {
+  const share = used.value / total
+  if (share >= 0.95) return 'error'
+  if (share >= 0.8) return 'warning'
+  return 'primary'
+})
+</script>

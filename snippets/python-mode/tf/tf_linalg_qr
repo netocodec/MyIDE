@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_qr
+# key: tf_linalg_qr
+# group: tf.linalg
+# --
+${1:q}, ${2:r} = tf.linalg.qr(${3:input})$0

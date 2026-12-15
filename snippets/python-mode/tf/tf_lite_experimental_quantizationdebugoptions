@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lite_experimental_quantizationdebugoptions
+# key: tf_lite_experimental_quantizationdebugoptions
+# group: tf.lite.experimental
+# --
+tf.lite.experimental.QuantizationDebugOptions($1)$0

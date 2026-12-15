@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_layer_build
+# key: tf_keras_layers_layer_build
+# group: tf.keras.layers.Layer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def build(self, input_shape):
+    ${1:pass}$0

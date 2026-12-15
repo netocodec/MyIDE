@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_lines
+# key: go_bytes_lines
+# --
+bytes.Lines($1)$0

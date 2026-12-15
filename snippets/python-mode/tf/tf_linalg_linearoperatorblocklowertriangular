@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_linearoperatorblocklowertriangular
+# key: tf_linalg_linearoperatorblocklowertriangular
+# group: tf.linalg
+# --
+tf.linalg.LinearOperatorBlockLowerTriangular(${1:operators})$0

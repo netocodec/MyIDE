@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_lrn
+# key: tf_nn_lrn
+# group: tf.nn
+# --
+tf.nn.lrn(${1:input}, depth_radius=${2:5}, bias=${3:1.0}, alpha=${4:1e-4}, beta=${5:0.75})$0

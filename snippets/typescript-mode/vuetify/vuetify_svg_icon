@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: vuetify_svg_icon
+# key: vuetify_svg_icon
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-svg-icon draws SVG path data in a 24 by 24 box. v-icon uses it for
+       icon="svg:..." and for icons given as path data, and adds size and
+       colour. Used directly it fills the element it is given, here a mark
+       that scales with the heading and takes the theme colour; tag is
+       required. -->
+  <h1 class="d-flex align-center ga-2 text-headline-medium ma-0">
+    <v-svg-icon class="mark" :icon="markPath" tag="span" />
+    Summit
+  </h1>
+</template>
+
+<script setup lang="ts">
+// path data for a 24 by 24 viewBox: a hollow triangle
+const markPath = 'M12 2 2 20h20L12 2Zm0 5.5L17.5 17h-11L12 7.5Z'
+</script>
+
+<style scoped>
+.mark {
+  display: inline-flex;
+  width: 1.25em;
+  height: 1.25em;
+  color: rgb(var(--v-theme-primary));
+}
+</style>

@@ -1,0 +1,42 @@
+# -*- mode: snippet -*-
+# name: vuetify_list
+# key: vuetify_list
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-list
+    v-model:selected="selected"
+    aria-label="Mailboxes"
+    border
+    color="primary"
+    density="compact"
+    :items="items"
+    mandatory
+    max-width="280"
+    nav
+    rounded="lg"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+type ListEntry =
+  | { type: 'subheader', title: string }
+  | { type: 'divider' }
+  | { title: string, value: string, props: { prependIcon: string } }
+
+const items: ListEntry[] = [
+  { type: 'subheader', title: 'Mailboxes' },
+  { title: 'Inbox', value: 'inbox', props: { prependIcon: 'mdi-inbox-outline' } },
+  { title: 'Sent', value: 'sent', props: { prependIcon: 'mdi-send-outline' } },
+  { title: 'Drafts', value: 'drafts', props: { prependIcon: 'mdi-file-outline' } },
+  { type: 'divider' },
+  { type: 'subheader', title: 'Labels' },
+  { title: 'Invoices', value: 'invoices', props: { prependIcon: 'mdi-label-outline' } },
+  { title: 'Travel', value: 'travel', props: { prependIcon: 'mdi-label-outline' } },
+]
+
+const selected = ref<string[]>(['inbox'])
+</script>

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_ragged_cross_hashed
+# key: tf_ragged_cross_hashed
+# group: tf.ragged
+# --
+tf.ragged.cross_hashed(${1:inputs})$0

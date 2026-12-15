@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_constraints_unitnorm
+# key: tf_keras_constraints_unitnorm
+# group: tf.keras.constraints
+# --
+tf.keras.constraints.UnitNorm(axis=${1:0})$0

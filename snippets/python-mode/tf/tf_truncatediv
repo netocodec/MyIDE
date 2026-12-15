@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_truncatediv
+# key: tf_truncatediv
+# group: tf
+# --
+tf.truncatediv(${1:x}, ${2:y})$0

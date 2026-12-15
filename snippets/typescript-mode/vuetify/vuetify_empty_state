@@ -1,0 +1,25 @@
+# -*- mode: snippet -*-
+# name: vuetify_empty_state
+# key: vuetify_empty_state
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- what to show in place of a list that has nothing in it yet: what is
+       missing, why it matters, and the one action that fixes it. color
+       applies to the icon and to the action button. -->
+  <v-empty-state
+    action-text="Create project"
+    color="primary"
+    icon="mdi-folder-plus-outline"
+    text="Projects keep the tasks, files and conversations about one goal in one place."
+    title="No projects yet"
+    @click:action="emit('create')"
+  />
+</template>
+
+<script setup lang="ts">
+const emit = defineEmits<{
+  create: []
+}>()
+</script>

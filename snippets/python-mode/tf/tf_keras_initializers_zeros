@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_initializers_zeros
+# key: tf_keras_initializers_zeros
+# group: tf.keras.initializers
+# --
+tf.keras.initializers.Zeros()$0

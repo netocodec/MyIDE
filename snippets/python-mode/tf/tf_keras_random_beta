@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_random_beta
+# key: tf_keras_random_beta
+# group: tf.keras.random
+# --
+tf.keras.random.beta(${1:shape}, ${2:alpha}, ${3:beta})$0

@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: goroutine
+# key: go_goroutine
+# --
+go func() {
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case ${1:job} := <-${2:jobs}:
+			${3:// process $1}
+		}
+	}
+}()$0

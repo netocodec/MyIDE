@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_is_symbolic_tensor
+# key: tf_is_symbolic_tensor
+# group: tf
+# --
+tf.is_symbolic_tensor(${1:tensor})$0

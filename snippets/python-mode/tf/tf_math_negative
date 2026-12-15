@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_negative
+# key: tf_math_negative
+# group: tf.math
+# --
+tf.math.negative(${1:x})$0

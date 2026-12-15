@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_callbacks_csvlogger
+# key: tf_keras_callbacks_csvlogger
+# group: tf.keras.callbacks
+# --
+tf.keras.callbacks.CSVLogger(${1:"training.log"})$0

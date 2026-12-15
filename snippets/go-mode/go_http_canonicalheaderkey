@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_canonicalheaderkey
+# key: go_http_canonicalheaderkey
+# --
+http.CanonicalHeaderKey($1)$0

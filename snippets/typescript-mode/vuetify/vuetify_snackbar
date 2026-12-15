@@ -1,0 +1,48 @@
+# -*- mode: snippet -*-
+# name: vuetify_snackbar
+# key: vuetify_snackbar
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-btn prepend-icon="mdi-archive-outline" @click="archive">Archive</v-btn>
+
+  <!-- a snackbar reports the result of an action without interrupting. One
+       that offers an action of its own stays longer, so there is time to
+       reach it; the countdown also pauses while the pointer is over it. -->
+  <v-snackbar v-model="visible" :timeout="8000">
+    Conversation archived.
+
+    <template #actions>
+      <v-btn variant="text" @click="undo">Undo</v-btn>
+      <v-btn
+        aria-label="Close"
+        icon="mdi-close"
+        size="small"
+        variant="text"
+        @click="visible = false"
+      />
+    </template>
+  </v-snackbar>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const emit = defineEmits<{
+  archive: []
+  undo: []
+}>()
+
+const visible = ref(false)
+
+function archive () {
+  emit('archive')
+  visible.value = true
+}
+
+function undo () {
+  emit('undo')
+  visible.value = false
+}
+</script>

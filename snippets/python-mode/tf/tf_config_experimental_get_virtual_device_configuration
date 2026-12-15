@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_experimental_get_virtual_device_configuration
+# key: tf_config_experimental_get_virtual_device_configuration
+# group: tf.config.experimental
+# --
+tf.config.experimental.get_virtual_device_configuration(${1:device})$0

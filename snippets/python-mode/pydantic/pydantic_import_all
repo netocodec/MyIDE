@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: Common pydantic imports
+# key: pydantic_import_all
+# group: pydantic.imports
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from typing import Annotated, Any
+
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    ValidationError,
+    computed_field,
+    field_serializer,
+    field_validator,
+    model_validator,
+)
+$0

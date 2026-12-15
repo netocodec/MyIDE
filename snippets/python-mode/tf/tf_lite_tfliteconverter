@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: tf_lite_tfliteconverter
+# key: tf_lite_tfliteconverter
+# group: tf.lite
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:converter} = tf.lite.TFLiteConverter.from_keras_model(${2:model})
+$1.optimizations = [tf.lite.Optimize.DEFAULT]
+${3:tflite_model} = $1.convert()
+with open(${4:"model.tflite"}, "wb") as f:
+    f.write($3)$0

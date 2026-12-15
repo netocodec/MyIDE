@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_latest_checkpoint
+# key: tf_train_latest_checkpoint
+# group: tf.train
+# --
+tf.train.latest_checkpoint(${1:checkpoint_dir})$0

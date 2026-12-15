@@ -1,0 +1,53 @@
+# -*- mode: snippet -*-
+# name: vuetify_scroll_x_transition
+# key: vuetify_scroll_x_transition
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-sheet max-width="420">
+    <v-form class="d-flex align-center ga-2 mb-3" @submit.prevent="add">
+      <v-text-field
+        v-model="draft"
+        density="compact"
+        hide-details
+        label="Add a tag"
+      />
+      <v-btn :disabled="!draft.trim()" type="submit">Add</v-btn>
+    </v-form>
+
+    <!-- group animates every element of a list on its own, as it is added or
+         removed: each one needs a key. A new tag comes in from the right while
+         it fades in. -->
+    <div class="d-flex flex-wrap ga-2">
+      <v-scroll-x-transition group>
+        <v-chip
+          v-for="tag in tags"
+          :key="tag"
+          closable
+          :close-label="\`Remove \${tag}\`"
+          @click:close="remove(tag)"
+        >
+          {{ tag }}
+        </v-chip>
+      </v-scroll-x-transition>
+    </div>
+  </v-sheet>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const tags = ref(['design', 'urgent'])
+const draft = ref('')
+
+function add () {
+  const tag = draft.value.trim().toLowerCase()
+  if (tag && !tags.value.includes(tag)) tags.value.push(tag)
+  draft.value = ''
+}
+
+function remove (tag: string) {
+  tags.value = tags.value.filter((other) => other !== tag)
+}
+</script>

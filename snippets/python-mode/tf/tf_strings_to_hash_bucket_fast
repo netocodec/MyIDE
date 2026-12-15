@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_strings_to_hash_bucket_fast
+# key: tf_strings_to_hash_bucket_fast
+# group: tf.strings
+# --
+tf.strings.to_hash_bucket_fast(${1:input}, num_buckets=${2:1000})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_eigvals
+# key: tf_linalg_eigvals
+# group: tf.linalg
+# --
+tf.linalg.eigvals(${1:tensor})$0

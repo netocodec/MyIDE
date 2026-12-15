@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_eig
+# key: tf_eig
+# group: tf
+# --
+${1:eigenvalues}, ${2:eigenvectors} = tf.eig(${3:tensor})$0

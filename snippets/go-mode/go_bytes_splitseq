@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_splitseq
+# key: go_bytes_splitseq
+# --
+bytes.SplitSeq($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_additiveattention
+# key: tf_keras_layers_additiveattention
+# group: tf.keras.layers
+# --
+tf.keras.layers.AdditiveAttention()$0

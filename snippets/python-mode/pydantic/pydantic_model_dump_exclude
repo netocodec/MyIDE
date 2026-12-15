@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: model_dump with include/exclude
+# key: pydantic_model_dump_exclude
+# group: pydantic.methods
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model}.model_dump(exclude={${2:'password'}}${3:, include={'id', 'name'}})
+$0

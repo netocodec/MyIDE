@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: Generic model (TypeVar)
+# key: pydantic_generic_model
+# group: pydantic.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:DataT} = TypeVar('$1')
+
+
+class ${2:Response}(BaseModel, Generic[$1]):
+    ${3:data}: $1
+    $0

@@ -1,0 +1,71 @@
+# -*- mode: snippet -*-
+# name: vuetify_window
+# key: vuetify_window
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-window is the sliding container without any controls of its own;
+       the buttons and the position indicator below drive its model -->
+  <v-card border flat max-width="420">
+    <v-window v-model="step">
+      <v-window-item v-for="(page, index) in pages" :key="page.title" :value="index">
+        <div class="d-flex flex-column align-center text-center pa-8">
+          <v-avatar class="mb-4" color="primary" :icon="page.icon" size="72" variant="tonal" />
+          <h2 class="text-title-large mt-0 mb-2">{{ page.title }}</h2>
+          <p class="text-body-medium text-medium-emphasis ma-0">{{ page.text }}</p>
+        </div>
+      </v-window-item>
+    </v-window>
+
+    <v-divider />
+
+    <v-card-actions>
+      <v-btn :disabled="step === 0" variant="text" @click="step--">Back</v-btn>
+
+      <v-spacer />
+      <span aria-live="polite" class="text-body-small text-medium-emphasis">
+        {{ step + 1 }} of {{ pages.length }}
+      </span>
+      <v-spacer />
+
+      <v-btn v-if="step < pages.length - 1" color="primary" variant="flat" @click="step++">Next</v-btn>
+      <v-btn v-else color="primary" variant="flat" @click="emit('done')">Get started</v-btn>
+    </v-card-actions>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+interface Page {
+  icon: string
+  title: string
+  text: string
+}
+
+const emit = defineEmits<{
+  done: []
+}>()
+
+const pages: Page[] = [
+  {
+    icon: 'mdi-folder-plus-outline',
+    title: 'Create a project',
+    text: 'Projects keep tasks, files and conversations about one goal in one place.',
+  },
+  {
+    icon: 'mdi-account-multiple-plus-outline',
+    title: 'Invite your team',
+    text: 'Add people by email and decide what each of them can see and change.',
+  },
+  {
+    icon: 'mdi-bell-ring-outline',
+    title: 'Stay in the loop',
+    text: 'Choose what you are notified about, and get a summary every Monday.',
+  },
+]
+
+// index of the page on show
+const step = ref(0)
+</script>

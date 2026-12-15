@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_experimental_list_logical_devices
+# key: tf_config_experimental_list_logical_devices
+# group: tf.config.experimental
+# --
+tf.config.experimental.list_logical_devices(${1:"GPU"})$0

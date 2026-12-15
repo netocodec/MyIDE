@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: echo bind
+# key: go_echo_bind
+# --
+var ${1:params} ${2:Params}
+if err := c.Bind(&$1); err != nil {
+	return err
+}$0

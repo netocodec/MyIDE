@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_broadcast_static_shape
+# key: tf_broadcast_static_shape
+# group: tf
+# --
+tf.broadcast_static_shape(${1:shape_x}, ${2:shape_y})$0

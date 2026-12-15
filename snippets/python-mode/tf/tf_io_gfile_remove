@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_gfile_remove
+# key: tf_io_gfile_remove
+# group: tf.io.gfile
+# --
+tf.io.gfile.remove(${1:path})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_erfinv
+# key: go_math_erfinv
+# --
+math.Erfinv($1)$0

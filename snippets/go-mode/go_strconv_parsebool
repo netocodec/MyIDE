@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strconv_parsebool
+# key: go_strconv_parsebool
+# --
+strconv.ParseBool($1)$0

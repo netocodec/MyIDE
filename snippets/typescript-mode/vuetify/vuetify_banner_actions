@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: vuetify_banner_actions
+# key: vuetify_banner_actions
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- the banner hands its colour to the icon and to the buttons in the
+       actions slot alike. A v-banner-actions of their own gives the buttons
+       another colour (or density) all at once; ma-0 drops the spacing it
+       would otherwise add a second time. The role is set because v-banner
+       claims the page-header landmark by default. -->
+  <v-banner
+    aria-label="Trial status"
+    color="warning"
+    icon="mdi-clock-alert-outline"
+    role="region"
+    text="Your trial ends in 3 days. Add a payment method to keep your projects and their history."
+  >
+    <template #actions>
+      <v-banner-actions class="ma-0" color="primary">
+        <v-btn @click="emit('dismiss')">Not now</v-btn>
+        <v-btn @click="emit('upgrade')">Add payment method</v-btn>
+      </v-banner-actions>
+    </template>
+  </v-banner>
+</template>
+
+<script setup lang="ts">
+const emit = defineEmits<{
+  dismiss: []
+  upgrade: []
+}>()
+</script>

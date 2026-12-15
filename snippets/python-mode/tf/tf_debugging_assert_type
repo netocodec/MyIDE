@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_debugging_assert_type
+# key: tf_debugging_assert_type
+# group: tf.debugging
+# --
+tf.debugging.assert_type(${1:tensor}, ${2:tf.float32})$0

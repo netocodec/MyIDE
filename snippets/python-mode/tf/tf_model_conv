@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: tf_model_conv
+# key: tf_model_conv
+# group: tf.model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model} = tf.keras.Sequential([
+    # Shape [batch, time, features] => [batch, time - kernel_size + 1, filters]
+    tf.keras.Input(shape=${2:(None, 19)}),
+    tf.keras.layers.Conv1D(filters=${3:32}, kernel_size=${4:3}, activation="relu"),
+    tf.keras.layers.Dense(units=${5:32}, activation="relu"),
+    tf.keras.layers.Dense(units=${6:1}),
+])
+$1.compile(
+    loss=tf.keras.losses.MeanSquaredError(),
+    optimizer=tf.keras.optimizers.Adam(),
+    metrics=[tf.keras.metrics.MeanAbsoluteError()],
+)$0

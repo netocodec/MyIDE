@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_filepath_evalsymlinks
+# key: go_filepath_evalsymlinks
+# --
+filepath.EvalSymlinks($1)$0

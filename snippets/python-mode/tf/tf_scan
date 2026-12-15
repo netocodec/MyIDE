@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_scan
+# key: tf_scan
+# group: tf
+# --
+tf.scan(${1:lambda acc, x: acc + x}, ${2:elems})$0

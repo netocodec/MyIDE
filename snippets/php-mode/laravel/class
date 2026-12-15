@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: class
+# key: class
+# --
+<?php
+
+declare(strict_types=1);
+
+namespace ${1:App\\\\Services};
+
+final class ${2:ClassName}
+{
+    public function __construct(
+        private readonly ${3:Dependency} \$${4:dependency},
+    ) {
+    }
+
+    public function ${5:handle}(): ${6:void}
+    {
+        $0
+    }
+}

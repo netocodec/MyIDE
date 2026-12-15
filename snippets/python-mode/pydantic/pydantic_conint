@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: conint (legacy constrained int)
+# key: pydantic_conint
+# group: pydantic.types
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:value}: conint(${2:gt=0, le=100})
+$0

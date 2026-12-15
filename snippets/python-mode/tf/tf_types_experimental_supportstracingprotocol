@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_types_experimental_supportstracingprotocol
+# key: tf_types_experimental_supportstracingprotocol
+# group: tf.types.experimental
+# --
+tf.types.experimental.SupportsTracingProtocol$0

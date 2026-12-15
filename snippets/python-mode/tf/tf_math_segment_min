@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_segment_min
+# key: tf_math_segment_min
+# group: tf.math
+# --
+tf.math.segment_min(${1:data}, ${2:segment_ids})$0

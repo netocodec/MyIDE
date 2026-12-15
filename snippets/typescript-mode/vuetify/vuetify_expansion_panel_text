@@ -1,0 +1,45 @@
+# -*- mode: snippet -*-
+# name: vuetify_expansion_panel_text
+# key: vuetify_expansion_panel_text
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-expansion-panels>
+    <v-expansion-panel title="Notification preferences">
+      <!-- eager renders the content while collapsed, so its inputs keep their
+           state and are validated even before the panel is first opened -->
+      <v-expansion-panel-text eager>
+        <v-checkbox
+          v-model="channels"
+          density="comfortable"
+          hide-details
+          label="Email"
+          value="email"
+        />
+        <v-checkbox
+          v-model="channels"
+          density="comfortable"
+          hide-details
+          label="Push notifications"
+          value="push"
+        />
+        <v-checkbox
+          v-model="channels"
+          density="comfortable"
+          hide-details
+          label="Weekly summary"
+          value="summary"
+        />
+      </v-expansion-panel-text>
+    </v-expansion-panel>
+  </v-expansion-panels>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+type Channel = 'email' | 'push' | 'summary'
+
+const channels = ref<Channel[]>(['email'])
+</script>

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_samefile
+# key: go_os_samefile
+# --
+os.SameFile($1)$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_filepath_glob
+# key: go_filepath_glob
+# --
+filepath.Glob($1)$0

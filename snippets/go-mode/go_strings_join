@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_join
+# key: go_strings_join
+# --
+strings.Join($1)$0

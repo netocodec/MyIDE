@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: vuetify_card_title
+# key: vuetify_card_title
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card max-width="420">
+    <v-card-title class="d-flex align-center ga-2 my-0" tag="h2">
+      <v-icon color="primary" icon="mdi-chart-line" size="small" />
+      <span class="text-truncate">Quarterly revenue report for the EMEA region</span>
+    </v-card-title>
+
+    <v-card-text>
+      Revenue grew 12% quarter over quarter, led by renewals in the enterprise segment.
+    </v-card-text>
+  </v-card>
+</template>

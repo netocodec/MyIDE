@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_randomcontrast
+# key: tf_keras_layers_randomcontrast
+# group: tf.keras.layers
+# --
+tf.keras.layers.RandomContrast(${1:0.1})$0

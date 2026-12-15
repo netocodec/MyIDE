@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_strategyextended
+# key: tf_distribute_strategyextended
+# group: tf.distribute
+# --
+isinstance(${1:extended}, tf.distribute.StrategyExtended)$0

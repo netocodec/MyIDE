@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_initialize_multi_client
+# key: tf_experimental_dtensor_initialize_multi_client
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.initialize_multi_client($1)$0

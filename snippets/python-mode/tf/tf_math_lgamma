@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_lgamma
+# key: tf_math_lgamma
+# group: tf.math
+# --
+tf.math.lgamma(${1:x})$0

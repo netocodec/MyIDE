@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_activations_leaky_relu
+# key: tf_keras_activations_leaky_relu
+# group: tf.keras.activations
+# --
+tf.keras.activations.leaky_relu(${1:x})$0

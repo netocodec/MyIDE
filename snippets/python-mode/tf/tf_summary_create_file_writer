@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_summary_create_file_writer
+# key: tf_summary_create_file_writer
+# group: tf.summary
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:writer} = tf.summary.create_file_writer(${2:"logs"})
+with $1.as_default():
+    tf.summary.scalar(${3:"loss"}, ${4:loss}, step=${5:step})$0

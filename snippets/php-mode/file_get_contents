@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: file_get_contents
+# key: file_get_contents
+# --
+file_get_contents(${1:'path/to/file'})$0

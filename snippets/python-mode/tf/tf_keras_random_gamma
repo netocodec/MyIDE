@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_random_gamma
+# key: tf_keras_random_gamma
+# group: tf.keras.random
+# --
+tf.keras.random.gamma(${1:shape}, ${2:alpha})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_experimental_shardabletensor
+# key: tf_train_experimental_shardabletensor
+# group: tf.train.experimental
+# --
+isinstance(${1:tensor}, tf.train.experimental.ShardableTensor)$0

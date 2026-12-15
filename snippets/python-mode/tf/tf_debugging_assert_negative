@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_debugging_assert_negative
+# key: tf_debugging_assert_negative
+# group: tf.debugging
+# --
+tf.debugging.assert_negative(${1:x}, message=${2:None})$0

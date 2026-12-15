@@ -1,0 +1,67 @@
+# -*- mode: snippet -*-
+# name: vuetify_command_palette_item
+# key: vuetify_command_palette_item
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-btn prepend-icon="mdi-magnify" variant="tonal" @click="open = true">Open file</v-btn>
+
+  <v-command-palette
+    v-model="open"
+    aria-label="Open a file"
+    :items="files"
+    :list-props="listProps"
+    placeholder="Search files"
+  >
+    <!-- the item slot draws every row. v-command-palette-item is the row the
+         palette uses itself; written out, its prepend, title and append
+         slots can be filled for each row: here files that were opened lately
+         get a mark. execute has to be passed on to the handler of the slot,
+         which keeps the row working for click and keyboard. The slot is
+         typed for every kind of row, so the v-if narrows it to commands. -->
+    <template #item="{ item, index, props: rowProps }">
+      <v-command-palette-item
+        v-if="item.type !== 'subheader' && item.type !== 'divider'"
+        :index="index"
+        :item="item"
+        @execute="run(rowProps.onClick, \$event)"
+      >
+        <template v-if="recent.has(item.value)" #append>
+          <v-chip size="x-small" variant="tonal">Recent</v-chip>
+        </template>
+      </v-command-palette-item>
+    </template>
+  </v-command-palette>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import { VCommandPalette, VCommandPaletteItem } from 'vuetify/labs/VCommandPalette'
+
+const emit = defineEmits<{
+  open: [path: string]
+}>()
+
+const paths = ['README.md', 'package.json', 'src/main.ts', 'src/App.vue', 'src/pages/index.vue']
+
+// the files that were opened lately
+const recent = new Set(['src/main.ts', 'README.md'])
+
+const files = paths.map((path) => ({
+  title: path,
+  value: path,
+  prependIcon: 'mdi-file-outline',
+  onClick: () => emit('open', path),
+}))
+
+// attributes for the list of results: its name
+const listProps: Record<string, string> = { 'aria-label': 'Files' }
+
+const open = ref(false)
+
+// calls the handler the slot provides for its row
+function run (handler: unknown, event: MouseEvent | KeyboardEvent) {
+  if (typeof handler === 'function') handler(event)
+}
+</script>

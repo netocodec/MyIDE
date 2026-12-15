@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_experimental_centralstoragestrategy
+# key: tf_distribute_experimental_centralstoragestrategy
+# group: tf.distribute.experimental
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:strategy} = tf.distribute.experimental.CentralStorageStrategy($2)
+with $1.scope():
+    ${3:pass}$0

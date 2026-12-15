@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_from_list
+# key: tf_data_experimental_from_list
+# group: tf.data.experimental
+# --
+tf.data.experimental.from_list(${1:elements})$0

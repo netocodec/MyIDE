@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_logical_and
+# key: tf_math_logical_and
+# group: tf.math
+# --
+tf.math.logical_and(${1:x}, ${2:y})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_acos
+# key: tf_math_acos
+# group: tf.math
+# --
+tf.math.acos(${1:x})$0

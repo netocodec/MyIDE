@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_quantizers_gptqconfig
+# key: tf_keras_quantizers_gptqconfig
+# group: tf.keras.quantizers
+# --
+tf.keras.quantizers.GPTQConfig(${1:dataset}, ${2:tokenizer})$0

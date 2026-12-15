@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lookup_experimental_mutablehashtable_remove
+# key: tf_lookup_experimental_mutablehashtable_remove
+# group: tf.lookup.experimental.MutableHashTable
+# --
+${1:table}.remove(${2:keys})$0

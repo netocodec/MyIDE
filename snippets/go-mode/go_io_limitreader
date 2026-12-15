@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_io_limitreader
+# key: go_io_limitreader
+# --
+io.LimitReader($1)$0

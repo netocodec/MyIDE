@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_gfile_copy
+# key: tf_io_gfile_copy
+# group: tf.io.gfile
+# --
+tf.io.gfile.copy(${1:src}, ${2:dst})$0

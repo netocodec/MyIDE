@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tpu_experimental_embedding_ftrl
+# key: tf_tpu_experimental_embedding_ftrl
+# group: tf.tpu.experimental.embedding
+# --
+tf.tpu.experimental.embedding.FTRL($1)$0

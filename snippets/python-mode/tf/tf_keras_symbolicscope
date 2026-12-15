@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_keras_symbolicscope
+# key: tf_keras_symbolicscope
+# group: tf.keras
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with tf.keras.SymbolicScope():
+    ${1:pass}$0

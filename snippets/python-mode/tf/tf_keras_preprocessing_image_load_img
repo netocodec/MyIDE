@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_preprocessing_image_load_img
+# key: tf_keras_preprocessing_image_load_img
+# group: tf.keras.preprocessing.image
+# --
+tf.keras.preprocessing.image.load_img(${1:path}, target_size=${2:(224, 224)})$0

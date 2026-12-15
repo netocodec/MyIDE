@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_stateless_uniform
+# key: tf_random_stateless_uniform
+# group: tf.random
+# --
+tf.random.stateless_uniform(${1:shape}, ${2:seed}, minval=${3:0}, maxval=${4:None})$0

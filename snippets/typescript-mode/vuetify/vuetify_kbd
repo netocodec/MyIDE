@@ -1,0 +1,50 @@
+# -*- mode: snippet -*-
+# name: vuetify_kbd
+# key: vuetify_kbd
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-kbd styles one key cap and has no behaviour. For a shortcut that
+       adapts to the platform, use v-hotkey. -->
+  <v-table density="compact">
+    <template #caption>
+      <caption class="text-start text-title-small pa-4">Keyboard shortcuts</caption>
+    </template>
+
+    <thead>
+      <tr>
+        <th scope="col">Action</th>
+        <th class="text-end" scope="col">Keys</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr v-for="shortcut in shortcuts" :key="shortcut.action">
+        <th class="font-weight-regular" scope="row">{{ shortcut.action }}</th>
+        <td class="text-end text-no-wrap">
+          <template v-for="(key, index) in shortcut.keys" :key="key">
+            <span v-if="index > 0" class="mx-1">+</span>
+            <v-kbd>{{ key }}</v-kbd>
+          </template>
+        </td>
+      </tr>
+    </tbody>
+  </v-table>
+</template>
+
+<script setup lang="ts">
+interface Shortcut {
+  action: string
+  // the keys to press together
+  keys: string[]
+}
+
+const shortcuts: Shortcut[] = [
+  { action: 'Open the command palette', keys: ['Ctrl', 'K'] },
+  { action: 'Save the document', keys: ['Ctrl', 'S'] },
+  { action: 'Find in the document', keys: ['Ctrl', 'F'] },
+  { action: 'Redo', keys: ['Ctrl', 'Shift', 'Z'] },
+  { action: 'Show this list', keys: ['?'] },
+]
+</script>

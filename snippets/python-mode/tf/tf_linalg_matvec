@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_matvec
+# key: tf_linalg_matvec
+# group: tf.linalg
+# --
+tf.linalg.matvec(${1:a}, ${2:b}, transpose_a=${3:False})$0

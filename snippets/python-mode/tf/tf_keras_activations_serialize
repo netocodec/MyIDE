@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_activations_serialize
+# key: tf_keras_activations_serialize
+# group: tf.keras.activations
+# --
+tf.keras.activations.serialize(${1:activation})$0

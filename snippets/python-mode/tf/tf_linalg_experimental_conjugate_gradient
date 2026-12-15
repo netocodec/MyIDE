@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_experimental_conjugate_gradient
+# key: tf_linalg_experimental_conjugate_gradient
+# group: tf.linalg.experimental
+# --
+tf.linalg.experimental.conjugate_gradient(${1:operator}, ${2:rhs})$0

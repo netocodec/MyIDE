@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tensorshape_merge_with
+# key: tf_tensorshape_merge_with
+# group: tf.TensorShape
+# --
+${1:shape}.merge_with(${2:other})$0

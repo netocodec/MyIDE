@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_pad
+# key: tf_pad
+# group: tf
+# --
+tf.pad(${1:tensor}, ${2:[[1, 1], [2, 2]]}, mode=${3:"CONSTANT"}, constant_values=${4:0})$0

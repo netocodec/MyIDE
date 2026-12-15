@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_get_custom_objects
+# key: tf_keras_utils_get_custom_objects
+# group: tf.keras.utils
+# --
+tf.keras.utils.get_custom_objects()$0

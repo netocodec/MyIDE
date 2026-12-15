@@ -1,0 +1,127 @@
+# -*- mode: snippet -*-
+# name: vuetify_calendar
+# key: vuetify_calendar
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat>
+    <!-- v-calendar has no header of its own: the buttons call the prev and
+         next methods it exposes, and the heading shows its title. The heading
+         takes the free space, so the buttons stay put as its text changes. -->
+    <div class="d-flex flex-wrap align-center ga-2 pa-3">
+      <h2 aria-live="polite" class="text-title-large flex-grow-1 ma-0">{{ calendar?.title }}</h2>
+
+      <v-btn
+        :aria-label="\`Previous \${view}\`"
+        icon="mdi-chevron-left"
+        size="small"
+        variant="text"
+        @click="calendar?.prev()"
+      />
+      <v-btn
+        :aria-label="\`Next \${view}\`"
+        icon="mdi-chevron-right"
+        size="small"
+        variant="text"
+        @click="calendar?.next()"
+      />
+      <v-btn variant="outlined" @click="focus = new Date()">Today</v-btn>
+
+      <v-btn-toggle
+        v-model="view"
+        aria-label="Calendar view"
+        class="ms-auto"
+        color="primary"
+        density="comfortable"
+        divided
+        mandatory
+        role="group"
+        variant="outlined"
+      >
+        <v-btn value="month">Month</v-btn>
+        <v-btn value="week">Week</v-btn>
+        <v-btn value="day">Day</v-btn>
+      </v-btn-toggle>
+    </div>
+
+    <v-divider />
+
+    <!-- the calendar fills its parent: the month grid stretches to this
+         height, and the week and day views scroll inside it -->
+    <v-sheet height="600">
+      <!-- handlers receive the native event first, then the calendar's data -->
+      <v-calendar
+        ref="calendar"
+        v-model="focus"
+        :event-color="(event) => event.color"
+        :events="events"
+        :type="view"
+        @click:date="(_nativeEvent, day) => openDay(day.date)"
+        @click:event="(_nativeEvent, { event }) => emit('open', event.id)"
+        @click:more="(_nativeEvent, day) => openDay(day.date)"
+      />
+    </v-sheet>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { nextTick, ref, useTemplateRef, watch } from 'vue'
+
+type View = 'month' | 'week' | 'day'
+
+interface CalendarEvent {
+  id: number
+  name: string
+  start: Date
+  end: Date
+  color: string
+  // false for events that last the whole day
+  timed: boolean
+}
+
+const emit = defineEmits<{
+  open: [id: number]
+}>()
+
+const calendar = useTemplateRef('calendar')
+
+const view = ref<View>('month')
+
+// the date the calendar shows; prev() and next() move it
+const focus = ref(new Date())
+
+// The week and day views start at midnight: bring the working day into view.
+// The calendar forwards scrollToTime from those views, but its type does not
+// declare it in this release, hence the narrow cast.
+type TimeScroller = { scrollToTime?: (time: string) => boolean }
+
+watch(view, async (value) => {
+  if (value === 'month') return
+  await nextTick()
+  const scroller = calendar.value as TimeScroller | null
+  scroller?.scrollToTime?.('08:00')
+})
+
+// clicking a day number, or "more", opens that day
+function openDay (date: string) {
+  focus.value = new Date(\`\${date}T00:00:00\`)
+  view.value = 'day'
+}
+
+// sample events placed around today, so the calendar always has content
+function at (dayOffset: number, hour = 0, minute = 0) {
+  const date = new Date()
+  date.setDate(date.getDate() + dayOffset)
+  date.setHours(hour, minute, 0, 0)
+  return date
+}
+
+const events: CalendarEvent[] = [
+  { id: 1, name: 'Sprint planning', start: at(0, 10), end: at(0, 11, 30), color: 'primary', timed: true },
+  { id: 2, name: 'Design review', start: at(1, 14), end: at(1, 15), color: 'secondary', timed: true },
+  { id: 3, name: 'Conference', start: at(3), end: at(5), color: 'success', timed: false },
+  { id: 4, name: 'Release day', start: at(8), end: at(8), color: 'error', timed: false },
+  { id: 5, name: 'One-to-one', start: at(-2, 9, 30), end: at(-2, 10), color: 'info', timed: true },
+]
+</script>

@@ -1,0 +1,77 @@
+# -*- mode: snippet -*-
+# name: vuetify_stepper_header
+# key: vuetify_stepper_header
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- a header on its own shows progress without any content below it. The
+       steps are not editable, so they cannot be clicked. Each one has an
+       icon: without it the circle would show the step's value. mobile removes
+       the titles on a phone, and the tick of a finished step is only an icon,
+       so each step gets a name that also says whether it is done;
+       aria-current marks the stage the order is in. elevation-0 removes the
+       shadow that separates a header from the step content below it. -->
+  <v-stepper
+    alt-labels
+    aria-label="Order progress"
+    flat
+    :mobile="mobile"
+    :model-value="current"
+    role="group"
+  >
+    <v-stepper-header class="elevation-0">
+      <template v-for="(stage, index) in stages" :key="stage.id">
+        <v-divider v-if="index > 0" />
+
+        <v-stepper-item
+          :aria-current="stage.id === current ? 'step' : undefined"
+          :aria-label="index < currentIndex ? \`\${stage.title}, completed\` : stage.title"
+          :complete="index < currentIndex"
+          :icon="stage.icon"
+          :subtitle="stage.date"
+          :title="stage.title"
+          :value="stage.id"
+        />
+      </template>
+    </v-stepper-header>
+
+    <!-- on a phone the titles are gone: say in words where the order is -->
+    <p v-if="mobile && currentStage" class="text-body-medium text-center mt-0 mb-4">
+      {{ currentStage.title }}<template v-if="currentStage.date"> on {{ currentStage.date }}</template>
+    </p>
+  </v-stepper>
+</template>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useDisplay } from 'vuetify'
+
+type StageId = 'ordered' | 'packed' | 'shipped' | 'delivered'
+
+interface Stage {
+  id: StageId
+  title: string
+  icon: string
+  // shown under the title once the stage is reached
+  date?: string
+}
+
+const props = withDefaults(defineProps<{
+  current?: StageId
+}>(), {
+  current: 'shipped',
+})
+
+const stages: Stage[] = [
+  { id: 'ordered', title: 'Ordered', icon: 'mdi-receipt-text-outline', date: 'Mar 10' },
+  { id: 'packed', title: 'Packed', icon: 'mdi-package-variant-closed', date: 'Mar 11' },
+  { id: 'shipped', title: 'Shipped', icon: 'mdi-truck-outline', date: 'Mar 12' },
+  { id: 'delivered', title: 'Delivered', icon: 'mdi-home-outline' },
+]
+
+const { mobile } = useDisplay()
+
+const currentIndex = computed(() => stages.findIndex((stage) => stage.id === props.current))
+const currentStage = computed(() => stages[currentIndex.value])
+</script>

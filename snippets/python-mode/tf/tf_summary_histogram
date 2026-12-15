@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_summary_histogram
+# key: tf_summary_histogram
+# group: tf.summary
+# --
+tf.summary.histogram(${1:"weights"}, ${2:weights}, step=${3:step})$0

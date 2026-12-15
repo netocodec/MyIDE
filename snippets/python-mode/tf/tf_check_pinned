@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_check_pinned
+# key: tf_check_pinned
+# group: tf
+# --
+tf.check_pinned(${1:tensor})$0

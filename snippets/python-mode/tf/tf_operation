@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_operation
+# key: tf_operation
+# group: tf
+# --
+isinstance(${1:op}, tf.Operation)$0

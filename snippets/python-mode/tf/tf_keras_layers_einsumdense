@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_einsumdense
+# key: tf_keras_layers_einsumdense
+# group: tf.keras.layers
+# --
+tf.keras.layers.EinsumDense(${1:"abc,cd->abd"}, output_shape=${2:(None, 64)}, bias_axes=${3:"d"})$0

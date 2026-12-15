@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_rint
+# key: tf_math_rint
+# group: tf.math
+# --
+tf.math.rint(${1:x})$0

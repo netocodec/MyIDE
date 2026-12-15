@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_time_loadlocationfromtzdata
+# key: go_time_loadlocationfromtzdata
+# --
+time.LoadLocationFromTZData($1)$0

@@ -1,0 +1,70 @@
+# -*- mode: snippet -*-
+# name: vuetify_list_group
+# key: vuetify_list_group
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-list
+    v-model:opened="opened"
+    aria-label="Main navigation"
+    density="compact"
+    max-width="280"
+    nav
+  >
+    <v-list-item prepend-icon="mdi-view-dashboard-outline" title="Dashboard" to="/dashboard" />
+
+    <v-list-group v-for="group in groups" :key="group.id" :value="group.id">
+      <template #activator="{ props: activatorProps }">
+        <v-list-item v-bind="activatorProps" :prepend-icon="group.icon" :title="group.title" />
+      </template>
+
+      <v-list-item
+        v-for="page in group.pages"
+        :key="page.to"
+        :title="page.title"
+        :to="page.to"
+      />
+    </v-list-group>
+  </v-list>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+interface NavPage {
+  title: string
+  to: string
+}
+
+interface NavGroup {
+  id: string
+  title: string
+  icon: string
+  pages: NavPage[]
+}
+
+const groups: NavGroup[] = [
+  {
+    id: 'projects',
+    title: 'Projects',
+    icon: 'mdi-folder-outline',
+    pages: [
+      { title: 'Active', to: '/projects/active' },
+      { title: 'Archived', to: '/projects/archived' },
+    ],
+  },
+  {
+    id: 'settings',
+    title: 'Settings',
+    icon: 'mdi-cog-outline',
+    pages: [
+      { title: 'Members', to: '/settings/members' },
+      { title: 'Billing', to: '/settings/billing' },
+      { title: 'Integrations', to: '/settings/integrations' },
+    ],
+  },
+]
+
+const opened = ref<string[]>(['projects'])
+</script>

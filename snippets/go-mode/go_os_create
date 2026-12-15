@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_create
+# key: go_os_create
+# --
+os.Create($1)$0

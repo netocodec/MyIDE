@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_frexp
+# key: go_math_frexp
+# --
+math.Frexp($1)$0

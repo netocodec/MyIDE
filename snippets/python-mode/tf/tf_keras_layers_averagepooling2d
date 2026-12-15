@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_averagepooling2d
+# key: tf_keras_layers_averagepooling2d
+# group: tf.keras.layers
+# --
+tf.keras.layers.AveragePooling2D(pool_size=${1:2})$0

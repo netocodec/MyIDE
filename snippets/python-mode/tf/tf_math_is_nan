@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_is_nan
+# key: tf_math_is_nan
+# group: tf.math
+# --
+tf.math.is_nan(${1:x})$0

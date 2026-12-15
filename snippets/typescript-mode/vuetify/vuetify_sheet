@@ -1,0 +1,27 @@
+# -*- mode: snippet -*-
+# name: vuetify_sheet
+# key: vuetify_sheet
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-sheet
+    border
+    class="d-flex align-center ga-4 pa-4"
+    max-width="320"
+    rounded="lg"
+  >
+    <v-avatar color="primary" icon="mdi-account-multiple-outline" rounded="lg" variant="tonal" />
+
+    <div>
+      <div class="text-body-small text-medium-emphasis">Active members</div>
+      <div class="text-headline-small font-weight-medium">1,284</div>
+    </div>
+
+    <v-spacer />
+
+    <v-chip color="success" prepend-icon="mdi-trending-up" size="small" variant="tonal">
+      8.2%
+    </v-chip>
+  </v-sheet>
+</template>

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_queue_fifoqueue
+# key: tf_queue_fifoqueue
+# group: tf.queue
+# --
+tf.queue.FIFOQueue(${1:capacity}, ${2:dtypes})$0

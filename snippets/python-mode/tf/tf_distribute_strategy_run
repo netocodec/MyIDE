@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_strategy_run
+# key: tf_distribute_strategy_run
+# group: tf.distribute.Strategy
+# --
+${1:per_replica_result} = ${2:strategy}.run(${3:step_fn}, args=(${4:inputs},))$0

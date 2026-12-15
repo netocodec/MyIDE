@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_json_newdecoder
+# key: go_json_newdecoder
+# --
+json.NewDecoder($1)$0

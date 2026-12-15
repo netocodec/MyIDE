@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_activations_glu
+# key: tf_keras_activations_glu
+# group: tf.keras.activations
+# --
+tf.keras.activations.glu(${1:x}, axis=${2:-1})$0

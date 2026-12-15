@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_moments
+# key: tf_nn_moments
+# group: tf.nn
+# --
+${1:mean}, ${2:variance} = tf.nn.moments(${3:x}, axes=${4:[0]})$0

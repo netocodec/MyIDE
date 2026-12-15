@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lite_interpreter_set_tensor
+# key: tf_lite_interpreter_set_tensor
+# group: tf.lite.Interpreter
+# --
+${1:interpreter}.set_tensor(${2:input_details}[0]["index"], ${3:input_data})$0

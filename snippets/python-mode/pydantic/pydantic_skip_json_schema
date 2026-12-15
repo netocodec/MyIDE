@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: SkipJsonSchema annotation
+# key: pydantic_skip_json_schema
+# group: pydantic.json_schema
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:field}: ${2:int} | SkipJsonSchema[None] = None
+$0

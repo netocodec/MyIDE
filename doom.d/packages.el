@@ -73,3 +73,5 @@
 (package! centaur-tabs)
 (package! dimmer)
 (package! doom-modeline)
+(package! apheleia)
+(package! exec-path-from-shell)

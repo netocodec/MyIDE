@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_tolowerspecial
+# key: go_strings_tolowerspecial
+# --
+strings.ToLowerSpecial($1)$0

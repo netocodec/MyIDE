@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: tf_keras_export_exportarchive
+# key: tf_keras_export_exportarchive
+# group: tf.keras.export
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:export_archive} = tf.keras.export.ExportArchive()
+$1.track(${2:model})
+$1.add_endpoint(
+    name=${3:"serve"},
+    fn=$2.call,
+    input_signature=[tf.keras.InputSpec(shape=${4:(None, 28, 28, 1)}, dtype=${5:"float32"})],
+)
+$1.write_out(${6:"saved_model/1"})$0

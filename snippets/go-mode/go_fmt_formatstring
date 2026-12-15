@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_fmt_formatstring
+# key: go_fmt_formatstring
+# --
+fmt.FormatString($1)$0

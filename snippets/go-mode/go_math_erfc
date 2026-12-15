@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_erfc
+# key: go_math_erfc
+# --
+math.Erfc($1)$0

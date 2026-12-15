@@ -1,0 +1,81 @@
+# -*- mode: snippet -*-
+# name: vuetify_stepper_vertical_actions
+# key: vuetify_stepper_vertical_actions
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-stepper-vertical v-model="step" color="primary">
+    <v-stepper-vertical-item :complete="step > 1" title="Upload your file" :value="1">
+      <!-- accept only filters the file dialog, so the type is checked too -->
+      <v-file-input
+        v-model="file"
+        accept=".csv"
+        :error-messages="file && !isCsv ? 'Choose a file that ends in .csv' : ''"
+        hide-details="auto"
+        label="CSV file"
+        max-width="420"
+      />
+
+      <!-- the actions slot replaces an item's buttons. v-stepper-vertical-actions
+           renders the usual pair with other texts and its own disabled rule:
+           here the step cannot be left before a CSV file is chosen. -->
+      <template #actions="{ next, prev }">
+        <v-stepper-vertical-actions
+          color="primary"
+          :disabled="isCsv ? 'prev' : true"
+          next-text="Check the file"
+          @click:next="next"
+          @click:prev="prev"
+        />
+      </template>
+    </v-stepper-vertical-item>
+
+    <v-stepper-vertical-item :complete="imported" title="Import" :value="2">
+      {{ imported ? 'The contacts have been imported.' : \`Ready to import \${file?.name ?? 'your file'}.\` }}
+
+      <template #actions="{ prev }">
+        <v-stepper-vertical-actions
+          color="primary"
+          :disabled="importing || imported"
+          next-text="Import contacts"
+          prev-text="Choose another file"
+          @click:next="runImport"
+          @click:prev="prev"
+        />
+      </template>
+    </v-stepper-vertical-item>
+  </v-stepper-vertical>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+
+const emit = defineEmits<{
+  imported: [file: File]
+}>()
+
+const step = ref(1)
+
+// v-file-input holds a single file, or null/undefined when it is empty
+const file = ref<File | null>()
+
+const isCsv = computed(() => !!file.value && file.value.name.toLowerCase().endsWith('.csv'))
+
+const importing = ref(false)
+const imported = ref(false)
+
+async function runImport () {
+  if (!file.value) return
+
+  importing.value = true
+  try {
+    // replace with a request to your API
+    await new Promise<void>((resolve) => setTimeout(resolve, 1000))
+    imported.value = true
+    emit('imported', file.value)
+  } finally {
+    importing.value = false
+  }
+}
+</script>

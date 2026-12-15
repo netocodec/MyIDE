@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tpu_experimental_embedding_tpuembeddingv2
+# key: tf_tpu_experimental_embedding_tpuembeddingv2
+# group: tf.tpu.experimental.embedding
+# --
+tf.tpu.experimental.embedding.TPUEmbeddingV2(${1:feature_config})$0

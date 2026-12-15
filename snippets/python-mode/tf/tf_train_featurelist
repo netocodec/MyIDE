@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_featurelist
+# key: tf_train_featurelist
+# group: tf.train
+# --
+tf.train.FeatureList(feature=[${1:feature}])$0

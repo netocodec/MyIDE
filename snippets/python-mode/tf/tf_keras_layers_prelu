@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_prelu
+# key: tf_keras_layers_prelu
+# group: tf.keras.layers
+# --
+tf.keras.layers.PReLU()$0

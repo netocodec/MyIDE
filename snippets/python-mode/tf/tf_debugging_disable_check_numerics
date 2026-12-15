@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_debugging_disable_check_numerics
+# key: tf_debugging_disable_check_numerics
+# group: tf.debugging
+# --
+tf.debugging.disable_check_numerics()$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_eig
+# key: tf_linalg_eig
+# group: tf.linalg
+# --
+${1:eigenvalues}, ${2:eigenvectors} = tf.linalg.eig(${3:tensor})$0

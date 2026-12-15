@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_dtype_policies_dtypepolicymap
+# key: tf_keras_dtype_policies_dtypepolicymap
+# group: tf.keras.dtype_policies
+# --
+tf.keras.dtype_policies.DTypePolicyMap($1)$0

@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: vuetify_card_actions
+# key: vuetify_card_actions
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card max-width="420" title="Unsaved changes">
+    <v-card-text>
+      You have edited this page. Save your changes before leaving, or discard them.
+    </v-card-text>
+
+    <v-card-actions>
+      <v-btn color="error" variant="text" @click="emit('discard')">Discard</v-btn>
+      <v-spacer />
+      <v-btn variant="text" @click="emit('cancel')">Keep editing</v-btn>
+      <v-btn color="primary" variant="flat" @click="emit('save')">Save</v-btn>
+    </v-card-actions>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+const emit = defineEmits<{
+  cancel: []
+  discard: []
+  save: []
+}>()
+</script>

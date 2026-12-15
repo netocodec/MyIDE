@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_async_clear_error
+# key: tf_experimental_async_clear_error
+# group: tf.experimental
+# --
+tf.experimental.async_clear_error()$0

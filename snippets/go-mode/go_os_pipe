@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_pipe
+# key: go_os_pipe
+# --
+os.Pipe($1)$0

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: tf_keras_models_sequential
+# key: tf_keras_models_sequential
+# group: tf.keras.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model} = tf.keras.models.Sequential([
+    tf.keras.Input(shape=${2:(784,)}),
+    tf.keras.layers.Dense(${3:64}, activation=${4:"relu"}),
+    tf.keras.layers.Dense(${5:10}),
+])$0

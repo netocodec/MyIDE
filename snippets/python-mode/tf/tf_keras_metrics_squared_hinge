@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_squared_hinge
+# key: tf_keras_metrics_squared_hinge
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.squared_hinge(${1:y_true}, ${2:y_pred})$0

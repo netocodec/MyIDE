@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lite_tfliteconverter_from_concrete_functions
+# key: tf_lite_tfliteconverter_from_concrete_functions
+# group: tf.lite.TFLiteConverter
+# --
+${1:converter} = tf.lite.TFLiteConverter.from_concrete_functions([${2:concrete_fn}], ${3:model})$0

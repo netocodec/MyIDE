@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_summary_create_noop_writer
+# key: tf_summary_create_noop_writer
+# group: tf.summary
+# --
+tf.summary.create_noop_writer()$0

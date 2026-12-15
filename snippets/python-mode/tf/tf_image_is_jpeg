@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_is_jpeg
+# key: tf_image_is_jpeg
+# group: tf.image
+# --
+tf.image.is_jpeg(${1:contents})$0

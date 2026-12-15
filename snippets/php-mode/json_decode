@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: json_decode
+# key: json_decode
+# --
+json_decode(\$${1:json}, true, 512, JSON_THROW_ON_ERROR)$0

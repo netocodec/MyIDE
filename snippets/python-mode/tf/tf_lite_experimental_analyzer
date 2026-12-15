@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lite_experimental_analyzer
+# key: tf_lite_experimental_analyzer
+# group: tf.lite.experimental
+# --
+tf.lite.experimental.Analyzer.analyze(model_content=${1:tflite_model})$0

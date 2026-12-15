@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_centercrop
+# key: tf_keras_layers_centercrop
+# group: tf.keras.layers
+# --
+tf.keras.layers.CenterCrop(${1:224}, ${2:224})$0

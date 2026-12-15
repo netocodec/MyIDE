@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_shuffle
+# key: tf_random_shuffle
+# group: tf.random
+# --
+tf.random.shuffle(${1:value})$0

@@ -1,0 +1,114 @@
+# -*- mode: snippet -*-
+# name: vuetify_stepper_window_item
+# key: vuetify_stepper_window_item
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-stepper v-model="step" :mobile="mobile">
+    <!-- aria-label names each step where mobile removes its title -->
+    <v-stepper-header>
+      <v-stepper-item aria-label="Contact" :complete="step > 1" title="Contact" :value="1" />
+      <v-divider />
+      <v-stepper-item aria-label="Company" title="Company" :value="2" />
+    </v-stepper-header>
+
+    <v-stepper-window>
+      <!-- each pane is its own form, so a step is validated before the next
+           one opens. A pane is rendered the first time it is shown and keeps
+           what was typed after that. -->
+      <v-stepper-window-item :value="1">
+        <v-form @submit.prevent="toCompany">
+          <v-text-field
+            v-model="values.name"
+            autocomplete="name"
+            label="Full name"
+            :rules="[required]"
+          />
+          <v-text-field
+            v-model="values.email"
+            autocomplete="email"
+            label="Work email"
+            :rules="[required, email]"
+            type="email"
+          />
+
+          <div class="d-flex justify-end">
+            <v-btn color="primary" type="submit">Continue</v-btn>
+          </div>
+        </v-form>
+      </v-stepper-window-item>
+
+      <v-stepper-window-item :value="2">
+        <v-form @submit.prevent="finish">
+          <v-text-field
+            v-model="values.company"
+            autocomplete="organization"
+            label="Company name"
+            :rules="[required]"
+          />
+          <v-select
+            v-model="values.size"
+            :items="sizes"
+            label="Company size"
+            :rules="[required]"
+          />
+
+          <div class="d-flex justify-end ga-2">
+            <v-btn variant="text" @click="step = 1">Back</v-btn>
+            <v-btn color="primary" type="submit">Create account</v-btn>
+          </div>
+        </v-form>
+      </v-stepper-window-item>
+    </v-stepper-window>
+  </v-stepper>
+</template>
+
+<script setup lang="ts">
+import { reactive, ref } from 'vue'
+import { useDisplay } from 'vuetify'
+import type { SubmitEventPromise } from 'vuetify'
+
+interface Registration {
+  name: string
+  email: string
+  company: string
+  size: string | null
+}
+
+const emit = defineEmits<{
+  submit: [registration: Registration]
+}>()
+
+const sizes = ['1 to 10', '11 to 50', '51 to 200', 'More than 200']
+
+const { mobile } = useDisplay()
+
+const step = ref(1)
+
+const values = reactive<Registration>({
+  name: '',
+  email: '',
+  company: '',
+  size: null,
+})
+
+function required (value: string | null) {
+  return !!value?.trim() || 'This field is required'
+}
+
+function email (value: string | null) {
+  return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+\$/.test(value ?? '') || 'Enter a valid email address'
+}
+
+// the submit event resolves once every field of that form has been validated
+async function toCompany (event: SubmitEventPromise) {
+  const { valid } = await event
+  if (valid) step.value = 2
+}
+
+async function finish (event: SubmitEventPromise) {
+  const { valid } = await event
+  if (valid) emit('submit', { ...values })
+}
+</script>

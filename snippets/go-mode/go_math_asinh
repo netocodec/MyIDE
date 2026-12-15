@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_asinh
+# key: go_math_asinh
+# --
+math.Asinh($1)$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: defineEmits
+# key: vue_defineEmits
+# --
+const emit = defineEmits(['${1:update}']);$0

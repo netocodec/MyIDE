@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_encode_png
+# key: tf_io_encode_png
+# group: tf.io
+# --
+tf.io.encode_png(${1:image})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_roundtoeven
+# key: go_math_roundtoeven
+# --
+math.RoundToEven($1)$0

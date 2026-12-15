@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_sin
+# key: tf_math_sin
+# group: tf.math
+# --
+tf.math.sin(${1:x})$0

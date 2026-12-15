@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_decode_jxl
+# key: tf_io_decode_jxl
+# group: tf.io
+# --
+tf.io.decode_jxl(${1:contents}, channels=${2:0}, dtype=${3:tf.uint8})$0

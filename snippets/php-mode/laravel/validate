@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: validate
+# key: validate
+# --
+\$request->validate([
+    '${1:field}' => ['${2:required}', '${3:string}'],
+]);$0

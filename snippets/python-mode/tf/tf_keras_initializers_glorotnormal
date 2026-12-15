@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_initializers_glorotnormal
+# key: tf_keras_initializers_glorotnormal
+# group: tf.keras.initializers
+# --
+tf.keras.initializers.GlorotNormal($1)$0

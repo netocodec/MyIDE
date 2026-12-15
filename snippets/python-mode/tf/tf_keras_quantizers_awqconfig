@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_quantizers_awqconfig
+# key: tf_keras_quantizers_awqconfig
+# group: tf.keras.quantizers
+# --
+tf.keras.quantizers.AWQConfig(${1:dataset}, ${2:tokenizer})$0

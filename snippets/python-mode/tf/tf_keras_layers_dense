@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_dense
+# key: tf_keras_layers_dense
+# group: tf.keras.layers
+# --
+tf.keras.layers.Dense(${1:64}, activation=${2:"relu"})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_zeros_initializer
+# key: tf_zeros_initializer
+# group: tf
+# --
+tf.zeros_initializer()$0

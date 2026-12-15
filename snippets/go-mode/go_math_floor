@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_floor
+# key: go_math_floor
+# --
+math.Floor($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_dynamic_stitch
+# key: tf_dynamic_stitch
+# group: tf
+# --
+tf.dynamic_stitch(${1:indices}, ${2:data})$0

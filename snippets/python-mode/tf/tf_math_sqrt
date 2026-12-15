@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_sqrt
+# key: tf_math_sqrt
+# group: tf.math
+# --
+tf.math.sqrt(${1:x})$0

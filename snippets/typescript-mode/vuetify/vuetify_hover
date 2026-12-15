@@ -1,0 +1,79 @@
+# -*- mode: snippet -*-
+# name: vuetify_hover
+# key: vuetify_hover
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-hover reports whether the pointer is over its content. What it
+       reveals must not depend on a pointer alone: the actions also show while
+       the card holds the keyboard focus, and always on touch screens. -->
+  <v-hover v-slot="{ isHovering, props: hoverProps }">
+    <v-card
+      v-bind="hoverProps"
+      border
+      :class="{ 'file-card--active': isHovering || focusWithin }"
+      :elevation="isHovering || focusWithin ? 3 : 0"
+      max-width="360"
+      @focusin="focusWithin = true"
+      @focusout="focusWithin = false"
+    >
+      <v-card-item
+        prepend-icon="mdi-file-pdf-box"
+        subtitle="2.4 MB · Edited yesterday"
+        :title="fileName"
+      >
+        <template #append>
+          <div class="file-card__actions">
+            <v-btn
+              :aria-label="\`Download \${fileName}\`"
+              icon="mdi-download-outline"
+              size="small"
+              variant="text"
+              @click="emit('download')"
+            />
+            <v-btn
+              :aria-label="\`Share \${fileName}\`"
+              icon="mdi-share-variant-outline"
+              size="small"
+              variant="text"
+              @click="emit('share')"
+            />
+          </div>
+        </template>
+      </v-card-item>
+    </v-card>
+  </v-hover>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const emit = defineEmits<{
+  download: []
+  share: []
+}>()
+
+const fileName = 'Annual report.pdf'
+
+// true while the focus is on one of the card's buttons
+const focusWithin = ref(false)
+</script>
+
+<style scoped>
+.file-card__actions {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.file-card--active .file-card__actions {
+  opacity: 1;
+}
+
+/* no pointer to hover with: keep the actions on show */
+@media (hover: none) {
+  .file-card__actions {
+    opacity: 1;
+  }
+}
+</style>

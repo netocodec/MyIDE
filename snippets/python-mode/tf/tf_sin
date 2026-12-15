@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sin
+# key: tf_sin
+# group: tf
+# --
+tf.sin(${1:x})$0

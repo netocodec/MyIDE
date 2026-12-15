@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_scatter_nd
+# key: tf_scatter_nd
+# group: tf
+# --
+tf.scatter_nd(${1:indices}, ${2:updates}, ${3:shape})$0

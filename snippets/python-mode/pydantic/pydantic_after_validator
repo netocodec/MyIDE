@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: Annotated AfterValidator
+# key: pydantic_after_validator
+# group: pydantic.validators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def ${1:is_even}(value: ${2:int}) -> $2:
+    if ${3:value % 2 == 1}:
+        raise ValueError(f'{value} ${4:is not an even number}')
+    return value
+
+
+${5:EvenNumber} = Annotated[$2, AfterValidator($1)]
+$0

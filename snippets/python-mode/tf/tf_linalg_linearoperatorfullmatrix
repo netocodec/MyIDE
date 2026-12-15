@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_linearoperatorfullmatrix
+# key: tf_linalg_linearoperatorfullmatrix
+# group: tf.linalg
+# --
+tf.linalg.LinearOperatorFullMatrix(${1:matrix})$0

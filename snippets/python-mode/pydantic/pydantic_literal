@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Literal field
+# key: pydantic_literal
+# group: pydantic.types
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:status}: Literal[${2:'active', 'inactive'}]${3: = '${4:active}'}
+$0

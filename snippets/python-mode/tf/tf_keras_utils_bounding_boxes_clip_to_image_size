@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_bounding_boxes_clip_to_image_size
+# key: tf_keras_utils_bounding_boxes_clip_to_image_size
+# group: tf.keras.utils.bounding_boxes
+# --
+tf.keras.utils.bounding_boxes.clip_to_image_size(${1:bounding_boxes})$0

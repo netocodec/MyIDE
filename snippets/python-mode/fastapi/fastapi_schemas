@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Schema set: Base / Create / Update / Public
+# key: fastapi_schemas
+# group: FastAPI.Schemas
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datetime import datetime
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class ${1:Item}Base(BaseModel):
+    ${2:name}: ${3:str} = Field(${4:min_length=1, max_length=255})
+    $0
+
+
+class $1Create($1Base):
+    pass
+
+
+class $1Update(BaseModel):
+    """All fields optional: use model_dump(exclude_unset=True) for PATCH."""
+
+    $2: $3 | None = None
+
+
+class $1Public($1Base):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: ${5:int}
+    created_at: datetime

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_identity
+# key: tf_keras_layers_identity
+# group: tf.keras.layers
+# --
+tf.keras.layers.Identity()$0

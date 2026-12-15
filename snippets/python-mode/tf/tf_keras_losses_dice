@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_losses_dice
+# key: tf_keras_losses_dice
+# group: tf.keras.losses
+# --
+tf.keras.losses.Dice(axis=${1:None})$0

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Field with alias
+# key: pydantic_field_alias
+# group: pydantic.fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:name}: ${2:str} = Field(alias='${3:userName}')
+$0

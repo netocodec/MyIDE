@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_distillation_distiller
+# key: tf_keras_distillation_distiller
+# group: tf.keras.distillation
+# --
+tf.keras.distillation.Distiller(${1:teacher}, ${2:student}, ${3:distillation_losses})$0

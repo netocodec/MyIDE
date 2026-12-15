@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_layer_compute_output_shape
+# key: tf_keras_layers_layer_compute_output_shape
+# group: tf.keras.layers.Layer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def compute_output_shape(self, input_shape):
+    return ${1:input_shape}$0

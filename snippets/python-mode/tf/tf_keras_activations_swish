@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_activations_swish
+# key: tf_keras_activations_swish
+# group: tf.keras.activations
+# --
+tf.keras.activations.swish(${1:x})$0

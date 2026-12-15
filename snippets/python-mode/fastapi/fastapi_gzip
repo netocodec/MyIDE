@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: FastAPI: GZip middleware
+# key: fastapi_gzip
+# group: FastAPI.Middleware
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from fastapi.middleware.gzip import GZipMiddleware
+
+${1:app}.add_middleware(GZipMiddleware, minimum_size=${2:1000}, compresslevel=${3:5})
+$0

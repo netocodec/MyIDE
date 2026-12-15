@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_linearoperatorscaledidentity
+# key: tf_linalg_linearoperatorscaledidentity
+# group: tf.linalg
+# --
+tf.linalg.LinearOperatorScaledIdentity(${1:num_rows}, ${2:multiplier})$0

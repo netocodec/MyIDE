@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_config
+# key: tf_keras_utils_config
+# group: tf.keras.utils
+# --
+tf.keras.utils.Config(${1:learning_rate}=${2:1e-3})$0

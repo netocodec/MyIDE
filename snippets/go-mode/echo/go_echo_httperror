@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: echo http error
+# key: go_echo_httperror
+# --
+return echo.NewHTTPError(http.Status${1:NotFound}, "${2:resource not found}").SetInternal(${3:err})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_stateless_categorical
+# key: tf_random_stateless_categorical
+# group: tf.random
+# --
+tf.random.stateless_categorical(${1:logits}, ${2:num_samples}, ${3:seed}, dtype=${4:tf.int64})$0

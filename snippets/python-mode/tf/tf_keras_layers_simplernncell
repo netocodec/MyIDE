@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_simplernncell
+# key: tf_keras_layers_simplernncell
+# group: tf.keras.layers
+# --
+tf.keras.layers.SimpleRNNCell(${1:64})$0

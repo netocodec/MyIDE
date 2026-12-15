@@ -1,0 +1,38 @@
+# -*- mode: snippet -*-
+# name: vuetify_app_bar
+# key: vuetify_app_bar
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- scroll-behavior="elevate" keeps the bar flat until the page is scrolled -->
+  <v-app-bar scroll-behavior="elevate">
+    <template #prepend>
+      <v-app-bar-nav-icon aria-label="Toggle navigation" @click="emit('toggleNavigation')" />
+    </template>
+
+    <v-app-bar-title>Dashboard</v-app-bar-title>
+
+    <template #append>
+      <v-btn aria-label="Search" icon="mdi-magnify" />
+
+      <v-btn :aria-label="\`Notifications, \${unread} unread\`" icon>
+        <v-badge color="error" :content="unread" :model-value="unread > 0">
+          <v-icon icon="mdi-bell-outline" />
+        </v-badge>
+      </v-btn>
+
+      <v-btn aria-label="Account" icon="mdi-account-circle-outline" />
+    </template>
+  </v-app-bar>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const emit = defineEmits<{
+  toggleNavigation: []
+}>()
+
+const unread = ref(3)
+</script>

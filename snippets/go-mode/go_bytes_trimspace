@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_trimspace
+# key: go_bytes_trimspace
+# --
+bytes.TrimSpace($1)$0

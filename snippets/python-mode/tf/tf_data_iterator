@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_data_iterator
+# key: tf_data_iterator
+# group: tf.data
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:iterator} = iter(${2:dataset})
+${3:element} = $1.get_next()$0

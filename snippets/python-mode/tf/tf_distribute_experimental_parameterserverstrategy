@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_experimental_parameterserverstrategy
+# key: tf_distribute_experimental_parameterserverstrategy
+# group: tf.distribute.experimental
+# --
+tf.distribute.experimental.ParameterServerStrategy(${1:cluster_resolver}, variable_partitioner=${2:None})$0

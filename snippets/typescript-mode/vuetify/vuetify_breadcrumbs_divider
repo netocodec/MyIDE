@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: vuetify_breadcrumbs_divider
+# key: vuetify_breadcrumbs_divider
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <nav aria-label="Breadcrumb">
+    <v-breadcrumbs class="pa-0">
+      <template v-for="(crumb, index) in crumbs" :key="crumb.title">
+        <v-breadcrumbs-divider v-if="index > 0">
+          <v-icon icon="mdi-chevron-right" size="small" />
+        </v-breadcrumbs-divider>
+
+        <v-breadcrumbs-item :active="index === crumbs.length - 1" :to="crumb.to">
+          {{ crumb.title }}
+        </v-breadcrumbs-item>
+      </template>
+    </v-breadcrumbs>
+  </nav>
+</template>
+
+<script setup lang="ts">
+interface Crumb {
+  title: string
+  to?: string
+}
+
+const crumbs: Crumb[] = [
+  { title: 'Store', to: '/store' },
+  { title: 'Laptops', to: '/store/laptops' },
+  { title: 'Ultrabook 14' },
+]
+</script>

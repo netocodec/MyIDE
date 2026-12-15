@@ -1,0 +1,36 @@
+# -*- mode: snippet -*-
+# name: vuetify_hotkey
+# key: vuetify_hotkey
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-hotkey only displays a shortcut; useHotkey binds it. "cmd" stands for
+       Command on a Mac and Control elsewhere, in both of them. -->
+  <v-text-field
+    ref="search"
+    v-model="query"
+    hide-details
+    label="Search"
+    max-width="360"
+    prepend-inner-icon="mdi-magnify"
+    single-line
+  >
+    <template #append-inner>
+      <v-hotkey :keys="shortcut" />
+    </template>
+  </v-text-field>
+</template>
+
+<script setup lang="ts">
+import { ref, useTemplateRef } from 'vue'
+import { useHotkey } from 'vuetify'
+
+const shortcut = 'cmd+k'
+
+const search = useTemplateRef('search')
+const query = ref('')
+
+// inputs: true keeps the shortcut working while another field has the focus
+useHotkey(shortcut, () => search.value?.focus(), { inputs: true })
+</script>

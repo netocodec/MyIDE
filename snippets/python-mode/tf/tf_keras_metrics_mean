@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_mean
+# key: tf_keras_metrics_mean
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.Mean(name=${1:"loss"})$0

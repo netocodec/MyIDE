@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_summary_experimental_set_step
+# key: tf_summary_experimental_set_step
+# group: tf.summary.experimental
+# --
+tf.summary.experimental.set_step(${1:step})$0

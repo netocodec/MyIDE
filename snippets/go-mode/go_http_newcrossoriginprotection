@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_newcrossoriginprotection
+# key: go_http_newcrossoriginprotection
+# --
+http.NewCrossOriginProtection($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_random_uniform
+# key: tf_keras_random_uniform
+# group: tf.keras.random
+# --
+tf.keras.random.uniform(${1:shape}, minval=${2:0.0}, maxval=${3:1.0})$0

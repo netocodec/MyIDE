@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: vuetify_checkbox
+# key: vuetify_checkbox
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-checkbox v-model="accepted" name="terms" :rules="rules">
+    <!-- the label slot allows rich content; @click.stop keeps a click on the
+         link from also toggling the checkbox -->
+    <template #label>
+      <span>
+        I agree to the
+        <a
+          class="text-primary"
+          href="/terms"
+          rel="noopener"
+          target="_blank"
+          @click.stop
+        >Terms of Service</a>
+      </span>
+    </template>
+  </v-checkbox>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { ValidationRule } from 'vuetify'
+
+const accepted = ref(false)
+
+const rules: ValidationRule[] = [
+  (value: boolean | null) => value === true || 'You must accept the terms to continue',
+]
+</script>

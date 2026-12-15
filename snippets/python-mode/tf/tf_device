@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_device
+# key: tf_device
+# group: tf
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with tf.device(${1:"/GPU:0"}):
+    ${2:pass}$0

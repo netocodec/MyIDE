@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strconv_appendbool
+# key: go_strconv_appendbool
+# --
+strconv.AppendBool($1)$0

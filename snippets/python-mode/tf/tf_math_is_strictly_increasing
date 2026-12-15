@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_is_strictly_increasing
+# key: tf_math_is_strictly_increasing
+# group: tf.math
+# --
+tf.math.is_strictly_increasing(${1:x})$0

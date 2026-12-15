@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_model
+# key: tf_keras_model
+# group: tf.keras
+# --
+tf.keras.Model(inputs=${1:inputs}, outputs=${2:outputs})$0

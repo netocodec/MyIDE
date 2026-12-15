@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_decode_proto
+# key: tf_io_decode_proto
+# group: tf.io
+# --
+tf.io.decode_proto(${1:bytes}, ${2:message_type}, ${3:field_names}, ${4:output_types})$0

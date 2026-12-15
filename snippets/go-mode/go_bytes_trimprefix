@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_trimprefix
+# key: go_bytes_trimprefix
+# --
+bytes.TrimPrefix($1)$0

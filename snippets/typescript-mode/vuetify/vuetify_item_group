@@ -1,0 +1,82 @@
+# -*- mode: snippet -*-
+# name: vuetify_item_group
+# key: vuetify_item_group
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div>
+    <h2 :id="headingId" class="text-title-medium mt-0 mb-3">Add-ons</h2>
+
+    <!-- v-item-group only keeps track of what is selected; what an option
+         looks like is up to the default slot of each v-item. A card is not
+         focusable or operable from the keyboard by itself, so each option
+         gets the checkbox role, a tab stop and the Space key. -->
+    <v-item-group
+      v-model="selected"
+      :aria-labelledby="headingId"
+      class="d-flex flex-column ga-3"
+      multiple
+      role="group"
+    >
+      <v-item
+        v-for="addon in addons"
+        :key="addon.id"
+        v-slot="{ isSelected, toggle }"
+        :value="addon.id"
+      >
+        <v-card
+          :aria-checked="isSelected"
+          :color="isSelected ? 'primary' : undefined"
+          role="checkbox"
+          tabindex="0"
+          :variant="isSelected ? 'tonal' : 'outlined'"
+          @click="toggle"
+          @keydown.space.prevent="toggle"
+        >
+          <v-card-item :subtitle="addon.description" :title="addon.name">
+            <template #prepend>
+              <v-icon :icon="isSelected ? 'mdi-checkbox-marked' : 'mdi-checkbox-blank-outline'" />
+            </template>
+
+            <template #append>
+              <span class="text-body-medium font-weight-medium">+{{ currency.format(addon.price) }}</span>
+            </template>
+          </v-card-item>
+        </v-card>
+      </v-item>
+    </v-item-group>
+
+    <p aria-live="polite" class="text-body-medium text-end mt-3 mb-0">
+      Add-ons: <strong>{{ currency.format(total) }}</strong> per month
+    </p>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed, ref, useId } from 'vue'
+
+interface Addon {
+  id: string
+  name: string
+  description: string
+  price: number
+}
+
+const addons: Addon[] = [
+  { id: 'storage', name: 'Extra storage', description: '500 GB on top of your plan', price: 8 },
+  { id: 'support', name: 'Priority support', description: 'Answers within one hour, every day', price: 15 },
+  { id: 'audit', name: 'Audit log', description: 'One year of activity history', price: 12 },
+]
+
+const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
+
+const headingId = useId()
+
+// ids of the chosen add-ons
+const selected = ref<string[]>(['storage'])
+
+const total = computed(() => addons
+  .filter((addon) => selected.value.includes(addon.id))
+  .reduce((sum, addon) => sum + addon.price, 0))
+</script>

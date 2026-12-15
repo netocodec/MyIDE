@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_redirect
+# key: go_http_redirect
+# --
+http.Redirect($1)$0

@@ -176,7 +176,7 @@
 (setq +dashboard-functions '(+dashboard-widget-banner my-dashboard-banner))
 
 (setq +dashboard-anchor '(center . center))
-(setq frame-title-format "MyIDE V3.0-26")
+(setq frame-title-format "MyIDE V4.0-26")
 
 ;; Docker configuration
 
@@ -317,6 +317,17 @@
       :desc "Emmet Expand"
       "e" #'emmet-expand-line)
 
+;;; ------------------------------------------------------
+;;; Replace RegEXP or String
+;;; ------------------------------------------------------
+
+(map! :leader
+      :desc "Replace REGEXP"
+      "re" #'replace-regexp)
+
+(map! :leader
+      :desc "Replace String"
+      "rs" #'replace-string)
 
 ;;; ------------------------------------------------------
 ;;; ORG SUPER AGENDA
@@ -404,7 +415,7 @@
 			  :and (:todo "MEETING"
 				:scheduled today)
 			  :order 1)
-			 
+
 			 (:name "📅 Upcoming Meetings"
 			  :and (:todo "MEETING"
 				:scheduled future)
@@ -590,6 +601,8 @@
         company-minimum-prefix-length 2
         company-tooltip-limit 10))
 
+(setq-default abbrev-mode nil)
+
 ;;; ------------------------------------------------------
 ;; Centaur Tabs
 ;;; ------------------------------------------------------
@@ -598,14 +611,24 @@
   (setq centaur-tabs-style "slant"
         centaur-tabs-set-bar 'over
         centaur-tabs-set-modified-marker t
+        centaur-tabs-set-close-button nil
+        centaur-tabs-height 42
         centaur-tabs-modified-marker "*"
         centaur-tabs-cycle-scope 'tabs
         centaur-tabs-set-icons t
+        centaur-tabs-gray-out-icons 'buffer
         centaur-tabs-icon-type 'all-the-icons)
   (centaur-tabs-mode 1)
   :bind
   (("C-<prior>" . centaur-tabs-backward)
-   ("C-<next>"  . centaur-tabs-forward)))
+   ("C-<next>"  . centaur-tabs-forward)
+   ("C-S-<prior>" . centaur-tabs-move-current-tab-to-left)
+   ("C-S-<next>" . centaur-tabs-move-current-tab-to-right)
+   ))
+
+(after! projectile
+  (after! centaur-tabs
+    (centaur-tabs-group-by-projectile-project)))
 
 ;;; ------------------------------------------------------
 ;; Dimmer Buffer
@@ -663,3 +686,133 @@
         (propertize " EMACS " 'face '(:foreground "#000000" :background "#ff3030" :weight bold))
         evil-replace-state-tag
         (propertize " REPLACE " 'face '(:foreground "#ffffff" :background "#6d28d9" :weight bold))))
+
+
+;;; ------------------------------------------------------
+;; Code Formatter Configuration
+;;; ------------------------------------------------------
+(after! apheleia
+  ;; JavaScript and React
+  (setf (alist-get 'js-mode apheleia-mode-alist) 'prettier-javascript)
+  (setf (alist-get 'js-ts-mode apheleia-mode-alist) 'prettier-javascript)
+  (setf (alist-get 'rjsx-mode apheleia-mode-alist) 'prettier-javascript)
+  (setf (alist-get 'js-jsx-mode apheleia-mode-alist) 'prettier-javascript)
+
+  ;; TypeScript and React with TypeScript
+  (setf (alist-get 'typescript-mode apheleia-mode-alist) 'prettier-typescript)
+  (setf (alist-get 'typescript-ts-mode apheleia-mode-alist) 'prettier-typescript)
+  (setf (alist-get 'tsx-ts-mode apheleia-mode-alist) 'prettier-typescript)
+
+  ;; Vue
+  (setf (alist-get 'vue-mode apheleia-mode-alist) 'prettier)
+  (setf (alist-get 'web-mode apheleia-mode-alist) 'prettier)
+
+  ;; Go, Rust, Python, and Java
+  (setf (alist-get 'go-mode apheleia-mode-alist) 'gofmt)
+  (setf (alist-get 'go-ts-mode apheleia-mode-alist) 'gofmt)
+  (setf (alist-get 'rust-mode apheleia-mode-alist) 'rustfmt)
+  (setf (alist-get 'rustic-mode apheleia-mode-alist) 'rustfmt)
+  (setf (alist-get 'rust-ts-mode apheleia-mode-alist) 'rustfmt)
+  (setf (alist-get 'python-mode apheleia-mode-alist) 'black)
+  (setf (alist-get 'python-ts-mode apheleia-mode-alist) 'black)
+  (setf (alist-get 'java-mode apheleia-mode-alist) 'google-java-format)
+  (setf (alist-get 'java-ts-mode apheleia-mode-alist) 'google-java-format)
+
+  (apheleia-global-mode +1))
+
+(let ((node-dir (expand-file-name "/opt/homebrew/bin")))
+  (add-to-list 'exec-path node-dir)
+  (setenv "PATH" (concat node-dir ":" (getenv "PATH"))))
+
+(use-package! exec-path-from-shell
+  :if (memq window-system '(mac ns x pgtk))
+  :config
+  (exec-path-from-shell-initialize))
+
+
+
+;;; ------------------------------------------------------
+;; Email Config
+;;; ------------------------------------------------------
+
+(after! mu4e
+  (setq! mu4e-maildir (expand-file-name "~/.mail/work") ; the rest of the mu4e folders are RELATIVE to this one
+         mu4e-get-mail-command "mbsync -a"
+         mu4e-update-interval 300
+         mu4e-index-update-in-background t
+         mu4e-compose-signature-auto-include t
+         mu4e-use-fancy-chars t
+         mu4e-view-show-addresses t
+         mu4e-view-show-images t
+         mu4e-compose-format-flowed t
+
+         sendmail-program (executable-find "msmtp")
+         message-send-mail-function #'message-send-mail-with-sendmail
+         message-sendmail-f-is-evil t
+         smtpmail-stream-type 'plain
+         smtpmail-auth-credentials (expand-file-name "~/.config/emacs/.authinfo.gpg")
+
+         mu4e-change-filenames-when-moving t ;; http://pragmaticemacs.com/emacs/fixing-duplicate-uid-errors-when-using-mbsync-and-mu4e/
+         mu4e-maildir-shortcuts
+         '( ("/Inbox" . ?i)
+            ("/Archive" . ?a)
+            ("/Drafts" . ?d)
+            ("/Deleted Items" . ?t)
+            ("/Sent Items" . ?s))
+
+         ;; Message Formatting and sending
+         message-send-mail-function 'smtpmail-send-it
+         message-signature-file "~/.config/emacs/.authinfo"
+         message-citation-line-format "On %a %d %b %Y at %R, %f wrote:\n"
+         message-citation-line-function 'message-insert-formatted-citation-line
+         message-kill-buffer-on-exit t
+
+         ;; Org mu4e
+         org-mu4e-convert-to-html t
+         ))
+
+(set-email-account! "EMAIL"
+                    '((user-mail-address      . "EMAIL")
+                      (user-full-name         . "USER NAME")
+                      (smtpmail-debug-info    . t)
+                      (mu4e-drafts-folder     . "/Drafts")
+                      (mu4e-refile-folder     . "/Archive")
+                      (mu4e-sent-folder       . "/Sent Items")
+                      (mu4e-trash-folder      . "/Deleted Items")
+                      (mu4e-update-interval   . 500)
+                      )
+                    nil)
+
+;;; ------------------------------------------------------
+;; ORG Supertask Config
+;;; ------------------------------------------------------
+
+(use-package! org-supertask
+  :load-path "~/MyEmacsPlugins/org-supertask"
+  :commands (org-supertask org-supertask-quick-add org-supertask-new-task
+                           org-supertask-new-meeting org-supertask-new-project
+                           org-supertask-clock-out org-supertask-clock-report
+                           org-supertask-add-file org-supertask-remove-file
+                           org-supertask-export-todotxt)
+  :init
+  ;; Your files: see "Your files" below.  %Y is the current year, so
+  ;; in January new entries go to "* Tasks 2027", created for you.
+  (setq org-supertask-files
+        '(("~/Documentos/MyOrg/my_tasks.org"
+           :name "tasks"
+           :inbox ("Tasks %Y" "Inbox")       ; tasks without a project
+           :projects ("Tasks %Y"))           ; new projects
+          ("~/Documentos/MyOrg/my_meetings.org"
+           :name "meetings"
+           :meetings ("Meetings %Y" "MEETINGS"))))
+  (map! :leader
+        :desc "SuperTask" "o s" #'org-supertask
+        (:prefix ("j" . "supertask")
+         :desc "Dashboard"     "j" #'org-supertask
+         :desc "Quick add"     "a" #'org-supertask-quick-add
+         :desc "New task"      "t" #'org-supertask-new-task
+         :desc "New meeting"   "m" #'org-supertask-new-meeting
+         :desc "New project"   "p" #'org-supertask-new-project
+         :desc "Clock out"     "o" #'org-supertask-clock-out
+         :desc "Clock report"  "r" #'org-supertask-clock-report
+         :desc "Add a file"    "f" #'org-supertask-add-file)))

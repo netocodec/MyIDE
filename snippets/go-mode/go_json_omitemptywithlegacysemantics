@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_json_omitemptywithlegacysemantics
+# key: go_json_omitemptywithlegacysemantics
+# --
+json.OmitEmptyWithLegacySemantics($1)$0

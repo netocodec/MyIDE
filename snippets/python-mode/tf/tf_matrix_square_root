@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_matrix_square_root
+# key: tf_matrix_square_root
+# group: tf
+# --
+tf.matrix_square_root(${1:input})$0

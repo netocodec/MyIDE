@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_gradienttape_watch
+# key: tf_gradienttape_watch
+# group: tf.GradientTape
+# --
+${1:tape}.watch(${2:x})$0

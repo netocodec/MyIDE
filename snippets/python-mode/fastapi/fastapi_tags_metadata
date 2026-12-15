@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: FastAPI: OpenAPI tags metadata
+# key: fastapi_tags_metadata
+# group: FastAPI.App
+# expand-env: ((yas-indent-line 'fixed))
+# --
+tags_metadata = [
+    {
+        "name": "${1:items}",
+        "description": "${2:Operations with items.}",
+    },
+    {
+        "name": "${3:users}",
+        "description": "${4:Operations with users.}",
+        "externalDocs": {"description": "Docs", "url": "${5:https://example.com/docs}"},
+    },
+]
+
+app = FastAPI(openapi_tags=tags_metadata)
+$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_approx_min_k
+# key: tf_nn_approx_min_k
+# group: tf.nn
+# --
+tf.nn.approx_min_k(${1:operand}, ${2:k})$0

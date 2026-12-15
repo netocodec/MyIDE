@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_no_op
+# key: tf_no_op
+# group: tf
+# --
+tf.no_op($1)$0

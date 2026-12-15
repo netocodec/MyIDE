@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_summary_graph
+# key: tf_summary_graph
+# group: tf.summary
+# --
+tf.summary.graph(${1:graph_data})$0

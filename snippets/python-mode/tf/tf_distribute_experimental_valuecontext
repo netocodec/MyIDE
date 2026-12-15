@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_experimental_valuecontext
+# key: tf_distribute_experimental_valuecontext
+# group: tf.distribute.experimental
+# --
+tf.distribute.experimental.ValueContext($1)$0

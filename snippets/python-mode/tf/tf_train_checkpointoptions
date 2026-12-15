@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_checkpointoptions
+# key: tf_train_checkpointoptions
+# group: tf.train
+# --
+tf.train.CheckpointOptions($1)$0

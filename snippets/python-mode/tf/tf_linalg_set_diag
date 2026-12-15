@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_set_diag
+# key: tf_linalg_set_diag
+# group: tf.linalg
+# --
+tf.linalg.set_diag(${1:input}, ${2:diagonal}, k=${3:0})$0

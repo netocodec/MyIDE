@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: SettingsConfigDict
+# key: pydantic_settings_config
+# group: pydantic.settings
+# expand-env: ((yas-indent-line 'fixed))
+# --
+model_config = SettingsConfigDict(${1:env_prefix='${2:APP_}', env_file='.env', case_sensitive=False})
+$0

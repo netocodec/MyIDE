@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_variable_ref
+# key: tf_variable_ref
+# group: tf.Variable
+# --
+${1:variable}.ref()$0

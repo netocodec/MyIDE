@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_indexrune
+# key: go_bytes_indexrune
+# --
+bytes.IndexRune($1)$0

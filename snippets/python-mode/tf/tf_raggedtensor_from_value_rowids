@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_raggedtensor_from_value_rowids
+# key: tf_raggedtensor_from_value_rowids
+# group: tf.RaggedTensor
+# --
+tf.RaggedTensor.from_value_rowids(values=${1:values}, value_rowids=${2:value_rowids})$0

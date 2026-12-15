@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tensorarray_close
+# key: tf_tensorarray_close
+# group: tf.TensorArray
+# --
+${1:array}.close()$0

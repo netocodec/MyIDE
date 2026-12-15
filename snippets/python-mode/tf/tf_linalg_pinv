@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_pinv
+# key: tf_linalg_pinv
+# group: tf.linalg
+# --
+tf.linalg.pinv(${1:a})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_ctc_unique_labels
+# key: tf_nn_ctc_unique_labels
+# group: tf.nn
+# --
+tf.nn.ctc_unique_labels(${1:labels})$0

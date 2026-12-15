@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_summary_write
+# key: tf_summary_write
+# group: tf.summary
+# --
+tf.summary.write(${1:tag}, ${2:tensor}, step=${3:step})$0

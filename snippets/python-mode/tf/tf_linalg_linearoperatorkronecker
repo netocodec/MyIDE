@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_linearoperatorkronecker
+# key: tf_linalg_linearoperatorkronecker
+# group: tf.linalg
+# --
+tf.linalg.LinearOperatorKronecker(${1:operators})$0

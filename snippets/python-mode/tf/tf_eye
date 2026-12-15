@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_eye
+# key: tf_eye
+# group: tf
+# --
+tf.eye(${1:num_rows})$0

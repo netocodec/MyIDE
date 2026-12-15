@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_from_generator
+# key: tf_data_dataset_from_generator
+# group: tf.data.Dataset
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:dataset} = tf.data.Dataset.from_generator(
+    ${2:generator},
+    output_signature=(
+        tf.TensorSpec(shape=${3:(None,)}, dtype=${4:tf.float32}),
+        tf.TensorSpec(shape=${5:()}, dtype=${6:tf.int32}),
+    ),
+)$0

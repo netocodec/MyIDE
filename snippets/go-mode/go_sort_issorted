@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_sort_issorted
+# key: go_sort_issorted
+# --
+sort.IsSorted($1)$0

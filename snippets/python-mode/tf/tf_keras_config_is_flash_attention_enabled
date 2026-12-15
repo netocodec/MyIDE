@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_config_is_flash_attention_enabled
+# key: tf_keras_config_is_flash_attention_enabled
+# group: tf.keras.config
+# --
+tf.keras.config.is_flash_attention_enabled()$0

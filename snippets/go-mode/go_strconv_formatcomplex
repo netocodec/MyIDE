@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strconv_formatcomplex
+# key: go_strconv_formatcomplex
+# --
+strconv.FormatComplex($1)$0

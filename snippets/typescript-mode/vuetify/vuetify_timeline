@@ -1,0 +1,50 @@
+# -*- mode: snippet -*-
+# name: vuetify_timeline
+# key: vuetify_timeline
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- side="end" with the compact density keeps everything in one column,
+       which also fits a phone, and truncate-line ends the line at the first
+       and last dot. The list roles tell assistive technology that these are
+       the entries of one sequence. A step that has not happened yet gets a
+       muted dot instead of the default one, which is the darkest of all. -->
+  <v-timeline
+    align="start"
+    aria-label="Order history"
+    density="compact"
+    role="list"
+    side="end"
+    truncate-line="both"
+  >
+    <v-timeline-item
+      v-for="event in events"
+      :key="event.id"
+      :dot-color="event.done ? 'primary' : 'surface-light'"
+      :icon="event.icon"
+      role="listitem"
+      size="small"
+    >
+      <div class="text-title-small" :class="{ 'text-medium-emphasis': !event.done }">{{ event.title }}</div>
+      <div class="text-body-small text-medium-emphasis">{{ event.time }}</div>
+    </v-timeline-item>
+  </v-timeline>
+</template>
+
+<script setup lang="ts">
+interface OrderEvent {
+  id: number
+  title: string
+  time: string
+  icon: string
+  done: boolean
+}
+
+const events: OrderEvent[] = [
+  { id: 1, title: 'Order placed', time: 'Mar 10, 09:12', icon: 'mdi-cart-outline', done: true },
+  { id: 2, title: 'Payment confirmed', time: 'Mar 10, 09:13', icon: 'mdi-credit-card-outline', done: true },
+  { id: 3, title: 'Shipped', time: 'Mar 12, 16:40', icon: 'mdi-truck-outline', done: true },
+  { id: 4, title: 'Delivered', time: 'Expected Mar 14', icon: 'mdi-home-outline', done: false },
+]
+</script>

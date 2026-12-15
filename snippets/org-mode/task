@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: Task
+# key: task
+# --
+* TODO [#${1:$$(yas-choose-value '("A" "B" "C"))}] ${2:Task title} :${3:tag}:
+DEADLINE: <${4:2026-12-01 Tue}>
+:PROPERTIES:
+:CREATED: $(format-time-string "[%Y-%m-%d %a %H:%M]")
+:END:
+$0

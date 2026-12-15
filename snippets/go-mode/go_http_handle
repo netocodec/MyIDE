@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_handle
+# key: go_http_handle
+# --
+http.Handle($1)$0

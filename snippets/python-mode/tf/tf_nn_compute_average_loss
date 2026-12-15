@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_compute_average_loss
+# key: tf_nn_compute_average_loss
+# group: tf.nn
+# --
+tf.nn.compute_average_loss(${1:per_example_loss}, global_batch_size=${2:global_batch_size})$0

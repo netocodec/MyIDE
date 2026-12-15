@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_model_to_dot
+# key: tf_keras_utils_model_to_dot
+# group: tf.keras.utils
+# --
+tf.keras.utils.model_to_dot(${1:model})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tpu_experimental_hardwarefeature
+# key: tf_tpu_experimental_hardwarefeature
+# group: tf.tpu.experimental
+# --
+tf.tpu.experimental.HardwareFeature(${1:tpu_hardware_feature_proto})$0

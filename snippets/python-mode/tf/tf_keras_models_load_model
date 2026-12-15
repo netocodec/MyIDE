@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_models_load_model
+# key: tf_keras_models_load_model
+# group: tf.keras.models
+# --
+tf.keras.models.load_model(${1:"model.keras"})$0

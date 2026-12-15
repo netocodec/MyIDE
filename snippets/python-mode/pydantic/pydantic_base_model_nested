@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: Nested models
+# key: pydantic_base_model_nested
+# group: pydantic.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Child}(BaseModel):
+    ${2:value}: ${3:int}
+
+
+class ${4:Parent}(BaseModel):
+    ${5:children}: list[$1] = []
+    ${6:main}: $1 | None = None
+    $0

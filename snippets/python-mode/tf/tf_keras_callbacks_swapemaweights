@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_callbacks_swapemaweights
+# key: tf_keras_callbacks_swapemaweights
+# group: tf.keras.callbacks
+# --
+tf.keras.callbacks.SwapEMAWeights($1)$0

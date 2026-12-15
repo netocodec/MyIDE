@@ -1,0 +1,41 @@
+# -*- mode: snippet -*-
+# name: vuetify_range_slider
+# key: vuetify_range_slider
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div>
+    <!-- strict stops the two thumbs from crossing each other -->
+    <v-range-slider
+      v-model="price"
+      color="primary"
+      hide-details
+      label="Price"
+      :max="maxPrice"
+      :min="0"
+      :step="10"
+      strict
+      thumb-label
+    />
+
+    <p class="text-body-medium text-medium-emphasis mt-1 mb-0">
+      {{ currency.format(price[0]) }} to {{ currency.format(price[1]) }}
+    </p>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const maxPrice = 1000
+
+const currency = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 0,
+})
+
+// [lowest, highest]
+const price = ref<[number, number]>([200, 600])
+</script>

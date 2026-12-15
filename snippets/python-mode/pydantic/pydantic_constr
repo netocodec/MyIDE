@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: constr (legacy constrained str)
+# key: pydantic_constr
+# group: pydantic.types
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:value}: constr(${2:min_length=1, max_length=50})
+$0

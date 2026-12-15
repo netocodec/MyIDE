@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_subtract
+# key: tf_keras_layers_subtract
+# group: tf.keras.layers
+# --
+tf.keras.layers.Subtract()([${1:x1}, ${2:x2}])$0

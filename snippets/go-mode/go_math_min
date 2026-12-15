@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_min
+# key: go_math_min
+# --
+math.Min($1)$0

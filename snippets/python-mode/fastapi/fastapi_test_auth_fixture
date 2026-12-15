@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: FastAPI: pytest fixtures: test user and authenticated client
+# key: fastapi_test_auth_fixture
+# group: FastAPI.Testing
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@pytest.fixture(name="user")
+def user_fixture(session: Session) -> User:
+    user = User(${1:username}="${2:alice}", hashed_password=hash_password("${3:s3cret-password}"))
+    session.add(user)
+    session.commit()
+    session.refresh(user)
+    return user
+
+
+@pytest.fixture(name="auth_client")
+def auth_client_fixture(client: TestClient, user: User) -> TestClient:
+    token = create_access_token(str(user.id))
+    client.headers["Authorization"] = f"Bearer {token}"
+    return client
+$0

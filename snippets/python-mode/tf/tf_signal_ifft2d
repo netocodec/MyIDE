@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_signal_ifft2d
+# key: tf_signal_ifft2d
+# group: tf.signal
+# --
+tf.signal.ifft2d(${1:input})$0

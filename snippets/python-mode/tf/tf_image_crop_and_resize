@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_crop_and_resize
+# key: tf_image_crop_and_resize
+# group: tf.image
+# --
+tf.image.crop_and_resize(${1:image}, ${2:boxes}, ${3:box_indices}, ${4:crop_size}, method=${5:"bilinear"})$0

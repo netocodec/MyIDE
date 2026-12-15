@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_groupqueryattention
+# key: tf_keras_layers_groupqueryattention
+# group: tf.keras.layers
+# --
+tf.keras.layers.GroupQueryAttention(head_dim=${1:64}, num_query_heads=${2:8}, num_key_value_heads=${3:2})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparsetensorspec
+# key: tf_sparsetensorspec
+# group: tf
+# --
+tf.SparseTensorSpec(shape=${1:[None, None]}, dtype=${2:tf.float32})$0

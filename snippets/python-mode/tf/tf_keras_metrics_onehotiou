@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_onehotiou
+# key: tf_keras_metrics_onehotiou
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.OneHotIoU(num_classes=${1:num_classes}, target_class_ids=${2:[0]})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_transpose
+# key: tf_image_transpose
+# group: tf.image
+# --
+tf.image.transpose(${1:image})$0

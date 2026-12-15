@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_datasets_reuters_get_label_names
+# key: tf_keras_datasets_reuters_get_label_names
+# group: tf.keras.datasets.reuters
+# --
+tf.keras.datasets.reuters.get_label_names()$0

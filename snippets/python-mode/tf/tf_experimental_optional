@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_optional
+# key: tf_experimental_optional
+# group: tf.experimental
+# --
+tf.experimental.Optional.from_value(${1:value})$0

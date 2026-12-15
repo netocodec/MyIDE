@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_strategy_experimental_local_results
+# key: tf_distribute_strategy_experimental_local_results
+# group: tf.distribute.Strategy
+# --
+${1:strategy}.experimental_local_results(${2:per_replica_result})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_cast
+# key: tf_cast
+# group: tf
+# --
+tf.cast(${1:x}, ${2:tf.float32})$0

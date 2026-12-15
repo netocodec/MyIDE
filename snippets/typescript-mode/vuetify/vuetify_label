@@ -1,0 +1,54 @@
+# -*- mode: snippet -*-
+# name: vuetify_label
+# key: vuetify_label
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-label is the themed label used by every input; here it names a
+       control that has no label of its own -->
+  <div class="d-flex flex-wrap align-center justify-space-between ga-3">
+    <v-label :id="labelId">Appearance</v-label>
+
+    <v-btn-toggle
+      v-model="appearance"
+      :aria-labelledby="labelId"
+      color="primary"
+      density="comfortable"
+      divided
+      mandatory
+      role="group"
+      variant="outlined"
+    >
+      <v-btn
+        v-for="option in options"
+        :key="option.value"
+        :prepend-icon="option.icon"
+        :value="option.value"
+      >
+        {{ option.title }}
+      </v-btn>
+    </v-btn-toggle>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, useId } from 'vue'
+
+type Appearance = 'light' | 'dark' | 'system'
+
+interface AppearanceOption {
+  value: Appearance
+  title: string
+  icon: string
+}
+
+const options: AppearanceOption[] = [
+  { value: 'light', title: 'Light', icon: 'mdi-weather-sunny' },
+  { value: 'dark', title: 'Dark', icon: 'mdi-weather-night' },
+  { value: 'system', title: 'System', icon: 'mdi-monitor' },
+]
+
+const labelId = useId()
+const appearance = ref<Appearance>('system')
+</script>

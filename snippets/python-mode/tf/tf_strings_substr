@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_strings_substr
+# key: tf_strings_substr
+# group: tf.strings
+# --
+tf.strings.substr(${1:input}, pos=${2:0}, len=${3:5})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_callbacks_learningratescheduler
+# key: tf_keras_callbacks_learningratescheduler
+# group: tf.keras.callbacks
+# --
+tf.keras.callbacks.LearningRateScheduler(${1:lambda epoch, lr: lr * 0.95})$0

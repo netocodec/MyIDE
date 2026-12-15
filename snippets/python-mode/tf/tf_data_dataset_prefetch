@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_prefetch
+# key: tf_data_dataset_prefetch
+# group: tf.data.Dataset
+# --
+${1:dataset} = $1.prefetch(${2:tf.data.AUTOTUNE})$0

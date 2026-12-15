@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_isinf
+# key: go_math_isinf
+# --
+math.IsInf($1)$0

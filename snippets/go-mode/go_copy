@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_copy
+# key: go_copy
+# --
+copy(${1:dst}, ${2:src})$0

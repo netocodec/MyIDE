@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lookup_keyvaluetensorinitializer
+# key: tf_lookup_keyvaluetensorinitializer
+# group: tf.lookup
+# --
+tf.lookup.KeyValueTensorInitializer(${1:keys}, ${2:values})$0

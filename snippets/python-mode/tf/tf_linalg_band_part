@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_band_part
+# key: tf_linalg_band_part
+# group: tf.linalg
+# --
+tf.linalg.band_part(${1:input}, num_lower=${2:0}, num_upper=${3:-1})$0

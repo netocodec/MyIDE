@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_serviceoptions
+# key: tf_data_experimental_serviceoptions
+# group: tf.data.experimental
+# --
+tf.data.experimental.ServiceOptions()$0

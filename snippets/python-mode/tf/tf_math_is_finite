@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_is_finite
+# key: tf_math_is_finite
+# group: tf.math
+# --
+tf.math.is_finite(${1:x})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_sharded_save
+# key: tf_experimental_dtensor_sharded_save
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.sharded_save(${1:mesh}, ${2:file_prefix}, ${3:tensor_names}, ${4:shape_and_slices}, ${5:tensors})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_filepath_splitlist
+# key: go_filepath_splitlist
+# --
+filepath.SplitList($1)$0

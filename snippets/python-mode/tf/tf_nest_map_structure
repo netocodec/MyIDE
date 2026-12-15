@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nest_map_structure
+# key: tf_nest_map_structure
+# group: tf.nest
+# --
+tf.nest.map_structure(${1:lambda x: x}, ${2:structure})$0

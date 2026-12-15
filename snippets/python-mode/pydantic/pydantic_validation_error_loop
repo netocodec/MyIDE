@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: Iterate ValidationError details
+# key: pydantic_validation_error_loop
+# group: pydantic.errors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+except ValidationError as ${1:exc}:
+    for ${2:err} in $1.errors():
+        ${0:print($2['loc'], $2['msg'], $2['type'])}

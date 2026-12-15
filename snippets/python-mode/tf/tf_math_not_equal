@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_not_equal
+# key: tf_math_not_equal
+# group: tf.math
+# --
+tf.math.not_equal(${1:x}, ${2:y})$0

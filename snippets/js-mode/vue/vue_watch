@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: watch
+# key: vue_watch
+# --
+watch(${1:source}, (${2:newValue}, ${3:oldValue}) => {
+  $0
+});

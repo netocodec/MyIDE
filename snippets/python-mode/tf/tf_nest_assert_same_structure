@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nest_assert_same_structure
+# key: tf_nest_assert_same_structure
+# group: tf.nest
+# --
+tf.nest.assert_same_structure(${1:nest1}, ${2:nest2})$0

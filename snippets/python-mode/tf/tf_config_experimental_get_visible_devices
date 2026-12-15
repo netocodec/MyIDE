@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_experimental_get_visible_devices
+# key: tf_config_experimental_get_visible_devices
+# group: tf.config.experimental
+# --
+tf.config.experimental.get_visible_devices($1)$0

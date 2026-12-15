@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Named type alias (3.12+)
+# key: pydantic_type_alias
+# group: pydantic.types
+# expand-env: ((yas-indent-line 'fixed))
+# --
+type ${1:PositiveIntList} = list[Annotated[${2:int}, ${3:Gt(0)}]]
+$0

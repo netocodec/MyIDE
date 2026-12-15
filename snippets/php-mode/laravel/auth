@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: auth
+# key: auth
+# --
+auth()->${1:user}()$0

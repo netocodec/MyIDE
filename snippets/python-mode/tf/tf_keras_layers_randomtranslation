@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_randomtranslation
+# key: tf_keras_layers_randomtranslation
+# group: tf.keras.layers
+# --
+tf.keras.layers.RandomTranslation(height_factor=${1:0.1}, width_factor=${2:0.1})$0

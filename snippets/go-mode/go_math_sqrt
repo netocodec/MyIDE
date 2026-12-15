@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_sqrt
+# key: go_math_sqrt
+# --
+math.Sqrt($1)$0

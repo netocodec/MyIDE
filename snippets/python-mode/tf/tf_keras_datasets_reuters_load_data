@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_datasets_reuters_load_data
+# key: tf_keras_datasets_reuters_load_data
+# group: tf.keras.datasets.reuters
+# --
+(${1:x_train}, ${2:y_train}), (${3:x_test}, ${4:y_test}) = tf.keras.datasets.reuters.load_data(num_words=${5:10000})$0

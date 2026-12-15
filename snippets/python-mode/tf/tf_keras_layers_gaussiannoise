@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_gaussiannoise
+# key: tf_keras_layers_gaussiannoise
+# group: tf.keras.layers
+# --
+tf.keras.layers.GaussianNoise(stddev=${1:0.1})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_signal_frame
+# key: tf_signal_frame
+# group: tf.signal
+# --
+tf.signal.frame(${1:signal}, frame_length=${2:256}, frame_step=${3:128})$0

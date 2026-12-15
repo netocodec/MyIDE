@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: vuetify_card_subtitle
+# key: vuetify_card_subtitle
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="420">
+    <v-card-title>Design review</v-card-title>
+    <v-card-subtitle class="d-flex align-center ga-1">
+      <v-icon icon="mdi-calendar-clock-outline" size="small" />
+      Thursday, 10:00 to 11:00 · Room 4B
+    </v-card-subtitle>
+
+    <v-card-text>
+      Walk through the checkout flow prototypes and agree on the changes for the next sprint.
+    </v-card-text>
+  </v-card>
+</template>

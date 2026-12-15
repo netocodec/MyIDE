@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_adjust_saturation
+# key: tf_image_adjust_saturation
+# group: tf.image
+# --
+tf.image.adjust_saturation(${1:image}, saturation_factor=${2:2.0})$0

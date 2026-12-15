@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_sensitivityatspecificity
+# key: tf_keras_metrics_sensitivityatspecificity
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.SensitivityAtSpecificity(specificity=${1:0.5})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_debugging_experimental_enable_dump_debug_info
+# key: tf_debugging_experimental_enable_dump_debug_info
+# group: tf.debugging.experimental
+# --
+tf.debugging.experimental.enable_dump_debug_info(${1:"/tmp/tfdbg2_logdir"}, tensor_debug_mode=${2:"FULL_HEALTH"}, circular_buffer_size=${3:-1})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_proxyurl
+# key: go_http_proxyurl
+# --
+http.ProxyURL($1)$0

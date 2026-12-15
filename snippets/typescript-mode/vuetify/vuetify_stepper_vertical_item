@@ -1,0 +1,75 @@
+# -*- mode: snippet -*-
+# name: vuetify_stepper_vertical_item
+# key: vuetify_stepper_vertical_item
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-stepper-vertical v-model="step" color="primary">
+    <!-- written out by hand, each item sets its own title, state and events.
+         The default slot receives the current step, which is what marks the
+         earlier ones complete. -->
+    <template #default="{ step: current }">
+      <v-stepper-vertical-item
+        :complete="current > 1"
+        subtitle="Takes about a minute"
+        title="Verify your email"
+        :value="1"
+      >
+        We sent a link to <strong>{{ email }}</strong>. Open it, then come back here.
+      </v-stepper-vertical-item>
+
+      <v-stepper-vertical-item
+        :complete="current > 2"
+        subtitle="Recommended"
+        title="Turn on two-factor authentication"
+        :value="2"
+      >
+        <v-switch
+          v-model="twoFactor"
+          color="primary"
+          hide-details
+          inset
+          label="Ask for a code when I sign in"
+        />
+      </v-stepper-vertical-item>
+
+      <!-- on the last item, next does not move anywhere: its event is the
+           place to finish the process. The button would still read "Next",
+           so the next slot renames it, and hide-actions removes the buttons
+           once the process is finished. -->
+      <v-stepper-vertical-item
+        :complete="finished"
+        :hide-actions="finished"
+        title="Finish setup"
+        :value="3"
+        @click:next="finish"
+      >
+        {{ finished ? 'Your account is ready.' : 'Everything is in place. Finish to open your dashboard.' }}
+
+        <template #next="{ next }">
+          <v-btn text="Finish" variant="flat" @click="next" />
+        </template>
+      </v-stepper-vertical-item>
+    </template>
+  </v-stepper-vertical>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const emit = defineEmits<{
+  finish: [options: { twoFactor: boolean }]
+}>()
+
+const email = 'ada@example.com'
+
+const step = ref(1)
+const twoFactor = ref(true)
+const finished = ref(false)
+
+function finish () {
+  finished.value = true
+  emit('finish', { twoFactor: twoFactor.value })
+}
+</script>

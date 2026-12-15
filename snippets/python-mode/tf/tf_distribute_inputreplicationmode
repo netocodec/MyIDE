@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_inputreplicationmode
+# key: tf_distribute_inputreplicationmode
+# group: tf.distribute
+# --
+tf.distribute.InputReplicationMode.${1:PER_WORKER}$0

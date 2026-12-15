@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_nextafter32
+# key: go_math_nextafter32
+# --
+math.Nextafter32($1)$0

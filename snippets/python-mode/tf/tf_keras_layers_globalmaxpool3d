@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_globalmaxpool3d
+# key: tf_keras_layers_globalmaxpool3d
+# group: tf.keras.layers
+# --
+tf.keras.layers.GlobalMaxPool3D()$0

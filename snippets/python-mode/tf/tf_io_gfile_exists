@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_gfile_exists
+# key: tf_io_gfile_exists
+# group: tf.io.gfile
+# --
+tf.io.gfile.exists(${1:path})$0

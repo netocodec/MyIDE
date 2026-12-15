@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_distribution_get_device_count
+# key: tf_keras_distribution_get_device_count
+# group: tf.keras.distribution
+# --
+tf.keras.distribution.get_device_count($1)$0

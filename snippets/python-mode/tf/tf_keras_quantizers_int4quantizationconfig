@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_quantizers_int4quantizationconfig
+# key: tf_keras_quantizers_int4quantizationconfig
+# group: tf.keras.quantizers
+# --
+tf.keras.quantizers.Int4QuantizationConfig($1)$0

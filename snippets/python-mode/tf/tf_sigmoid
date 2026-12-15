@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sigmoid
+# key: tf_sigmoid
+# group: tf
+# --
+tf.sigmoid(${1:x})$0

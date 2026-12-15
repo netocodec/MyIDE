@@ -1,0 +1,27 @@
+# -*- mode: snippet -*-
+# name: tf_model_wide_deep
+# key: tf_model_wide_deep
+# group: tf.model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+wide_inputs = tf.keras.Input(shape=(${1:10},), name="wide")
+deep_inputs = tf.keras.Input(shape=(${2:32},), name="deep")
+
+wide = tf.keras.layers.BatchNormalization()(wide_inputs)
+
+deep = deep_inputs
+for units in ${3:[32, 32]}:
+    deep = tf.keras.layers.Dense(units)(deep)
+    deep = tf.keras.layers.BatchNormalization()(deep)
+    deep = tf.keras.layers.ReLU()(deep)
+    deep = tf.keras.layers.Dropout(${4:0.1})(deep)
+
+merged = tf.keras.layers.Concatenate()([wide, deep])
+outputs = tf.keras.layers.Dense(units=${5:7}, activation="softmax")(merged)
+
+${6:model} = tf.keras.Model(inputs=[wide_inputs, deep_inputs], outputs=outputs)
+$6.compile(
+    optimizer=tf.keras.optimizers.Adam(learning_rate=${7:1e-3}),
+    loss=tf.keras.losses.SparseCategoricalCrossentropy(),
+    metrics=[tf.keras.metrics.SparseCategoricalAccuracy()],
+)$0

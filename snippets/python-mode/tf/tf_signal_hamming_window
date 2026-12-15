@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_signal_hamming_window
+# key: tf_signal_hamming_window
+# group: tf.signal
+# --
+tf.signal.hamming_window(${1:window_length})$0

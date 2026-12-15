@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_summary_trace_export
+# key: tf_summary_trace_export
+# group: tf.summary
+# --
+tf.summary.trace_export(name=${1:"trace"}, step=${2:0})$0

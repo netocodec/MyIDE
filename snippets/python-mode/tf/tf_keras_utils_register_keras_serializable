@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_register_keras_serializable
+# key: tf_keras_utils_register_keras_serializable
+# group: tf.keras.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@tf.keras.utils.register_keras_serializable(package=${1:"Custom"})
+class ${2:MyLayer}(${3:tf.keras.layers.Layer}):
+    ${4:pass}$0

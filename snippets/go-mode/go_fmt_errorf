@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_fmt_errorf
+# key: go_fmt_errorf
+# --
+fmt.Errorf($1)$0

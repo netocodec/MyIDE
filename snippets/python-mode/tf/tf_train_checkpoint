@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_train_checkpoint
+# key: tf_train_checkpoint
+# group: tf.train
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:checkpoint} = tf.train.Checkpoint(model=${2:model}, optimizer=${3:optimizer})
+${4:manager} = tf.train.CheckpointManager($1, directory=${5:"checkpoints"}, max_to_keep=${6:3})
+$1.restore($4.latest_checkpoint)$0

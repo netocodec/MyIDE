@@ -1,0 +1,111 @@
+# -*- mode: snippet -*-
+# name: vuetify_delete_dialog
+# key: vuetify_delete_dialog
+# group: vuetify.blocks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- alertdialog tells assistive technology that an answer is needed, and
+       the two ids have the question and its consequences read out when the
+       dialog opens. The focus starts on Cancel, the answer that does no
+       harm, and the dialog cannot be dismissed while the request runs. -->
+  <v-dialog
+    v-model="open"
+    :aria-describedby="textId"
+    :aria-labelledby="titleId"
+    max-width="440"
+    :persistent="deleting"
+    role="alertdialog"
+    @after-enter="cancelButton?.\$el.focus()"
+  >
+    <template #activator="{ props: activatorProps }">
+      <v-btn
+        v-bind="activatorProps"
+        color="error"
+        prepend-icon="mdi-trash-can-outline"
+        variant="tonal"
+      >
+        Delete project
+      </v-btn>
+    </template>
+
+    <v-card>
+      <v-card-item>
+        <template #prepend>
+          <v-icon color="error" icon="mdi-alert-circle-outline" />
+        </template>
+
+        <v-card-title :id="titleId">Delete “{{ project.name }}”?</v-card-title>
+      </v-card-item>
+
+      <v-card-text>
+        <p :id="textId" class="ma-0">
+          The project, its {{ project.files }} files and all comments will be deleted for everyone
+          in the team. This cannot be undone.
+        </p>
+
+        <v-alert
+          v-if="error"
+          class="mt-4"
+          density="compact"
+          :text="error"
+          type="error"
+          variant="tonal"
+        />
+      </v-card-text>
+
+      <v-card-actions>
+        <v-spacer />
+        <v-btn ref="cancelButton" :disabled="deleting" @click="open = false">Cancel</v-btn>
+        <v-btn color="error" :loading="deleting" variant="flat" @click="confirm">Delete</v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+</template>
+
+<script setup lang="ts">
+import { ref, useId, useTemplateRef, watch } from 'vue'
+
+const emit = defineEmits<{
+  deleted: [id: number]
+}>()
+
+// what is about to be deleted: replace with your own record
+const project = {
+  id: 42,
+  name: 'Website redesign',
+  files: 128,
+}
+
+const titleId = useId()
+const textId = useId()
+const cancelButton = useTemplateRef('cancelButton')
+
+const open = ref(false)
+const deleting = ref(false)
+const error = ref('')
+
+// an earlier failure is not shown again when the dialog is reopened
+watch(open, (isOpen) => {
+  if (isOpen) error.value = ''
+})
+
+async function confirm () {
+  deleting.value = true
+  error.value = ''
+  try {
+    await deleteProject(project.id)
+    open.value = false
+    emit('deleted', project.id)
+  } catch {
+    error.value = 'The project could not be deleted. Try again.'
+  } finally {
+    deleting.value = false
+  }
+}
+
+// Stand-in for the API: replace with a request to your server.
+async function deleteProject (_id: number): Promise<void> {
+  await new Promise<void>((resolve) => setTimeout(resolve, 800))
+}
+</script>

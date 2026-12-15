@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_tree_map_structure_up_to
+# key: tf_keras_tree_map_structure_up_to
+# group: tf.keras.tree
+# --
+tf.keras.tree.map_structure_up_to(${1:shallow_structure}, ${2:func})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_ragged_stack_dynamic_partitions
+# key: tf_ragged_stack_dynamic_partitions
+# group: tf.ragged
+# --
+tf.ragged.stack_dynamic_partitions(${1:data}, ${2:partitions}, ${3:num_partitions})$0

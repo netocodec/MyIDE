@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_random_jpeg_quality
+# key: tf_image_random_jpeg_quality
+# group: tf.image
+# --
+tf.image.random_jpeg_quality(${1:image}, min_jpeg_quality=${2:75}, max_jpeg_quality=${3:95})$0

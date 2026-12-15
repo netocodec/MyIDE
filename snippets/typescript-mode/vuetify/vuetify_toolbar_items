@@ -1,0 +1,41 @@
+# -*- mode: snippet -*-
+# name: vuetify_toolbar_items
+# key: vuetify_toolbar_items
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-toolbar border>
+    <v-toolbar-title>Acme Analytics</v-toolbar-title>
+
+    <!-- buttons inside v-toolbar-items stretch to the full toolbar height -->
+    <v-toolbar-items aria-label="Sections" role="navigation">
+      <v-btn
+        v-for="section in sections"
+        :key="section.id"
+        :active="current === section.id"
+        color="primary"
+        @click="current = section.id"
+      >
+        {{ section.title }}
+      </v-btn>
+    </v-toolbar-items>
+  </v-toolbar>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+interface Section {
+  id: string
+  title: string
+}
+
+const sections: Section[] = [
+  { id: 'overview', title: 'Overview' },
+  { id: 'reports', title: 'Reports' },
+  { id: 'audiences', title: 'Audiences' },
+]
+
+const current = ref('overview')
+</script>

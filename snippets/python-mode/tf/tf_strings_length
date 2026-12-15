@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_strings_length
+# key: tf_strings_length
+# group: tf.strings
+# --
+tf.strings.length(${1:input})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_experimental_create_rng_state
+# key: tf_random_experimental_create_rng_state
+# group: tf.random.experimental
+# --
+tf.random.experimental.create_rng_state(${1:seed}, ${2:alg})$0

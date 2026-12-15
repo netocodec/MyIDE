@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_datasets_imdb_get_word_index
+# key: tf_keras_datasets_imdb_get_word_index
+# group: tf.keras.datasets.imdb
+# --
+tf.keras.datasets.imdb.get_word_index($1)$0

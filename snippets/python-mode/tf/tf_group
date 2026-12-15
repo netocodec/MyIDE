@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_group
+# key: tf_group
+# group: tf
+# --
+tf.group(${1:op_a}, ${2:op_b})$0

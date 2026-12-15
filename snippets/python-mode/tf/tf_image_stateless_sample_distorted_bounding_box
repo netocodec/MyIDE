@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_stateless_sample_distorted_bounding_box
+# key: tf_image_stateless_sample_distorted_bounding_box
+# group: tf.image
+# --
+tf.image.stateless_sample_distorted_bounding_box(${1:image_size}, ${2:bounding_boxes}, ${3:seed})$0

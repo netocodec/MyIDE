@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: sprintf
+# key: sprintf
+# --
+sprintf('${1:%s}', ${2:value})$0

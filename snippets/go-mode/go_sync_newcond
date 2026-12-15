@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_sync_newcond
+# key: go_sync_newcond
+# --
+sync.NewCond($1)$0

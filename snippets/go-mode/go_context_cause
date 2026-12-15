@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_context_cause
+# key: go_context_cause
+# --
+context.Cause($1)$0

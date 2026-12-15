@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sets_difference
+# key: tf_sets_difference
+# group: tf.sets
+# --
+tf.sets.difference(${1:a}, ${2:b})$0

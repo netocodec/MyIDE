@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_fieldsfunc
+# key: go_strings_fieldsfunc
+# --
+strings.FieldsFunc($1)$0

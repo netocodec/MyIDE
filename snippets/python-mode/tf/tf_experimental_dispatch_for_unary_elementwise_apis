@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dispatch_for_unary_elementwise_apis
+# key: tf_experimental_dispatch_for_unary_elementwise_apis
+# group: tf.experimental
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@tf.experimental.dispatch_for_unary_elementwise_apis(${1:MaskedTensor})
+def ${2:unary_elementwise_api_handler}(api_func, x):
+    ${3:pass}$0

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Dependency function with an Annotated alias
+# key: fastapi_depends
+# group: FastAPI.Dependencies
+# expand-env: ((yas-indent-line 'fixed))
+# --
+async def ${1:get_service}(${2:}) -> ${3:Service}:
+    $0
+
+
+${4:Service}Dep = Annotated[$3, Depends($1)]

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_function
+# key: tf_function
+# group: tf
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@tf.function
+def ${1:fn}(${2:x}):
+    ${3:return x}$0

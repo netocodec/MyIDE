@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_maxnumboundingboxes
+# key: tf_keras_layers_maxnumboundingboxes
+# group: tf.keras.layers
+# --
+tf.keras.layers.MaxNumBoundingBoxes(max_number=${1:100})$0

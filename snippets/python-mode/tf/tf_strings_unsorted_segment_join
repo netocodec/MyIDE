@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_strings_unsorted_segment_join
+# key: tf_strings_unsorted_segment_join
+# group: tf.strings
+# --
+tf.strings.unsorted_segment_join(${1:inputs}, ${2:segment_ids}, ${3:num_segments}, separator=${4:""})$0

@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: Model allowing extra fields
+# key: pydantic_model_extra_allow
+# group: pydantic.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Model}(BaseModel):
+    model_config = ConfigDict(extra='allow')
+
+    ${2:field}: ${3:str}
+
+
+${4:m} = $1(${5:field='x', other=1})
+$4.model_extra  # {'other': 1}
+$0

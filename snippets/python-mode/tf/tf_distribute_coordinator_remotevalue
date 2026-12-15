@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_coordinator_remotevalue
+# key: tf_distribute_coordinator_remotevalue
+# group: tf.distribute.coordinator
+# --
+tf.distribute.coordinator.RemoteValue()$0

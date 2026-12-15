@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_cosh
+# key: tf_cosh
+# group: tf
+# --
+tf.cosh(${1:x})$0

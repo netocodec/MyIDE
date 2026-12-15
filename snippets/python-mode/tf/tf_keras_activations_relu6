@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_activations_relu6
+# key: tf_keras_activations_relu6
+# group: tf.keras.activations
+# --
+tf.keras.activations.relu6(${1:x})$0

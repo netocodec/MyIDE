@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_signal_fftshift
+# key: tf_signal_fftshift
+# group: tf.signal
+# --
+tf.signal.fftshift(${1:x}, axes=${2:None})$0

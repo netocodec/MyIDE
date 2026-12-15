@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_strings_split
+# key: tf_strings_split
+# group: tf.strings
+# --
+tf.strings.split(${1:input}, sep=${2:" "})$0

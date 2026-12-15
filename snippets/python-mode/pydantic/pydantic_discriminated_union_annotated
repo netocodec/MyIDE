@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Reusable discriminated union type
+# key: pydantic_discriminated_union_annotated
+# group: pydantic.unions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:Pet} = Annotated[${2:Cat | Dog}, Field(discriminator='${3:pet_type}')]
+$0

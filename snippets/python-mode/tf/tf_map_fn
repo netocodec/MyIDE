@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_map_fn
+# key: tf_map_fn
+# group: tf
+# --
+tf.map_fn(${1:lambda x: x}, ${2:elems}, fn_output_signature=${3:tf.float32})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_stateless_binomial
+# key: tf_random_stateless_binomial
+# group: tf.random
+# --
+tf.random.stateless_binomial(${1:shape}, ${2:seed}, ${3:counts}, ${4:probs})$0

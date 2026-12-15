@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_keras_callbacks_callback_on_test_batch_end
+# key: tf_keras_callbacks_callback_on_test_batch_end
+# group: tf.keras.callbacks.Callback
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def on_test_batch_end(self, batch, logs=None):
+    ${1:pass}$0

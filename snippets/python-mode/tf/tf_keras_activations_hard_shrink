@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_activations_hard_shrink
+# key: tf_keras_activations_hard_shrink
+# group: tf.keras.activations
+# --
+tf.keras.activations.hard_shrink(${1:x}, threshold=${2:0.5})$0

@@ -1,0 +1,67 @@
+# -*- mode: snippet -*-
+# name: FastAPI: CRUD router on SQLModel (sync endpoints run in the threadpool)
+# key: fastapi_sqlmodel_crud
+# group: FastAPI.Database
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from typing import Annotated
+
+from fastapi import APIRouter, HTTPException, Query, status
+from sqlmodel import func, select
+
+from ${1:app}.db import SessionDep
+from $1.models import ${2:Item}, $2Create, $2Public, $2Update
+
+router = APIRouter(prefix="/${3:items}", tags=["$3"])
+
+
+def _get_or_404(session: SessionDep, id: int) -> $2:
+    row = session.get($2, id)
+    if row is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, detail="$2 not found")
+    return row
+
+
+@router.get("/", response_model=list[$2Public])
+def list_$3(
+    session: SessionDep,
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+):
+    return session.exec(select($2).order_by($2.id).offset(offset).limit(limit)).all()
+
+
+@router.get("/count")
+def count_$3(session: SessionDep) -> dict[str, int]:
+    return {"count": session.exec(select(func.count()).select_from($2)).one()}
+
+
+@router.get("/{id}", response_model=$2Public)
+def get_$3(id: int, session: SessionDep):
+    return _get_or_404(session, id)
+
+
+@router.post("/", response_model=$2Public, status_code=status.HTTP_201_CREATED)
+def create_$3(payload: $2Create, session: SessionDep):
+    row = $2.model_validate(payload)
+    session.add(row)
+    session.commit()
+    session.refresh(row)
+    return row
+
+
+@router.patch("/{id}", response_model=$2Public)
+def update_$3(id: int, payload: $2Update, session: SessionDep):
+    row = _get_or_404(session, id)
+    row.sqlmodel_update(payload.model_dump(exclude_unset=True))
+    session.add(row)
+    session.commit()
+    session.refresh(row)
+    return row
+
+
+@router.delete("/{id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_$3(id: int, session: SessionDep) -> None:
+    session.delete(_get_or_404(session, id))
+    session.commit()
+$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_igammac
+# key: tf_math_igammac
+# group: tf.math
+# --
+tf.math.igammac(${1:a}, ${2:x})$0

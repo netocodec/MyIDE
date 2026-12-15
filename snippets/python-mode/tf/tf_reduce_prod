@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_reduce_prod
+# key: tf_reduce_prod
+# group: tf
+# --
+tf.reduce_prod(${1:input_tensor}, axis=${2:None}, keepdims=${3:False})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_textvectorization_vocabulary_size
+# key: tf_keras_layers_textvectorization_vocabulary_size
+# group: tf.keras.layers.TextVectorization
+# --
+${1:vectorizer}.vocabulary_size()$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_cosinesimilarity
+# key: tf_keras_metrics_cosinesimilarity
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.CosineSimilarity(axis=${1:-1})$0

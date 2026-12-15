@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: isset
+# key: isset
+# --
+isset(\$${1:variable})$0

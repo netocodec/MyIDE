@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_expand_dims
+# key: tf_expand_dims
+# group: tf
+# --
+tf.expand_dims(${1:x}, axis=${2:-1})$0

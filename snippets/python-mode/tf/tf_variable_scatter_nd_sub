@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_variable_scatter_nd_sub
+# key: tf_variable_scatter_nd_sub
+# group: tf.Variable
+# --
+${1:variable}.scatter_nd_sub(${2:indices}, ${3:updates})$0

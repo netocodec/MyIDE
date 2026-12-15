@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_dilation2d
+# key: tf_nn_dilation2d
+# group: tf.nn
+# --
+tf.nn.dilation2d(${1:input}, ${2:filters}, ${3:strides}, ${4:padding}, ${5:data_format}, ${6:dilations})$0

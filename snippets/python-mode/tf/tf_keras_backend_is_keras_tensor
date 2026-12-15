@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_backend_is_keras_tensor
+# key: tf_keras_backend_is_keras_tensor
+# group: tf.keras.backend
+# --
+tf.keras.backend.is_keras_tensor(${1:x})$0

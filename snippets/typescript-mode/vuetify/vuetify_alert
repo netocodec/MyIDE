@@ -1,0 +1,48 @@
+# -*- mode: snippet -*-
+# name: vuetify_alert
+# key: vuetify_alert
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div class="d-flex flex-column ga-4">
+    <!-- v-alert is announced the moment it appears (role="alert"), which is
+         right for an error that needs attention now -->
+    <v-alert
+      v-model="failed"
+      closable
+      close-label="Dismiss"
+      title="The payment could not be processed"
+      type="error"
+      variant="tonal"
+    >
+      <p class="mt-0 mb-3">
+        Your card was declined. Check the card details, or use another payment method.
+      </p>
+
+      <v-btn size="small" variant="outlined" @click="emit('retry')">Try again</v-btn>
+    </v-alert>
+
+    <!-- for news that can wait, role="status" has it read out politely, once
+         the screen reader has finished what it was saying -->
+    <v-alert
+      border="start"
+      icon="mdi-calendar-clock-outline"
+      role="status"
+      text="The site will be read-only on Saturday from 22:00 to 23:00."
+      title="Planned maintenance"
+      type="info"
+      variant="tonal"
+    />
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const emit = defineEmits<{
+  retry: []
+}>()
+
+const failed = ref(true)
+</script>

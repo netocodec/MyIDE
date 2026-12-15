@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_meansquaredlogarithmicerror
+# key: tf_keras_metrics_meansquaredlogarithmicerror
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.MeanSquaredLogarithmicError($1)$0

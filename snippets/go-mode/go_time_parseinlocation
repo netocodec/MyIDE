@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_time_parseinlocation
+# key: go_time_parseinlocation
+# --
+time.ParseInLocation($1)$0

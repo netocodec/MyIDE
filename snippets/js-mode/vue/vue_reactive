@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: reactive
+# key: vue_reactive
+# --
+const ${1:state} = reactive({
+  ${2:key}: ${3:'value'},
+});$0

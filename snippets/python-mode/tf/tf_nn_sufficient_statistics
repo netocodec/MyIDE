@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_sufficient_statistics
+# key: tf_nn_sufficient_statistics
+# group: tf.nn
+# --
+tf.nn.sufficient_statistics(${1:x}, ${2:axes}, keepdims=${3:False})$0

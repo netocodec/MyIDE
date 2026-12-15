@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: tf_model_resnet
+# key: tf_model_resnet
+# group: tf.model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+inputs = tf.keras.Input(shape=${1:(32, 32, 3)}, name="img")
+x = tf.keras.layers.Conv2D(32, 3, activation="relu")(inputs)
+x = tf.keras.layers.Conv2D(64, 3, activation="relu")(x)
+block_1_output = tf.keras.layers.MaxPooling2D(3)(x)
+
+x = tf.keras.layers.Conv2D(64, 3, activation="relu", padding="same")(block_1_output)
+x = tf.keras.layers.Conv2D(64, 3, activation="relu", padding="same")(x)
+block_2_output = tf.keras.layers.Add()([x, block_1_output])
+
+x = tf.keras.layers.Conv2D(64, 3, activation="relu", padding="same")(block_2_output)
+x = tf.keras.layers.Conv2D(64, 3, activation="relu", padding="same")(x)
+block_3_output = tf.keras.layers.Add()([x, block_2_output])
+
+x = tf.keras.layers.Conv2D(64, 3, activation="relu")(block_3_output)
+x = tf.keras.layers.GlobalAveragePooling2D()(x)
+x = tf.keras.layers.Dense(256, activation="relu")(x)
+x = tf.keras.layers.Dropout(0.5)(x)
+outputs = tf.keras.layers.Dense(${2:10})(x)
+
+${3:model} = tf.keras.Model(inputs, outputs, name=${4:"toy_resnet"})
+$3.compile(
+    optimizer=tf.keras.optimizers.RMSprop(${5:1e-3}),
+    loss=tf.keras.losses.CategoricalCrossentropy(from_logits=True),
+    metrics=["acc"],
+)$0

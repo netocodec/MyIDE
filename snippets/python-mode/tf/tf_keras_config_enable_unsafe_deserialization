@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_config_enable_unsafe_deserialization
+# key: tf_keras_config_enable_unsafe_deserialization
+# group: tf.keras.config
+# --
+tf.keras.config.enable_unsafe_deserialization()$0

@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: tf_config_set_logical_device_configuration
+# key: tf_config_set_logical_device_configuration
+# group: tf.config
+# expand-env: ((yas-indent-line 'fixed))
+# --
+tf.config.set_logical_device_configuration(
+    ${1:gpu},
+    [tf.config.LogicalDeviceConfiguration(memory_limit=${2:4096})],
+)$0

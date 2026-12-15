@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_constraints_deserialize
+# key: tf_keras_constraints_deserialize
+# group: tf.keras.constraints
+# --
+tf.keras.constraints.deserialize(${1:config})$0

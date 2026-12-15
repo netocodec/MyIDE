@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_special_dawsn
+# key: tf_math_special_dawsn
+# group: tf.math.special
+# --
+tf.math.special.dawsn(${1:x})$0

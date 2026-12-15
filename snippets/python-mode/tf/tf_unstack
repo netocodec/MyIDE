@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_unstack
+# key: tf_unstack
+# group: tf
+# --
+tf.unstack(${1:value}, num=${2:None}, axis=${3:0})$0

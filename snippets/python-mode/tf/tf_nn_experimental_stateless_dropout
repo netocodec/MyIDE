@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_experimental_stateless_dropout
+# key: tf_nn_experimental_stateless_dropout
+# group: tf.nn.experimental
+# --
+tf.nn.experimental.stateless_dropout(${1:x}, ${2:rate}, ${3:seed})$0

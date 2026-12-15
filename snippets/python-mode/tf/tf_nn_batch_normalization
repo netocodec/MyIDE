@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_batch_normalization
+# key: tf_nn_batch_normalization
+# group: tf.nn
+# --
+tf.nn.batch_normalization(${1:x}, ${2:mean}, ${3:variance}, offset=${4:None}, scale=${5:None}, variance_epsilon=${6:1e-3})$0

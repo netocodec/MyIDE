@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_batch_to_space
+# key: tf_batch_to_space
+# group: tf
+# --
+tf.batch_to_space(${1:input}, ${2:block_shape}, ${3:crops})$0

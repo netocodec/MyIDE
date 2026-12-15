@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: FastAPI: pytest WebSocket test
+# key: fastapi_test_websocket
+# group: FastAPI.Testing
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def test_${1:websocket}(client: TestClient) -> None:
+    with client.websocket_connect("${2:/ws/test}") as websocket:
+        websocket.send_text("${3:hello}")
+        assert websocket.receive_text() == "$3"
+    $0

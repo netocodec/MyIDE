@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_psnr
+# key: tf_image_psnr
+# group: tf.image
+# --
+tf.image.psnr(${1:a}, ${2:b}, max_val=${3:1.0})$0

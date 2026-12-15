@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_xlog1py
+# key: tf_math_xlog1py
+# group: tf.math
+# --
+tf.math.xlog1py(${1:x}, ${2:y})$0

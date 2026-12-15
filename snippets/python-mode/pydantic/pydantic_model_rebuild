@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: Forward ref + model_rebuild
+# key: pydantic_model_rebuild
+# group: pydantic.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Foo}(BaseModel):
+    ${2:x}: '${3:Bar}'
+
+
+class $3(BaseModel):
+    ${4:pass}
+
+
+$1.model_rebuild()
+$0

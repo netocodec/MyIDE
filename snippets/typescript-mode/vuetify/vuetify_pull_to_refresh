@@ -1,0 +1,72 @@
+# -*- mode: snippet -*-
+# name: vuetify_pull_to_refresh
+# key: vuetify_pull_to_refresh
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="420">
+    <v-toolbar density="compact" title="Inbox">
+      <!-- pulling down is a touch gesture, so the same action is offered as a
+           button for mouse and keyboard -->
+      <template #append>
+        <v-btn
+          aria-label="Refresh"
+          icon="mdi-refresh"
+          :loading="refreshing"
+          @click="refresh()"
+        />
+      </template>
+    </v-toolbar>
+
+    <!-- load fires when the content is pulled down far enough and let go.
+         done tells the component that the new data has arrived. -->
+    <v-pull-to-refresh @load="refresh(\$event.done)">
+      <v-list aria-label="Messages" lines="two">
+        <v-list-item
+          v-for="message in messages"
+          :key="message.id"
+          :subtitle="message.received"
+          :title="message.subject"
+        />
+      </v-list>
+    </v-pull-to-refresh>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+interface Message {
+  id: number
+  subject: string
+  received: string
+}
+
+const messages = ref<Message[]>([
+  { id: 3, subject: 'Quarterly planning', received: '09:24' },
+  { id: 2, subject: 'Re: Deployment window', received: 'Yesterday' },
+  { id: 1, subject: 'Welcome to the team', received: 'Monday' },
+])
+
+const refreshing = ref(false)
+
+async function refresh (done?: () => void) {
+  if (refreshing.value) return
+
+  refreshing.value = true
+  try {
+    messages.value.unshift(...await fetchNewMessages(messages.value[0]?.id ?? 0))
+  } finally {
+    refreshing.value = false
+    done?.()
+  }
+}
+
+// Stand-in for the API: replace with a request for the messages that arrived
+// after the given one.
+async function fetchNewMessages (afterId: number): Promise<Message[]> {
+  await new Promise<void>((resolve) => setTimeout(resolve, 800))
+  return [{ id: afterId + 1, subject: \`New message \${afterId + 1}\`, received: 'Just now' }]
+}
+</script>

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_strings_ngrams
+# key: tf_strings_ngrams
+# group: tf.strings
+# --
+tf.strings.ngrams(${1:data}, ngram_width=${2:2})$0

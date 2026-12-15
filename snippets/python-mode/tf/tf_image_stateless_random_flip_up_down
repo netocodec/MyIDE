@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_stateless_random_flip_up_down
+# key: tf_image_stateless_random_flip_up_down
+# group: tf.image
+# --
+tf.image.stateless_random_flip_up_down(${1:image}, ${2:seed})$0

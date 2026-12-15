@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_iteratorspec
+# key: tf_data_iteratorspec
+# group: tf.data
+# --
+tf.data.IteratorSpec(${1:element_spec})$0

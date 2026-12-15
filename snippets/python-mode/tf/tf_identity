@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_identity
+# key: tf_identity
+# group: tf
+# --
+tf.identity(${1:input})$0

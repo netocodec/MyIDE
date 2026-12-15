@@ -1,0 +1,25 @@
+# -*- mode: snippet -*-
+# name: vuetify_color_input
+# key: vuetify_color_input
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- the pip previews the current value; the picker opens in a menu -->
+  <v-color-input
+    v-model="color"
+    color-pip
+    label="Brand colour"
+    max-width="320"
+    mode="hex"
+    :modes="['hex', 'rgb', 'hsl']"
+    name="brand-colour"
+    pip-location="prepend-inner"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const color = ref('#1867C0')
+</script>

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_model_evaluate
+# key: tf_keras_model_evaluate
+# group: tf.keras.Model
+# --
+${1:results} = ${2:model}.evaluate(${3:test_ds}, return_dict=${4:True})$0

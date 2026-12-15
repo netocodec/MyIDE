@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_generator_normal
+# key: tf_random_generator_normal
+# group: tf.random.Generator
+# --
+${1:rng}.normal(shape=${2:shape}, mean=${3:0.0}, stddev=${4:1.0})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_bounding_boxes_convert_format
+# key: tf_keras_utils_bounding_boxes_convert_format
+# group: tf.keras.utils.bounding_boxes
+# --
+tf.keras.utils.bounding_boxes.convert_format(${1:boxes}, ${2:source}, ${3:target}, dtype=${4:"float32"})$0

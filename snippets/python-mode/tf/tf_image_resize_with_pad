@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_resize_with_pad
+# key: tf_image_resize_with_pad
+# group: tf.image
+# --
+tf.image.resize_with_pad(${1:image}, ${2:224}, ${3:224})$0

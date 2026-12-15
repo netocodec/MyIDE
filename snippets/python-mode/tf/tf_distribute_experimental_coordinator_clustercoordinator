@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_experimental_coordinator_clustercoordinator
+# key: tf_distribute_experimental_coordinator_clustercoordinator
+# group: tf.distribute.experimental.coordinator
+# --
+tf.distribute.experimental.coordinator.ClusterCoordinator(${1:strategy})$0

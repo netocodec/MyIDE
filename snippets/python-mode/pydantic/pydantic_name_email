@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: NameEmail field
+# key: pydantic_name_email
+# group: pydantic.networks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:email}: NameEmail
+$0

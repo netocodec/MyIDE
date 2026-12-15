@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Multiple file upload
+# key: fastapi_upload_many
+# group: FastAPI.Parameters
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@${1:router}.post("${2:/uploads}")
+async def ${3:upload_files}(
+    files: Annotated[list[UploadFile], File(description="${4:Files to upload}")],
+) -> list[str]:
+    $0
+    return [f.filename or "" for f in files]

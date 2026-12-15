@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_json_marshal
+# key: go_json_marshal
+# --
+json.Marshal($1)$0

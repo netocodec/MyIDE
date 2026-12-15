@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_maxbyteshandler
+# key: go_http_maxbyteshandler
+# --
+http.MaxBytesHandler($1)$0

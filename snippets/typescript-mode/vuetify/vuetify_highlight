@@ -1,0 +1,81 @@
+# -*- mode: snippet -*-
+# name: vuetify_highlight
+# key: vuetify_highlight
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="480">
+    <v-card-text>
+      <v-text-field
+        v-model="query"
+        clearable
+        hide-details
+        label="Search articles"
+        prepend-inner-icon="mdi-magnify"
+      />
+    </v-card-text>
+
+    <v-list aria-label="Matching articles" lines="two">
+      <v-list-item v-for="article in matches" :key="article.id" :to="article.to">
+        <!-- v-highlight renders the text and marks every part that matches
+             the query; an empty query marks nothing -->
+        <v-list-item-title>
+          <v-highlight ignore-case match-all :query="terms" :text="article.title" />
+        </v-list-item-title>
+
+        <v-list-item-subtitle>
+          <v-highlight ignore-case match-all :query="terms" :text="article.summary" />
+        </v-list-item-subtitle>
+      </v-list-item>
+
+      <v-list-item v-if="matches.length === 0" title="No articles match your search." />
+    </v-list>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+
+interface Article {
+  id: number
+  title: string
+  summary: string
+  to: string
+}
+
+const articles: Article[] = [
+  {
+    id: 1,
+    title: 'Getting started with themes',
+    summary: 'Create a light and a dark theme and let people switch between them.',
+    to: '/help/themes',
+  },
+  {
+    id: 2,
+    title: 'Inviting your team',
+    summary: 'Add members by email and choose what each of them can see and change.',
+    to: '/help/team',
+  },
+  {
+    id: 3,
+    title: 'Exporting reports',
+    summary: 'Download a report as CSV or PDF, or schedule it to arrive by email.',
+    to: '/help/reports',
+  },
+]
+
+// null after the search field is cleared
+const query = ref<string | null>('team')
+
+// every word of the query is highlighted on its own
+const terms = computed(() => (query.value ?? '').split(/\\s+/).filter(Boolean))
+
+const matches = computed(() => {
+  const words = terms.value.map((term) => term.toLowerCase())
+  return articles.filter((article) => {
+    const text = \`\${article.title} \${article.summary}\`.toLowerCase()
+    return words.every((word) => text.includes(word))
+  })
+})
+</script>

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tpu_experimental_deviceordermode
+# key: tf_tpu_experimental_deviceordermode
+# group: tf.tpu.experimental
+# --
+tf.tpu.experimental.DeviceOrderMode.${1:AUTO}$0

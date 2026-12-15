@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_json_htmlescape
+# key: go_json_htmlescape
+# --
+json.HTMLEscape($1)$0

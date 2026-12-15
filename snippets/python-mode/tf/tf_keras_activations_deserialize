@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_activations_deserialize
+# key: tf_keras_activations_deserialize
+# group: tf.keras.activations
+# --
+tf.keras.activations.deserialize(${1:config})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_optimizers_ftrl
+# key: tf_keras_optimizers_ftrl
+# group: tf.keras.optimizers
+# --
+tf.keras.optimizers.Ftrl(learning_rate=${1:1e-3})$0

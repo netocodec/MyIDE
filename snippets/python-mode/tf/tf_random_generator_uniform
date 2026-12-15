@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_generator_uniform
+# key: tf_random_generator_uniform
+# group: tf.random.Generator
+# --
+${1:rng}.uniform(shape=${2:shape}, minval=${3:0.0}, maxval=${4:1.0})$0

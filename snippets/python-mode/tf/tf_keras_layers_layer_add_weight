@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_layer_add_weight
+# key: tf_keras_layers_layer_add_weight
+# group: tf.keras.layers.Layer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+self.${1:kernel} = self.add_weight(
+    shape=${2:(input_shape[-1], self.units)},
+    initializer=${3:"glorot_uniform"},
+    trainable=${4:True},
+    name=${5:"kernel"},
+)$0

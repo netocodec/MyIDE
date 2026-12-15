@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_enable_debug_mode
+# key: tf_data_experimental_enable_debug_mode
+# group: tf.data.experimental
+# --
+tf.data.experimental.enable_debug_mode()$0

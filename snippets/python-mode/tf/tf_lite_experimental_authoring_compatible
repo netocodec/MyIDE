@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: tf_lite_experimental_authoring_compatible
+# key: tf_lite_experimental_authoring_compatible
+# group: tf.lite.experimental.authoring
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@tf.lite.experimental.authoring.compatible
+@tf.function(input_signature=[tf.TensorSpec(shape=${1:[None]}, dtype=${2:tf.float32})])
+def ${3:fn}(${4:x}):
+    ${5:return x}$0

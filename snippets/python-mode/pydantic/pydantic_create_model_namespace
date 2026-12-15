@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: create_model with validators (__namespace__)
+# key: pydantic_create_model_namespace
+# group: pydantic.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:DynamicModel} = create_model(
+    '$1',
+    ${2:name}=${3:str},
+    __namespace__={
+        '${4:check_$2}': field_validator('$2')(${5:validator_func}),
+    },
+)
+$0

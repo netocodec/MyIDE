@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_json_reporterrorswithlegacysemantics
+# key: go_json_reporterrorswithlegacysemantics
+# --
+json.ReportErrorsWithLegacySemantics($1)$0

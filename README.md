@@ -1,4 +1,4 @@
-# MyIDE v3.0
+# MyIDE v4.0
 
 ![MyIDE Logo](/myide_logo.jpeg "MyIDE Logo")
 
@@ -14,10 +14,17 @@ Now we have code snippets to help us to code more faster and be more efficient, 
 * Code Snippets
     * SQL (MySQL, Postgres, SQLite)
     * Smart TV Apis (Samsung and LG)
+    * Pydantic
+    * FastAPI
     * Shadcn Framwork with blocks
     * Docker (Flask, postgres,...)
     * ReactJS
+    * Vuetify
+    * VueJS
+    * Golang builtin functions
+    * Golang Echo framework
 * Company Integration
+* New replace strings and regexp
 * Centaur Tab Mode
 * Dimmer Integration 
 * New Evil State Tag w/ new colours
@@ -26,7 +33,8 @@ Now we have code snippets to help us to code more faster and be more efficient, 
 * New Logo with new welcome messages
 * Auto-Format code on save
 * Docker compose, images, volumes integration
+* New [org-supertask](https://github.com/netocodec/org-supertask) package for better task manager
 
 ---
-Updated on: 18/11/2026
+Updated on: 15/12/2026
 ---

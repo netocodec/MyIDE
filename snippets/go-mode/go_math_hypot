@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_hypot
+# key: go_math_hypot
+# --
+math.Hypot($1)$0

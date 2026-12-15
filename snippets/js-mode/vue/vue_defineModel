@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: defineModel
+# key: vue_defineModel
+# --
+const ${1:model} = defineModel(${2:'modelValue'});$0

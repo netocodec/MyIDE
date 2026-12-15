@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_summary_summarywriter_as_default
+# key: tf_summary_summarywriter_as_default
+# group: tf.summary.SummaryWriter
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with ${1:writer}.as_default(step=${2:step}):
+    ${3:pass}$0

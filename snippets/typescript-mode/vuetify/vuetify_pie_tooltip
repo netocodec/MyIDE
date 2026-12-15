@@ -1,0 +1,74 @@
+# -*- mode: snippet -*-
+# name: vuetify_pie_tooltip
+# key: vuetify_pie_tooltip
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div class="d-flex flex-wrap ga-2">
+    <v-btn
+      v-for="entry in entries"
+      :key="entry.key"
+      size="small"
+      variant="tonal"
+      @blur="hide"
+      @focus="show(entry, \$event)"
+      @mouseenter="show(entry, \$event)"
+      @mouseleave="hide"
+    >
+      <v-icon :color="entry.color" icon="mdi-circle" size="x-small" start />
+      {{ entry.title }}
+    </v-btn>
+
+    <!-- v-pie-tooltip is the tooltip v-pie shows for its slices. Placed by
+         hand it serves a legend or a chart of your own: item is what it
+         describes, target the point it appears at, in viewport coordinates,
+         and the two formats build its lines from [title] and [value]. -->
+    <v-pie-tooltip
+      :item="current"
+      :model-value="visible"
+      subtitle-format="[value] GB"
+      :target="target"
+    />
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import { VPieTooltip } from 'vuetify/labs/VPie'
+
+// the shape the tooltip expects of an item
+interface Entry {
+  key: string
+  title: string
+  value: number
+  color: string
+  isActive: boolean
+}
+
+const entries: Entry[] = [
+  { key: 'photos', title: 'Photos', value: 18.4, color: '#1867C0', isActive: false },
+  { key: 'videos', title: 'Videos', value: 12.1, color: '#2E7D32', isActive: false },
+  { key: 'documents', title: 'Documents', value: 3.7, color: '#EF6C00', isActive: false },
+]
+
+const current = ref<Entry | null>(null)
+const visible = ref(false)
+
+// the point the tooltip is attached to: [x, y]
+const target = ref<[number, number]>([0, 0])
+
+// shown for the pointer and for the keyboard focus alike
+function show (entry: Entry, event: Event) {
+  if (!(event.currentTarget instanceof HTMLElement)) return
+
+  const box = event.currentTarget.getBoundingClientRect()
+  target.value = [box.left + box.width / 2, box.bottom]
+  current.value = entry
+  visible.value = true
+}
+
+function hide () {
+  visible.value = false
+}
+</script>

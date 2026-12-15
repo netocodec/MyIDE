@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_trimright
+# key: go_strings_trimright
+# --
+strings.TrimRight($1)$0

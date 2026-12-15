@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_recall
+# key: tf_keras_metrics_recall
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.Recall($1)$0

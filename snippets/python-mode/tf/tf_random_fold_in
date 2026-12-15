@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_fold_in
+# key: tf_random_fold_in
+# group: tf.random
+# --
+tf.random.fold_in(${1:seed}, ${2:data})$0

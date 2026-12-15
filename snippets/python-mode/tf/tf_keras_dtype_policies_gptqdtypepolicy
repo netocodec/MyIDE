@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_dtype_policies_gptqdtypepolicy
+# key: tf_keras_dtype_policies_gptqdtypepolicy
+# group: tf.keras.dtype_policies
+# --
+tf.keras.dtype_policies.GPTQDTypePolicy(${1:mode})$0

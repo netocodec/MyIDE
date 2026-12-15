@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_signbit
+# key: go_math_signbit
+# --
+math.Signbit($1)$0

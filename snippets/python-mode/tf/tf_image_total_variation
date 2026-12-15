@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_total_variation
+# key: tf_image_total_variation
+# group: tf.image
+# --
+tf.image.total_variation(${1:images})$0

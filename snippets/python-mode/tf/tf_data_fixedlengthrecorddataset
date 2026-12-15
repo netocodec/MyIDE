@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_fixedlengthrecorddataset
+# key: tf_data_fixedlengthrecorddataset
+# group: tf.data
+# --
+tf.data.FixedLengthRecordDataset(${1:filenames}, record_bytes=${2:record_bytes})$0

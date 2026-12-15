@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_get_current_name_scope
+# key: tf_get_current_name_scope
+# group: tf
+# --
+tf.get_current_name_scope()$0

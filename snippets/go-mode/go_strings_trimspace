@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_trimspace
+# key: go_strings_trimspace
+# --
+strings.TrimSpace($1)$0

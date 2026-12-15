@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_json_mergewithlegacysemantics
+# key: go_json_mergewithlegacysemantics
+# --
+json.MergeWithLegacySemantics($1)$0

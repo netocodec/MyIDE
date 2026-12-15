@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_is_tensor
+# key: tf_is_tensor
+# group: tf
+# --
+tf.is_tensor(${1:x})$0

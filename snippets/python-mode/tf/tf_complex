@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_complex
+# key: tf_complex
+# group: tf
+# --
+tf.complex(${1:real}, ${2:imag})$0

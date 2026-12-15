@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_log1p
+# key: tf_math_log1p
+# group: tf.math
+# --
+tf.math.log1p(${1:x})$0

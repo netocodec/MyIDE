@@ -1,0 +1,56 @@
+# -*- mode: snippet -*-
+# name: vuetify_field_label
+# key: vuetify_field_label
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-field renders a v-field-label by itself whenever it has a label, so
+       it is only written by hand for an extra control inside the same shell,
+       as with the second input here. The layout assumes a filled variant,
+       where the label floats inside the field. -->
+  <v-input hide-details max-width="420">
+    <v-field active :focused="focused" label="Min price" variant="filled">
+      <template #default="{ props: fieldProps }">
+        <div class="w-50">
+          <input
+            v-bind="fieldProps"
+            v-model.number="min"
+            inputmode="numeric"
+            min="0"
+            type="number"
+            @blur="focused = false"
+            @focus="focused = true"
+          >
+        </div>
+
+        <v-divider vertical />
+
+        <div class="position-relative w-50">
+          <v-field-label floating :for="maxId">Max price</v-field-label>
+          <input
+            :id="maxId"
+            v-model.number="max"
+            :class="fieldProps.class"
+            inputmode="numeric"
+            min="0"
+            type="number"
+            @blur="focused = false"
+            @focus="focused = true"
+          >
+        </div>
+      </template>
+    </v-field>
+  </v-input>
+</template>
+
+<script setup lang="ts">
+import { ref, useId } from 'vue'
+
+const maxId = useId()
+const focused = ref(false)
+
+// a number input yields '' while it is empty
+const min = ref<number | ''>(100)
+const max = ref<number | ''>(500)
+</script>

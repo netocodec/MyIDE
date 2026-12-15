@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tpu_experimental_embedding_sgd
+# key: tf_tpu_experimental_embedding_sgd
+# group: tf.tpu.experimental.embedding
+# --
+tf.tpu.experimental.embedding.SGD($1)$0

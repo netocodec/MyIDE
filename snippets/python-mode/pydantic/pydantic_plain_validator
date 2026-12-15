@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: Annotated PlainValidator
+# key: pydantic_plain_validator
+# group: pydantic.validators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def ${1:val_number}(value: Any) -> Any:
+    ${2:if isinstance(value, int):
+        return value * 2}
+    return value
+
+
+${3:number}: Annotated[${4:int}, PlainValidator($1)]
+$0

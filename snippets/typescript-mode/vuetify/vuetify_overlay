@@ -1,0 +1,47 @@
+# -*- mode: snippet -*-
+# name: vuetify_overlay
+# key: vuetify_overlay
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card max-width="420" title="Monthly report">
+    <v-card-text>
+      Generate a PDF with this month's revenue, churn and new sign-ups.
+    </v-card-text>
+
+    <v-card-actions>
+      <v-spacer />
+      <v-btn color="primary" :disabled="generating" variant="flat" @click="generate">
+        Generate report
+      </v-btn>
+    </v-card-actions>
+
+    <v-overlay
+      v-model="generating"
+      class="align-center justify-center"
+      contained
+      persistent
+    >
+      <div class="d-flex flex-column align-center ga-3" role="status">
+        <v-progress-circular aria-label="Generating report" color="white" indeterminate />
+        <span class="text-body-medium text-white">Generating report…</span>
+      </div>
+    </v-overlay>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const generating = ref(false)
+
+async function generate () {
+  generating.value = true
+  try {
+    await new Promise<void>((resolve) => setTimeout(resolve, 2000))
+  } finally {
+    generating.value = false
+  }
+}
+</script>

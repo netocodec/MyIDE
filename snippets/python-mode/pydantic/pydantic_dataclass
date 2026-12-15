@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: pydantic dataclass
+# key: pydantic_dataclass
+# group: pydantic.dataclasses
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@dataclass${1:(config=ConfigDict(validate_assignment=True))}
+class ${2:User}:
+    ${3:id}: ${4:int}
+    ${5:name}: ${6:str} = ${7:'John Doe'}
+    $0

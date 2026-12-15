@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_collapse_repeated
+# key: tf_nn_collapse_repeated
+# group: tf.nn
+# --
+tf.nn.collapse_repeated(${1:labels}, ${2:seq_length})$0

@@ -1,0 +1,71 @@
+# -*- mode: snippet -*-
+# name: vuetify_heatmap
+# key: vuetify_heatmap
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div>
+    <h2 :id="titleId" class="text-title-medium mt-0 mb-3">Support tickets by hour</h2>
+
+    <!-- every item becomes one cell: item-row and item-column name the
+         fields that place it, and item-value the field that colours it. rows
+         and columns fix the order of the two axes. A cell takes the colour of
+         the highest threshold its value reaches, and item-props gives each
+         cell a title, which is its text alternative. The cells are smaller on
+         a phone, where ten columns would not fit otherwise. -->
+    <v-heatmap
+      :aria-labelledby="titleId"
+      :cell-size="mobile ? 20 : 26"
+      :columns="hours"
+      :gap="mobile ? 4 : 6"
+      item-column="hour"
+      :item-props="describe"
+      item-row="day"
+      item-value="tickets"
+      :items="items"
+      legend
+      role="group"
+      :rows="days"
+      :thresholds="thresholds"
+    />
+  </div>
+</template>
+
+<script setup lang="ts">
+import { useId } from 'vue'
+import { useDisplay } from 'vuetify'
+import { VHeatmap } from 'vuetify/labs/VHeatmap'
+
+interface Slot {
+  day: string
+  hour: string
+  tickets: number
+}
+
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
+const hours = ['08', '09', '10', '11', '12', '13', '14', '15', '16', '17']
+
+const thresholds = [
+  { min: 0, color: '#E3F2FD' },
+  { min: 5, color: '#90CAF9' },
+  { min: 10, color: '#42A5F5' },
+  { min: 15, color: '#1565C0' },
+]
+
+// sample data: one entry for every hour of every working day
+const items: Slot[] = days.flatMap((day, dayIndex) => hours.map((hour, hourIndex) => ({
+  day,
+  hour,
+  tickets: Math.round(8 + 7 * Math.sin((hourIndex - 1) / 2.4) + (dayIndex === 0 ? 4 : 0) - ((dayIndex * 7 + hourIndex * 3) % 4)),
+})))
+
+const titleId = useId()
+const { mobile } = useDisplay()
+
+// the heatmap wraps every item in a cell; the item itself is in raw
+function describe (cell: { raw: Record<string, unknown> }) {
+  const { day, hour, tickets } = cell.raw
+  return { title: \`\${day} \${hour}:00, \${tickets} tickets\` }
+}
+</script>

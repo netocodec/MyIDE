@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_context_todo
+# key: go_context_todo
+# --
+context.TODO($1)$0

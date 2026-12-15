@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_context_withcancel
+# key: go_context_withcancel
+# --
+context.WithCancel($1)$0

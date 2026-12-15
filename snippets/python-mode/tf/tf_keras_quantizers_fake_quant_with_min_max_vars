@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_quantizers_fake_quant_with_min_max_vars
+# key: tf_keras_quantizers_fake_quant_with_min_max_vars
+# group: tf.keras.quantizers
+# --
+tf.keras.quantizers.fake_quant_with_min_max_vars(${1:inputs}, ${2:min_vals}, ${3:max_vals}, axis=${4:None})$0

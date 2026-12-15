@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: tf_keras_applications_inception_resnet_v2_inceptionresnetv2
+# key: tf_keras_applications_inception_resnet_v2_inceptionresnetv2
+# group: tf.keras.applications.inception_resnet_v2
+# expand-env: ((yas-indent-line 'fixed))
+# --
+tf.keras.applications.inception_resnet_v2.InceptionResNetV2(
+    input_shape=${1:(299, 299, 3)},
+    include_top=${2:False},
+    weights=${3:"imagenet"},
+)$0

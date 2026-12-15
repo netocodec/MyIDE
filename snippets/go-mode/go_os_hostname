@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_hostname
+# key: go_os_hostname
+# --
+os.Hostname($1)$0

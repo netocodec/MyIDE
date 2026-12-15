@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_safe_embedding_lookup_sparse
+# key: tf_nn_safe_embedding_lookup_sparse
+# group: tf.nn
+# --
+tf.nn.safe_embedding_lookup_sparse(${1:embedding_weights}, ${2:sparse_ids})$0

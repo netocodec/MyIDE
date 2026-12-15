@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: TypeAdapter validate_json / dump_json
+# key: pydantic_type_adapter_json
+# group: pydantic.type_adapter
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:adapter} = TypeAdapter(${2:list[int]})
+${3:value} = $1.validate_json(${4:raw})
+${5:raw_bytes} = $1.dump_json($3)
+$0

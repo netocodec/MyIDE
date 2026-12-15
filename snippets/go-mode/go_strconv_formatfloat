@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strconv_formatfloat
+# key: go_strconv_formatfloat
+# --
+strconv.FormatFloat($1)$0

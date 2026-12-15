@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_elu
+# key: tf_keras_layers_elu
+# group: tf.keras.layers
+# --
+tf.keras.layers.ELU(alpha=${1:1.0})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_torchmodulewrapper
+# key: tf_keras_layers_torchmodulewrapper
+# group: tf.keras.layers
+# --
+tf.keras.layers.TorchModuleWrapper(${1:module})$0

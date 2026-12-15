@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_debugging_assert_proper_iterable
+# key: tf_debugging_assert_proper_iterable
+# group: tf.debugging
+# --
+tf.debugging.assert_proper_iterable(${1:values})$0

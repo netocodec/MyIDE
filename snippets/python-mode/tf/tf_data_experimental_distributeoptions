@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_distributeoptions
+# key: tf_data_experimental_distributeoptions
+# group: tf.data.experimental
+# --
+tf.data.experimental.DistributeOptions()$0

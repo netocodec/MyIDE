@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_fill_empty_rows
+# key: tf_sparse_fill_empty_rows
+# group: tf.sparse
+# --
+tf.sparse.fill_empty_rows(${1:sp_input}, ${2:default_value})$0

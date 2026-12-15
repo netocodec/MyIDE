@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_unsetenv
+# key: go_os_unsetenv
+# --
+os.Unsetenv($1)$0

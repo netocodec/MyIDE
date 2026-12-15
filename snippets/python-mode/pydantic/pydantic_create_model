@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: create_model (dynamic model)
+# key: pydantic_create_model
+# group: pydantic.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:DynamicModel} = create_model(
+    '$1',
+    ${2:foo}=${3:str},
+    ${4:bar}=(${5:int}, ${6:123}),
+    __base__=${7:BaseModel},
+)
+$0

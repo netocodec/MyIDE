@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_pow
+# key: tf_pow
+# group: tf
+# --
+tf.pow(${1:x}, ${2:y})$0

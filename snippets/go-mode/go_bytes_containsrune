@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_containsrune
+# key: go_bytes_containsrune
+# --
+bytes.ContainsRune($1)$0

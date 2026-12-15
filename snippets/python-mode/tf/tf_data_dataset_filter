@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_filter
+# key: tf_data_dataset_filter
+# group: tf.data.Dataset
+# --
+${1:dataset} = $1.filter(${2:lambda x, y: y > 0})$0

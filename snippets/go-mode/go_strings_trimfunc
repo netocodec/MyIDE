@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_trimfunc
+# key: go_strings_trimfunc
+# --
+strings.TrimFunc($1)$0

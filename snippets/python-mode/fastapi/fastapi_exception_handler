@@ -1,0 +1,47 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Domain exceptions mapped to Problem Details responses
+# key: fastapi_exception_handler
+# group: FastAPI.Errors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from fastapi import FastAPI, Request, status
+from fastapi.responses import JSONResponse
+
+
+class ${1:App}Error(Exception):
+    status_code: int = status.HTTP_500_INTERNAL_SERVER_ERROR
+    title: str = "Internal error"
+
+    def __init__(self, detail: str | None = None) -> None:
+        super().__init__(detail or self.title)
+        self.detail = detail
+
+
+class NotFoundError($1Error):
+    status_code = status.HTTP_404_NOT_FOUND
+    title = "Resource not found"
+
+
+class ConflictError($1Error):
+    status_code = status.HTTP_409_CONFLICT
+    title = "Conflict"
+
+
+async def ${2:app}_error_handler(request: Request, exc: Exception) -> JSONResponse:
+    assert isinstance(exc, $1Error)
+    return JSONResponse(
+        status_code=exc.status_code,
+        media_type="application/problem+json",
+        content={
+            "type": "about:blank",
+            "title": exc.title,
+            "status": exc.status_code,
+            "detail": exc.detail,
+            "instance": str(request.url.path),
+        },
+    )
+
+
+def register_exception_handlers(app: FastAPI) -> None:
+    app.add_exception_handler($1Error, $2_error_handler)
+$0

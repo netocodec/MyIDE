@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_repeat
+# key: go_strings_repeat
+# --
+strings.Repeat($1)$0

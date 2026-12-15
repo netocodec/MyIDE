@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_cond
+# key: tf_cond
+# group: tf
+# --
+tf.cond(${1:pred}, true_fn=${2:lambda: x}, false_fn=${3:lambda: y})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_sparse_batch
+# key: tf_data_dataset_sparse_batch
+# group: tf.data.Dataset
+# --
+${1:dataset} = $1.sparse_batch(${2:32}, row_shape=${3:[None]})$0

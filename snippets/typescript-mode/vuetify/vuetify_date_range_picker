@@ -1,0 +1,81 @@
+# -*- mode: snippet -*-
+# name: vuetify_date_range_picker
+# key: vuetify_date_range_picker
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div class="d-inline-flex flex-column">
+    <!-- the first click sets the start of the range and the second its end.
+         The model is [start, end], with the end at the last moment of its
+         day. Two months side by side need about 660px, so narrower screens
+         get a date picker in range mode, which fills the same model. -->
+    <v-date-range-picker
+      v-if="mdAndUp"
+      :ref="nameArrows"
+      v-model="range"
+      color="primary"
+      :min="today"
+    />
+    <v-date-picker
+      v-else
+      v-model="range"
+      color="primary"
+      hide-header
+      :min="today"
+      multiple="range"
+    />
+
+    <div class="d-flex align-center ga-2 px-2 pt-2">
+      <span aria-live="polite" class="text-body-medium">{{ summary }}</span>
+      <v-spacer />
+      <v-btn :disabled="range.length === 0" variant="text" @click="range = []">Clear</v-btn>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import type { ComponentPublicInstance } from 'vue'
+import { useDisplay } from 'vuetify'
+import { VDateRangePicker } from 'vuetify/labs/VDateRangePicker'
+
+const { mdAndUp } = useDisplay()
+
+const dayFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' })
+const millisecondsInDay = 24 * 60 * 60 * 1000
+
+// stays can start today at the earliest
+const today = new Date()
+today.setHours(0, 0, 0, 0)
+
+// empty, [start] after the first click, [start, end] after the second
+const range = ref<Date[]>([])
+
+// The arrow buttons of the range picker come without an accessible name in
+// this release and there is no slot to replace them, so they are named here.
+// The two arrows the picker keeps invisible are hidden from assistive
+// technology as well. Vue calls a function ref each time the picker renders.
+function nameArrows (picker: Element | ComponentPublicInstance | null) {
+  const root: Element | null = picker && '\$el' in picker ? picker.\$el : picker
+  root?.querySelectorAll('.v-date-picker-controls').forEach((controls) => {
+    controls.querySelectorAll('button').forEach((arrow, index) => {
+      if (arrow.classList.contains('v-date-range-picker__nav-hidden')) {
+        arrow.setAttribute('aria-hidden', 'true')
+      } else {
+        arrow.removeAttribute('aria-hidden')
+        arrow.setAttribute('aria-label', index === 0 ? 'Previous month' : 'Next month')
+      }
+    })
+  })
+}
+
+const summary = computed(() => {
+  const [start, end] = range.value
+  if (!start) return 'Choose the first and the last day'
+  if (!end) return \`\${dayFormat.format(start)}: now choose the last day\`
+
+  const days = Math.round((end.getTime() - start.getTime()) / millisecondsInDay)
+  return \`\${dayFormat.format(start)} to \${dayFormat.format(end)} (\${days} \${days === 1 ? 'day' : 'days'})\`
+})
+</script>

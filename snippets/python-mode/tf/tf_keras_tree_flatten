@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_tree_flatten
+# key: tf_keras_tree_flatten
+# group: tf.keras.tree
+# --
+tf.keras.tree.flatten(${1:structure})$0

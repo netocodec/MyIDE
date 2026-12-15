@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_device_name
+# key: tf_experimental_dtensor_device_name
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.device_name()$0

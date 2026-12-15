@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_experimental_tpustrategy
+# key: tf_distribute_experimental_tpustrategy
+# group: tf.distribute.experimental
+# --
+tf.distribute.experimental.TPUStrategy($1)$0

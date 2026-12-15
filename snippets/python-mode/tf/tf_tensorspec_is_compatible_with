@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tensorspec_is_compatible_with
+# key: tf_tensorspec_is_compatible_with
+# group: tf.TensorSpec
+# --
+${1:spec}.is_compatible_with(${2:tensor})$0

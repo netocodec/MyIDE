@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_stftspectrogram
+# key: tf_keras_layers_stftspectrogram
+# group: tf.keras.layers
+# --
+tf.keras.layers.STFTSpectrogram(mode=${1:"log"}, frame_length=${2:256}, frame_step=${3:128})$0

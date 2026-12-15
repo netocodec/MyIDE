@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_mkdirtemp
+# key: go_os_mkdirtemp
+# --
+os.MkdirTemp($1)$0

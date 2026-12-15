@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_rmsnormalization
+# key: tf_keras_layers_rmsnormalization
+# group: tf.keras.layers
+# --
+tf.keras.layers.RMSNormalization(axis=${1:-1})$0

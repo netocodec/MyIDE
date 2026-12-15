@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_serialize_tensor
+# key: tf_io_serialize_tensor
+# group: tf.io
+# --
+tf.io.serialize_tensor(${1:tensor})$0

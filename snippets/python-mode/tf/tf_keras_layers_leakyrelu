@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_leakyrelu
+# key: tf_keras_layers_leakyrelu
+# group: tf.keras.layers
+# --
+tf.keras.layers.LeakyReLU(negative_slope=${1:0.2})$0

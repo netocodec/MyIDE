@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: ConfigDict alias_generator (to_camel)
+# key: pydantic_alias_generator
+# group: pydantic.config
+# expand-env: ((yas-indent-line 'fixed))
+# --
+model_config = ConfigDict(
+    alias_generator=${1:to_camel},
+    validate_by_name=True,
+    validate_by_alias=True,
+    serialize_by_alias=${2:True},
+)
+$0

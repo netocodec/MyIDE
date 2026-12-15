@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_bitwise_invert
+# key: tf_bitwise_invert
+# group: tf.bitwise
+# --
+tf.bitwise.invert(${1:x})$0

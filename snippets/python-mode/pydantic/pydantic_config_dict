@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: model_config = ConfigDict(...)
+# key: pydantic_config_dict
+# group: pydantic.config
+# expand-env: ((yas-indent-line 'fixed))
+# --
+model_config = ConfigDict(${1:str_strip_whitespace=True, validate_assignment=True, extra='forbid'})
+$0

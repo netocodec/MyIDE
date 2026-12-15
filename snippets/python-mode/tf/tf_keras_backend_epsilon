@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_backend_epsilon
+# key: tf_keras_backend_epsilon
+# group: tf.keras.backend
+# --
+tf.keras.backend.epsilon()$0

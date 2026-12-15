@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lite_interpreter_allocate_tensors
+# key: tf_lite_interpreter_allocate_tensors
+# group: tf.lite.Interpreter
+# --
+${1:interpreter}.allocate_tensors()$0

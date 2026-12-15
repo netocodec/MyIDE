@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_runoptions
+# key: tf_distribute_runoptions
+# group: tf.distribute
+# --
+tf.distribute.RunOptions($1)$0

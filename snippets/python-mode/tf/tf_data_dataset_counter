@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_counter
+# key: tf_data_dataset_counter
+# group: tf.data.Dataset
+# --
+${1:dataset} = tf.data.Dataset.counter(start=${2:0}, step=${3:1})$0

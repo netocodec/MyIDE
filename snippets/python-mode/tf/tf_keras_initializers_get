@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_initializers_get
+# key: tf_keras_initializers_get
+# group: tf.keras.initializers
+# --
+tf.keras.initializers.get(${1:identifier})$0

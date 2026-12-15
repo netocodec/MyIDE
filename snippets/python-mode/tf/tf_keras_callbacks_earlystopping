@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_callbacks_earlystopping
+# key: tf_keras_callbacks_earlystopping
+# group: tf.keras.callbacks
+# --
+tf.keras.callbacks.EarlyStopping(monitor=${1:"val_loss"}, patience=${2:5}, restore_best_weights=${3:True})$0

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: PrivateAttr
+# key: pydantic_private_attr
+# group: pydantic.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+_${1:name}: ${2:datetime} = PrivateAttr(${3:default_factory=${4:datetime.now}})
+$0

@@ -1,0 +1,68 @@
+# -*- mode: snippet -*-
+# name: vuetify_defaults_provider
+# key: vuetify_defaults_provider
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- defaults sets props for every component of a kind inside the provider,
+       so a region gets one look without repeating it on each tag. A prop
+       written on a component still wins, as on the Export button. -->
+  <v-defaults-provider :defaults="defaults">
+    <v-sheet border class="d-flex flex-wrap align-center ga-3 pa-3" rounded="lg">
+      <v-text-field
+        v-model="filters.search"
+        label="Search orders"
+        max-width="260"
+        min-width="180"
+        prepend-inner-icon="mdi-magnify"
+      />
+      <v-select
+        v-model="filters.status"
+        clearable
+        :items="statuses"
+        label="Status"
+        max-width="180"
+        min-width="140"
+      />
+
+      <v-spacer />
+
+      <v-btn @click="clear">Clear</v-btn>
+      <v-btn color="primary" variant="flat" @click="emit('export', { ...filters })">Export</v-btn>
+    </v-sheet>
+  </v-defaults-provider>
+</template>
+
+<script setup lang="ts">
+import { reactive } from 'vue'
+
+interface Filters {
+  search: string
+  // null while no status is chosen
+  status: string | null
+}
+
+const emit = defineEmits<{
+  export: [filters: Filters]
+}>()
+
+// the name of a component, then the props it gets inside the provider
+const defaults = {
+  VBtn: { size: 'small', variant: 'tonal' },
+  VSelect: { density: 'compact', hideDetails: true, singleLine: true, variant: 'outlined' },
+  VTextField: { density: 'compact', hideDetails: true, singleLine: true, variant: 'outlined' },
+}
+
+const statuses = ['Open', 'Shipped', 'Delivered', 'Returned']
+
+const filters = reactive<Filters>({
+  search: '',
+  status: null,
+})
+
+function clear () {
+  filters.search = ''
+  filters.status = null
+}
+</script>

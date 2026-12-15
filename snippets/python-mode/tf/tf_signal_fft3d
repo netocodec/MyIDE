@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_signal_fft3d
+# key: tf_signal_fft3d
+# group: tf.signal
+# --
+tf.signal.fft3d(${1:input})$0

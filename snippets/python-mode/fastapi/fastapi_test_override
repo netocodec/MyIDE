@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: FastAPI: pytest fixture overriding a dependency
+# key: fastapi_test_override
+# group: FastAPI.Testing
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@pytest.fixture
+def ${1:override_service}() -> Iterator[${2:FakeService}]:
+    fake = $2()
+    app.dependency_overrides[${3:get_service}] = lambda: fake
+    yield fake
+    app.dependency_overrides.pop($3, None)
+$0

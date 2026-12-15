@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_json_parsebyteswithlooserfc4648
+# key: go_json_parsebyteswithlooserfc4648
+# --
+json.ParseBytesWithLooseRFC4648($1)$0

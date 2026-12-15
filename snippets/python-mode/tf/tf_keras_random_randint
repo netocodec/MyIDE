@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_random_randint
+# key: tf_keras_random_randint
+# group: tf.keras.random
+# --
+tf.keras.random.randint(${1:shape}, ${2:minval}, ${3:maxval}, dtype=${4:"int32"})$0

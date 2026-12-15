@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_strategy_reduce
+# key: tf_distribute_strategy_reduce
+# group: tf.distribute.Strategy
+# --
+${1:strategy}.reduce(${2:tf.distribute.ReduceOp.SUM}, ${3:per_replica_result}, axis=${4:None})$0

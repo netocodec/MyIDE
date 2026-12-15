@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_get_model_proto
+# key: tf_data_experimental_get_model_proto
+# group: tf.data.experimental
+# --
+tf.data.experimental.get_model_proto(${1:iterator})$0

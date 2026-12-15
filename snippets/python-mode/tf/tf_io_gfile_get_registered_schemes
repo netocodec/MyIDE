@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_gfile_get_registered_schemes
+# key: tf_io_gfile_get_registered_schemes
+# group: tf.io.gfile
+# --
+tf.io.gfile.get_registered_schemes()$0

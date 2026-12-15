@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tensorarray_size
+# key: tf_tensorarray_size
+# group: tf.TensorArray
+# --
+${1:array}.size()$0

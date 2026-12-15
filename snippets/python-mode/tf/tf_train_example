@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: tf_train_example
+# key: tf_train_example
+# group: tf.train
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:example} = tf.train.Example(
+    features=tf.train.Features(
+        feature={
+            ${2:"image"}: tf.train.Feature(bytes_list=tf.train.BytesList(value=[${3:image_bytes}])),
+            ${4:"label"}: tf.train.Feature(int64_list=tf.train.Int64List(value=[${5:label}])),
+        }
+    )
+)$0

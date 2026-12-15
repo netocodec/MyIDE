@@ -1,0 +1,56 @@
+# -*- mode: snippet -*-
+# name: vuetify_checkbox_btn
+# key: vuetify_checkbox_btn
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-checkbox-btn is the bare control without the message area of
+       v-checkbox, which makes it the right fit for lists, tables and toolbars -->
+  <v-card border flat max-width="360">
+    <div class="px-2">
+      <v-checkbox-btn
+        v-model="allSelected"
+        :indeterminate="someSelected"
+        :label="\`Select all (\${selected.length} of \${files.length})\`"
+      />
+    </div>
+
+    <v-divider />
+
+    <div class="px-2 py-1">
+      <v-checkbox-btn
+        v-for="file in files"
+        :key="file.id"
+        v-model="selected"
+        :label="file.name"
+        :value="file.id"
+      />
+    </div>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+
+interface FileEntry {
+  id: number
+  name: string
+}
+
+const files: FileEntry[] = [
+  { id: 1, name: 'Proposal.docx' },
+  { id: 2, name: 'Budget.xlsx' },
+  { id: 3, name: 'Roadmap.pdf' },
+]
+
+const selected = ref<number[]>([1])
+
+const allSelected = computed({
+  get: () => selected.value.length === files.length,
+  set: (value: boolean) => {
+    selected.value = value ? files.map((file) => file.id) : []
+  },
+})
+const someSelected = computed(() => selected.value.length > 0 && !allSelected.value)
+</script>

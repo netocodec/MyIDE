@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_equal
+# key: go_bytes_equal
+# --
+bytes.Equal($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lookup_experimental_densehashtable
+# key: tf_lookup_experimental_densehashtable
+# group: tf.lookup.experimental
+# --
+tf.lookup.experimental.DenseHashTable(key_dtype=${1:tf.int64}, value_dtype=${2:tf.int64}, default_value=${3:-1}, empty_key=${4:0}, deleted_key=${5:-1})$0

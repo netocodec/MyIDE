@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_model_export
+# key: tf_keras_model_export
+# group: tf.keras.Model
+# --
+${1:model}.export(${2:"saved_model/1"}, format=${3:"tf_saved_model"})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_trunc
+# key: go_math_trunc
+# --
+math.Trunc($1)$0

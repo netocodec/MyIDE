@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_close
+# key: go_close
+# --
+close(${1:ch})$0

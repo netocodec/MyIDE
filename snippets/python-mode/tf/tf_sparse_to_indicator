@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_to_indicator
+# key: tf_sparse_to_indicator
+# group: tf.sparse
+# --
+tf.sparse.to_indicator(${1:sp_input}, ${2:vocab_size})$0

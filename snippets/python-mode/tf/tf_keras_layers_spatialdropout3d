@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_spatialdropout3d
+# key: tf_keras_layers_spatialdropout3d
+# group: tf.keras.layers
+# --
+tf.keras.layers.SpatialDropout3D(${1:0.2})$0

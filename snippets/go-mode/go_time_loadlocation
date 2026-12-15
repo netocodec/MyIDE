@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_time_loadlocation
+# key: go_time_loadlocation
+# --
+time.LoadLocation($1)$0

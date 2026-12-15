@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_integerlookup_adapt
+# key: tf_keras_layers_integerlookup_adapt
+# group: tf.keras.layers.IntegerLookup
+# --
+${1:lookup}.adapt(${2:data})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_truncatemod
+# key: tf_truncatemod
+# group: tf
+# --
+tf.truncatemod(${1:x}, ${2:y})$0

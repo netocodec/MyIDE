@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_linearoperatorcirculant3d
+# key: tf_linalg_linearoperatorcirculant3d
+# group: tf.linalg
+# --
+tf.linalg.LinearOperatorCirculant3D(${1:spectrum})$0

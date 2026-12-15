@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tpu_experimental_embedding_rowidinitializer
+# key: tf_tpu_experimental_embedding_rowidinitializer
+# group: tf.tpu.experimental.embedding
+# --
+tf.tpu.experimental.embedding.RowIdInitializer($1)$0

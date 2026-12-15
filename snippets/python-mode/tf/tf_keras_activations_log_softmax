@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_activations_log_softmax
+# key: tf_keras_activations_log_softmax
+# group: tf.keras.activations
+# --
+tf.keras.activations.log_softmax(${1:x}, axis=${2:-1})$0

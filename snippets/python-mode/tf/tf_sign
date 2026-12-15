@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sign
+# key: tf_sign
+# group: tf
+# --
+tf.sign(${1:x})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_signal_ifftshift
+# key: tf_signal_ifftshift
+# group: tf.signal
+# --
+tf.signal.ifftshift(${1:x}, axes=${2:None})$0

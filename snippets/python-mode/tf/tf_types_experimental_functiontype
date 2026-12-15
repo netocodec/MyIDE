@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_types_experimental_functiontype
+# key: tf_types_experimental_functiontype
+# group: tf.types.experimental
+# --
+tf.types.experimental.FunctionType$0

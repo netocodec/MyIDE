@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_profiler_experimental_profile
+# key: tf_profiler_experimental_profile
+# group: tf.profiler.experimental
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with tf.profiler.experimental.Profile(${1:"logdir"}):
+    ${2:pass}$0

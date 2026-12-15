@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: vuetify_tooltip
+# key: vuetify_tooltip
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div class="d-flex align-center ga-2">
+    <v-tooltip location="top" text="Copy link">
+      <template #activator="{ props: tooltipProps }">
+        <v-btn
+          v-bind="tooltipProps"
+          aria-label="Copy link"
+          icon="mdi-link-variant"
+          variant="text"
+        />
+      </template>
+    </v-tooltip>
+
+    <v-tooltip location="top" max-width="240" open-delay="300">
+      <template #activator="{ props: tooltipProps }">
+        <v-chip v-bind="tooltipProps" color="warning" prepend-icon="mdi-clock-outline" variant="tonal">
+          Trial ends soon
+        </v-chip>
+      </template>
+
+      Your trial ends in 3 days. Add a payment method to keep your projects.
+    </v-tooltip>
+  </div>
+</template>

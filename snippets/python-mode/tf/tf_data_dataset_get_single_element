@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_get_single_element
+# key: tf_data_dataset_get_single_element
+# group: tf.data.Dataset
+# --
+${1:element} = ${2:dataset}.get_single_element()$0

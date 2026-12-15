@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_signal_vorbis_window
+# key: tf_signal_vorbis_window
+# group: tf.signal
+# --
+tf.signal.vorbis_window(${1:window_length}, dtype=${2:tf.float32})$0

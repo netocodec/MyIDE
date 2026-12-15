@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_newrequest
+# key: go_http_newrequest
+# --
+http.NewRequest($1)$0

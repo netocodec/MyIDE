@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_callbacks_lambdacallback
+# key: tf_keras_callbacks_lambdacallback
+# group: tf.keras.callbacks
+# --
+tf.keras.callbacks.LambdaCallback(on_epoch_end=${1:lambda epoch, logs: print(epoch, logs)})$0

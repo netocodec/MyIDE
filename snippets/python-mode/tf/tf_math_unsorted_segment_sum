@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_unsorted_segment_sum
+# key: tf_math_unsorted_segment_sum
+# group: tf.math
+# --
+tf.math.unsorted_segment_sum(${1:data}, ${2:segment_ids}, ${3:num_segments})$0

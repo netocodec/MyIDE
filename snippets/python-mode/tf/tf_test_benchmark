@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_test_benchmark
+# key: tf_test_benchmark
+# group: tf.test
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:MyBenchmark}(tf.test.Benchmark):
+    def ${2:benchmark_something}(self):
+        self.report_benchmark(iters=${3:iters}, wall_time=${4:wall_time}, name=${5:"something"})$0

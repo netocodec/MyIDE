@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_gamma
+# key: tf_random_gamma
+# group: tf.random
+# --
+tf.random.gamma(${1:shape}, ${2:alpha}, dtype=${3:tf.float32})$0

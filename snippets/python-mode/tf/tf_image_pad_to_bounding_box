@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_pad_to_bounding_box
+# key: tf_image_pad_to_bounding_box
+# group: tf.image
+# --
+tf.image.pad_to_bounding_box(${1:image}, ${2:offset_height}, ${3:offset_width}, ${4:target_height}, ${5:target_width})$0

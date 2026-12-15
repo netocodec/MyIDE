@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_textvectorization_set_vocabulary
+# key: tf_keras_layers_textvectorization_set_vocabulary
+# group: tf.keras.layers.TextVectorization
+# --
+${1:vectorizer}.set_vocabulary(${2:vocabulary})$0

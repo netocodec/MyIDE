@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_tovalidutf8
+# key: go_bytes_tovalidutf8
+# --
+bytes.ToValidUTF8($1)$0

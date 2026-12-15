@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: vuetify_month_picker
+# key: vuetify_month_picker
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- the model is a "YYYY-MM" string, and so are min and max. multiple turns
+       it into an array of months, and multiple="range" into the first and
+       the last month of a span. -->
+  <v-month-picker
+    v-model="month"
+    color="primary"
+    :max="currentMonth"
+    min="2020-01"
+    title="Report month"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import { VMonthPicker } from 'vuetify/labs/VMonthPicker'
+
+function toMonth (date: Date) {
+  return \`\${date.getFullYear()}-\${String(date.getMonth() + 1).padStart(2, '0')}\`
+}
+
+// there are reports up to the current month
+const currentMonth = toMonth(new Date())
+
+const month = ref(currentMonth)
+</script>

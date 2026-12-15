@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_type_spec_from_value
+# key: tf_type_spec_from_value
+# group: tf
+# --
+tf.type_spec_from_value(${1:value})$0

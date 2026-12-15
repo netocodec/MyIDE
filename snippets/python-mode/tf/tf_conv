@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_conv
+# key: tf_conv
+# group: tf
+# --
+tf.conv(${1:input}, ${2:filter}, ${3:strides}, ${4:padding}, batch_dims=${5:1})$0

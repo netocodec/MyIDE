@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_getenv
+# key: go_os_getenv
+# --
+os.Getenv($1)$0

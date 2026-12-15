@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: tf_model_image_classifier
+# key: tf_model_image_classifier
+# group: tf.model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model} = tf.keras.Sequential([
+    tf.keras.Input(shape=${2:(180, 180, 3)}),
+    tf.keras.layers.RandomFlip("horizontal"),
+    tf.keras.layers.RandomRotation(0.1),
+    tf.keras.layers.RandomZoom(0.1),
+    tf.keras.layers.Rescaling(1.0 / 255),
+    tf.keras.layers.Conv2D(16, 3, padding="same", activation="relu"),
+    tf.keras.layers.MaxPooling2D(),
+    tf.keras.layers.Conv2D(32, 3, padding="same", activation="relu"),
+    tf.keras.layers.MaxPooling2D(),
+    tf.keras.layers.Conv2D(64, 3, padding="same", activation="relu"),
+    tf.keras.layers.MaxPooling2D(),
+    tf.keras.layers.Dropout(${3:0.2}),
+    tf.keras.layers.Flatten(),
+    tf.keras.layers.Dense(${4:128}, activation="relu"),
+    tf.keras.layers.Dense(${5:5}, name="outputs"),
+])
+$1.compile(
+    optimizer=${6:"adam"},
+    loss=tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True),
+    metrics=["accuracy"],
+)$0

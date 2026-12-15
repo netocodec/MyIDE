@@ -1,0 +1,53 @@
+# -*- mode: snippet -*-
+# name: vuetify_file_upload_list
+# key: vuetify_file_upload_list
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-file-upload v-model="files" multiple name="documents">
+    <!-- a compact zone has no browse button: clicking it opens the file dialog -->
+    <v-file-upload-dropzone density="compact" role="button" title="Drop or choose documents" />
+
+    <!-- the default slot hands over the selected files and a remove handler,
+         so each row can be composed freely -->
+    <v-file-upload-list>
+      <template #default="{ files: selected, onClickRemove }">
+        <v-list-subheader v-if="selected.length > 0">
+          {{ selected.length }} {{ selected.length === 1 ? 'file' : 'files' }}, {{ formatSize(totalSize) }} in total
+        </v-list-subheader>
+
+        <v-file-upload-item
+          v-for="(file, index) in selected"
+          :key="fileKey(file)"
+          clearable
+          :file="file"
+          show-size
+          @click:remove="onClickRemove(index)"
+        >
+          <template #clear="{ props: clearProps }">
+            <v-btn v-bind="clearProps" :aria-label="\`Remove \${file.name}\`" />
+          </template>
+        </v-file-upload-item>
+      </template>
+    </v-file-upload-list>
+  </v-file-upload>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+
+const files = ref<File[]>([])
+
+const totalSize = computed(() => files.value.reduce((sum, file) => sum + file.size, 0))
+
+function fileKey (file: File) {
+  return \`\${file.name}-\${file.size}-\${file.lastModified}\`
+}
+
+function formatSize (bytes: number) {
+  if (bytes < 1024) return \`\${bytes} B\`
+  if (bytes < 1024 * 1024) return \`\${(bytes / 1024).toFixed(1)} kB\`
+  return \`\${(bytes / (1024 * 1024)).toFixed(1)} MB\`
+}
+</script>

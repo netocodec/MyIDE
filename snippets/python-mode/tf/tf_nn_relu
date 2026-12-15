@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_relu
+# key: tf_nn_relu
+# group: tf.nn
+# --
+tf.nn.relu(${1:features})$0

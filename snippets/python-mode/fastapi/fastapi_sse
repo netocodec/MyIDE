@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Server-Sent Events endpoint (FastAPI >= 0.135)
+# key: fastapi_sse
+# group: FastAPI.Responses
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from collections.abc import AsyncIterable
+
+from fastapi.sse import EventSourceResponse, ServerSentEvent
+
+
+@${1:router}.get("${2:/events}", response_class=EventSourceResponse)
+async def ${3:stream_events}() -> AsyncIterable[ServerSentEvent]:
+    async for ${4:event} in ${5:source()}:
+        yield ServerSentEvent(data=$4, event="${6:update}", retry=${7:5000})
+    $0

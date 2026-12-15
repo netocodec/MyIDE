@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_threading_get_inter_op_parallelism_threads
+# key: tf_config_threading_get_inter_op_parallelism_threads
+# group: tf.config.threading
+# --
+tf.config.threading.get_inter_op_parallelism_threads()$0

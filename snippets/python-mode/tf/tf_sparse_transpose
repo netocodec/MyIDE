@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_transpose
+# key: tf_sparse_transpose
+# group: tf.sparse
+# --
+tf.sparse.transpose(${1:sp_input}, perm=${2:None})$0

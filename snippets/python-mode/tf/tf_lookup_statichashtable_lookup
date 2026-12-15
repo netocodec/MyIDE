@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lookup_statichashtable_lookup
+# key: tf_lookup_statichashtable_lookup
+# group: tf.lookup.StaticHashTable
+# --
+${1:table}.lookup(${2:keys})$0

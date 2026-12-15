@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: model_validate with context
+# key: pydantic_model_validate_context
+# group: pydantic.methods
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model} = ${2:Model}.model_validate(${3:data}, context={'${4:key}': ${5:value}})
+$0

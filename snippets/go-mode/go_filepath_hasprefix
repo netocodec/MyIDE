@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_filepath_hasprefix
+# key: go_filepath_hasprefix
+# --
+filepath.HasPrefix($1)$0

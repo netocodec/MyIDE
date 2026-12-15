@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_config_disable_interactive_logging
+# key: tf_keras_config_disable_interactive_logging
+# group: tf.keras.config
+# --
+tf.keras.config.disable_interactive_logging()$0

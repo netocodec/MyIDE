@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: Model-level json_schema_extra examples
+# key: pydantic_json_schema_extra
+# group: pydantic.config
+# expand-env: ((yas-indent-line 'fixed))
+# --
+model_config = ConfigDict(
+    json_schema_extra={
+        'examples': [
+            {${1:'name': 'example'}},
+        ]
+    }
+)
+$0

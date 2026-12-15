@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: FailFast on sequence
+# key: pydantic_fail_fast
+# group: pydantic.validators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:items}: Annotated[list[${2:int}], FailFast()]
+$0

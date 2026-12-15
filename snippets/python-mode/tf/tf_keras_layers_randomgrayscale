@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_randomgrayscale
+# key: tf_keras_layers_randomgrayscale
+# group: tf.keras.layers
+# --
+tf.keras.layers.RandomGrayscale(factor=${1:0.5})$0

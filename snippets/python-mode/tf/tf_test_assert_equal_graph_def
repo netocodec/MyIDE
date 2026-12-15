@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_test_assert_equal_graph_def
+# key: tf_test_assert_equal_graph_def
+# group: tf.test
+# --
+tf.test.assert_equal_graph_def(${1:expected}, ${2:actual})$0

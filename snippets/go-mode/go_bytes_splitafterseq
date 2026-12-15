@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_splitafterseq
+# key: go_bytes_splitafterseq
+# --
+bytes.SplitAfterSeq($1)$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_asin
+# key: go_math_asin
+# --
+math.Asin($1)$0

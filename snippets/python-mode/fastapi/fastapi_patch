@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: FastAPI: PATCH endpoint (partial update with exclude_unset)
+# key: fastapi_patch
+# group: FastAPI.Routing
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@${1:router}.patch("/{${2:item_id}}")
+async def ${3:update_item}($2: ${4:int}, payload: ${5:ItemUpdate}) -> ${6:ItemPublic}:
+    changes = payload.model_dump(exclude_unset=True)
+    $0

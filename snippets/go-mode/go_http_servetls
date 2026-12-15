@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_servetls
+# key: go_http_servetls
+# --
+http.ServeTLS($1)$0

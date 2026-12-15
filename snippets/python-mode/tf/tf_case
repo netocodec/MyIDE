@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_case
+# key: tf_case
+# group: tf
+# --
+tf.case([(${1:condition}, ${2:lambda: x})], default=${3:lambda: y})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_rescaling
+# key: tf_keras_layers_rescaling
+# group: tf.keras.layers
+# --
+tf.keras.layers.Rescaling(${1:1.0 / 255})$0

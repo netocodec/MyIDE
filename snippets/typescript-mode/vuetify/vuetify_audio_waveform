@@ -1,0 +1,45 @@
+# -*- mode: snippet -*-
+# name: vuetify_audio_waveform
+# key: vuetify_audio_waveform
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="420">
+    <v-card-item subtitle="Voice message from Grace" :title="\`\${clock(position)} / \${clock(duration)}\`" />
+
+    <v-card-text>
+      <!-- the waveform does not need an audio element. peaks holds one
+           loudness between 0 and 1 for every bar, max is the length in
+           seconds and the model is the position, also in seconds. A click or
+           a drag on the bars moves the position. -->
+      <v-audio-waveform
+        v-model="position"
+        color="primary"
+        :max="duration"
+        :peaks="peaks"
+      />
+    </v-card-text>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import { VAudioWaveform } from 'vuetify/labs/VAudio'
+
+// length of the recording in seconds
+const duration = 42
+
+// sample data: compute the peaks where the file is produced, and store them
+// with it
+const peaks = Array.from({ length: 72 }, (_, index) =>
+  Number((0.15 + 0.85 * Math.abs(Math.sin(index * 0.45) * Math.cos(index * 0.13))).toFixed(2)))
+
+// position in seconds
+const position = ref(12)
+
+function clock (seconds: number) {
+  const whole = Math.floor(seconds)
+  return \`\${Math.floor(whole / 60)}:\${String(whole % 60).padStart(2, '0')}\`
+}
+</script>

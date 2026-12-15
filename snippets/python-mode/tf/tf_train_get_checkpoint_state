@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_get_checkpoint_state
+# key: tf_train_get_checkpoint_state
+# group: tf.train
+# --
+tf.train.get_checkpoint_state(${1:checkpoint_dir})$0

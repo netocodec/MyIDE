@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_name_based_save
+# key: tf_experimental_dtensor_name_based_save
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.name_based_save(${1:mesh}, ${2:checkpoint_prefix}, ${3:name_tensor_dict})$0

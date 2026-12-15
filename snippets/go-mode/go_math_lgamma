@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_lgamma
+# key: go_math_lgamma
+# --
+math.Lgamma($1)$0

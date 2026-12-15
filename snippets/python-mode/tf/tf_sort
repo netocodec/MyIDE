@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sort
+# key: tf_sort
+# group: tf
+# --
+tf.sort(${1:values}, axis=${2:-1}, direction=${3:"ASCENDING"})$0

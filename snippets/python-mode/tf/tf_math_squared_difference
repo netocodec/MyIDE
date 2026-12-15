@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_squared_difference
+# key: tf_math_squared_difference
+# group: tf.math
+# --
+tf.math.squared_difference(${1:x}, ${2:y})$0

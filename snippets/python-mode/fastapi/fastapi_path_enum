@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Enum-constrained path parameter
+# key: fastapi_path_enum
+# group: FastAPI.Parameters
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:ModelName}(str, Enum):
+    ${2:alexnet} = "$2"
+    ${3:resnet} = "$3"
+
+
+@${4:router}.get("/${5:models}/{${6:model_name}}")
+async def ${7:get_model}($6: $1) -> dict[str, str]:
+    $0
+    return {"$6": $6.value}

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_convert_to_tensor
+# key: tf_convert_to_tensor
+# group: tf
+# --
+tf.convert_to_tensor(${1:value}, dtype=${2:tf.float32})$0

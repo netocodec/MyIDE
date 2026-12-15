@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_slice
+# key: tf_slice
+# group: tf
+# --
+tf.slice(${1:input_}, ${2:begin}, ${3:size})$0

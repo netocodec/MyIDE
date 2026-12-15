@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_acos
+# key: tf_acos
+# group: tf
+# --
+tf.acos(${1:x})$0

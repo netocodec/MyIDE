@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_igamma
+# key: tf_math_igamma
+# group: tf.math
+# --
+tf.math.igamma(${1:a}, ${2:x})$0

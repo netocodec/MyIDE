@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_decode_jpeg
+# key: tf_image_decode_jpeg
+# group: tf.image
+# --
+tf.image.decode_jpeg(${1:contents}, channels=${2:3})$0

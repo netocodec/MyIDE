@@ -1,0 +1,42 @@
+# -*- mode: snippet -*-
+# name: vuetify_badge
+# key: vuetify_badge
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div class="d-flex align-center ga-8">
+    <!-- the count is part of the button's name, so it is read out with it.
+         max caps what the badge shows ("99+"), and label is what is announced
+         when the number changes. -->
+    <v-btn :aria-label="\`Notifications, \${unread} unread\`" icon variant="text">
+      <v-badge
+        color="error"
+        :content="unread"
+        :label="\`\${unread} unread notifications\`"
+        :max="99"
+        :model-value="unread > 0"
+      >
+        <v-icon icon="mdi-bell-outline" />
+      </v-badge>
+    </v-btn>
+
+    <!-- a dot has no text: label says what it stands for -->
+    <v-badge bordered color="success" dot label="Online" location="bottom end">
+      <v-avatar color="primary" variant="tonal">
+        <span class="text-label-large">AL</span>
+      </v-avatar>
+    </v-badge>
+
+    <!-- inline places the badge after the content instead of on its corner -->
+    <v-badge color="primary" content="New" inline label="New">
+      <span class="text-body-large">Reports</span>
+    </v-badge>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const unread = ref(128)
+</script>

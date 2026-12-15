@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strconv_unquote
+# key: go_strconv_unquote
+# --
+strconv.Unquote($1)$0

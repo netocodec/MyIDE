@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_divide
+# key: tf_math_divide
+# group: tf.math
+# --
+tf.math.divide(${1:x}, ${2:y})$0

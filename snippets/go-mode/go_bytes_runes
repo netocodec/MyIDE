@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_runes
+# key: go_bytes_runes
+# --
+bytes.Runes($1)$0

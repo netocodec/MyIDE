@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: Annotated BeforeValidator
+# key: pydantic_before_validator
+# group: pydantic.validators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def ${1:ensure_list}(value: Any) -> Any:
+    if not isinstance(value, list):
+        return [value]
+    return value
+
+
+${2:numbers}: Annotated[${3:list[int]}, BeforeValidator($1)]
+$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_queue_randomshufflequeue
+# key: tf_queue_randomshufflequeue
+# group: tf.queue
+# --
+tf.queue.RandomShuffleQueue(${1:capacity}, ${2:min_after_dequeue}, ${3:dtypes})$0

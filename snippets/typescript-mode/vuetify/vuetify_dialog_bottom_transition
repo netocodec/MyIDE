@@ -1,0 +1,49 @@
+# -*- mode: snippet -*-
+# name: vuetify_dialog_bottom_transition
+# key: vuetify_dialog_bottom_transition
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div>
+    <v-btn :aria-expanded="open" prepend-icon="mdi-compare-horizontal" @click="open = !open">
+      Compare ({{ products.length }})
+    </v-btn>
+
+    <!-- the motion of a full-screen dialog: the content rises from the bottom
+         edge of the screen and sinks back below it. Here it moves a tray that
+         is fixed to that edge. -->
+    <v-dialog-bottom-transition>
+      <v-sheet
+        v-if="open"
+        aria-label="Products to compare"
+        class="tray d-flex flex-wrap align-center ga-3 pa-4"
+        elevation="8"
+        role="region"
+      >
+        <v-chip v-for="product in products" :key="product">{{ product }}</v-chip>
+        <v-spacer />
+        <v-btn variant="text" @click="open = false">Hide</v-btn>
+        <v-btn color="primary" to="/compare">Compare</v-btn>
+      </v-sheet>
+    </v-dialog-bottom-transition>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const products = ['Aurora 100', 'Breeze 110', 'Comet 120']
+
+const open = ref(false)
+</script>
+
+<style scoped>
+.tray {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+}
+</style>

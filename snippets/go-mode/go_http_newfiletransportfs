@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_newfiletransportfs
+# key: go_http_newfiletransportfs
+# --
+http.NewFileTransportFS($1)$0

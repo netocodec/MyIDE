@@ -1,0 +1,189 @@
+# -*- mode: snippet -*-
+# name: vuetify_data_table_server
+# key: vuetify_data_table_server
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat>
+    <div class="d-flex flex-wrap align-center ga-4 pa-4">
+      <span class="text-title-large">Customers</span>
+
+      <v-spacer />
+
+      <v-text-field
+        v-model="query"
+        clearable
+        density="compact"
+        hide-details
+        label="Search customers"
+        max-width="280"
+        min-width="200"
+        prepend-inner-icon="mdi-magnify"
+        single-line
+      />
+    </div>
+
+    <v-divider />
+
+    <!-- the table does no sorting, filtering or paging itself: update:options
+         fires on mount and whenever page, page size, sorting or search change -->
+    <v-data-table-server
+      v-model:items-per-page="itemsPerPage"
+      :headers="headers"
+      item-value="id"
+      :items="customers"
+      :items-length="total"
+      :loading="loading"
+      :search="search"
+      @update:options="load"
+    >
+      <!-- the loader slot replaces the loading bar, which has no accessible
+           name of its own -->
+      <template #loader="{ color, isActive }">
+        <v-progress-linear
+          absolute
+          :active="isActive"
+          aria-label="Loading customers"
+          :color="color"
+          height="2"
+          indeterminate
+        />
+      </template>
+
+      <template #item.joined="{ item }">
+        {{ dateFormat.format(new Date(item.joined)) }}
+      </template>
+
+      <template #no-data>
+        <div v-if="error" class="d-flex flex-column align-center ga-2 py-4" role="alert">
+          <span>{{ error }}</span>
+          <v-btn size="small" variant="tonal" @click="retry">Try again</v-btn>
+        </div>
+        <span v-else>No customers found.</span>
+      </template>
+    </v-data-table-server>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { onBeforeUnmount, ref, watch } from 'vue'
+import type { DataTableHeader, DataTableSortItem } from 'vuetify'
+
+interface Customer {
+  id: number
+  name: string
+  email: string
+  country: string
+  joined: string
+}
+
+interface LoadOptions {
+  page: number
+  itemsPerPage: number
+  sortBy: DataTableSortItem[]
+  search?: string
+}
+
+interface Page<T> {
+  items: T[]
+  total: number
+}
+
+const headers: DataTableHeader[] = [
+  { title: 'Name', key: 'name' },
+  { title: 'Email', key: 'email' },
+  { title: 'Country', key: 'country' },
+  { title: 'Joined', key: 'joined' },
+]
+
+const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
+
+const customers = ref<Customer[]>([])
+const total = ref(0)
+const itemsPerPage = ref(10)
+const loading = ref(false)
+const error = ref('')
+
+// the text field updates \`query\` at once; \`search\` follows 300 ms after the
+// last keystroke, so typing does not start a request per character
+const query = ref<string | null>('')
+const search = ref('')
+let debounce: ReturnType<typeof setTimeout> | undefined
+
+watch(query, (value) => {
+  clearTimeout(debounce)
+  debounce = setTimeout(() => {
+    search.value = value ?? ''
+  }, 300)
+})
+
+onBeforeUnmount(() => clearTimeout(debounce))
+
+// responses can arrive out of order; only the latest request may update the table
+let latestRequest = 0
+let lastOptions: LoadOptions | undefined
+
+async function load (options: LoadOptions) {
+  const request = ++latestRequest
+  lastOptions = options
+  loading.value = true
+  error.value = ''
+  try {
+    const page = await fetchCustomers(options)
+    if (request !== latestRequest) return
+    customers.value = page.items
+    total.value = page.total
+  } catch {
+    if (request !== latestRequest) return
+    customers.value = []
+    total.value = 0
+    error.value = 'Customers could not be loaded.'
+  } finally {
+    if (request === latestRequest) loading.value = false
+  }
+}
+
+function retry () {
+  if (lastOptions) load(lastOptions)
+}
+
+// Stand-in for the API: replace with a request that sends the options to your
+// server and returns one page of rows plus the total number of matches.
+const countries = ['Brazil', 'Canada', 'Germany', 'Japan', 'Portugal', 'United States']
+const firstNames = ['Ada', 'Alan', 'Grace', 'Katherine', 'Linus', 'Margaret', 'Tim']
+const lastNames = ['Lovelace', 'Turing', 'Hopper', 'Johnson', 'Torvalds', 'Hamilton', 'Berners-Lee', 'Ritchie']
+
+const database: Customer[] = Array.from({ length: 57 }, (_, index) => {
+  const first = firstNames[index % firstNames.length]!
+  const last = lastNames[index % lastNames.length]!
+  return {
+    id: index + 1,
+    name: \`\${first} \${last}\`,
+    email: \`\${first}.\${last}\${index + 1}@example.com\`.toLowerCase(),
+    country: countries[index % countries.length]!,
+    joined: new Date(Date.UTC(2024, index % 12, (index % 27) + 1)).toISOString(),
+  }
+})
+
+async function fetchCustomers (options: LoadOptions): Promise<Page<Customer>> {
+  await new Promise<void>((resolve) => setTimeout(resolve, 500))
+
+  const term = options.search?.trim().toLowerCase() ?? ''
+  const rows = database.filter((customer) =>
+    !term || customer.name.toLowerCase().includes(term) || customer.email.includes(term))
+
+  const sort = options.sortBy[0]
+  if (sort) {
+    const key = sort.key as keyof Customer
+    const direction = sort.order === 'desc' ? -1 : 1
+    rows.sort((a, b) => String(a[key]).localeCompare(String(b[key]), undefined, { numeric: true }) * direction)
+  }
+
+  const start = (options.page - 1) * options.itemsPerPage
+  return {
+    items: options.itemsPerPage === -1 ? rows : rows.slice(start, start + options.itemsPerPage),
+    total: rows.length,
+  }
+}
+</script>

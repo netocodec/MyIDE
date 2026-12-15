@@ -1,0 +1,64 @@
+# -*- mode: snippet -*-
+# name: vuetify_dialog_top_transition
+# key: vuetify_dialog_top_transition
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div>
+    <v-btn :loading="checking" prepend-icon="mdi-update" @click="check">Check for updates</v-btn>
+
+    <!-- the content drops in from the top edge of the screen and leaves the
+         same way. Here it moves a notice that is fixed to that edge. -->
+    <v-dialog-top-transition>
+      <v-sheet
+        v-if="available"
+        class="notice d-flex flex-wrap align-center justify-center ga-3 px-4 py-2"
+        color="primary"
+        role="status"
+      >
+        <span class="text-body-medium">Version {{ available }} is ready to install.</span>
+        <v-btn size="small" variant="outlined" @click="emit('install', available)">Install</v-btn>
+        <v-btn size="small" variant="text" @click="available = ''">Later</v-btn>
+      </v-sheet>
+    </v-dialog-top-transition>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const emit = defineEmits<{
+  install: [version: string]
+}>()
+
+const checking = ref(false)
+
+// the version that can be installed; empty when there is none
+const available = ref('')
+
+async function check () {
+  checking.value = true
+  try {
+    available.value = await latestVersion()
+  } finally {
+    checking.value = false
+  }
+}
+
+// Stand-in for the API: replace with a request to your server.
+async function latestVersion (): Promise<string> {
+  await new Promise<void>((resolve) => setTimeout(resolve, 600))
+  return '2.5.0'
+}
+</script>
+
+<style scoped>
+.notice {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 1000;
+}
+</style>

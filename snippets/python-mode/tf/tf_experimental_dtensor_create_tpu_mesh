@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_create_tpu_mesh
+# key: tf_experimental_dtensor_create_tpu_mesh
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.create_tpu_mesh(${1:mesh_dim_names}, ${2:mesh_shape}, ${3:mesh_name})$0

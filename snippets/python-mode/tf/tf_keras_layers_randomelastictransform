@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_randomelastictransform
+# key: tf_keras_layers_randomelastictransform
+# group: tf.keras.layers
+# --
+tf.keras.layers.RandomElasticTransform(factor=${1:1.0}, scale=${2:1.0})$0

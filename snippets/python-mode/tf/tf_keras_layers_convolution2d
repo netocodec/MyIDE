@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_convolution2d
+# key: tf_keras_layers_convolution2d
+# group: tf.keras.layers
+# --
+tf.keras.layers.Convolution2D(${1:32}, ${2:3}, padding=${3:"same"}, activation=${4:"relu"})$0

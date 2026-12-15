@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_tridiagonal_matmul
+# key: tf_linalg_tridiagonal_matmul
+# group: tf.linalg
+# --
+tf.linalg.tridiagonal_matmul(${1:diagonals}, ${2:rhs})$0

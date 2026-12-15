@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_executing_eagerly
+# key: tf_executing_eagerly
+# group: tf
+# --
+tf.executing_eagerly()$0

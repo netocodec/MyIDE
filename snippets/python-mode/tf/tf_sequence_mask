@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sequence_mask
+# key: tf_sequence_mask
+# group: tf
+# --
+tf.sequence_mask(${1:lengths}, maxlen=${2:None}, dtype=${3:tf.bool})$0

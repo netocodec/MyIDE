@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tpu_xlaoptions
+# key: tf_tpu_xlaoptions
+# group: tf.tpu
+# --
+tf.tpu.XLAOptions($1)$0

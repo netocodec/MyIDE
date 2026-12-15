@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_uniform_initializer
+# key: tf_random_uniform_initializer
+# group: tf
+# --
+tf.random_uniform_initializer(minval=${1:-0.05}, maxval=${2:0.05})$0

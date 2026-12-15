@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_optimizers_serialize
+# key: tf_keras_optimizers_serialize
+# group: tf.keras.optimizers
+# --
+tf.keras.optimizers.serialize(${1:optimizer})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_ctc_beam_search_decoder
+# key: tf_nn_ctc_beam_search_decoder
+# group: tf.nn
+# --
+${1:decoded}, ${2:log_probabilities} = tf.nn.ctc_beam_search_decoder(${3:inputs}, ${4:sequence_length}, beam_width=${5:100}, top_paths=${6:1})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_fingerprint
+# key: tf_fingerprint
+# group: tf
+# --
+tf.fingerprint(${1:data}, method=${2:"farmhash64"})$0

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: HttpUrl field
+# key: pydantic_http_url
+# group: pydantic.networks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:url}: HttpUrl
+$0

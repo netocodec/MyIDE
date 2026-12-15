@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: @computed_field property
+# key: pydantic_computed_field
+# group: pydantic.fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@computed_field
+@property
+def ${1:name}(self) -> ${2:float}:
+    return ${0:...}

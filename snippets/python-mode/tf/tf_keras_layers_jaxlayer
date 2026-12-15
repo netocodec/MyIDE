@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_jaxlayer
+# key: tf_keras_layers_jaxlayer
+# group: tf.keras.layers
+# --
+tf.keras.layers.JaxLayer(${1:call_fn})$0

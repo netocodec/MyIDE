@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_tfrecordoptions
+# key: tf_io_tfrecordoptions
+# group: tf.io
+# --
+tf.io.TFRecordOptions(compression_type=${1:"GZIP"})$0

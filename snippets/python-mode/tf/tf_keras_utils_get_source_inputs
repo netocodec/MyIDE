@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_get_source_inputs
+# key: tf_keras_utils_get_source_inputs
+# group: tf.keras.utils
+# --
+tf.keras.utils.get_source_inputs(${1:tensor})$0

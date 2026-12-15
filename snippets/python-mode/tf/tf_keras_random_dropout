@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_random_dropout
+# key: tf_keras_random_dropout
+# group: tf.keras.random
+# --
+tf.keras.random.dropout(${1:inputs}, ${2:rate})$0

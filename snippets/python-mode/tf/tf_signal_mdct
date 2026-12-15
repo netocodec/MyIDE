@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_signal_mdct
+# key: tf_signal_mdct
+# group: tf.signal
+# --
+tf.signal.mdct(${1:signals}, ${2:frame_length}, pad_end=${3:False})$0

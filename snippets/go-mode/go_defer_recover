@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: safe function
+# key: go_defer_recover
+# --
+defer func() {
+	if r := recover(); r != nil {
+		err = fmt.Errorf("panic: %v", r)
+	}
+}()
+$0

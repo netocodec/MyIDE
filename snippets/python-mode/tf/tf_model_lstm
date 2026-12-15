@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: tf_model_lstm
+# key: tf_model_lstm
+# group: tf.model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model} = tf.keras.Sequential([
+    tf.keras.Input(shape=${2:(None, 19)}),
+    # Shape [batch, time, features] => [batch, time, lstm_units]
+    tf.keras.layers.LSTM(${3:32}, return_sequences=True),
+    # Shape => [batch, time, features]
+    tf.keras.layers.Dense(units=${4:1}),
+])
+$1.compile(
+    loss=tf.keras.losses.MeanSquaredError(),
+    optimizer=tf.keras.optimizers.Adam(),
+    metrics=[tf.keras.metrics.MeanAbsoluteError()],
+)$0

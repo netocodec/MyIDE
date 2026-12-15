@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_roll
+# key: tf_roll
+# group: tf
+# --
+tf.roll(${1:input}, ${2:shift}, ${3:axis})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_callbacks_tensorboard
+# key: tf_keras_callbacks_tensorboard
+# group: tf.keras.callbacks
+# --
+tf.keras.callbacks.TensorBoard(log_dir=${1:"logs"}, histogram_freq=${2:1})$0

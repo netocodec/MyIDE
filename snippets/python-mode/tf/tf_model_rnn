@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: tf_model_rnn
+# key: tf_model_rnn
+# group: tf.model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model} = tf.keras.Sequential([
+    tf.keras.Input(shape=(None,), dtype="int32"),
+    # Embed each integer of a vocabulary of 1000 into a 64-dimensional vector
+    tf.keras.layers.Embedding(input_dim=${2:1000}, output_dim=${3:64}),
+    # Output shape: (batch, timesteps, 256)
+    tf.keras.layers.GRU(${4:256}, return_sequences=True),
+    # Output shape: (batch, 128)
+    tf.keras.layers.SimpleRNN(${5:128}),
+    tf.keras.layers.Dense(${6:10}),
+])
+$1.compile(
+    optimizer=${7:"adam"},
+    loss=tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True),
+    metrics=["accuracy"],
+)$0

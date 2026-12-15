@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_sort_stringsaresorted
+# key: go_sort_stringsaresorted
+# --
+sort.StringsAreSorted($1)$0

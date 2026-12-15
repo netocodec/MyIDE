@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_ctc_loss
+# key: tf_nn_ctc_loss
+# group: tf.nn
+# --
+tf.nn.ctc_loss(${1:labels}, ${2:logits}, ${3:label_length}, ${4:logit_length}, logits_time_major=${5:False}, blank_index=${6:-1})$0

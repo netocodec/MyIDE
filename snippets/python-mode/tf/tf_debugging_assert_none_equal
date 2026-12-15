@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_debugging_assert_none_equal
+# key: tf_debugging_assert_none_equal
+# group: tf.debugging
+# --
+tf.debugging.assert_none_equal(${1:x}, ${2:y}, message=${3:None})$0

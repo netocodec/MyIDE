@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_fmt_sprint
+# key: go_fmt_sprint
+# --
+fmt.Sprint($1)$0

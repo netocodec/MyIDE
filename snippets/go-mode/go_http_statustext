@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_statustext
+# key: go_http_statustext
+# --
+http.StatusText($1)$0

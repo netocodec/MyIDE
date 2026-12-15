@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_fill
+# key: tf_fill
+# group: tf
+# --
+tf.fill(${1:[2, 3]}, ${2:0.0})$0

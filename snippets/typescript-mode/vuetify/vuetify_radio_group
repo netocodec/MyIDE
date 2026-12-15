@@ -1,0 +1,47 @@
+# -*- mode: snippet -*-
+# name: vuetify_radio_group
+# key: vuetify_radio_group
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-radio-group
+    v-model="frequency"
+    label="How often should we send the summary?"
+    name="frequency"
+    :rules="rules"
+  >
+    <v-radio
+      v-for="option in options"
+      :key="option.value"
+      :label="option.title"
+      :value="option.value"
+    />
+  </v-radio-group>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { ValidationRule } from 'vuetify'
+
+type Frequency = 'daily' | 'weekly' | 'monthly' | 'never'
+
+interface FrequencyOption {
+  value: Frequency
+  title: string
+}
+
+const options: FrequencyOption[] = [
+  { value: 'daily', title: 'Every day' },
+  { value: 'weekly', title: 'Once a week' },
+  { value: 'monthly', title: 'Once a month' },
+  { value: 'never', title: 'Never' },
+]
+
+// null until the user picks an option
+const frequency = ref<Frequency | null>(null)
+
+const rules: ValidationRule[] = [
+  (value: Frequency | null) => !!value || 'Choose how often you want the summary',
+]
+</script>

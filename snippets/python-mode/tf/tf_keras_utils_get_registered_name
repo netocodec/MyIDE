@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_get_registered_name
+# key: tf_keras_utils_get_registered_name
+# group: tf.keras.utils
+# --
+tf.keras.utils.get_registered_name(${1:obj})$0

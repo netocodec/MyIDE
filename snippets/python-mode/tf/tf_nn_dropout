@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_dropout
+# key: tf_nn_dropout
+# group: tf.nn
+# --
+tf.nn.dropout(${1:x}, rate=${2:0.5})$0

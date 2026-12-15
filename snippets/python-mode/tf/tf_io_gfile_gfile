@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_io_gfile_gfile
+# key: tf_io_gfile_gfile
+# group: tf.io.gfile
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with tf.io.gfile.GFile(${1:"path/to/file"}, ${2:"r"}) as ${3:f}:
+    ${4:data} = $3.read()$0

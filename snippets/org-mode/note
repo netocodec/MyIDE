@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: Personal note
+# key: note
+# --
+* ${1:Title} :${2:tag}:
+:PROPERTIES:
+:CREATED: $(format-time-string "[%Y-%m-%d %a %H:%M]")
+:END:
+$0

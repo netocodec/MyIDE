@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_hassuffix
+# key: go_strings_hassuffix
+# --
+strings.HasSuffix($1)$0

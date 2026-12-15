@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_irfftnd
+# key: tf_irfftnd
+# group: tf
+# --
+tf.irfftnd(${1:input}, ${2:fft_length}, ${3:axes})$0

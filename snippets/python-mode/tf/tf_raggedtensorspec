@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_raggedtensorspec
+# key: tf_raggedtensorspec
+# group: tf
+# --
+tf.RaggedTensorSpec(shape=${1:[None, None]}, dtype=${2:tf.int32})$0

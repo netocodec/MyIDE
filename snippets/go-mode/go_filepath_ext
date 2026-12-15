@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_filepath_ext
+# key: go_filepath_ext
+# --
+filepath.Ext($1)$0

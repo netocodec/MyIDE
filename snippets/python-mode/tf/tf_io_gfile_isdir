@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_gfile_isdir
+# key: tf_io_gfile_isdir
+# group: tf.io.gfile
+# --
+tf.io.gfile.isdir(${1:path})$0

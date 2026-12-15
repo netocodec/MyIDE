@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lookup_experimental_mutablehashtable_lookup
+# key: tf_lookup_experimental_mutablehashtable_lookup
+# group: tf.lookup.experimental.MutableHashTable
+# --
+${1:table}.lookup(${2:keys})$0

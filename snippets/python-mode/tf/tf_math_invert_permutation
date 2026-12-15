@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_invert_permutation
+# key: tf_math_invert_permutation
+# group: tf.math
+# --
+tf.math.invert_permutation(${1:x})$0

@@ -1,0 +1,78 @@
+# -*- mode: snippet -*-
+# name: vuetify_layout
+# key: vuetify_layout
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-layout scopes drawers, bars and v-main to this region instead of the
+       whole application -->
+  <v-card border flat height="420">
+    <v-layout full-height>
+      <v-navigation-drawer aria-label="Folders" permanent :rail="mobile" width="200">
+        <v-list v-model:selected="selected" density="compact" mandatory nav>
+          <v-list-item
+            v-for="folder in folders"
+            :key="folder.id"
+            :prepend-icon="folder.icon"
+            :title="folder.title"
+            :value="folder.id"
+          />
+        </v-list>
+      </v-navigation-drawer>
+
+      <v-app-bar density="compact" flat :title="current?.title" />
+
+      <v-main scrollable>
+        <v-list aria-label="Files" lines="two">
+          <v-list-item
+            v-for="file in current?.files"
+            :key="file"
+            prepend-icon="mdi-file-outline"
+            subtitle="Edited last week"
+            :title="file"
+          />
+        </v-list>
+      </v-main>
+    </v-layout>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { useDisplay } from 'vuetify'
+
+interface Folder {
+  id: string
+  title: string
+  icon: string
+  files: string[]
+}
+
+const folders: Folder[] = [
+  {
+    id: 'documents',
+    title: 'Documents',
+    icon: 'mdi-folder-outline',
+    files: ['Proposal.docx', 'Contract.pdf', 'Meeting notes.md', 'Roadmap.xlsx', 'Budget.xlsx'],
+  },
+  {
+    id: 'images',
+    title: 'Images',
+    icon: 'mdi-image-outline',
+    files: ['Logo.svg', 'Team photo.jpg', 'Banner.png'],
+  },
+  {
+    id: 'archive',
+    title: 'Archive',
+    icon: 'mdi-archive-outline',
+    files: ['2023 report.pdf', '2022 report.pdf'],
+  },
+]
+
+// the drawer collapses to an icon rail on phones
+const { mobile } = useDisplay()
+
+const selected = ref<string[]>(['documents'])
+const current = computed(() => folders.find((folder) => folder.id === selected.value[0]))
+</script>

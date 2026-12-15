@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_activations_sparse_sigmoid
+# key: tf_keras_activations_sparse_sigmoid
+# group: tf.keras.activations
+# --
+tf.keras.activations.sparse_sigmoid(${1:x})$0

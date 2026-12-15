@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_filepath_rel
+# key: go_filepath_rel
+# --
+filepath.Rel($1)$0

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_mirroredstrategy
+# key: tf_distribute_mirroredstrategy
+# group: tf.distribute
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:strategy} = tf.distribute.MirroredStrategy($2)
+with $1.scope():
+    ${3:pass}$0

@@ -1,0 +1,67 @@
+# -*- mode: snippet -*-
+# name: vuetify_dialog_transition
+# key: vuetify_dialog_transition
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div>
+    <div class="d-flex flex-wrap ga-2">
+      <v-btn
+        v-for="file in files"
+        :key="file.name"
+        :prepend-icon="file.icon"
+        variant="tonal"
+        @click="show(file, \$event)"
+      >
+        {{ file.name }}
+      </v-btn>
+    </div>
+
+    <!-- the motion of v-dialog: the content grows out of its target, here the
+         button that was pressed, and shrinks back into it. A dialog uses it by
+         itself; written out, it gives the same motion to content of your own. -->
+    <v-dialog-transition :target="origin">
+      <v-card
+        v-if="current"
+        border
+        class="mt-4"
+        flat
+        max-width="360"
+        :subtitle="current.size"
+        :title="current.name"
+      >
+        <v-card-actions>
+          <v-spacer />
+          <v-btn @click="current = null">Close</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog-transition>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+interface FileInfo {
+  name: string
+  size: string
+  icon: string
+}
+
+const files: FileInfo[] = [
+  { name: 'Proposal.docx', size: '48 kB', icon: 'mdi-file-document-outline' },
+  { name: 'Budget.xlsx', size: '112 kB', icon: 'mdi-file-table-outline' },
+  { name: 'Roadmap.pdf', size: '2.4 MB', icon: 'mdi-file-pdf-box' },
+]
+
+const current = ref<FileInfo | null>(null)
+
+// the element the card grows out of
+const origin = ref<HTMLElement>()
+
+function show (file: FileInfo, event: MouseEvent) {
+  origin.value = event.currentTarget instanceof HTMLElement ? event.currentTarget : undefined
+  current.value = file
+}
+</script>

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_checkpointmanager_restore_or_initialize
+# key: tf_train_checkpointmanager_restore_or_initialize
+# group: tf.train.CheckpointManager
+# --
+${1:manager}.restore_or_initialize()$0

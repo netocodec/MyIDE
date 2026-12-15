@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_preprocessing_image_save_img
+# key: tf_keras_preprocessing_image_save_img
+# group: tf.keras.preprocessing.image
+# --
+tf.keras.preprocessing.image.save_img(${1:path}, ${2:x})$0

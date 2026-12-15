@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_load
+# key: tf_data_dataset_load
+# group: tf.data.Dataset
+# --
+${1:dataset} = tf.data.Dataset.load(${2:"path/to/dataset"})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_time_since
+# key: go_time_since
+# --
+time.Since($1)$0

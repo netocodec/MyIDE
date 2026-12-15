@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_learned_unigram_candidate_sampler
+# key: tf_random_learned_unigram_candidate_sampler
+# group: tf.random
+# --
+tf.random.learned_unigram_candidate_sampler(${1:true_classes}, ${2:num_true}, ${3:num_sampled}, ${4:unique}, ${5:range_max})$0

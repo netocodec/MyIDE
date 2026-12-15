@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_constraints_maxnorm
+# key: tf_keras_constraints_maxnorm
+# group: tf.keras.constraints
+# --
+tf.keras.constraints.MaxNorm(max_value=${1:2})$0

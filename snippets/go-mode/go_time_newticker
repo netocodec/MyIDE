@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_time_newticker
+# key: go_time_newticker
+# --
+time.NewTicker($1)$0

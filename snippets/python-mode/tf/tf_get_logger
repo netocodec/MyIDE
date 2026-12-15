@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_get_logger
+# key: tf_get_logger
+# group: tf
+# --
+tf.get_logger().setLevel(${1:"ERROR"})$0

@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: tf_module
+# key: tf_module
+# group: tf
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:MyModule}(tf.Module):
+    def __init__(self, name=None):
+        super().__init__(name=name)
+        self.${2:w} = tf.Variable(${3:tf.random.normal([3, 2])}, name="$2")
+
+    @tf.function
+    def __call__(self, x):
+        return tf.matmul(x, self.$2)$0

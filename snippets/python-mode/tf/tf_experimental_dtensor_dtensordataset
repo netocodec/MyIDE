@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_dtensordataset
+# key: tf_experimental_dtensor_dtensordataset
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.DTensorDataset(${1:dataset}, mesh=${2:mesh}, layouts=${3:layouts}, global_batch_size=${4:global_batch_size})$0

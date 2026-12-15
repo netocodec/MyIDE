@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_tree_pack_sequence_as
+# key: tf_keras_tree_pack_sequence_as
+# group: tf.keras.tree
+# --
+tf.keras.tree.pack_sequence_as(${1:structure}, ${2:flat_sequence})$0

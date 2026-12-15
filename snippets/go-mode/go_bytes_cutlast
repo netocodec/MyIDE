@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_cutlast
+# key: go_bytes_cutlast
+# --
+bytes.CutLast($1)$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_stripprefix
+# key: go_http_stripprefix
+# --
+http.StripPrefix($1)$0

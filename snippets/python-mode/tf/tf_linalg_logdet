@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_logdet
+# key: tf_linalg_logdet
+# group: tf.linalg
+# --
+tf.linalg.logdet(${1:matrix})$0

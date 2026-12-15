@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_initializers_constant
+# key: tf_keras_initializers_constant
+# group: tf.keras.initializers
+# --
+tf.keras.initializers.Constant(${1:0.0})$0

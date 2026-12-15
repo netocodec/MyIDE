@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_polygamma
+# key: tf_math_polygamma
+# group: tf.math
+# --
+tf.math.polygamma(${1:a}, ${2:x})$0

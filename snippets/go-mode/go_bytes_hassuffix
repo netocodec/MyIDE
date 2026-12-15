@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_hassuffix
+# key: go_bytes_hassuffix
+# --
+bytes.HasSuffix($1)$0

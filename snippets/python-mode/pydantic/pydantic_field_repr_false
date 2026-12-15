@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Field hidden from repr
+# key: pydantic_field_repr_false
+# group: pydantic.fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:secret}: ${2:str} = Field(repr=False)
+$0

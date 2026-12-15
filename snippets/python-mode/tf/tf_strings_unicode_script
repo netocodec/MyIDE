@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_strings_unicode_script
+# key: tf_strings_unicode_script
+# group: tf.strings
+# --
+tf.strings.unicode_script(${1:input})$0

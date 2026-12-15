@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: array_map
+# key: array_map
+# --
+array_map(function (\$${1:item}) {
+    return $0;
+}, \$${2:array});

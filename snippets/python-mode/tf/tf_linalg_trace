@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_trace
+# key: tf_linalg_trace
+# group: tf.linalg
+# --
+tf.linalg.trace(${1:x})$0

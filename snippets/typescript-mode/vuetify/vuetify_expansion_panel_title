@@ -1,0 +1,60 @@
+# -*- mode: snippet -*-
+# name: vuetify_expansion_panel_title
+# key: vuetify_expansion_panel_title
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-expansion-panels>
+    <v-expansion-panel v-for="step in steps" :key="step.id" :value="step.id">
+      <v-expansion-panel-title>
+        <template #default="{ expanded }">
+          <div class="d-flex align-center ga-3 flex-grow-1">
+            <span class="font-weight-medium">{{ step.title }}</span>
+            <v-fade-transition leave-absolute>
+              <span v-if="!expanded" class="text-body-small text-medium-emphasis text-truncate">
+                {{ step.summary }}
+              </span>
+            </v-fade-transition>
+          </div>
+        </template>
+
+        <template #actions="{ expanded }">
+          <v-icon
+            :color="step.done ? 'success' : undefined"
+            :icon="step.done ? 'mdi-check-circle' : expanded ? 'mdi-chevron-up' : 'mdi-chevron-down'"
+          />
+        </template>
+      </v-expansion-panel-title>
+
+      <v-expansion-panel-text>{{ step.details }}</v-expansion-panel-text>
+    </v-expansion-panel>
+  </v-expansion-panels>
+</template>
+
+<script setup lang="ts">
+interface Step {
+  id: string
+  title: string
+  summary: string
+  details: string
+  done: boolean
+}
+
+const steps: Step[] = [
+  {
+    id: 'profile',
+    title: 'Complete your profile',
+    summary: 'Name and photo added',
+    details: 'Your name and photo are shown to teammates when you comment or are assigned work.',
+    done: true,
+  },
+  {
+    id: 'team',
+    title: 'Invite your team',
+    summary: 'No invitations sent yet',
+    details: 'Add teammates by email. They will receive a link that is valid for seven days.',
+    done: false,
+  },
+]
+</script>

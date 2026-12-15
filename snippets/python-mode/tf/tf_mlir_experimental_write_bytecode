@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_mlir_experimental_write_bytecode
+# key: tf_mlir_experimental_write_bytecode
+# group: tf.mlir.experimental
+# --
+tf.mlir.experimental.write_bytecode(${1:filename}, ${2:mlir_txt})$0

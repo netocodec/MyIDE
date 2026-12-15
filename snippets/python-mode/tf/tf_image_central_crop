@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_central_crop
+# key: tf_image_central_crop
+# group: tf.image
+# --
+tf.image.central_crop(${1:image}, central_fraction=${2:0.5})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_saved_model_saveoptions
+# key: tf_saved_model_saveoptions
+# group: tf.saved_model
+# --
+tf.saved_model.SaveOptions($1)$0

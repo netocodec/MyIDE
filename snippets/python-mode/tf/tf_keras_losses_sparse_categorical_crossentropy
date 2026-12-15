@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_losses_sparse_categorical_crossentropy
+# key: tf_keras_losses_sparse_categorical_crossentropy
+# group: tf.keras.losses
+# --
+tf.keras.losses.sparse_categorical_crossentropy(${1:y_true}, ${2:y_pred}, from_logits=${3:False}, axis=${4:-1})$0

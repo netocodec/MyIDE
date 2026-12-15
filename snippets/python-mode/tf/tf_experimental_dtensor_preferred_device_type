@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_preferred_device_type
+# key: tf_experimental_dtensor_preferred_device_type
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.preferred_device_type()$0

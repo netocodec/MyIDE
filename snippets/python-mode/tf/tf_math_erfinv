@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_erfinv
+# key: tf_math_erfinv
+# group: tf.math
+# --
+tf.math.erfinv(${1:x})$0

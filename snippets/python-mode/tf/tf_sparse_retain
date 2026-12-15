@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_retain
+# key: tf_sparse_retain
+# group: tf.sparse
+# --
+tf.sparse.retain(${1:sp_input}, ${2:to_retain})$0

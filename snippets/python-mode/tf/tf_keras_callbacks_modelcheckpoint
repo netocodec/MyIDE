@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_callbacks_modelcheckpoint
+# key: tf_keras_callbacks_modelcheckpoint
+# group: tf.keras.callbacks
+# --
+tf.keras.callbacks.ModelCheckpoint(filepath=${1:"checkpoints/model.keras"}, monitor=${2:"val_loss"}, save_best_only=${3:True})$0

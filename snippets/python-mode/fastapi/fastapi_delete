@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: FastAPI: DELETE endpoint (204 No Content)
+# key: fastapi_delete
+# group: FastAPI.Routing
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@${1:router}.delete("/{${2:item_id}}", status_code=status.HTTP_204_NO_CONTENT)
+async def ${3:delete_item}($2: ${4:int}) -> None:
+    $0

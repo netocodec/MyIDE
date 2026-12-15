@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_convolution2dtranspose
+# key: tf_keras_layers_convolution2dtranspose
+# group: tf.keras.layers
+# --
+tf.keras.layers.Convolution2DTranspose(${1:32}, ${2:3}, strides=${3:2}, padding=${4:"same"}, activation=${5:"relu"})$0

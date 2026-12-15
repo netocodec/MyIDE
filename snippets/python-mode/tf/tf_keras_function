@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_function
+# key: tf_keras_function
+# group: tf.keras
+# --
+tf.keras.Function(${1:inputs}, ${2:outputs})$0

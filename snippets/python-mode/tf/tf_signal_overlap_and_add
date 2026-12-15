@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_signal_overlap_and_add
+# key: tf_signal_overlap_and_add
+# group: tf.signal
+# --
+tf.signal.overlap_and_add(${1:signal}, ${2:frame_step})$0

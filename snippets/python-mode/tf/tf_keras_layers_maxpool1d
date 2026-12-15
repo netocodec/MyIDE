@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_maxpool1d
+# key: tf_keras_layers_maxpool1d
+# group: tf.keras.layers
+# --
+tf.keras.layers.MaxPool1D(pool_size=${1:2})$0

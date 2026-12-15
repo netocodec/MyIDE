@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_variable
+# key: tf_keras_variable
+# group: tf.keras
+# --
+tf.keras.Variable(initializer=${1:value}, trainable=${2:True})$0

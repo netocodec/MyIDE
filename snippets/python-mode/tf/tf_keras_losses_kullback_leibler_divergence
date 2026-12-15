@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_losses_kullback_leibler_divergence
+# key: tf_keras_losses_kullback_leibler_divergence
+# group: tf.keras.losses
+# --
+tf.keras.losses.kullback_leibler_divergence(${1:y_true}, ${2:y_pred})$0

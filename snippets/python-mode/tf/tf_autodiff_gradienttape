@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: tf_autodiff_gradienttape
+# key: tf_autodiff_gradienttape
+# group: tf.autodiff
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with tf.autodiff.GradientTape() as ${1:tape}:
+    ${2:predictions} = ${3:model}(${4:x}, training=True)
+    ${5:loss} = ${6:loss_fn}(${7:y}, $2)
+${8:gradients} = $1.gradient($5, $3.trainable_variables)
+${9:optimizer}.apply_gradients(zip($8, $3.trainable_variables))$0

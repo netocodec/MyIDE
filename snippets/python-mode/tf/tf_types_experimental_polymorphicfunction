@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_types_experimental_polymorphicfunction
+# key: tf_types_experimental_polymorphicfunction
+# group: tf.types.experimental
+# --
+tf.types.experimental.PolymorphicFunction$0

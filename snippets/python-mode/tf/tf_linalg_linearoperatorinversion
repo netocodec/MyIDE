@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_linearoperatorinversion
+# key: tf_linalg_linearoperatorinversion
+# group: tf.linalg
+# --
+tf.linalg.LinearOperatorInversion(${1:operator})$0

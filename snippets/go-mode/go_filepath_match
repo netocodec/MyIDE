@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_filepath_match
+# key: go_filepath_match
+# --
+filepath.Match($1)$0

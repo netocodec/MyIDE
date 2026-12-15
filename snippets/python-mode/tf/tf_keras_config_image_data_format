@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_config_image_data_format
+# key: tf_keras_config_image_data_format
+# group: tf.keras.config
+# --
+tf.keras.config.image_data_format()$0

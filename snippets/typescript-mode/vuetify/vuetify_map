@@ -1,0 +1,103 @@
+# -*- mode: snippet -*-
+# name: vuetify_map
+# key: vuetify_map
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-sheet max-width="480">
+    <!-- v-map turns an SVG into a set of regions: every shape with an id is
+         one, named by its aria-label. The markup is passed as text; a file
+         can be imported with ?raw, or fetched. regions adds data to the
+         shapes by id, and selectable lets one be chosen, by click or with the
+         keyboard, into the model. -->
+    <v-map
+      v-model="selected"
+      base-color="surface-light"
+      color="primary"
+      label="Meeting rooms"
+      :regions="rooms"
+      selectable
+      :svg="floorPlan"
+    >
+      <!-- the map slot draws inside the SVG, in its coordinates: here the
+           names of the rooms. They let pointer events through, so a click on
+           a name reaches the room below it. -->
+      <template #map>
+        <g
+          aria-hidden="true"
+          class="room-names"
+          font-size="13"
+          pointer-events="none"
+          text-anchor="middle"
+        >
+          <text
+            v-for="(entry, id) in rooms"
+            :key="id"
+            :x="entry.labelX"
+            :y="entry.labelY"
+          >
+            {{ entry.title }}
+          </text>
+        </g>
+      </template>
+    </v-map>
+
+    <p aria-live="polite" class="text-body-medium mt-3 mb-0">
+      <template v-if="room">
+        <strong>{{ room.title }}</strong>: {{ room.seats }} seats, {{ room.free ? 'free now' : 'in use' }}
+      </template>
+      <template v-else>Choose a room on the plan.</template>
+    </p>
+  </v-sheet>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { VMap } from 'vuetify/labs/VMap'
+
+// a type alias rather than an interface: the map accepts any record of data
+type Room = {
+  title: string
+  seats: number
+  free: boolean
+  // where the name is drawn, in the coordinates of the SVG
+  labelX: number
+  labelY: number
+}
+
+// a drawing of your own: every shape needs an id, and a name in aria-label
+const floorPlan = \`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220">
+  <rect id="atlas" aria-label="Atlas" x="10" y="10" width="180" height="95" rx="6" />
+  <rect id="borealis" aria-label="Borealis" x="210" y="10" width="180" height="95" rx="6" />
+  <rect id="cascade" aria-label="Cascade" x="10" y="115" width="115" height="95" rx="6" />
+  <rect id="delta" aria-label="Delta" x="135" y="115" width="115" height="95" rx="6" />
+  <rect id="ember" aria-label="Ember" x="260" y="115" width="130" height="95" rx="6" />
+</svg>\`
+
+// data for the shapes, by id
+const rooms: Record<string, Room> = {
+  atlas: { title: 'Atlas', seats: 12, free: true, labelX: 100, labelY: 62 },
+  borealis: { title: 'Borealis', seats: 10, free: false, labelX: 300, labelY: 62 },
+  cascade: { title: 'Cascade', seats: 4, free: true, labelX: 67, labelY: 167 },
+  delta: { title: 'Delta', seats: 4, free: true, labelX: 192, labelY: 167 },
+  ember: { title: 'Ember', seats: 6, free: false, labelX: 325, labelY: 167 },
+}
+
+// id of the chosen room; null while none is chosen
+const selected = ref<string | null>(null)
+
+const room = computed(() => (selected.value ? rooms[selected.value] : undefined))
+</script>
+
+<style scoped>
+/* the colour of the text, with an outline in the colour of the page that
+   keeps the names readable on a selected room too */
+.room-names {
+  fill: rgb(var(--v-theme-on-surface));
+  stroke: rgb(var(--v-theme-surface));
+  stroke-width: 3px;
+  paint-order: stroke;
+}
+</style>

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_bounding_boxes_crop
+# key: tf_keras_utils_bounding_boxes_crop
+# group: tf.keras.utils.bounding_boxes
+# --
+tf.keras.utils.bounding_boxes.crop(${1:boxes}, ${2:top}, ${3:left}, ${4:height}, ${5:width})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_encode_jpeg
+# key: tf_io_encode_jpeg
+# group: tf.io
+# --
+tf.io.encode_jpeg(${1:image}, quality=${2:95})$0

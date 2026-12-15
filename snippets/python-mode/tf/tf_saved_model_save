@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_saved_model_save
+# key: tf_saved_model_save
+# group: tf.saved_model
+# --
+tf.saved_model.save(${1:obj}, ${2:"saved_model/1"})$0

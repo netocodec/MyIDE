@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: tf_lite_representativedataset
+# key: tf_lite_representativedataset
+# group: tf.lite
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def ${1:representative_dataset}():
+    for ${2:sample} in ${3:dataset}.take(${4:100}):
+        yield [tf.cast($2, tf.float32)]
+
+
+${5:converter}.representative_dataset = tf.lite.RepresentativeDataset($1)$0

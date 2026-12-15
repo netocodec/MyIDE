@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_newfiletransport
+# key: go_http_newfiletransport
+# --
+http.NewFileTransport($1)$0

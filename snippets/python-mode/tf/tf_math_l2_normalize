@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_l2_normalize
+# key: tf_math_l2_normalize
+# group: tf.math
+# --
+tf.math.l2_normalize(${1:x}, axis=${2:-1})$0

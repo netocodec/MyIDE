@@ -1,0 +1,65 @@
+# -*- mode: snippet -*-
+# name: vuetify_app
+# key: vuetify_app
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-app>
+    <v-navigation-drawer v-model="drawer" aria-label="Main navigation">
+      <v-list density="compact" nav>
+        <v-list-item
+          v-for="link in links"
+          :key="link.to"
+          :prepend-icon="link.icon"
+          :title="link.title"
+          :to="link.to"
+        />
+      </v-list>
+    </v-navigation-drawer>
+
+    <v-app-bar>
+      <v-app-bar-nav-icon aria-label="Toggle navigation" @click="drawer = !drawer" />
+
+      <v-app-bar-title>Acme</v-app-bar-title>
+
+      <template #append>
+        <v-btn
+          :aria-label="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
+          :icon="isDark ? 'mdi-weather-sunny' : 'mdi-weather-night'"
+          @click="theme.toggle()"
+        />
+      </template>
+    </v-app-bar>
+
+    <v-main>
+      <v-container>
+        <router-view />
+      </v-container>
+    </v-main>
+  </v-app>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { useTheme } from 'vuetify'
+
+interface NavLink {
+  title: string
+  icon: string
+  to: string
+}
+
+const links: NavLink[] = [
+  { title: 'Dashboard', icon: 'mdi-view-dashboard-outline', to: '/' },
+  { title: 'Projects', icon: 'mdi-folder-outline', to: '/projects' },
+  { title: 'Team', icon: 'mdi-account-multiple-outline', to: '/team' },
+  { title: 'Settings', icon: 'mdi-cog-outline', to: '/settings' },
+]
+
+const theme = useTheme()
+const isDark = computed(() => theme.current.value.dark)
+
+// null lets the drawer decide: open on desktop, closed on phones and tablets
+const drawer = ref<boolean | null>(null)
+</script>

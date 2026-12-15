@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: vuetify_progress
+# key: vuetify_progress
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-progress adds what the bare indicators lack: a visible label, the
+       value beside it, and the same wording for screen readers. value-format
+       decides how the value reads; type="circular" turns the bar into a
+       ring. -->
+  <v-progress
+    color="primary"
+    label="Uploading photos"
+    :max="total"
+    :model-value="uploaded"
+    :value-format="formatValue"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const total = 24
+const uploaded = ref(9)
+
+function formatValue ({ value, max }: { value: number, max: number }) {
+  return \`\${value} of \${max}\`
+}
+</script>

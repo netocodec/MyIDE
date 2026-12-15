@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: vuetify_loading_indicator
+# key: vuetify_loading_indicator
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div class="d-flex flex-column align-center ga-4 pa-8">
+    <!-- an animated shape for a wait of unknown length. It is exposed as a
+         progress bar without a value, so it needs a name: here the text below
+         it. The animation stops for people who have asked their system to
+         reduce motion. -->
+    <v-loading-indicator :aria-labelledby="labelId" color="primary" size="64" />
+
+    <span :id="labelId" class="text-body-medium text-medium-emphasis">Preparing your workspace…</span>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { useId } from 'vue'
+import { VLoadingIndicator } from 'vuetify/labs/VLoadingIndicator'
+
+const labelId = useId()
+</script>

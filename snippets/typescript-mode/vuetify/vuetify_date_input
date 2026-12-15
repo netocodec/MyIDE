@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: vuetify_date_input
+# key: vuetify_date_input
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- the model is a Date object; the field shows it as formatted text -->
+  <v-date-input
+    v-model="startDate"
+    clearable
+    label="Start date"
+    max-width="320"
+    :min="today"
+    name="start-date"
+    prepend-icon=""
+    prepend-inner-icon="\$calendar"
+    :rules="rules"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { ValidationRule } from 'vuetify'
+
+// midnight today, so today itself can still be selected
+const today = new Date(new Date().setHours(0, 0, 0, 0))
+
+const startDate = ref<Date | null>(null)
+
+const rules: ValidationRule[] = [
+  (value: Date | null) => !!value || 'Start date is required',
+]
+</script>

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_strings_join
+# key: tf_strings_join
+# group: tf.strings
+# --
+tf.strings.join([${1:a}, ${2:b}], separator=${3:" "})$0

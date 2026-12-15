@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_get
+# key: tf_keras_metrics_get
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.get(${1:identifier})$0

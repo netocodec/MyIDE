@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_quantizers_unpack_int4
+# key: tf_keras_quantizers_unpack_int4
+# group: tf.keras.quantizers
+# --
+tf.keras.quantizers.unpack_int4(${1:packed}, ${2:orig_len}, axis=${3:0}, dtype=${4:"int8"})$0

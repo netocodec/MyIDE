@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_randomshear
+# key: tf_keras_layers_randomshear
+# group: tf.keras.layers
+# --
+tf.keras.layers.RandomShear(x_factor=${1:0.2}, y_factor=${2:0.2})$0

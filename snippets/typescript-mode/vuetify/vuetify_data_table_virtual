@@ -1,0 +1,77 @@
+# -*- mode: snippet -*-
+# name: vuetify_data_table_virtual
+# key: vuetify_data_table_virtual
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- only the rows in view are rendered, so thousands of rows stay smooth;
+       the table needs a height and has no pagination -->
+  <v-card border flat>
+    <v-data-table-virtual
+      density="compact"
+      fixed-header
+      :headers="headers"
+      height="420"
+      item-value="id"
+      :items="entries"
+    >
+      <template #item.level="{ item }">
+        <v-chip :color="levelColor[item.level]" size="x-small" variant="tonal">
+          {{ item.level }}
+        </v-chip>
+      </template>
+    </v-data-table-virtual>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import type { DataTableHeader } from 'vuetify'
+
+type Level = 'info' | 'warning' | 'error'
+
+interface LogEntry {
+  id: number
+  time: string
+  level: Level
+  service: string
+  message: string
+}
+
+// nowrap keeps each entry on one line, so every row has the same height; on
+// narrow screens the table scrolls sideways
+const headers: DataTableHeader[] = [
+  { title: 'Time', key: 'time', nowrap: true },
+  { title: 'Level', key: 'level', nowrap: true },
+  { title: 'Service', key: 'service', nowrap: true },
+  { title: 'Message', key: 'message', nowrap: true },
+]
+
+const levelColor: Record<Level, string> = {
+  info: 'info',
+  warning: 'warning',
+  error: 'error',
+}
+
+const levels: Level[] = ['info', 'info', 'info', 'warning', 'info', 'error']
+const services = ['api', 'auth', 'billing', 'search', 'worker']
+const messages = [
+  'Request completed',
+  'Cache refreshed',
+  'Slow query detected',
+  'Session started',
+  'Retrying failed job',
+  'Connection reset by peer',
+]
+
+// sample data: 5,000 entries, one every seven seconds going back in time
+const newest = Date.UTC(2025, 2, 14, 12, 0, 0)
+
+const entries: LogEntry[] = Array.from({ length: 5000 }, (_, index) => ({
+  id: index + 1,
+  time: new Date(newest - index * 7000).toISOString().replace('T', ' ').slice(0, 19),
+  level: levels[index % levels.length]!,
+  service: services[index % services.length]!,
+  message: messages[index % messages.length]!,
+}))
+</script>

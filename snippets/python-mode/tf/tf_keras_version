@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_version
+# key: tf_keras_version
+# group: tf.keras
+# --
+tf.keras.version()$0

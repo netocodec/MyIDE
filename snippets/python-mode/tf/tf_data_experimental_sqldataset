@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_sqldataset
+# key: tf_data_experimental_sqldataset
+# group: tf.data.experimental
+# --
+tf.data.experimental.SqlDataset(${1:driver_name}, ${2:data_source_name}, ${3:query}, ${4:output_types})$0

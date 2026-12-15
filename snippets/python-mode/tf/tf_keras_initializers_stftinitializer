@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_initializers_stftinitializer
+# key: tf_keras_initializers_stftinitializer
+# group: tf.keras.initializers
+# --
+tf.keras.initializers.STFTInitializer(side=${1:"real"})$0

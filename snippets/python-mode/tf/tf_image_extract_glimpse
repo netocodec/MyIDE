@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_extract_glimpse
+# key: tf_image_extract_glimpse
+# group: tf.image
+# --
+tf.image.extract_glimpse(${1:input}, ${2:size}, ${3:offsets})$0

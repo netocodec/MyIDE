@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_permute
+# key: tf_keras_layers_permute
+# group: tf.keras.layers
+# --
+tf.keras.layers.Permute(${1:(2, 1)})$0

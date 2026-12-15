@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_strings_regex_replace
+# key: tf_strings_regex_replace
+# group: tf.strings
+# --
+tf.strings.regex_replace(${1:input}, pattern=${2:"[^a-z ]"}, rewrite=${3:""})$0

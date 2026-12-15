@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_sequenceexample
+# key: tf_train_sequenceexample
+# group: tf.train
+# --
+tf.train.SequenceExample(context=${1:context}, feature_lists=${2:feature_lists})$0

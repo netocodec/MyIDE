@@ -1,0 +1,122 @@
+# -*- mode: snippet -*-
+# name: vuetify_data_iterator
+# key: vuetify_data_iterator
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- the same searching, sorting and paging as a data table, with markup of
+       your own: here a grid of cards -->
+  <v-data-iterator
+    v-model:page="page"
+    :items="people"
+    :items-per-page="6"
+    :search="search ?? undefined"
+    :sort-by="sortBy"
+  >
+    <template #header>
+      <div class="d-flex flex-wrap align-center ga-4 mb-4">
+        <h2 class="text-title-large ma-0">Team directory</h2>
+
+        <v-spacer />
+
+        <v-text-field
+          v-model="search"
+          clearable
+          density="compact"
+          hide-details
+          label="Search people"
+          max-width="280"
+          min-width="200"
+          prepend-inner-icon="mdi-magnify"
+          single-line
+        />
+      </div>
+    </template>
+
+    <!-- every entry wraps the original object in item.raw -->
+    <template #default="{ items }">
+      <v-row density="comfortable">
+        <v-col
+          v-for="item in items"
+          :key="item.raw.id"
+          cols="12"
+          md="4"
+          sm="6"
+        >
+          <v-card border flat>
+            <v-card-item :subtitle="item.raw.role" :title="item.raw.name">
+              <template #prepend>
+                <v-avatar color="primary" variant="tonal">
+                  <span class="text-label-large">{{ initials(item.raw.name) }}</span>
+                </v-avatar>
+              </template>
+            </v-card-item>
+
+            <v-card-text class="d-flex align-center ga-2 text-medium-emphasis">
+              <v-icon icon="mdi-map-marker-outline" size="small" />
+              {{ item.raw.office }}
+            </v-card-text>
+          </v-card>
+        </v-col>
+      </v-row>
+    </template>
+
+    <template #no-data>
+      <p class="text-body-medium text-medium-emphasis text-center my-8">
+        No people match your search.
+      </p>
+    </template>
+
+    <template #footer="{ pageCount }">
+      <v-pagination
+        v-if="pageCount > 1"
+        v-model="page"
+        class="mt-4"
+        density="comfortable"
+        :length="pageCount"
+      />
+    </template>
+  </v-data-iterator>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { DataTableSortItem } from 'vuetify'
+
+interface Person {
+  id: number
+  name: string
+  role: string
+  office: string
+}
+
+const people: Person[] = [
+  { id: 1, name: 'Ada Lovelace', role: 'Staff engineer', office: 'London' },
+  { id: 2, name: 'Alan Turing', role: 'Research lead', office: 'Manchester' },
+  { id: 3, name: 'Annie Easley', role: 'Data analyst', office: 'Cleveland' },
+  { id: 4, name: 'Grace Hopper', role: 'Engineering manager', office: 'New York' },
+  { id: 5, name: 'Katherine Johnson', role: 'Data analyst', office: 'Hampton' },
+  { id: 6, name: 'Linus Torvalds', role: 'Principal engineer', office: 'Portland' },
+  { id: 7, name: 'Margaret Hamilton', role: 'Director of engineering', office: 'Boston' },
+  { id: 8, name: 'Mary Jackson', role: 'Engineer', office: 'Hampton' },
+  { id: 9, name: 'Radia Perlman', role: 'Network architect', office: 'Seattle' },
+  { id: 10, name: 'Tim Berners-Lee', role: 'Staff engineer', office: 'London' },
+]
+
+const sortBy: DataTableSortItem[] = [{ key: 'name', order: 'asc' }]
+
+const page = ref(1)
+
+// null after the search field is cleared
+const search = ref<string | null>('')
+
+function initials (name: string) {
+  return name
+    .split(' ')
+    .map((part) => part.charAt(0))
+    .join('')
+    .slice(0, 2)
+    .toUpperCase()
+}
+</script>

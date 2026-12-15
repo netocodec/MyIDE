@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_decode_raw
+# key: tf_io_decode_raw
+# group: tf.io
+# --
+tf.io.decode_raw(${1:input_bytes}, ${2:tf.uint8})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_test_is_cpu_target_available
+# key: tf_test_is_cpu_target_available
+# group: tf.test
+# --
+tf.test.is_cpu_target_available(${1:target})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_one_hot
+# key: tf_one_hot
+# group: tf
+# --
+tf.one_hot(${1:indices}, depth=${2:num_classes})$0

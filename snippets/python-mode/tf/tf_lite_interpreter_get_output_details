@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lite_interpreter_get_output_details
+# key: tf_lite_interpreter_get_output_details
+# group: tf.lite.Interpreter
+# --
+${1:output_details} = ${2:interpreter}.get_output_details()$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sysconfig_get_build_info
+# key: tf_sysconfig_get_build_info
+# group: tf.sysconfig
+# --
+tf.sysconfig.get_build_info()$0

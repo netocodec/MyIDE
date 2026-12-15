@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_encode_proto
+# key: tf_io_encode_proto
+# group: tf.io
+# --
+tf.io.encode_proto(${1:sizes}, ${2:values}, ${3:field_names}, ${4:message_type})$0

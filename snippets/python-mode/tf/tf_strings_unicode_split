@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_strings_unicode_split
+# key: tf_strings_unicode_split
+# group: tf.strings
+# --
+tf.strings.unicode_split(${1:input}, input_encoding=${2:"UTF-8"})$0

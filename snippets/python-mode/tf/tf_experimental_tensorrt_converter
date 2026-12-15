@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_tensorrt_converter
+# key: tf_experimental_tensorrt_converter
+# group: tf.experimental.tensorrt
+# --
+tf.experimental.tensorrt.Converter(input_saved_model_dir=${1:"saved_model"})$0

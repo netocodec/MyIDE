@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_profiler_experimental_stop
+# key: tf_profiler_experimental_stop
+# group: tf.profiler.experimental
+# --
+tf.profiler.experimental.stop($1)$0

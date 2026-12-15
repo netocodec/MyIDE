@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_linearoperatorcomposition
+# key: tf_linalg_linearoperatorcomposition
+# group: tf.linalg
+# --
+tf.linalg.LinearOperatorComposition(${1:operators})$0

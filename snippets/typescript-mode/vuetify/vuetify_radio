@@ -1,0 +1,40 @@
+# -*- mode: snippet -*-
+# name: vuetify_radio
+# key: vuetify_radio
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-radio-group v-model="plan" label="Plan" name="plan">
+    <!-- description adds a secondary line that is announced with the option -->
+    <v-radio
+      v-for="option in plans"
+      :key="option.id"
+      :description="option.description"
+      :disabled="!option.available"
+      :label="option.name"
+      :value="option.id"
+    />
+  </v-radio-group>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+type PlanId = 'free' | 'team' | 'enterprise'
+
+interface Plan {
+  id: PlanId
+  name: string
+  description: string
+  available: boolean
+}
+
+const plans: Plan[] = [
+  { id: 'free', name: 'Free', description: 'Up to 3 projects and 1 GB of storage', available: true },
+  { id: 'team', name: 'Team', description: '\$12 per member each month, unlimited projects', available: true },
+  { id: 'enterprise', name: 'Enterprise', description: 'Not available in your region yet', available: false },
+]
+
+const plan = ref<PlanId>('free')
+</script>

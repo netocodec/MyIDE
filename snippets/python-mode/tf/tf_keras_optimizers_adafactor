@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_optimizers_adafactor
+# key: tf_keras_optimizers_adafactor
+# group: tf.keras.optimizers
+# --
+tf.keras.optimizers.Adafactor(learning_rate=${1:1e-3})$0

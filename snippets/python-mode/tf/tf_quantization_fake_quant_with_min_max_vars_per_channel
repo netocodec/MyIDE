@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_quantization_fake_quant_with_min_max_vars_per_channel
+# key: tf_quantization_fake_quant_with_min_max_vars_per_channel
+# group: tf.quantization
+# --
+tf.quantization.fake_quant_with_min_max_vars_per_channel(${1:inputs}, ${2:min}, ${3:max})$0

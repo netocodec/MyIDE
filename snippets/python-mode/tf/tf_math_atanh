@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_atanh
+# key: tf_math_atanh
+# group: tf.math
+# --
+tf.math.atanh(${1:x})$0

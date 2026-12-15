@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_lookupenv
+# key: go_os_lookupenv
+# --
+os.LookupEnv($1)$0

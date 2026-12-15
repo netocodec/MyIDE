@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: nextTick
+# key: vue_nextTick
+# --
+nextTick(() => {
+  $0
+});

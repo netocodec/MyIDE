@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: FastAPI: RFC 9457 Problem Details error model
+# key: fastapi_error_model
+# group: FastAPI.Schemas
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ProblemDetail(BaseModel):
+    """RFC 9457 error body (application/problem+json)."""
+
+    type: str = "about:blank"
+    title: str
+    status: int
+    detail: str | None = None
+    instance: str | None = None
+$0

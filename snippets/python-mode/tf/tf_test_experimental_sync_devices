@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_test_experimental_sync_devices
+# key: tf_test_experimental_sync_devices
+# group: tf.test.experimental
+# --
+tf.test.experimental.sync_devices()$0

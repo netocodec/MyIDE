@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_to_variant
+# key: tf_data_experimental_to_variant
+# group: tf.data.experimental
+# --
+tf.data.experimental.to_variant(${1:dataset})$0

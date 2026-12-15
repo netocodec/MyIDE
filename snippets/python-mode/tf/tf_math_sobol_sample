@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_sobol_sample
+# key: tf_math_sobol_sample
+# group: tf.math
+# --
+tf.math.sobol_sample(${1:dim}, ${2:num_results}, dtype=${3:tf.float32})$0

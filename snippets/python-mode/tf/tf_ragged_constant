@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_ragged_constant
+# key: tf_ragged_constant
+# group: tf.ragged
+# --
+tf.ragged.constant(${1:[[1, 2, 3], [4], [5, 6]]})$0

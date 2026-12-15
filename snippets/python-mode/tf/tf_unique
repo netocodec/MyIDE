@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_unique
+# key: tf_unique
+# group: tf
+# --
+${1:y}, ${2:idx} = tf.unique(${3:x})$0

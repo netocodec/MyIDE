@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: API doc
+# key: api
+# --
+* ${1:Endpoint}
+
+#+begin_src restclient
+${2:$$(yas-choose-value '("GET" "POST" "PUT" "PATCH" "DELETE"))} ${3:https://}
+${4:None}:${5:None}
+
+#+end_src
+- 

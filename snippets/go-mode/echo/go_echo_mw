@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: echo middleware
+# key: go_echo_mw
+# --
+func ${1:Timing}(next echo.HandlerFunc) echo.HandlerFunc {
+	return func(c echo.Context) error {
+		start := time.Now()
+		err := next(c)
+		c.Logger().Infof("%s %s %s", c.Request().Method, c.Path(), time.Since(start))
+		return err
+	}
+}$0

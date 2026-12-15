@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_tree_map_shape_structure
+# key: tf_keras_tree_map_shape_structure
+# group: tf.keras.tree
+# --
+tf.keras.tree.map_shape_structure(${1:func}, ${2:structure})$0

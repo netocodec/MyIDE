@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_fieldsseq
+# key: go_strings_fieldsseq
+# --
+strings.FieldsSeq($1)$0

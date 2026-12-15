@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_datasetspec
+# key: tf_data_datasetspec
+# group: tf.data
+# --
+tf.data.DatasetSpec(${1:element_spec})$0

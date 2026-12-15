@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_sort_searchints
+# key: go_sort_searchints
+# --
+sort.SearchInts($1)$0

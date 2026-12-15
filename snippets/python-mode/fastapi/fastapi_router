@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: FastAPI: APIRouter module
+# key: fastapi_router
+# group: FastAPI.Routing
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from fastapi import APIRouter
+
+router = APIRouter(prefix="/${1:items}", tags=["$1"])
+$0

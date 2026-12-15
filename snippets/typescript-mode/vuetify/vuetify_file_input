@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: vuetify_file_input
+# key: vuetify_file_input
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-file-input
+    v-model="files"
+    accept="image/png, image/jpeg, application/pdf"
+    chips
+    counter
+    hint="PNG, JPEG or PDF, up to 5 MB each"
+    label="Attachments"
+    multiple
+    persistent-hint
+    prepend-icon=""
+    prepend-inner-icon="\$file"
+    :rules="rules"
+    show-size
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { ValidationRule } from 'vuetify'
+
+const maxFileSize = 5 * 1024 * 1024
+
+const files = ref<File[]>([])
+
+const rules: ValidationRule[] = [
+  (value: File[]) => value.every((file) => file.size <= maxFileSize) || 'Each file must be 5 MB or smaller',
+]
+</script>

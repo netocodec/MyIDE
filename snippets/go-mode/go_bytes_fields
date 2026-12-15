@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_fields
+# key: go_bytes_fields
+# --
+bytes.Fields($1)$0

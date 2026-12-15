@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: useRouter
+# key: vue_useRouter
+# --
+import { useRouter } from 'vue-router';
+
+const router = useRouter();$0

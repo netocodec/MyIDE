@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: @field_validator mode='wrap'
+# key: pydantic_field_validator_wrap
+# group: pydantic.validators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@field_validator('${1:field}', mode='wrap')
+@classmethod
+def ${2:validate_$1}(cls, value: Any, handler: ValidatorFunctionWrapHandler) -> ${3:str}:
+    try:
+        return handler(value)
+    except ValidationError:
+        ${0:raise}

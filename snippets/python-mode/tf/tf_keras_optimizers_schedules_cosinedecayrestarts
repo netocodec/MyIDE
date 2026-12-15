@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_optimizers_schedules_cosinedecayrestarts
+# key: tf_keras_optimizers_schedules_cosinedecayrestarts
+# group: tf.keras.optimizers.schedules
+# --
+tf.keras.optimizers.schedules.CosineDecayRestarts(initial_learning_rate=${1:1e-3}, first_decay_steps=${2:1000})$0

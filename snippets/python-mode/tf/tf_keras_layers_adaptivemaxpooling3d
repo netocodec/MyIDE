@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_adaptivemaxpooling3d
+# key: tf_keras_layers_adaptivemaxpooling3d
+# group: tf.keras.layers
+# --
+tf.keras.layers.AdaptiveMaxPooling3D(output_size=${1:1})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strconv_quoterunetographic
+# key: go_strconv_quoterunetographic
+# --
+strconv.QuoteRuneToGraphic($1)$0

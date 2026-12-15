@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_reciprocal_no_nan
+# key: tf_math_reciprocal_no_nan
+# group: tf.math
+# --
+tf.math.reciprocal_no_nan(${1:x})$0

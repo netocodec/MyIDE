@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_gradienttape_reset
+# key: tf_gradienttape_reset
+# group: tf.GradientTape
+# --
+${1:tape}.reset()$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_array_to_img
+# key: tf_keras_utils_array_to_img
+# group: tf.keras.utils
+# --
+tf.keras.utils.array_to_img(${1:x})$0

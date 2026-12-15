@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: queued job
+# key: job
+# --
+<?php
+
+namespace App\\Jobs;
+
+use Illuminate\\Bus\\Queueable;
+use Illuminate\\Contracts\\Queue\\ShouldQueue;
+use Illuminate\\Foundation\\Bus\\Dispatchable;
+use Illuminate\\Queue\\InteractsWithQueue;
+use Illuminate\\Queue\\SerializesModels;
+
+class ${1:ProcessName} implements ShouldQueue
+{
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    public function __construct(
+        public ${2:Model} \$${3:model},
+    ) {
+    }
+
+    public function handle(): void
+    {
+        $0
+    }
+}

@@ -1,0 +1,43 @@
+# -*- mode: snippet -*-
+# name: vuetify_date_picker
+# key: vuetify_date_picker
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- the model is a Date. min and max bound the calendar, allowed-dates rules
+       out single days (here Sundays), and show-adjacent-months fills the
+       first and last week with the days of the neighbouring months. -->
+  <v-date-picker
+    v-model="date"
+    :allowed-dates="isDeliveryDay"
+    color="primary"
+    :max="latest"
+    :min="earliest"
+    show-adjacent-months
+    title="Delivery date"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+function daysFromToday (days: number) {
+  const date = new Date()
+  date.setHours(0, 0, 0, 0)
+  date.setDate(date.getDate() + days)
+  return date
+}
+
+// deliveries can be booked from tomorrow, up to eight weeks ahead
+const earliest = daysFromToday(1)
+const latest = daysFromToday(56)
+
+// null until a day is chosen
+const date = ref<Date | null>(null)
+
+// no deliveries on Sundays
+function isDeliveryDay (day: unknown) {
+  return day instanceof Date && day.getDay() !== 0
+}
+</script>

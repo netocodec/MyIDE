@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_broadcast_dynamic_shape
+# key: tf_broadcast_dynamic_shape
+# group: tf
+# --
+tf.broadcast_dynamic_shape(${1:shape_x}, ${2:shape_y})$0

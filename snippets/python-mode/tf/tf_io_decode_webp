@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_decode_webp
+# key: tf_io_decode_webp
+# group: tf.io
+# --
+tf.io.decode_webp(${1:contents}, channels=${2:0}, dtype=${3:tf.uint8})$0

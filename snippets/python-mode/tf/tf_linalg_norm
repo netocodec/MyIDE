@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_norm
+# key: tf_linalg_norm
+# group: tf.linalg
+# --
+tf.linalg.norm(${1:tensor}, ord=${2:"euclidean"}, axis=${3:None})$0

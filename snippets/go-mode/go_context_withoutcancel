@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_context_withoutcancel
+# key: go_context_withoutcancel
+# --
+context.WithoutCancel($1)$0

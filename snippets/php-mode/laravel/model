@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: laravel model
+# key: model
+# --
+<?php
+
+namespace App\\Models;
+
+use Illuminate\\Database\\Eloquent\\Factories\\HasFactory;
+use Illuminate\\Database\\Eloquent\\Model;
+
+class ${1:ModelName} extends Model
+{
+    use HasFactory;
+
+    protected \$fillable = [
+        '${2:name}',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'created_at' => 'datetime',
+        ];
+    }
+
+    public function ${3:related}(): ${4:BelongsTo}
+    {
+        return \$this->${5:belongsTo}(${6:Related}::class);
+    }
+}

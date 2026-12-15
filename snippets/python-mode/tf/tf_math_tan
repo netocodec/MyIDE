@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_tan
+# key: tf_math_tan
+# group: tf.math
+# --
+tf.math.tan(${1:x})$0

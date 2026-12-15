@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_raggedtensor_from_uniform_row_length
+# key: tf_raggedtensor_from_uniform_row_length
+# group: tf.RaggedTensor
+# --
+tf.RaggedTensor.from_uniform_row_length(values=${1:values}, uniform_row_length=${2:2})$0

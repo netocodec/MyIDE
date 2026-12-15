@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strconv_quotedprefix
+# key: go_strconv_quotedprefix
+# --
+strconv.QuotedPrefix($1)$0

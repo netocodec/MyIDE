@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strconv_itoa
+# key: go_strconv_itoa
+# --
+strconv.Itoa($1)$0

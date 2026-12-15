@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_losses_get
+# key: tf_keras_losses_get
+# group: tf.keras.losses
+# --
+tf.keras.losses.get(${1:identifier})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_numpy_function
+# key: tf_numpy_function
+# group: tf
+# --
+tf.numpy_function(func=${1:fn}, inp=[${2:x}], Tout=${3:tf.float32})$0

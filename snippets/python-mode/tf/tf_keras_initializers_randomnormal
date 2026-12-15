@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_initializers_randomnormal
+# key: tf_keras_initializers_randomnormal
+# group: tf.keras.initializers
+# --
+tf.keras.initializers.RandomNormal(mean=${1:0.0}, stddev=${2:0.05})$0

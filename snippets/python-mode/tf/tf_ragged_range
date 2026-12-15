@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_ragged_range
+# key: tf_ragged_range
+# group: tf.ragged
+# --
+tf.ragged.range(${1:starts}, ${2:limits})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_rgb_to_hsv
+# key: tf_image_rgb_to_hsv
+# group: tf.image
+# --
+tf.image.rgb_to_hsv(${1:images})$0

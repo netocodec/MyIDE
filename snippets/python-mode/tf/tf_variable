@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_variable
+# key: tf_variable
+# group: tf
+# --
+tf.Variable(${1:initial_value}, trainable=${2:True}, name=${3:"variable"})$0

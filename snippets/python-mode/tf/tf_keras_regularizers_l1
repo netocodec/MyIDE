@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_regularizers_l1
+# key: tf_keras_regularizers_l1
+# group: tf.keras.regularizers
+# --
+tf.keras.regularizers.L1(${1:0.01})$0

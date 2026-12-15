@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_bias_add
+# key: tf_nn_bias_add
+# group: tf.nn
+# --
+tf.nn.bias_add(${1:value}, ${2:bias})$0

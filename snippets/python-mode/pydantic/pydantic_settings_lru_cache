@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: Cached settings getter
+# key: pydantic_settings_lru_cache
+# group: pydantic.settings
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@lru_cache
+def ${1:get_settings}() -> ${2:Settings}:
+    return $2()
+$0

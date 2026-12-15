@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_byteslist
+# key: tf_train_byteslist
+# group: tf.train
+# --
+tf.train.BytesList(value=[${1:value}])$0

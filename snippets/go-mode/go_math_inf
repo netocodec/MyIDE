@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_inf
+# key: go_math_inf
+# --
+math.Inf($1)$0

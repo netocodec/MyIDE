@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_link
+# key: go_os_link
+# --
+os.Link($1)$0

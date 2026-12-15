@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_gelu
+# key: tf_nn_gelu
+# group: tf.nn
+# --
+tf.nn.gelu(${1:features})$0

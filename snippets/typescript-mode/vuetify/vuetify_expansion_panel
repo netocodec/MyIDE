@@ -1,0 +1,38 @@
+# -*- mode: snippet -*-
+# name: vuetify_expansion_panel
+# key: vuetify_expansion_panel
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-expansion-panels v-model="opened" multiple>
+    <v-expansion-panel title="Shipping address" value="shipping">
+      <v-expansion-panel-text>
+        <v-text-field
+          v-model="address"
+          hide-details="auto"
+          label="Street and number"
+        />
+      </v-expansion-panel-text>
+    </v-expansion-panel>
+
+    <v-expansion-panel
+      text="Standard delivery arrives within three to five working days."
+      title="Delivery options"
+      value="delivery"
+    />
+
+    <v-expansion-panel
+      disabled
+      title="Gift wrapping (unavailable for this order)"
+      value="gift"
+    />
+  </v-expansion-panels>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const opened = ref<string[]>(['shipping'])
+const address = ref('')
+</script>

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_initializers_lecunnormal
+# key: tf_keras_initializers_lecunnormal
+# group: tf.keras.initializers
+# --
+tf.keras.initializers.LecunNormal($1)$0

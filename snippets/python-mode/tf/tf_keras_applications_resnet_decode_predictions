@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_applications_resnet_decode_predictions
+# key: tf_keras_applications_resnet_decode_predictions
+# group: tf.keras.applications.resnet
+# --
+tf.keras.applications.resnet.decode_predictions(${1:predictions}, top=${2:5})$0

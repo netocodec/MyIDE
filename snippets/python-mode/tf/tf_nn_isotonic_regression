@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_isotonic_regression
+# key: tf_nn_isotonic_regression
+# group: tf.nn
+# --
+tf.nn.isotonic_regression(${1:inputs}, axis=${2:-1})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_randomposterization
+# key: tf_keras_layers_randomposterization
+# group: tf.keras.layers
+# --
+tf.keras.layers.RandomPosterization(factor=${1:4})$0

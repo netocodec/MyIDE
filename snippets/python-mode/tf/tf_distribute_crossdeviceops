@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_crossdeviceops
+# key: tf_distribute_crossdeviceops
+# group: tf.distribute
+# --
+isinstance(${1:cross_device_ops}, tf.distribute.CrossDeviceOps)$0

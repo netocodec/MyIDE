@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_queue_priorityqueue
+# key: tf_queue_priorityqueue
+# group: tf.queue
+# --
+tf.queue.PriorityQueue(${1:capacity}, ${2:types})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_detectcontenttype
+# key: go_http_detectcontenttype
+# --
+http.DetectContentType($1)$0

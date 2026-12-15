@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: __ translation
+# key: trans
+# --
+__('${1:messages.welcome}')$0

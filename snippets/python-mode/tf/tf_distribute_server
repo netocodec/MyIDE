@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_server
+# key: tf_distribute_server
+# group: tf.distribute
+# --
+tf.distribute.Server(${1:cluster_spec}, job_name=${2:"worker"}, task_index=${3:0})$0

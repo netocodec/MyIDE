@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tuple
+# key: tf_tuple
+# group: tf
+# --
+tf.tuple(${1:tensors})$0

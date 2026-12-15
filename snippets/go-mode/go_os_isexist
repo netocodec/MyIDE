@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_isexist
+# key: go_os_isexist
+# --
+os.IsExist($1)$0

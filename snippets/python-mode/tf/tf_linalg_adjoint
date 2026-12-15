@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_adjoint
+# key: tf_linalg_adjoint
+# group: tf.linalg
+# --
+tf.linalg.adjoint(${1:matrix})$0

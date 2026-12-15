@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Field with Decimal constraints
+# key: pydantic_field_decimal
+# group: pydantic.fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:price}: Decimal = Field(max_digits=${2:10}, decimal_places=${3:2})
+$0

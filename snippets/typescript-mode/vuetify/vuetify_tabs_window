@@ -1,0 +1,71 @@
+# -*- mode: snippet -*-
+# name: vuetify_tabs_window
+# key: vuetify_tabs_window
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- vertical tabs beside the content on larger screens, a regular tab strip
+       above it on phones -->
+  <v-card border :class="{ 'd-flex': !mobile }" flat min-height="240">
+    <v-tabs v-model="section" color="primary" :direction="direction">
+      <v-tab
+        v-for="item in sections"
+        :key="item.value"
+        :prepend-icon="item.icon"
+        :value="item.value"
+      >
+        {{ item.title }}
+      </v-tab>
+    </v-tabs>
+
+    <v-divider :vertical="!mobile" />
+
+    <v-tabs-window v-model="section" class="flex-grow-1" :direction="direction">
+      <v-tabs-window-item v-for="item in sections" :key="item.value" :value="item.value">
+        <v-card-title>{{ item.title }}</v-card-title>
+        <v-card-text>{{ item.description }}</v-card-text>
+      </v-tabs-window-item>
+    </v-tabs-window>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { useDisplay } from 'vuetify'
+
+type SectionId = 'profile' | 'security' | 'notifications'
+
+interface Section {
+  value: SectionId
+  title: string
+  icon: string
+  description: string
+}
+
+const sections: Section[] = [
+  {
+    value: 'profile',
+    title: 'Profile',
+    icon: 'mdi-account-outline',
+    description: 'Your name, photo and the contact details other people can see.',
+  },
+  {
+    value: 'security',
+    title: 'Security',
+    icon: 'mdi-shield-lock-outline',
+    description: 'Password, two-factor authentication and active sessions.',
+  },
+  {
+    value: 'notifications',
+    title: 'Notifications',
+    icon: 'mdi-bell-outline',
+    description: 'Choose what you are notified about and how.',
+  },
+]
+
+const { mobile } = useDisplay()
+const direction = computed(() => (mobile.value ? 'horizontal' : 'vertical'))
+
+const section = ref<SectionId>('profile')
+</script>

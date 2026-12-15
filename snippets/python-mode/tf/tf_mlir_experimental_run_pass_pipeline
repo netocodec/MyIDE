@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_mlir_experimental_run_pass_pipeline
+# key: tf_mlir_experimental_run_pass_pipeline
+# group: tf.mlir.experimental
+# --
+tf.mlir.experimental.run_pass_pipeline(${1:mlir_txt}, ${2:pass_pipeline})$0

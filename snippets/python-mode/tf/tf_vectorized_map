@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_vectorized_map
+# key: tf_vectorized_map
+# group: tf
+# --
+tf.vectorized_map(${1:lambda x: x}, ${2:elems})$0

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: InstanceOf type
+# key: pydantic_instance_of
+# group: pydantic.validators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:field}: InstanceOf[${2:MyClass}]
+$0

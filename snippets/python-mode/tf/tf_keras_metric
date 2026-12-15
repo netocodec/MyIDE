@@ -1,0 +1,23 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metric
+# key: tf_keras_metric
+# group: tf.keras
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:BinaryTruePositives}(tf.keras.Metric):
+    def __init__(self, name=${2:"binary_true_positives"}, **kwargs):
+        super().__init__(name=name, **kwargs)
+        self.${3:true_positives} = self.add_variable(
+            shape=(), initializer="zeros", name="$3"
+        )
+
+    def update_state(self, y_true, y_pred, sample_weight=None):
+        y_true = tf.cast(y_true, tf.bool)
+        y_pred = tf.cast(y_pred, tf.bool)
+        values = tf.cast(tf.logical_and(y_true, y_pred), self.dtype)
+        if sample_weight is not None:
+            values *= tf.cast(sample_weight, self.dtype)
+        self.$3.assign_add(tf.reduce_sum(values))
+
+    def result(self):
+        return self.$3$0

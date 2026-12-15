@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tensorarray_stack
+# key: tf_tensorarray_stack
+# group: tf.TensorArray
+# --
+${1:array}.stack()$0

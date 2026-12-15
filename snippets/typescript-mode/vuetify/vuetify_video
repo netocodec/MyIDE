@@ -1,0 +1,51 @@
+# -*- mode: snippet -*-
+# name: vuetify_video
+# key: vuetify_video
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-video draws its own controls over a native video element. image is
+       shown until the video starts, and chapters split the seek bar at each
+       start, given in seconds. hide-overlay leaves out the large button over
+       a paused video; the bar has a play button of its own. -->
+  <v-video
+    :ref="nameStartButton"
+    v-model:playing="playing"
+    aria-label="Time-lapse of a flower opening"
+    aspect-ratio="16/9"
+    :chapters="chapters"
+    color="primary"
+    hide-overlay
+    image="https://picsum.photos/id/1043/1280/720"
+    max-width="640"
+    rounded="lg"
+    :src="src"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { ComponentPublicInstance } from 'vue'
+import { VVideo } from 'vuetify/labs/VVideo'
+
+// a sample file: replace with the address of your own video
+const src = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4'
+
+const chapters = [
+  { start: 0, title: 'Bud' },
+  { start: 2, title: 'Opening' },
+  { start: 4, title: 'In bloom' },
+]
+
+const playing = ref(false)
+
+// The large play button over the image comes without an accessible name in
+// this release, and no prop or slot reaches it, so it is named here. Vue
+// calls a function ref each time this component renders, which
+// v-model:playing makes happen whenever playback starts or stops.
+function nameStartButton (player: Element | ComponentPublicInstance | null) {
+  const root: Element | null = player && '\$el' in player ? player.\$el : player
+  root?.querySelector('.v-video__center-icon--play')?.setAttribute('aria-label', 'Play video')
+}
+</script>

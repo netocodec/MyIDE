@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Field with validate_default
+# key: pydantic_field_validate_default
+# group: pydantic.fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:age}: ${2:int} = Field(default=${3:'12'}, validate_default=True)
+$0

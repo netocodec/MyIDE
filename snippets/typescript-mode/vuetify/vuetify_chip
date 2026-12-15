@@ -1,0 +1,52 @@
+# -*- mode: snippet -*-
+# name: vuetify_chip
+# key: vuetify_chip
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div v-if="filters.length > 0" class="d-flex flex-wrap align-center ga-2">
+    <span :id="labelId" class="text-body-medium text-medium-emphasis">Filters:</span>
+
+    <div :aria-labelledby="labelId" class="d-flex flex-wrap ga-2" role="group">
+      <!-- close-label names the remove button; without it every chip's
+           button would be announced as just "Close" -->
+      <v-chip
+        v-for="filter in filters"
+        :key="filter.id"
+        closable
+        :close-label="\`Remove filter \${filter.label}\`"
+        :prepend-icon="filter.icon"
+        @click:close="remove(filter.id)"
+      >
+        {{ filter.label }}
+      </v-chip>
+    </div>
+
+    <v-btn size="small" variant="text" @click="filters = []">Clear all</v-btn>
+  </div>
+
+  <p v-else class="text-body-medium text-medium-emphasis ma-0">No filters applied.</p>
+</template>
+
+<script setup lang="ts">
+import { ref, useId } from 'vue'
+
+interface Filter {
+  id: string
+  label: string
+  icon: string
+}
+
+const labelId = useId()
+
+const filters = ref<Filter[]>([
+  { id: 'status', label: 'Status: Open', icon: 'mdi-circle-outline' },
+  { id: 'assignee', label: 'Assignee: Ada Lovelace', icon: 'mdi-account-outline' },
+  { id: 'label', label: 'Label: Bug', icon: 'mdi-label-outline' },
+])
+
+function remove (id: string) {
+  filters.value = filters.value.filter((filter) => filter.id !== id)
+}
+</script>

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_fetch_layout
+# key: tf_experimental_dtensor_fetch_layout
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.fetch_layout(${1:tensor})$0

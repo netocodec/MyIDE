@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_inside_function
+# key: tf_inside_function
+# group: tf
+# --
+tf.inside_function()$0

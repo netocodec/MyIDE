@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Positive/negative number types
+# key: pydantic_number_types
+# group: pydantic.types
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:value}: ${2:$$(yas-choose-value '("PositiveInt" "NegativeInt" "NonNegativeInt" "NonPositiveInt" "PositiveFloat" "NegativeFloat" "NonNegativeFloat" "NonPositiveFloat" "FiniteFloat"))}
+$0

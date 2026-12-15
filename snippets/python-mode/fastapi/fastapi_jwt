@@ -1,0 +1,106 @@
+# -*- mode: snippet -*-
+# name: FastAPI: JWT auth module: password hashing, tokens, current user, login
+# key: fastapi_jwt
+# group: FastAPI.Security
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datetime import UTC, datetime, timedelta
+from typing import Annotated
+
+import jwt
+from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+from jwt.exceptions import InvalidTokenError
+from pwdlib import PasswordHash
+from pydantic import BaseModel
+from sqlmodel import select
+
+from ${1:app}.config import SettingsDep, get_settings
+from $1.db import SessionDep
+from $1.models import ${2:User}
+
+password_hash = PasswordHash.recommended()
+# Verified when the user does not exist, so response time does not leak usernames.
+DUMMY_HASH = password_hash.hash("dummy-password")
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="${3:/auth/token}")
+router = APIRouter(prefix="/auth", tags=["auth"])
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+
+
+def hash_password(password: str) -> str:
+    return password_hash.hash(password)
+
+
+def verify_password(password: str, hashed: str) -> bool:
+    return password_hash.verify(password, hashed)
+
+
+def create_access_token(subject: str, expires_delta: timedelta | None = None) -> str:
+    settings = get_settings()
+    now = datetime.now(UTC)
+    expire = now + (expires_delta or timedelta(minutes=settings.access_token_expire_minutes))
+    payload = {"sub": subject, "iat": now, "exp": expire}
+    return jwt.encode(
+        payload,
+        settings.jwt_secret_key.get_secret_value(),
+        algorithm=settings.jwt_algorithm,
+    )
+
+
+def authenticate_user(session: SessionDep, username: str, password: str) -> $2 | None:
+    user = session.exec(select($2).where($2.${4:username} == username)).first()
+    if user is None:
+        verify_password(password, DUMMY_HASH)
+        return None
+    if not verify_password(password, user.hashed_password):
+        return None
+    return user
+
+
+def get_current_user(
+    token: Annotated[str, Depends(oauth2_scheme)],
+    session: SessionDep,
+    settings: SettingsDep,
+) -> $2:
+    credentials_exception = HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Could not validate credentials",
+        headers={"WWW-Authenticate": "Bearer"},
+    )
+    try:
+        payload = jwt.decode(
+            token,
+            settings.jwt_secret_key.get_secret_value(),
+            algorithms=[settings.jwt_algorithm],
+            options={"require": ["exp", "sub"]},
+        )
+    except InvalidTokenError:
+        raise credentials_exception from None
+    user = session.get($2, int(payload["sub"]))
+    if user is None or not user.${5:is_active}:
+        raise credentials_exception
+    return user
+
+
+CurrentUserDep = Annotated[$2, Depends(get_current_user)]
+
+
+@router.post("/token")
+def login(
+    form: Annotated[OAuth2PasswordRequestForm, Depends()],
+    session: SessionDep,
+) -> Token:
+    user = authenticate_user(session, form.username, form.password)
+    if user is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Incorrect username or password",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    return Token(access_token=create_access_token(str(user.id)))
+$0

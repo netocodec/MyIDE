@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_dtype_policies_deserialize
+# key: tf_keras_dtype_policies_deserialize
+# group: tf.keras.dtype_policies
+# --
+tf.keras.dtype_policies.deserialize(${1:config})$0

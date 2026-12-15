@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dispatch_for_binary_elementwise_assert_apis
+# key: tf_experimental_dispatch_for_binary_elementwise_assert_apis
+# group: tf.experimental
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@tf.experimental.dispatch_for_binary_elementwise_assert_apis(${1:MaskedTensor}, ${2:MaskedTensor})
+def ${3:binary_elementwise_assert_api_handler}(assert_func, x, y):
+    ${4:pass}$0

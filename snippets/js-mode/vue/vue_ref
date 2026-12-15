@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: ref
+# key: vue_ref
+# --
+const ${1:count} = ref(${2:0});$0

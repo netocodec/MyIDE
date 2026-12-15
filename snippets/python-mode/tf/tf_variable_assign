@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_variable_assign
+# key: tf_variable_assign
+# group: tf.Variable
+# --
+${1:variable}.assign(${2:value})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_fieldsseq
+# key: go_bytes_fieldsseq
+# --
+bytes.FieldsSeq($1)$0

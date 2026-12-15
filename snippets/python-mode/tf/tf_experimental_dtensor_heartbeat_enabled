@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_heartbeat_enabled
+# key: tf_experimental_dtensor_heartbeat_enabled
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.heartbeat_enabled()$0

@@ -1,0 +1,23 @@
+# -*- mode: snippet -*-
+# name: FastAPI: SQLModel one-to-many relationship
+# key: fastapi_sqlmodel_relationship
+# group: FastAPI.Database
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sqlmodel import Field, Relationship, SQLModel
+
+
+class ${1:Team}(SQLModel, table=True):
+    id: int | None = Field(default=None, primary_key=True)
+    name: str = Field(index=True)
+
+    ${2:heroes}: list["${3:Hero}"] = Relationship(back_populates="${4:team}")
+
+
+class $3(SQLModel, table=True):
+    id: int | None = Field(default=None, primary_key=True)
+    name: str = Field(index=True)
+
+    $4_id: int | None = Field(default=None, foreign_key="${5:team}.id", ondelete="${6:SET NULL}")
+    $4: $1 | None = Relationship(back_populates="$2")
+$0

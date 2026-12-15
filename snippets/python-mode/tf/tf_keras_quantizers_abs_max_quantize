@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_quantizers_abs_max_quantize
+# key: tf_keras_quantizers_abs_max_quantize
+# group: tf.keras.quantizers
+# --
+tf.keras.quantizers.abs_max_quantize(${1:inputs}, ${2:axis}, dtype=${3:"int8"})$0

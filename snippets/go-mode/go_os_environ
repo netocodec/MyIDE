@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_environ
+# key: go_os_environ
+# --
+os.Environ($1)$0

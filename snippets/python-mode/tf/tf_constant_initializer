@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_constant_initializer
+# key: tf_constant_initializer
+# group: tf
+# --
+tf.constant_initializer(${1:0.0})$0

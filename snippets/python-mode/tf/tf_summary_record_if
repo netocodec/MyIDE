@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_summary_record_if
+# key: tf_summary_record_if
+# group: tf.summary
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with tf.summary.record_if(${1:lambda: step % 100 == 0}):
+    ${2:pass}$0

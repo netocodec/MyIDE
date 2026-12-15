@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_optionalspec
+# key: tf_optionalspec
+# group: tf
+# --
+tf.OptionalSpec(${1:element_spec})$0

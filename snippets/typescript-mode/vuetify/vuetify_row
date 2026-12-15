@@ -1,0 +1,40 @@
+# -*- mode: snippet -*-
+# name: vuetify_row
+# key: vuetify_row
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- density sets the gutter: default 24px, comfortable 16px, compact 8px -->
+  <v-row density="comfortable">
+    <v-col
+      v-for="stat in stats"
+      :key="stat.id"
+      cols="12"
+      lg="3"
+      sm="6"
+    >
+      <v-card border flat>
+        <v-card-text>
+          <div class="text-body-small text-medium-emphasis">{{ stat.label }}</div>
+          <div class="text-headline-small font-weight-medium">{{ stat.value }}</div>
+        </v-card-text>
+      </v-card>
+    </v-col>
+  </v-row>
+</template>
+
+<script setup lang="ts">
+interface Stat {
+  id: string
+  label: string
+  value: string
+}
+
+const stats: Stat[] = [
+  { id: 'revenue', label: 'Revenue', value: '\$48,200' },
+  { id: 'orders', label: 'Orders', value: '1,284' },
+  { id: 'customers', label: 'New customers', value: '312' },
+  { id: 'refunds', label: 'Refund rate', value: '1.8%' },
+]
+</script>

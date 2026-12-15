@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_split
+# key: tf_sparse_split
+# group: tf.sparse
+# --
+tf.sparse.split(sp_input=${1:sp_input}, num_split=${2:2}, axis=${3:0})$0

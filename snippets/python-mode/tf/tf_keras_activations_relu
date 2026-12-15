@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_activations_relu
+# key: tf_keras_activations_relu
+# group: tf.keras.activations
+# --
+tf.keras.activations.relu(${1:x}, threshold=${2:0.0})$0

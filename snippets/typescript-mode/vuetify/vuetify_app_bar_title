@@ -1,0 +1,26 @@
+# -*- mode: snippet -*-
+# name: vuetify_app_bar_title
+# key: vuetify_app_bar_title
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-app-bar>
+    <template #prepend>
+      <v-avatar class="ms-2" color="primary" rounded size="32">
+        <v-icon icon="mdi-hexagon-multiple-outline" size="small" />
+      </v-avatar>
+    </template>
+
+    <v-app-bar-title>
+      Acme Console
+      <v-chip class="ms-2" color="warning" size="x-small" variant="tonal">
+        {{ environment }}
+      </v-chip>
+    </v-app-bar-title>
+  </v-app-bar>
+</template>
+
+<script setup lang="ts">
+const environment = 'Staging'
+</script>

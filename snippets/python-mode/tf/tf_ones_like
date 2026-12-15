@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_ones_like
+# key: tf_ones_like
+# group: tf
+# --
+tf.ones_like(${1:input})$0

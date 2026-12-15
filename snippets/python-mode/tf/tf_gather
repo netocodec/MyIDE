@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_gather
+# key: tf_gather
+# group: tf
+# --
+tf.gather(${1:params}, ${2:indices}, axis=${3:0})$0

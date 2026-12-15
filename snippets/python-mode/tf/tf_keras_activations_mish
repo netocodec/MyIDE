@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_activations_mish
+# key: tf_keras_activations_mish
+# group: tf.keras.activations
+# --
+tf.keras.activations.mish(${1:x})$0

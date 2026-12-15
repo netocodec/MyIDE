@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sets_size
+# key: tf_sets_size
+# group: tf.sets
+# --
+tf.sets.size(${1:a})$0

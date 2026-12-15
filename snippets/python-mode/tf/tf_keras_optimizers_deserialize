@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_optimizers_deserialize
+# key: tf_keras_optimizers_deserialize
+# group: tf.keras.optimizers
+# --
+tf.keras.optimizers.deserialize(${1:config})$0

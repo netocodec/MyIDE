@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_client_id
+# key: tf_experimental_dtensor_client_id
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.client_id()$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_summary_flush
+# key: tf_summary_flush
+# group: tf.summary
+# --
+tf.summary.flush($1)$0

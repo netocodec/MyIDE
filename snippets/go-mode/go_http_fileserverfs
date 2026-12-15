@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_fileserverfs
+# key: go_http_fileserverfs
+# --
+http.FileServerFS($1)$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_sort_find
+# key: go_sort_find
+# --
+sort.Find($1)$0

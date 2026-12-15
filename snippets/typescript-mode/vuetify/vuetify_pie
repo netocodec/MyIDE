@@ -1,0 +1,46 @@
+# -*- mode: snippet -*-
+# name: vuetify_pie
+# key: vuetify_pie
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- every item needs a key. legend lists the items beside the chart, and a
+       click on an entry takes its slice out. inner-cut turns the pie into a
+       ring and hide-slice empties its middle, which the center slot fills.
+       The formats of the tooltip take the placeholders [title] and [value].
+       The chart is as wide as the element around it. -->
+  <v-sheet max-width="420">
+    <v-pie
+      :aria-label="summary"
+      hide-slice
+      inner-cut="62"
+      :items="channels"
+      :legend="{ position: 'right' }"
+      role="group"
+      size="220"
+      :tooltip="{ subtitleFormat: '[value] tickets' }"
+    >
+      <template #center="{ total }">
+        <div class="text-center">
+          <div class="text-headline-small">{{ total }}</div>
+          <div class="text-body-small text-medium-emphasis">tickets</div>
+        </div>
+      </template>
+    </v-pie>
+  </v-sheet>
+</template>
+
+<script setup lang="ts">
+import { VPie } from 'vuetify/labs/VPie'
+
+const channels = [
+  { key: 'email', title: 'Email', value: 412, color: '#1867C0' },
+  { key: 'chat', title: 'Chat', value: 268, color: '#2E7D32' },
+  { key: 'phone', title: 'Phone', value: 131, color: '#EF6C00' },
+  { key: 'social', title: 'Social media', value: 64, color: '#6A1B9A' },
+]
+
+// the chart is a drawing: this says in words what it shows
+const summary = \`Tickets by channel: \${channels.map((channel) => \`\${channel.title} \${channel.value}\`).join(', ')}\`
+</script>

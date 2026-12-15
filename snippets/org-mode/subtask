@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: Sub-Task
+# key: subtask
+# --
+- [ ] ${1:Title}
+$0

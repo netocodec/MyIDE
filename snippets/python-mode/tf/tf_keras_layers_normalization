@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_normalization
+# key: tf_keras_layers_normalization
+# group: tf.keras.layers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:normalizer} = tf.keras.layers.Normalization(axis=${2:-1})
+$1.adapt(${3:data})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_decode_compressed
+# key: tf_io_decode_compressed
+# group: tf.io
+# --
+tf.io.decode_compressed(${1:bytes}, compression_type=${2:"GZIP"})$0

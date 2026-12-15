@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_map
+# key: go_bytes_map
+# --
+bytes.Map($1)$0

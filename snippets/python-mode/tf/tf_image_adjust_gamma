@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_adjust_gamma
+# key: tf_image_adjust_gamma
+# group: tf.image
+# --
+tf.image.adjust_gamma(${1:image}, gamma=${2:0.8})$0

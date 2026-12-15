@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: tf_model_convlstm
+# key: tf_model_convlstm
+# group: tf.model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+inputs = tf.keras.Input(shape=${1:(None, 64, 64, 1)})  # (frames, height, width, channels)
+
+x = tf.keras.layers.ConvLSTM2D(
+    filters=64, kernel_size=(5, 5), padding="same", return_sequences=True, activation="relu"
+)(inputs)
+x = tf.keras.layers.BatchNormalization()(x)
+x = tf.keras.layers.ConvLSTM2D(
+    filters=64, kernel_size=(3, 3), padding="same", return_sequences=True, activation="relu"
+)(x)
+x = tf.keras.layers.BatchNormalization()(x)
+x = tf.keras.layers.ConvLSTM2D(
+    filters=64, kernel_size=(1, 1), padding="same", return_sequences=True, activation="relu"
+)(x)
+outputs = tf.keras.layers.Conv3D(
+    filters=1, kernel_size=(3, 3, 3), activation="sigmoid", padding="same"
+)(x)
+
+${2:model} = tf.keras.Model(inputs, outputs)
+$2.compile(
+    loss=tf.keras.losses.BinaryCrossentropy(),
+    optimizer=tf.keras.optimizers.Adam(),
+)$0

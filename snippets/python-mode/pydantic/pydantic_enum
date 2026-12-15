@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: Enum field
+# key: pydantic_enum
+# group: pydantic.types
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Color}(str, Enum):
+    ${2:RED} = '${3:red}'
+    ${4:BLUE} = '${5:blue}'
+
+
+class ${6:Model}(BaseModel):
+    ${7:color}: $1 = $1.$2
+    $0

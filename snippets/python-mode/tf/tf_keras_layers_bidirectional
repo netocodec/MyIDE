@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_bidirectional
+# key: tf_keras_layers_bidirectional
+# group: tf.keras.layers
+# --
+tf.keras.layers.Bidirectional(tf.keras.layers.LSTM(${1:64}, return_sequences=${2:False}), merge_mode=${3:"concat"})$0

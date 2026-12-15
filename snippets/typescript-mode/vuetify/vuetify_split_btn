@@ -1,0 +1,63 @@
+# -*- mode: snippet -*-
+# name: vuetify_split_btn
+# key: vuetify_split_btn
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-split-btn
+    color="primary"
+    :loading="saving"
+    menu-label="More save options"
+    prepend-icon="mdi-content-save-outline"
+    text="Save"
+    @click="save('save')"
+  >
+    <template #menu>
+      <v-list density="compact">
+        <v-list-item
+          v-for="option in options"
+          :key="option.id"
+          :prepend-icon="option.icon"
+          :title="option.title"
+          @click="save(option.id)"
+        />
+      </v-list>
+    </template>
+  </v-split-btn>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import { VSplitBtn } from 'vuetify/labs/VSplitBtn'
+
+type SaveMode = 'save' | 'draft' | 'publish' | 'template'
+
+interface SaveOption {
+  id: SaveMode
+  title: string
+  icon: string
+}
+
+const emit = defineEmits<{
+  save: [mode: SaveMode]
+}>()
+
+const options: SaveOption[] = [
+  { id: 'draft', title: 'Save as draft', icon: 'mdi-file-edit-outline' },
+  { id: 'publish', title: 'Save and publish', icon: 'mdi-publish' },
+  { id: 'template', title: 'Save as template', icon: 'mdi-content-copy' },
+]
+
+const saving = ref(false)
+
+async function save (mode: SaveMode) {
+  saving.value = true
+  try {
+    emit('save', mode)
+    await new Promise<void>((resolve) => setTimeout(resolve, 800))
+  } finally {
+    saving.value = false
+  }
+}
+</script>

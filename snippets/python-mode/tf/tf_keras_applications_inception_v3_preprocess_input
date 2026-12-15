@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_applications_inception_v3_preprocess_input
+# key: tf_keras_applications_inception_v3_preprocess_input
+# group: tf.keras.applications.inception_v3
+# --
+tf.keras.applications.inception_v3.preprocess_input(${1:x})$0

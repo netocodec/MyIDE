@@ -1,0 +1,57 @@
+# -*- mode: snippet -*-
+# name: vuetify_list_item_action
+# key: vuetify_list_item_action
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-list
+    v-model:selected="selected"
+    aria-label="Email notifications"
+    lines="two"
+    max-width="480"
+    select-strategy="leaf"
+  >
+    <v-list-item
+      v-for="option in options"
+      :key="option.id"
+      :subtitle="option.description"
+      :title="option.title"
+      :value="option.id"
+    >
+      <!-- the option itself is the control (aria-selected, Space/Enter); the
+           checkbox only mirrors its state, so it is hidden from assistive
+           technology and taken out of the tab order -->
+      <template #prepend="{ isSelected, select }">
+        <v-list-item-action start>
+          <v-checkbox-btn
+            aria-hidden="true"
+            :model-value="isSelected"
+            tabindex="-1"
+            @update:model-value="select(!isSelected)"
+          />
+        </v-list-item-action>
+      </template>
+    </v-list-item>
+  </v-list>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+type OptionId = 'mentions' | 'comments' | 'digest'
+
+interface NotificationOption {
+  id: OptionId
+  title: string
+  description: string
+}
+
+const options: NotificationOption[] = [
+  { id: 'mentions', title: 'Mentions', description: 'When someone mentions you in a comment' },
+  { id: 'comments', title: 'Comments', description: 'New comments on items you follow' },
+  { id: 'digest', title: 'Weekly digest', description: 'A summary of activity every Monday' },
+]
+
+const selected = ref<OptionId[]>(['mentions'])
+</script>

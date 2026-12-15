@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_optimizer_set_jit
+# key: tf_config_optimizer_set_jit
+# group: tf.config.optimizer
+# --
+tf.config.optimizer.set_jit(${1:"autoclustering"})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_strings_format
+# key: tf_strings_format
+# group: tf.strings
+# --
+tf.strings.format(${1:"value: \{\}"}, ${2:x})$0

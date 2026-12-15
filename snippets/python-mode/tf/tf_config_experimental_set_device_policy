@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_experimental_set_device_policy
+# key: tf_config_experimental_set_device_policy
+# group: tf.config.experimental
+# --
+tf.config.experimental.set_device_policy(${1:device_policy})$0

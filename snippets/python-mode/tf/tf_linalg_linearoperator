@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_linearoperator
+# key: tf_linalg_linearoperator
+# group: tf.linalg
+# --
+isinstance(${1:operator}, tf.linalg.LinearOperator)$0

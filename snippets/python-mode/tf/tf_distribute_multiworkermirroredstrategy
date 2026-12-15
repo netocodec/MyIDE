@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_multiworkermirroredstrategy
+# key: tf_distribute_multiworkermirroredstrategy
+# group: tf.distribute
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:strategy} = tf.distribute.MultiWorkerMirroredStrategy($2)
+with $1.scope():
+    ${3:pass}$0

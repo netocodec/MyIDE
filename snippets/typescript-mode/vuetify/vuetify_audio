@@ -1,0 +1,37 @@
+# -*- mode: snippet -*-
+# name: vuetify_audio
+# key: vuetify_audio
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="480">
+    <v-card-item subtitle="Field recording · 3 seconds" title="Roar">
+      <template #prepend>
+        <v-avatar color="primary" :icon="playing ? 'mdi-volume-high' : 'mdi-music-note'" variant="tonal" />
+      </template>
+    </v-card-item>
+
+    <!-- v-audio draws its own controls over a hidden audio element. actions
+         lists the controls of the bar in order, with "-" for a spacer.
+         Without "progress" among them the seek bar gets a row of its own,
+         with the elapsed and the total time below it. -->
+    <v-audio
+      v-model:playing="playing"
+      :actions="['play', '-', 'volume']"
+      class="px-2 pb-2"
+      color="primary"
+      :src="src"
+    />
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import { VAudio } from 'vuetify/labs/VAudio'
+
+// a sample file: replace with the address of your own recording
+const src = 'https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3'
+
+const playing = ref(false)
+</script>

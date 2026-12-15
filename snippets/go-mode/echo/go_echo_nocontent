@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: echo no content
+# key: go_echo_nocontent
+# --
+return c.NoContent(http.StatusNoContent)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_bitcast
+# key: tf_bitcast
+# group: tf
+# --
+tf.bitcast(${1:input}, ${2:type})$0

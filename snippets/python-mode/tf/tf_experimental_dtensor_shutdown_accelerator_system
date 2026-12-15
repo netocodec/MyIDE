@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_shutdown_accelerator_system
+# key: tf_experimental_dtensor_shutdown_accelerator_system
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.shutdown_accelerator_system()$0

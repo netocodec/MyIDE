@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_parsetime
+# key: go_http_parsetime
+# --
+http.ParseTime($1)$0

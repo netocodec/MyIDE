@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_newrequestwithcontext
+# key: go_http_newrequestwithcontext
+# --
+http.NewRequestWithContext($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_timeseries_dataset_from_array
+# key: tf_keras_utils_timeseries_dataset_from_array
+# group: tf.keras.utils
+# --
+tf.keras.utils.timeseries_dataset_from_array(${1:data}, ${2:targets}, sequence_length=${3:sequence_length}, batch_size=${4:32})$0

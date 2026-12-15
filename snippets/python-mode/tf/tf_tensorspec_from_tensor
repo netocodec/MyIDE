@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tensorspec_from_tensor
+# key: tf_tensorspec_from_tensor
+# group: tf.TensorSpec
+# --
+tf.TensorSpec.from_tensor(${1:tensor})$0

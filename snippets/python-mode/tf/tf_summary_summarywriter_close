@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_summary_summarywriter_close
+# key: tf_summary_summarywriter_close
+# group: tf.summary.SummaryWriter
+# --
+${1:writer}.close()$0

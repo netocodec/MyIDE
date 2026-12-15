@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_acosh
+# key: go_math_acosh
+# --
+math.Acosh($1)$0

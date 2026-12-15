@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_svd
+# key: tf_linalg_svd
+# group: tf.linalg
+# --
+${1:s}, ${2:u}, ${3:v} = tf.linalg.svd(${4:tensor})$0

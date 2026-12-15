@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_cache
+# key: tf_data_dataset_cache
+# group: tf.data.Dataset
+# --
+${1:dataset} = $1.cache($2)$0

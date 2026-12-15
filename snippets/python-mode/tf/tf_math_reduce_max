@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_reduce_max
+# key: tf_math_reduce_max
+# group: tf.math
+# --
+tf.math.reduce_max(${1:input_tensor}, axis=${2:None}, keepdims=${3:False})$0

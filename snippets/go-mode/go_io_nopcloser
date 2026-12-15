@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_io_nopcloser
+# key: go_io_nopcloser
+# --
+io.NopCloser($1)$0

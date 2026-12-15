@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_sequential_pop
+# key: tf_keras_sequential_pop
+# group: tf.keras.Sequential
+# --
+${1:model}.pop()$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strconv_canbackquote
+# key: go_strconv_canbackquote
+# --
+strconv.CanBackquote($1)$0

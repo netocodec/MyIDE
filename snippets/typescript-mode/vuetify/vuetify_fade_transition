@@ -1,0 +1,56 @@
+# -*- mode: snippet -*-
+# name: vuetify_fade_transition
+# key: vuetify_fade_transition
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="420">
+    <v-card-text>
+      <v-textarea
+        v-model="note"
+        auto-grow
+        hide-details
+        label="Note"
+        rows="3"
+        @update:model-value="scheduleSave"
+      />
+
+      <!-- one state fades out before the other fades in (mode="out-in").
+           Elements that replace each other need a key each. -->
+      <div class="text-body-small text-medium-emphasis mt-2" role="status">
+        <v-fade-transition mode="out-in">
+          <span v-if="saving" key="saving">Saving…</span>
+          <span v-else key="saved">All changes saved</span>
+        </v-fade-transition>
+      </div>
+    </v-card-text>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { onBeforeUnmount, ref } from 'vue'
+
+const note = ref('')
+const saving = ref(false)
+
+let timer: ReturnType<typeof setTimeout> | undefined
+
+// saves one second after the last keystroke
+function scheduleSave () {
+  saving.value = true
+  clearTimeout(timer)
+  timer = setTimeout(save, 1000)
+}
+
+async function save () {
+  try {
+    // replace with a request to your API
+    await new Promise<void>((resolve) => setTimeout(resolve, 400))
+  } finally {
+    saving.value = false
+  }
+}
+
+onBeforeUnmount(() => clearTimeout(timer))
+</script>

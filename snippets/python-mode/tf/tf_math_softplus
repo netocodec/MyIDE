@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_softplus
+# key: tf_math_softplus
+# group: tf.math
+# --
+tf.math.softplus(${1:features})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_losses_kld
+# key: tf_keras_losses_kld
+# group: tf.keras.losses
+# --
+tf.keras.losses.KLD(${1:y_true}, ${2:y_pred})$0

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: interface
+# key: go_iface
+# --
+// ${1:Name} ${2:describes ...}.
+type ${1:Name} interface {
+	${3:Method}(${4:ctx context.Context}) (${5:error})
+}$0

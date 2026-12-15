@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: Annotated WrapValidator
+# key: pydantic_wrap_validator
+# group: pydantic.validators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def ${1:truncate}(value: Any, handler: ValidatorFunctionWrapHandler) -> ${2:str}:
+    try:
+        return handler(value)
+    except ValidationError as err:
+        if err.errors()[0]['type'] == '${3:string_too_long}':
+            return handler(value[:${4:5}])
+        raise
+
+
+${5:my_string}: Annotated[$2, Field(max_length=$4), WrapValidator($1)]
+$0

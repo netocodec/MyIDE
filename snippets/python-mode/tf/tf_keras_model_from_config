@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_keras_model_from_config
+# key: tf_keras_model_from_config
+# group: tf.keras.Model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@classmethod
+def from_config(cls, config):
+    ${1:return cls(**config)}$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_initializers_orthogonal
+# key: tf_keras_initializers_orthogonal
+# group: tf.keras.initializers
+# --
+tf.keras.initializers.Orthogonal(gain=${1:1.0})$0

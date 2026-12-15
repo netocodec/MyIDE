@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_experimental_partitioners_maxsizepartitioner
+# key: tf_distribute_experimental_partitioners_maxsizepartitioner
+# group: tf.distribute.experimental.partitioners
+# --
+tf.distribute.experimental.partitioners.MaxSizePartitioner(${1:max_shard_bytes})$0

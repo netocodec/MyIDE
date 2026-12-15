@@ -1,0 +1,43 @@
+# -*- mode: snippet -*-
+# name: vuetify_switch
+# key: vuetify_switch
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- the new value is applied at once and rolled back if saving fails;
+       readonly blocks further changes while the request is running -->
+  <v-switch
+    v-model="enabled"
+    color="primary"
+    hide-details="auto"
+    inset
+    label="Email me about new sign-ins"
+    :loading="saving"
+    :messages="error"
+    :readonly="saving"
+    @update:model-value="save"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const enabled = ref(true)
+const saving = ref(false)
+const error = ref('')
+
+async function save () {
+  saving.value = true
+  error.value = ''
+  try {
+    // replace with a request to your API
+    await new Promise<void>((resolve) => setTimeout(resolve, 800))
+  } catch {
+    enabled.value = !enabled.value
+    error.value = 'The setting could not be saved. Try again.'
+  } finally {
+    saving.value = false
+  }
+}
+</script>

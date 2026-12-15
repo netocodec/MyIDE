@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_assert
+# key: tf_assert
+# group: tf
+# --
+tf.Assert(${1:condition}, [${2:x}])$0

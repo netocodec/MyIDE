@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_bincount
+# key: tf_math_bincount
+# group: tf.math
+# --
+tf.math.bincount(${1:arr})$0

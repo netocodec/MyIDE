@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: vuetify_otp_field
+# key: vuetify_otp_field
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- the fields slot replaces the default layout: place one v-otp-field per
+       character and give each its zero-based index -->
+  <v-otp-input
+    v-model="pin"
+    aria-label="PIN"
+    :length="length"
+    masked
+    type="number"
+  >
+    <template #fields>
+      <v-otp-field v-for="position in length" :key="position" :index="position - 1" />
+    </template>
+  </v-otp-input>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const length = 4
+
+const pin = ref('')
+</script>

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Experimental partial JSON validation
+# key: pydantic_partial_validation
+# group: pydantic.type_adapter
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:result} = TypeAdapter(${2:list[Model]}).validate_json(${3:partial_json}, experimental_allow_partial=${4:True})
+$0

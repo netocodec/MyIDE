@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_optimizer_get_experimental_options
+# key: tf_config_optimizer_get_experimental_options
+# group: tf.config.optimizer
+# --
+tf.config.optimizer.get_experimental_options()$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_negative
+# key: tf_negative
+# group: tf
+# --
+tf.negative(${1:x})$0

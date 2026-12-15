@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_ragged_cross
+# key: tf_ragged_cross
+# group: tf.ragged
+# --
+tf.ragged.cross(${1:inputs})$0

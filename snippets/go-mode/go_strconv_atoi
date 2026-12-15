@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strconv_atoi
+# key: go_strconv_atoi
+# --
+strconv.Atoi($1)$0

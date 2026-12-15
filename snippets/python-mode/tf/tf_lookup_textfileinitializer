@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lookup_textfileinitializer
+# key: tf_lookup_textfileinitializer
+# group: tf.lookup
+# --
+tf.lookup.TextFileInitializer(${1:"vocab.txt"}, key_dtype=${2:tf.string}, key_index=${3:tf.lookup.TextFileIndex.WHOLE_LINE}, value_dtype=${4:tf.int64}, value_index=${5:tf.lookup.TextFileIndex.LINE_NUMBER})$0

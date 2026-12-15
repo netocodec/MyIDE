@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_hashedcrossing
+# key: tf_keras_layers_hashedcrossing
+# group: tf.keras.layers
+# --
+tf.keras.layers.HashedCrossing(num_bins=${1:1000})$0

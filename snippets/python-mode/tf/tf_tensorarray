@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tensorarray
+# key: tf_tensorarray
+# group: tf
+# --
+tf.TensorArray(${1:tf.float32}, size=${2:0}, dynamic_size=${3:True})$0

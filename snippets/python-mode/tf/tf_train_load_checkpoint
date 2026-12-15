@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_load_checkpoint
+# key: tf_train_load_checkpoint
+# group: tf.train
+# --
+tf.train.load_checkpoint(${1:ckpt_dir_or_file})$0

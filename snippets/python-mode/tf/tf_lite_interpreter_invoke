@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lite_interpreter_invoke
+# key: tf_lite_interpreter_invoke
+# group: tf.lite.Interpreter
+# --
+${1:interpreter}.invoke()$0

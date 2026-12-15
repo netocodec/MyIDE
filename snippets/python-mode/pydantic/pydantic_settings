@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: BaseSettings class
+# key: pydantic_settings
+# group: pydantic.settings
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Settings}(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_prefix='${2:APP_}',
+        env_file='${3:.env}',
+        env_file_encoding='utf-8',
+        ${4:extra='ignore',}
+    )
+
+    ${5:debug}: ${6:bool} = ${7:False}
+    $0

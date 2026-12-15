@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_raggedtensor_bounding_shape
+# key: tf_raggedtensor_bounding_shape
+# group: tf.RaggedTensor
+# --
+${1:rt}.bounding_shape()$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: array_filter
+# key: array_filter
+# --
+array_filter(\$${1:array}, function (\$${2:value}) {
+    return $0;
+});

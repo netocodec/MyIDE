@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Include a router
+# key: fastapi_include_router
+# group: FastAPI.Routing
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:app}.include_router(${2:items}.router, prefix="${3:/api/v1}")$0

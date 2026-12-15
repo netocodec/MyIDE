@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_keras_callbacks_callback_on_predict_begin
+# key: tf_keras_callbacks_callback_on_predict_begin
+# group: tf.keras.callbacks.Callback
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def on_predict_begin(self, logs=None):
+    ${1:pass}$0

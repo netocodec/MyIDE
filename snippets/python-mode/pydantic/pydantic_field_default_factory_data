@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: default_factory using validated data
+# key: pydantic_field_default_factory_data
+# group: pydantic.fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:username}: ${2:str} = Field(default_factory=lambda data: data['${3:email}'])
+$0

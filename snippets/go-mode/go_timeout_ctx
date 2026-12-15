@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: context timeout
+# key: go_timeout_ctx
+# --
+ctx, cancel := context.WithTimeout(${1:context.Background()}, ${2:5} * time.Second)
+defer cancel()
+$0

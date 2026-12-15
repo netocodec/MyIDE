@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: vuetify_mask_input
+# key: vuetify_mask_input
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- mask tokens: # digit, A/a letter (upper/lower), N/n digit or letter;
+       built-in masks such as "phone", "credit-card" or "date" work by name.
+       The model holds the unmasked value unless return-masked-value is set. -->
+  <v-mask-input
+    v-model="phone"
+    autocomplete="tel-national"
+    inputmode="tel"
+    label="Phone number"
+    mask="(###) ###-####"
+    max-width="320"
+    name="phone"
+    placeholder="(555) 010-0199"
+    :rules="rules"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { ValidationRule } from 'vuetify'
+import { VMaskInput } from 'vuetify/labs/VMaskInput'
+
+const phone = ref('')
+
+const rules: ValidationRule[] = [
+  (value: string | null) => !!value || 'Phone number is required',
+  (value: string | null) => (value ?? '').replace(/\\D/g, '').length === 10 || 'Enter all 10 digits',
+]
+</script>

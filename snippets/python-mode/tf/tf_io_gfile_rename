@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_gfile_rename
+# key: tf_io_gfile_rename
+# group: tf.io.gfile
+# --
+tf.io.gfile.rename(${1:src}, ${2:dst})$0

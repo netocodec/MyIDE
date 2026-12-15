@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: tf_keras_applications_mobilenet_v2_mobilenetv2
+# key: tf_keras_applications_mobilenet_v2_mobilenetv2
+# group: tf.keras.applications.mobilenet_v2
+# expand-env: ((yas-indent-line 'fixed))
+# --
+tf.keras.applications.mobilenet_v2.MobileNetV2(
+    input_shape=${1:(224, 224, 3)},
+    include_top=${2:False},
+    weights=${3:"imagenet"},
+)$0

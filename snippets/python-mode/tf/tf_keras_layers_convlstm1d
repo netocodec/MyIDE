@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_convlstm1d
+# key: tf_keras_layers_convlstm1d
+# group: tf.keras.layers
+# --
+tf.keras.layers.ConvLSTM1D(${1:64}, ${2:3}, padding=${3:"same"}, return_sequences=${4:True})$0

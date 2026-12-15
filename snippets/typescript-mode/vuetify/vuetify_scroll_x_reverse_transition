@@ -1,0 +1,57 @@
+# -*- mode: snippet -*-
+# name: vuetify_scroll_x_reverse_transition
+# key: vuetify_scroll_x_reverse_transition
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div>
+    <v-btn prepend-icon="mdi-bell-outline" @click="notify">Notify me</v-btn>
+
+    <!-- notices come in from the left edge while they fade in, and leave the
+         same way. group animates each element of the list on its own. -->
+    <div aria-live="polite" class="notices d-flex flex-column ga-2 mt-3">
+      <v-scroll-x-reverse-transition group>
+        <v-alert
+          v-for="notice in notices"
+          :key="notice.id"
+          closable
+          close-label="Dismiss"
+          density="compact"
+          role="status"
+          :text="notice.text"
+          type="info"
+          variant="tonal"
+          @click:close="dismiss(notice.id)"
+        />
+      </v-scroll-x-reverse-transition>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+interface Notice {
+  id: number
+  text: string
+}
+
+const notices = ref<Notice[]>([])
+let lastId = 0
+
+function notify () {
+  lastId += 1
+  notices.value.push({ id: lastId, text: \`Build \${lastId} has finished.\` })
+}
+
+function dismiss (id: number) {
+  notices.value = notices.value.filter((notice) => notice.id !== id)
+}
+</script>
+
+<style scoped>
+.notices {
+  max-width: 360px;
+}
+</style>

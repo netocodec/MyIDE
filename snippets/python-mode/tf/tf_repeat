@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_repeat
+# key: tf_repeat
+# group: tf
+# --
+tf.repeat(${1:input}, ${2:repeats}, axis=${3:None})$0

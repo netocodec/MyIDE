@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_eigh_tridiagonal
+# key: tf_linalg_eigh_tridiagonal
+# group: tf.linalg
+# --
+tf.linalg.eigh_tridiagonal(${1:alpha}, ${2:beta})$0

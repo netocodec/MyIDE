@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_distributed_save
+# key: tf_data_experimental_distributed_save
+# group: tf.data.experimental
+# --
+tf.data.experimental.distributed_save(${1:dataset}, ${2:path}, ${3:data_service_address})$0

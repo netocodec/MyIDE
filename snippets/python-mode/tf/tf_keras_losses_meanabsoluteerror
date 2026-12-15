@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_losses_meanabsoluteerror
+# key: tf_keras_losses_meanabsoluteerror
+# group: tf.keras.losses
+# --
+tf.keras.losses.MeanAbsoluteError($1)$0

@@ -1,0 +1,36 @@
+# -*- mode: snippet -*-
+# name: vuetify_banner
+# key: vuetify_banner
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- a banner carries one message for the whole page and stays until it is
+       answered. v-banner renders with the banner landmark role, which is
+       reserved for the page header, so a named region describes it instead.
+       The text wraps as far as it needs; lines="one", "two" or "three" would
+       cut it off after that many lines, on a phone as well. -->
+  <v-banner
+    v-if="visible"
+    aria-label="Update available"
+    color="primary"
+    icon="mdi-update"
+    role="region"
+    text="A new version of the app is available. Reload to get the latest fixes; your unsaved changes are kept."
+  >
+    <template #actions>
+      <v-btn @click="visible = false">Later</v-btn>
+      <v-btn @click="emit('reload')">Reload</v-btn>
+    </template>
+  </v-banner>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const emit = defineEmits<{
+  reload: []
+}>()
+
+const visible = ref(true)
+</script>

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_datasets_reuters_get_word_index
+# key: tf_keras_datasets_reuters_get_word_index
+# group: tf.keras.datasets.reuters
+# --
+tf.keras.datasets.reuters.get_word_index($1)$0

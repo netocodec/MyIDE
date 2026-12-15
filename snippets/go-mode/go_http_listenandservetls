@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_listenandservetls
+# key: go_http_listenandservetls
+# --
+http.ListenAndServeTLS($1)$0

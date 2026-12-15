@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_summary_trace_off
+# key: tf_summary_trace_off
+# group: tf.summary
+# --
+tf.summary.trace_off()$0

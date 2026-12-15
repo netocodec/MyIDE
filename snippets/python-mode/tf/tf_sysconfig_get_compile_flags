@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sysconfig_get_compile_flags
+# key: tf_sysconfig_get_compile_flags
+# group: tf.sysconfig
+# --
+tf.sysconfig.get_compile_flags()$0

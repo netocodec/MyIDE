@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_split
+# key: tf_split
+# group: tf
+# --
+tf.split(${1:value}, num_or_size_splits=${2:2}, axis=${3:0})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_getpagesize
+# key: go_os_getpagesize
+# --
+os.Getpagesize($1)$0

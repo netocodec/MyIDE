@@ -1,0 +1,55 @@
+# -*- mode: snippet -*-
+# name: vuetify_slide_y_reverse_transition
+# key: vuetify_slide_y_reverse_transition
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border class="position-relative overflow-hidden" flat max-width="420">
+    <v-list
+      v-model:selected="selected"
+      aria-label="Files"
+      select-strategy="leaf"
+    >
+      <v-list-item
+        v-for="file in files"
+        :key="file"
+        :title="file"
+        :value="file"
+      >
+        <template #prepend="{ isSelected }">
+          <v-list-item-action start>
+            <v-checkbox-btn aria-hidden="true" :model-value="isSelected" tabindex="-1" />
+          </v-list-item-action>
+        </template>
+      </v-list-item>
+    </v-list>
+
+    <!-- the bar slides up from below when something is selected, and back
+         down when nothing is -->
+    <v-slide-y-reverse-transition>
+      <v-sheet
+        v-if="selected.length > 0"
+        class="d-flex align-center ga-2 px-4 py-2"
+        color="surface-variant"
+      >
+        <span aria-live="polite" class="text-body-medium">{{ selected.length }} selected</span>
+        <v-spacer />
+        <v-btn size="small" variant="text" @click="selected = []">Clear</v-btn>
+        <v-btn size="small" variant="flat" @click="emit('archive', selected)">Archive</v-btn>
+      </v-sheet>
+    </v-slide-y-reverse-transition>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const emit = defineEmits<{
+  archive: [files: string[]]
+}>()
+
+const files = ['Proposal.docx', 'Budget.xlsx', 'Roadmap.pdf']
+
+const selected = ref<string[]>([])
+</script>

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparsetensor_with_values
+# key: tf_sparsetensor_with_values
+# group: tf.SparseTensor
+# --
+${1:sp_input}.with_values(${2:new_values})$0

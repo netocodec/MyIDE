@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: vuetify_textarea
+# key: vuetify_textarea
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-textarea
+    v-model="description"
+    auto-grow
+    :counter="maxLength"
+    hint="Include the steps needed to reproduce the problem."
+    label="Description"
+    max-rows="10"
+    name="description"
+    persistent-hint
+    rows="3"
+    :rules="rules"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { ValidationRule } from 'vuetify'
+
+const maxLength = 1000
+
+const description = ref('')
+
+// rules accept null: resetting the surrounding form sets the model to null
+const rules: ValidationRule[] = [
+  (value: string | null) => !!value?.trim() || 'Description is required',
+  (value: string | null) => (value?.length ?? 0) <= maxLength || \`Use at most \${maxLength} characters\`,
+]
+</script>

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_filepath_walkdir
+# key: go_filepath_walkdir
+# --
+filepath.WalkDir($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_datasets_cifar100_load_data
+# key: tf_keras_datasets_cifar100_load_data
+# group: tf.keras.datasets.cifar100
+# --
+(${1:x_train}, ${2:y_train}), (${3:x_test}, ${4:y_test}) = tf.keras.datasets.cifar100.load_data(label_mode=${5:"fine"})$0

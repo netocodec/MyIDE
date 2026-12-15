@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_summary_summarywriter
+# key: tf_summary_summarywriter
+# group: tf.summary
+# --
+isinstance(${1:writer}, tf.summary.SummaryWriter)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_trackableview
+# key: tf_train_trackableview
+# group: tf.train
+# --
+tf.train.TrackableView(${1:root})$0

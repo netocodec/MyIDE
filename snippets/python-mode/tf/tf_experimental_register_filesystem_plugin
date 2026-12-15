@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_register_filesystem_plugin
+# key: tf_experimental_register_filesystem_plugin
+# group: tf.experimental
+# --
+tf.experimental.register_filesystem_plugin(${1:plugin_location})$0

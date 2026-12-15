@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: FastAPI: pytest CRUD round-trip test for a resource
+# key: fastapi_test_crud
+# group: FastAPI.Testing
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def test_${1:items}_crud(client: TestClient) -> None:
+    created = client.post("/${2:items}/", json={${3:"name": "Foo"}})
+    assert created.status_code == 201, created.text
+    item_id = created.json()["id"]
+
+    fetched = client.get(f"/$2/{item_id}")
+    assert fetched.status_code == 200
+    assert fetched.json() == created.json()
+
+    updated = client.patch(f"/$2/{item_id}", json={${4:"name": "Bar"}})
+    assert updated.status_code == 200, updated.text
+
+    deleted = client.delete(f"/$2/{item_id}")
+    assert deleted.status_code == 204
+    assert client.get(f"/$2/{item_id}").status_code == 404
+$0

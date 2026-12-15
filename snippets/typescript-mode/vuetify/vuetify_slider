@@ -1,0 +1,61 @@
+# -*- mode: snippet -*-
+# name: vuetify_slider
+# key: vuetify_slider
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- aria-label is forwarded to the thumb: the visible label alone does not
+       give the slider an accessible name -->
+  <v-slider
+    v-model="volume"
+    aria-label="Volume"
+    color="primary"
+    hide-details
+    label="Volume"
+    :max="100"
+    :min="0"
+    :step="5"
+    thumb-label
+  >
+    <template #prepend>
+      <v-btn
+        :aria-label="volume === 0 ? 'Unmute' : 'Mute'"
+        :icon="volume === 0 ? 'mdi-volume-off' : 'mdi-volume-high'"
+        size="small"
+        variant="text"
+        @click="toggleMute"
+      />
+    </template>
+
+    <template #append>
+      <span class="slider-value text-body-medium text-end">{{ volume }}%</span>
+    </template>
+  </v-slider>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const volume = ref(60)
+
+// the level to return to when unmuting
+let previous = volume.value
+
+function toggleMute () {
+  if (volume.value === 0) {
+    volume.value = previous || 50
+  } else {
+    previous = volume.value
+    volume.value = 0
+  }
+}
+</script>
+
+<style scoped>
+/* fixed width, so the track does not resize as the number changes */
+.slider-value {
+  display: inline-block;
+  min-width: 4ch;
+}
+</style>

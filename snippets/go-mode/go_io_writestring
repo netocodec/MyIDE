@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_io_writestring
+# key: go_io_writestring
+# --
+io.WriteString($1)$0

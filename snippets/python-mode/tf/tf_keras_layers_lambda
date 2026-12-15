@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_lambda
+# key: tf_keras_layers_lambda
+# group: tf.keras.layers
+# --
+tf.keras.layers.Lambda(${1:lambda x: x})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_special_expint
+# key: tf_math_special_expint
+# group: tf.math.special
+# --
+tf.math.special.expint(${1:x})$0

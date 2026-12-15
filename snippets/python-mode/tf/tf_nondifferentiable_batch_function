@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_nondifferentiable_batch_function
+# key: tf_nondifferentiable_batch_function
+# group: tf
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@tf.nondifferentiable_batch_function(num_batch_threads=${1:1}, max_batch_size=${2:32}, batch_timeout_micros=${3:1000})
+def ${4:batched_fn}(${5:x}):
+    ${6:return x}$0

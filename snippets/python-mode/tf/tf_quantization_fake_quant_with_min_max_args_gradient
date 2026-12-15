@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_quantization_fake_quant_with_min_max_args_gradient
+# key: tf_quantization_fake_quant_with_min_max_args_gradient
+# group: tf.quantization
+# --
+tf.quantization.fake_quant_with_min_max_args_gradient(${1:gradients}, ${2:inputs})$0

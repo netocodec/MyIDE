@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_summary_summarywriter_set_as_default
+# key: tf_summary_summarywriter_set_as_default
+# group: tf.summary.SummaryWriter
+# --
+${1:writer}.set_as_default()$0

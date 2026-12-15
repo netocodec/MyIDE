@@ -1,0 +1,52 @@
+# -*- mode: snippet -*-
+# name: vuetify_heatmap_legend
+# key: vuetify_heatmap_legend
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-heatmap
+    aria-label="Visits by weekday"
+    :items="items"
+    legend
+    role="group"
+    :rows="weekdays"
+    :thresholds="thresholds"
+  >
+    <!-- the legend slot replaces the legend. A v-heatmap-legend placed in it
+         keeps the swatches, and a click on one still takes its cells out;
+         it can have other labels, and leaves room for a caption beside it. -->
+    <template #legend="{ activeBuckets, toggle }">
+      <div class="d-flex flex-wrap align-center justify-space-between ga-2 mt-3">
+        <span class="text-body-small text-medium-emphasis">Visits per day, last 8 weeks</span>
+
+        <v-heatmap-legend
+          :active-buckets="activeBuckets"
+          :labels="['Quiet', 'Busy']"
+          :thresholds="thresholds"
+          @click:threshold="toggle"
+        />
+      </div>
+    </template>
+  </v-heatmap>
+</template>
+
+<script setup lang="ts">
+import { VHeatmap, VHeatmapLegend } from 'vuetify/labs/VHeatmap'
+
+const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+
+const thresholds = [
+  { min: 0, color: '#E8F5E9' },
+  { min: 40, color: '#A5D6A7' },
+  { min: 80, color: '#66BB6A' },
+  { min: 120, color: '#2E7D32' },
+]
+
+// sample data: row, column and value are the field names a heatmap looks for
+const items = Array.from({ length: 8 }, (_, week) => weekdays.map((row, day) => ({
+  row,
+  column: \`W\${week + 1}\`,
+  value: Math.round(70 + 55 * Math.sin(week * 0.9 + day * 0.7) + (day > 4 ? -40 : 15)),
+}))).flat()
+</script>

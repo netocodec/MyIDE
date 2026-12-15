@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_divide
+# key: tf_divide
+# group: tf
+# --
+tf.divide(${1:x}, ${2:y})$0

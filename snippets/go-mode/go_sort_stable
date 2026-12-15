@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_sort_stable
+# key: go_sort_stable
+# --
+sort.Stable($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_unravel_index
+# key: tf_unravel_index
+# group: tf
+# --
+tf.unravel_index(${1:indices}, ${2:dims})$0

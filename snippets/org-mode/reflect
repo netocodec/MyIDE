@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: Reflection
+# key: reflect
+# --
+* Reflection $(format-time-string "[%Y-%m-%d %a]") :reflection:
+** What went well
+- $0
+** What was challenging
+- 
+** What I learned
+- 

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_splitafterseq
+# key: go_strings_splitafterseq
+# --
+strings.SplitAfterSeq($1)$0

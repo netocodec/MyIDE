@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_set_visible_devices
+# key: tf_config_set_visible_devices
+# group: tf.config
+# --
+tf.config.set_visible_devices(${1:devices}, ${2:"GPU"})$0

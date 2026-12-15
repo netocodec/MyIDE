@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_variablesynchronization
+# key: tf_variablesynchronization
+# group: tf
+# --
+tf.VariableSynchronization.${1:AUTO}$0

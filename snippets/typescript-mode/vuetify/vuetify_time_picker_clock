@@ -1,0 +1,45 @@
+# -*- mode: snippet -*-
+# name: vuetify_time_picker_clock
+# key: vuetify_time_picker_clock
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div class="d-flex flex-column align-center ga-4">
+    <!-- the dial of v-time-picker on its own. It answers to a pointer only,
+         so the same value is offered as a field as well, which a keyboard and
+         assistive technology can reach; the dial itself is hidden from them. -->
+    <v-number-input
+      v-model="minutes"
+      control-variant="split"
+      hide-details
+      label="Minutes"
+      :max="55"
+      max-width="240"
+      :min="0"
+      :step="5"
+    />
+
+    <!-- min and max are required. The dial fills the width of the element
+         around it, so that element sets its size. input fires while the hand
+         is dragged, change once it is released. -->
+    <v-sheet width="256">
+      <v-time-picker-clock
+        aria-hidden="true"
+        color="primary"
+        :max="55"
+        :min="0"
+        :model-value="minutes ?? 0"
+        :step="5"
+        @input="minutes = \$event"
+      />
+    </v-sheet>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+// null while the field is empty
+const minutes = ref<number | null>(15)
+</script>

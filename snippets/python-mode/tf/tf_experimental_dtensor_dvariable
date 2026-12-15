@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_dvariable
+# key: tf_experimental_dtensor_dvariable
+# group: tf.experimental.dtensor
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:variable} = tf.experimental.dtensor.DVariable(
+    tf.experimental.dtensor.call_with_layout(${2:tf.zeros}, ${3:layout}, shape=${4:[64, 32]})
+)$0

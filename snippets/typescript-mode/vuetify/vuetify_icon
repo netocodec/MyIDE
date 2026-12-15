@@ -1,0 +1,38 @@
+# -*- mode: snippet -*-
+# name: vuetify_icon
+# key: vuetify_icon
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div class="d-flex flex-column ga-4">
+    <!-- an icon is hidden from assistive technology, which is right beside a
+         text that says the same -->
+    <div class="d-flex align-center ga-2 text-body-large">
+      <v-icon color="success" icon="mdi-check-circle" />
+      Payment received
+    </div>
+
+    <!-- an icon that carries a meaning of its own needs a text alternative:
+         visually hidden text is read out in its place -->
+    <div class="d-flex align-center ga-2 text-body-large">
+      Nightly build
+      <v-icon color="error" icon="mdi-close-circle" />
+      <span class="d-sr-only">failed</span>
+    </div>
+
+    <!-- size takes a name from x-small to x-large, or a number of pixels -->
+    <div class="d-flex align-center ga-4">
+      <v-icon
+        v-for="size in sizes"
+        :key="size"
+        icon="mdi-star-outline"
+        :size="size"
+      />
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+const sizes = ['x-small', 'small', 'default', 'large', 'x-large', 48]
+</script>

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: models_json_schema (multiple models)
+# key: pydantic_models_json_schema
+# group: pydantic.json_schema
+# expand-env: ((yas-indent-line 'fixed))
+# --
+_, ${1:schema} = models_json_schema(
+    [(${2:Foo}, 'validation'), (${3:Bar}, 'validation')],
+    title='${4:My Schema}',
+)
+$0

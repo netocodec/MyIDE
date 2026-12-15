@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_randomflip
+# key: tf_keras_layers_randomflip
+# group: tf.keras.layers
+# --
+tf.keras.layers.RandomFlip(${1:"horizontal"})$0

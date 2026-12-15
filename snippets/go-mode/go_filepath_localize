@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_filepath_localize
+# key: go_filepath_localize
+# --
+filepath.Localize($1)$0

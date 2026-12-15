@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_function_executor_type
+# key: tf_experimental_function_executor_type
+# group: tf.experimental
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with tf.experimental.function_executor_type(${1:"SINGLE_THREADED_EXECUTOR"}):
+    ${2:pass}$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_multiply_no_nan
+# key: tf_math_multiply_no_nan
+# group: tf.math
+# --
+tf.math.multiply_no_nan(${1:x}, ${2:y})$0

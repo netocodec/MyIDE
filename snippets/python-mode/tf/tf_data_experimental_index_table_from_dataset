@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_index_table_from_dataset
+# key: tf_data_experimental_index_table_from_dataset
+# group: tf.data.experimental
+# --
+tf.data.experimental.index_table_from_dataset(default_value=${1:-1})$0

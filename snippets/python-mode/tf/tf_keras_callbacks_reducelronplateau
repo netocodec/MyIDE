@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_callbacks_reducelronplateau
+# key: tf_keras_callbacks_reducelronplateau
+# group: tf.keras.callbacks
+# --
+tf.keras.callbacks.ReduceLROnPlateau(monitor=${1:"val_loss"}, factor=${2:0.2}, patience=${3:5}, min_lr=${4:1e-6})$0

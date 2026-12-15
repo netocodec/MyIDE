@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_losses_hinge
+# key: tf_keras_losses_hinge
+# group: tf.keras.losses
+# --
+tf.keras.losses.Hinge($1)$0

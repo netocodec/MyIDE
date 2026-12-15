@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: vuetify_media_volume
+# key: vuetify_media_volume
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div class="d-flex align-center ga-3">
+    <!-- the mute button and the volume slider of the players on their own.
+         The model runs from 0 to 100; the button mutes and restores it.
+         inline keeps the slider beside the button instead of in a menu, and
+         slider-props sets its width. -->
+    <v-media-volume
+      v-model="volume"
+      direction="horizontal"
+      inline
+      :slider-props="{ width: 120 }"
+    />
+
+    <span aria-live="polite" class="text-body-medium text-medium-emphasis">
+      {{ volume === 0 ? 'Muted' : \`\${Math.round(volume)}%\` }}
+    </span>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import { VMediaVolume } from 'vuetify/labs/VMediaVolume'
+
+const volume = ref(60)
+</script>

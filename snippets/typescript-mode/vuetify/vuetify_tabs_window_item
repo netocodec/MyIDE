@@ -1,0 +1,70 @@
+# -*- mode: snippet -*-
+# name: vuetify_tabs_window_item
+# key: vuetify_tabs_window_item
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="520">
+    <v-tabs v-model="step" color="primary" grow>
+      <v-tab value="details">Details</v-tab>
+      <v-tab value="shipping">Shipping</v-tab>
+    </v-tabs>
+
+    <v-divider />
+
+    <v-tabs-window v-model="step">
+      <!-- eager renders a pane before it is first shown, so its fields exist
+           (and can be validated) even if the tab is never opened -->
+      <v-tabs-window-item eager value="details">
+        <v-card-text class="d-flex flex-column ga-4">
+          <v-text-field
+            v-model="form.name"
+            autocomplete="name"
+            hide-details="auto"
+            label="Full name"
+          />
+          <v-text-field
+            v-model="form.email"
+            autocomplete="email"
+            hide-details="auto"
+            label="Email"
+            type="email"
+          />
+        </v-card-text>
+      </v-tabs-window-item>
+
+      <v-tabs-window-item eager value="shipping">
+        <v-card-text class="d-flex flex-column ga-4">
+          <v-text-field
+            v-model="form.address"
+            autocomplete="street-address"
+            hide-details="auto"
+            label="Address"
+          />
+          <v-text-field
+            v-model="form.city"
+            autocomplete="address-level2"
+            hide-details="auto"
+            label="City"
+          />
+        </v-card-text>
+      </v-tabs-window-item>
+    </v-tabs-window>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { reactive, ref } from 'vue'
+
+type Step = 'details' | 'shipping'
+
+const step = ref<Step>('details')
+
+const form = reactive({
+  name: '',
+  email: '',
+  address: '',
+  city: '',
+})
+</script>

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_applications_imagenet_utils_decode_predictions
+# key: tf_keras_applications_imagenet_utils_decode_predictions
+# group: tf.keras.applications.imagenet_utils
+# --
+tf.keras.applications.imagenet_utils.decode_predictions(${1:predictions}, top=${2:5})$0

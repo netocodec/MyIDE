@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_grad_pass_through
+# key: tf_grad_pass_through
+# group: tf
+# --
+tf.grad_pass_through(${1:f})(${2:x})$0

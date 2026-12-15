@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_make_csv_dataset
+# key: tf_data_experimental_make_csv_dataset
+# group: tf.data.experimental
+# --
+tf.data.experimental.make_csv_dataset(${1:"data/*.csv"}, batch_size=${2:32}, label_name=${3:"label"}, num_epochs=${4:1})$0

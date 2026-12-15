@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: vuetify_spacer
+# key: vuetify_spacer
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-spacer grows to take the free space, pushing what follows to the end -->
+  <div class="d-flex align-center ga-2">
+    <v-btn prepend-icon="mdi-arrow-left" variant="text">Back</v-btn>
+
+    <v-spacer />
+
+    <v-btn variant="text">Save draft</v-btn>
+    <v-btn color="primary">Continue</v-btn>
+  </div>
+</template>

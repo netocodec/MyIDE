@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_ilogb
+# key: go_math_ilogb
+# --
+math.Ilogb($1)$0

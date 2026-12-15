@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nest_flatten
+# key: tf_nest_flatten
+# group: tf.nest
+# --
+tf.nest.flatten(${1:structure})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_as_string
+# key: tf_as_string
+# group: tf
+# --
+tf.as_string(${1:input})$0

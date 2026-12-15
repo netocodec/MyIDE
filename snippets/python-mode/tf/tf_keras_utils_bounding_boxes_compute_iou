@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_bounding_boxes_compute_iou
+# key: tf_keras_utils_bounding_boxes_compute_iou
+# group: tf.keras.utils.bounding_boxes
+# --
+tf.keras.utils.bounding_boxes.compute_iou(${1:boxes1}, ${2:boxes2}, ${3:bounding_box_format})$0

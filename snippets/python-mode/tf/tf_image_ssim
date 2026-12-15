@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_ssim
+# key: tf_image_ssim
+# group: tf.image
+# --
+tf.image.ssim(${1:img1}, ${2:img2}, max_val=${3:1.0})$0

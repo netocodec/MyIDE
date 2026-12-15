@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_io_newoffsetwriter
+# key: go_io_newoffsetwriter
+# --
+io.NewOffsetWriter($1)$0

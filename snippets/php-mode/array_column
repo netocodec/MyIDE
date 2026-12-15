@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: array_column
+# key: array_column
+# --
+array_column(\$${1:rows}, '${2:column}', '${3:index_key}')$0

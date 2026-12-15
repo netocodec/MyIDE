@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: vuetify_time_input
+# key: vuetify_time_input
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- the model is a 24-hour "HH:mm" string, whatever format is displayed -->
+  <v-time-input
+    v-model="time"
+    format="24hr"
+    label="Meeting time"
+    max="18:00"
+    max-width="320"
+    min="08:00"
+    name="meeting-time"
+    prepend-icon=""
+    prepend-inner-icon="\$clock"
+    :rules="rules"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { ValidationRule } from 'vuetify'
+import { VTimeInput } from 'vuetify/labs/VTimeInput'
+
+const time = ref<string | null>('09:30')
+
+const rules: ValidationRule[] = [
+  (value: string | null) => !!value || 'Meeting time is required',
+]
+</script>

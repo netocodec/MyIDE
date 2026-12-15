@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_flatten
+# key: tf_keras_layers_flatten
+# group: tf.keras.layers
+# --
+tf.keras.layers.Flatten()$0

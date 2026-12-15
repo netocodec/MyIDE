@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: preg_replace
+# key: preg_replace
+# --
+preg_replace('/${1:pattern}/${2:u}', '${3:replacement}', \$${4:subject})$0

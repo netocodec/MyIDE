@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_make
+# key: go_make
+# --
+make(${1:T}, ${2:size})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: Arr::get
+# key: arr_get
+# --
+Arr::get(\$${1:array}, '${2:key}', ${3:null})$0

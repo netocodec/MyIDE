@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_experimental_rpc_client
+# key: tf_distribute_experimental_rpc_client
+# group: tf.distribute.experimental.rpc
+# --
+${1:client} = tf.distribute.experimental.rpc.Client.create(${2:"grpc"}, address=${3:"localhost:50051"}, name=${4:"client"})$0

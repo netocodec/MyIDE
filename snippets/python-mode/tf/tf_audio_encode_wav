@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_audio_encode_wav
+# key: tf_audio_encode_wav
+# group: tf.audio
+# --
+tf.audio.encode_wav(${1:audio}, ${2:sample_rate})$0

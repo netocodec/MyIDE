@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_stat
+# key: go_os_stat
+# --
+os.Stat($1)$0

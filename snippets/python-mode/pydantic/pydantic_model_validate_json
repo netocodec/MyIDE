@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Model.model_validate_json
+# key: pydantic_model_validate_json
+# group: pydantic.methods
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model} = ${2:Model}.model_validate_json(${3:json_data})
+$0

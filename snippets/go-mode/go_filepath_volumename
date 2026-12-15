@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_filepath_volumename
+# key: go_filepath_volumename
+# --
+filepath.VolumeName($1)$0

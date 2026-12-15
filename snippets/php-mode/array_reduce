@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: array_reduce
+# key: array_reduce
+# --
+array_reduce(\$${1:array}, function (\$${2:carry}, \$${3:item}) {
+    return $0;
+}, ${4:null});

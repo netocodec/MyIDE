@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: model_post_init hook
+# key: pydantic_model_post_init
+# group: pydantic.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def model_post_init(self, context: Any) -> None:
+    ${0:pass}

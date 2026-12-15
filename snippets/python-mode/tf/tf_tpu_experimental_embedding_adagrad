@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tpu_experimental_embedding_adagrad
+# key: tf_tpu_experimental_embedding_adagrad
+# group: tf.tpu.experimental.embedding
+# --
+tf.tpu.experimental.embedding.Adagrad($1)$0

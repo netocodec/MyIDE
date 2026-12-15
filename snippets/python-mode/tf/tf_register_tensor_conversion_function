@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_register_tensor_conversion_function
+# key: tf_register_tensor_conversion_function
+# group: tf
+# --
+tf.register_tensor_conversion_function(${1:base_type}, ${2:conversion_func})$0

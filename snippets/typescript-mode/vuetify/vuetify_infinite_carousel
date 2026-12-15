@@ -1,0 +1,45 @@
+# -*- mode: snippet -*-
+# name: vuetify_infinite_carousel
+# key: vuetify_infinite_carousel
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- the content is repeated as often as it takes to fill the width, and
+       moves past without end; the copies are hidden from assistive
+       technology. pause-on-hover stops it under the pointer, and it also
+       stops while the focus is inside. mask fades the two ends. It stands
+       still for people who have asked their system to reduce motion. -->
+  <v-infinite-carousel
+    aria-label="Teams that use the product"
+    gap="16"
+    mask
+    pause-on-hover
+    :speed="30"
+  >
+    <v-sheet
+      v-for="team in teams"
+      :key="team"
+      border
+      class="px-4 py-2 text-body-medium text-no-wrap"
+      rounded="pill"
+    >
+      {{ team }}
+    </v-sheet>
+  </v-infinite-carousel>
+</template>
+
+<script setup lang="ts">
+import { VInfiniteCarousel } from 'vuetify/labs/VInfiniteCarousel'
+
+const teams = [
+  'Alder & Co',
+  'Brightwave',
+  'Cobalt Labs',
+  'Driftwood Studio',
+  'Elm Street Press',
+  'Fernhill Farms',
+  'Granite Works',
+  'Harbor Nine',
+]
+</script>

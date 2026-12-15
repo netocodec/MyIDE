@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_expm1
+# key: tf_math_expm1
+# group: tf.math
+# --
+tf.math.expm1(${1:x})$0

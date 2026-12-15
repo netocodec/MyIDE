@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_experimental_index_shuffle
+# key: tf_random_experimental_index_shuffle
+# group: tf.random.experimental
+# --
+tf.random.experimental.index_shuffle(${1:index}, ${2:seed}, ${3:max_index})$0

@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: FastAPI: pytest fixture overriding settings
+# key: fastapi_test_settings
+# group: FastAPI.Testing
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@pytest.fixture(autouse=True)
+def settings_override() -> Iterator[Settings]:
+    settings = Settings(${1:jwt_secret_key="test-secret", environment="local"})
+    app.dependency_overrides[get_settings] = lambda: settings
+    yield settings
+    app.dependency_overrides.pop(get_settings, None)
+$0

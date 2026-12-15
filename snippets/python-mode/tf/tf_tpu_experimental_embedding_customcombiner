@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tpu_experimental_embedding_customcombiner
+# key: tf_tpu_experimental_embedding_customcombiner
+# group: tf.tpu.experimental.embedding
+# --
+tf.tpu.experimental.embedding.CustomCombiner(${1:combiner_computation}, ${2:max_valency})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_filepath_base
+# key: go_filepath_base
+# --
+filepath.Base($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_optimizers_schedules_serialize
+# key: tf_keras_optimizers_schedules_serialize
+# group: tf.keras.optimizers.schedules
+# --
+tf.keras.optimizers.schedules.serialize(${1:learning_rate_schedule})$0

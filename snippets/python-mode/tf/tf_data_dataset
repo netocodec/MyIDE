@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset
+# key: tf_data_dataset
+# group: tf.data
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:dataset} = (
+    tf.data.Dataset.from_tensor_slices((${2:features}, ${3:labels}))
+    .shuffle(buffer_size=${4:10000})
+    .batch(${5:32})
+    .prefetch(tf.data.AUTOTUNE)
+)$0

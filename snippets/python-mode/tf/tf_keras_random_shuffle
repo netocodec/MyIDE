@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_random_shuffle
+# key: tf_keras_random_shuffle
+# group: tf.keras.random
+# --
+tf.keras.random.shuffle(${1:x}, axis=${2:0})$0

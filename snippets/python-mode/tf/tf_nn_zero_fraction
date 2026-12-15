@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_zero_fraction
+# key: tf_nn_zero_fraction
+# group: tf.nn
+# --
+tf.nn.zero_fraction(${1:value})$0

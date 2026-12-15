@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: FastAPI: StreamingResponse from an async generator
+# key: fastapi_stream
+# group: FastAPI.Responses
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from collections.abc import AsyncIterator
+
+from fastapi.responses import StreamingResponse
+
+
+async def ${1:generate}() -> AsyncIterator[bytes]:
+    $0
+    yield b""
+
+
+@${2:router}.get("${3:/stream}")
+async def ${4:stream}() -> StreamingResponse:
+    return StreamingResponse($1(), media_type="${5:text/plain}")

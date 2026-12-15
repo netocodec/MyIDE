@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: FastAPI: SQLModel models: Base / table / Create / Update / Public
+# key: fastapi_sqlmodel_models
+# group: FastAPI.Database
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datetime import UTC, datetime
+
+from sqlmodel import Field, SQLModel
+
+
+class ${1:Item}Base(SQLModel):
+    ${2:name}: str = Field(index=True, min_length=1, max_length=255)
+    $0
+
+
+class $1($1Base, table=True):
+    id: int | None = Field(default=None, primary_key=True)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+class $1Create($1Base):
+    pass
+
+
+class $1Update(SQLModel):
+    $2: str | None = Field(default=None, min_length=1, max_length=255)
+
+
+class $1Public($1Base):
+    id: int
+    created_at: datetime

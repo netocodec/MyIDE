@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_summary_audio
+# key: tf_summary_audio
+# group: tf.summary
+# --
+tf.summary.audio(${1:"audio"}, ${2:audio}, sample_rate=${3:16000}, step=${4:step})$0

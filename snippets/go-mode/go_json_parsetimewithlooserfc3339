@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_json_parsetimewithlooserfc3339
+# key: go_json_parsetimewithlooserfc3339
+# --
+json.ParseTimeWithLooseRFC3339($1)$0

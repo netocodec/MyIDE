@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_experimental_get_memory_info
+# key: tf_config_experimental_get_memory_info
+# group: tf.config.experimental
+# --
+tf.config.experimental.get_memory_info(${1:"GPU:0"})$0

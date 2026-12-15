@@ -1,0 +1,45 @@
+# -*- mode: snippet -*-
+# name: vuetify_date_picker_months
+# key: vuetify_date_picker_months
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-menu v-model="open" :close-on-content-click="false" location="bottom start">
+    <template #activator="{ props: menuProps }">
+      <v-btn v-bind="menuProps" append-icon="mdi-menu-down" variant="outlined">
+        {{ monthNames[month] }}
+      </v-btn>
+    </template>
+
+    <v-sheet width="296">
+      <!-- v-date-picker-months is the grid of months a date picker shows when
+           its month label is clicked. Its model is the number of the month,
+           0 to 11. year, min and max decide which months can be chosen: here
+           none after the current one. -->
+      <v-date-picker-months
+        v-model="month"
+        color="primary"
+        :columns="3"
+        :max="today"
+        :year="today.getFullYear()"
+        @escape="open = false"
+        @update:model-value="open = false"
+      />
+    </v-sheet>
+  </v-menu>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const today = new Date()
+
+const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'long' })
+const monthNames = Array.from({ length: 12 }, (_, index) => monthFormat.format(new Date(2024, index, 1)))
+
+const open = ref(false)
+
+// 0 is January
+const month = ref(today.getMonth())
+</script>

@@ -1,0 +1,110 @@
+# -*- mode: snippet -*-
+# name: vuetify_data_table_headers
+# key: vuetify_data_table_headers
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat>
+    <!-- hide-default-header plus the thead slot hands the table head over:
+         v-data-table-headers renders the usual sortable header row, and a
+         second row adds one filter per column. The filters use label rather
+         than aria-label, because the label also names the select's list. -->
+    <v-data-table
+      :headers="headers"
+      hide-default-header
+      item-value="id"
+      :items="filtered"
+    >
+      <template #thead>
+        <thead>
+          <v-data-table-headers />
+
+          <tr>
+            <td class="py-2">
+              <v-text-field
+                v-model="filters.name"
+                clearable
+                density="compact"
+                hide-details
+                label="Filter by name"
+                single-line
+              />
+            </td>
+            <td class="py-2">
+              <v-select
+                v-model="filters.role"
+                clearable
+                density="compact"
+                hide-details
+                :items="roles"
+                label="Filter by role"
+                single-line
+              />
+            </td>
+            <td class="py-2">
+              <v-select
+                v-model="filters.office"
+                clearable
+                density="compact"
+                hide-details
+                :items="offices"
+                label="Filter by office"
+                single-line
+              />
+            </td>
+          </tr>
+        </thead>
+      </template>
+
+      <template #no-data>No people match these filters.</template>
+    </v-data-table>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { computed, reactive } from 'vue'
+import type { DataTableHeader } from 'vuetify'
+
+interface Person {
+  id: number
+  name: string
+  role: string
+  office: string
+}
+
+// minWidth keeps the filter fields usable on narrow screens: the table
+// scrolls sideways instead of squeezing its columns
+const headers: DataTableHeader[] = [
+  { title: 'Name', key: 'name', minWidth: 200 },
+  { title: 'Role', key: 'role', minWidth: 180 },
+  { title: 'Office', key: 'office', minWidth: 180 },
+]
+
+const people: Person[] = [
+  { id: 1, name: 'Ada Lovelace', role: 'Engineer', office: 'London' },
+  { id: 2, name: 'Alan Turing', role: 'Engineer', office: 'Manchester' },
+  { id: 3, name: 'Grace Hopper', role: 'Manager', office: 'New York' },
+  { id: 4, name: 'Katherine Johnson', role: 'Analyst', office: 'New York' },
+  { id: 5, name: 'Margaret Hamilton', role: 'Manager', office: 'Boston' },
+  { id: 6, name: 'Annie Easley', role: 'Analyst', office: 'Boston' },
+]
+
+const roles = [...new Set(people.map((person) => person.role))].sort()
+const offices = [...new Set(people.map((person) => person.office))].sort()
+
+// a cleared field holds null
+const filters = reactive<{ name: string | null, role: string | null, office: string | null }>({
+  name: '',
+  role: null,
+  office: null,
+})
+
+const filtered = computed(() => {
+  const name = filters.name?.trim().toLowerCase() ?? ''
+  return people.filter((person) =>
+    (!name || person.name.toLowerCase().includes(name)) &&
+    (!filters.role || person.role === filters.role) &&
+    (!filters.office || person.office === filters.office))
+})
+</script>

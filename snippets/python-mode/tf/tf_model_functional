@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: tf_model_functional
+# key: tf_model_functional
+# group: tf.model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:inputs} = tf.keras.Input(shape=${2:(784,)})
+x = tf.keras.layers.Dense(${3:64}, activation="relu")($1)
+x = tf.keras.layers.Dense(${4:64}, activation="relu")(x)
+${5:outputs} = tf.keras.layers.Dense(${6:10})(x)
+
+${7:model} = tf.keras.Model(inputs=$1, outputs=$5, name=${8:"mnist_model"})
+$7.compile(
+    loss=tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True),
+    optimizer=tf.keras.optimizers.RMSprop(),
+    metrics=["accuracy"],
+)$0

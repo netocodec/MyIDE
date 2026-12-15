@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Header parameter model
+# key: fastapi_header_model
+# group: FastAPI.Parameters
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Common}Headers(BaseModel):
+    model_config = {"extra": "forbid"}
+
+    host: str
+    ${2:x_request_id}: str | None = None
+    $0
+
+
+async def ${3:handler}(headers: Annotated[$1Headers, Header()]):
+    ...

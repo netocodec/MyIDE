@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_ceil
+# key: go_math_ceil
+# --
+math.Ceil($1)$0

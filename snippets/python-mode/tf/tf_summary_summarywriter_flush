@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_summary_summarywriter_flush
+# key: tf_summary_summarywriter_flush
+# group: tf.summary.SummaryWriter
+# --
+${1:writer}.flush()$0

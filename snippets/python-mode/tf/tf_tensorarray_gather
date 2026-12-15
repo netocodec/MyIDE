@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tensorarray_gather
+# key: tf_tensorarray_gather
+# group: tf.TensorArray
+# --
+${1:array}.gather(${2:indices})$0

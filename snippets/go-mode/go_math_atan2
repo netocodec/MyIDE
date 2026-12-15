@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_atan2
+# key: go_math_atan2
+# --
+math.Atan2($1)$0

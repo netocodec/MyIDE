@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_map_values
+# key: tf_sparse_map_values
+# group: tf.sparse
+# --
+tf.sparse.map_values(${1:tf.math.square}, ${2:sp_input})$0

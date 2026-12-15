@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_keras_model_predict_step
+# key: tf_keras_model_predict_step
+# group: tf.keras.Model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def predict_step(self, data):
+    ${1:return self(data, training=False)}$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_groupnormalization
+# key: tf_keras_layers_groupnormalization
+# group: tf.keras.layers
+# --
+tf.keras.layers.GroupNormalization(groups=${1:32})$0

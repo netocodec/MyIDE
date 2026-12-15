@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nest_pack_sequence_as
+# key: tf_nest_pack_sequence_as
+# group: tf.nest
+# --
+tf.nest.pack_sequence_as(${1:structure}, ${2:flat_sequence})$0

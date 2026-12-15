@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_group_by_window
+# key: tf_data_dataset_group_by_window
+# group: tf.data.Dataset
+# --
+${1:dataset} = $1.group_by_window(key_func=${2:key_func}, reduce_func=${3:reduce_func}, window_size=${4:32})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_print
+# key: tf_print
+# group: tf
+# --
+tf.print(${1:"value:"}, ${2:x})$0

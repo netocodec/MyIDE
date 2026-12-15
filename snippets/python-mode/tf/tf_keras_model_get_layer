@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_model_get_layer
+# key: tf_keras_model_get_layer
+# group: tf.keras.Model
+# --
+${1:model}.get_layer(name=${2:"dense"})$0

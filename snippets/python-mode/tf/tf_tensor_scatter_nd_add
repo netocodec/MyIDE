@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tensor_scatter_nd_add
+# key: tf_tensor_scatter_nd_add
+# group: tf
+# --
+tf.tensor_scatter_nd_add(${1:tensor}, ${2:indices}, ${3:updates})$0

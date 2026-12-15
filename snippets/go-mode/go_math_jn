@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_jn
+# key: go_math_jn
+# --
+math.Jn($1)$0

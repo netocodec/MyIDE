@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_erf
+# key: go_math_erf
+# --
+math.Erf($1)$0

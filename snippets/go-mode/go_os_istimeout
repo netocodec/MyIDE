@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_istimeout
+# key: go_os_istimeout
+# --
+os.IsTimeout($1)$0

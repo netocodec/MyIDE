@@ -1,0 +1,52 @@
+# -*- mode: snippet -*-
+# name: vuetify_input
+# key: vuetify_input
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-input gives any control what the built-in fields have: validation
+       rules, hint and error messages, prepend/append areas. The control goes
+       in the default slot, whose values are refs (read them with .value). -->
+  <v-input
+    hint="Your rating is shown next to your review."
+    :model-value="rating"
+    persistent-hint
+    :rules="rules"
+    @update:model-value="onReset"
+  >
+    <template #default="{ id, isValid }">
+      <div class="d-flex flex-column">
+        <v-label :id="\`\${id.value}-label\`" :class="{ 'text-error': isValid.value === false }">
+          Overall rating
+        </v-label>
+
+        <v-rating
+          v-model="rating"
+          active-color="warning"
+          :aria-labelledby="\`\${id.value}-label\`"
+          class="ms-n2"
+          clearable
+          role="group"
+        />
+      </div>
+    </template>
+  </v-input>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { ValidationRule } from 'vuetify'
+
+// 0 means "not rated yet"
+const rating = ref(0)
+
+const rules: ValidationRule[] = [
+  (value: number | null) => (value ?? 0) > 0 || 'Select a rating',
+]
+
+// v-input only emits when it is reset (by itself or by its form): value is null
+function onReset (value: unknown) {
+  rating.value = typeof value === 'number' ? value : 0
+}
+</script>

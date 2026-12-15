@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_constant
+# key: tf_constant
+# group: tf
+# --
+tf.constant(${1:value}, dtype=${2:tf.float32})$0

@@ -1,0 +1,48 @@
+# -*- mode: snippet -*-
+# name: vuetify_date_picker_month
+# key: vuetify_date_picker_month
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-sheet border class="pa-2" rounded="lg" width="328">
+    <div class="text-title-small px-3 pt-2">Days you can work in {{ monthName }}</div>
+
+    <!-- v-date-picker-month is the grid of days on its own, without the
+         header and the controls of a date picker. month (0 to 11) and year
+         fix what it shows, and its model is always an array of dates, also
+         when a single day is chosen. -->
+    <v-date-picker-month
+      v-model="days"
+      :allowed-dates="isWorkingDay"
+      color="primary"
+      :month="month"
+      multiple
+      :year="year"
+    />
+
+    <div aria-live="polite" class="text-body-small text-medium-emphasis px-3 pb-2">
+      {{ days.length === 1 ? '1 day selected' : \`\${days.length} days selected\` }}
+    </div>
+  </v-sheet>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+// the month after the current one
+const next = new Date()
+next.setDate(1)
+next.setMonth(next.getMonth() + 1)
+
+const month = next.getMonth()
+const year = next.getFullYear()
+const monthName = new Intl.DateTimeFormat('en-US', { month: 'long' }).format(next)
+
+const days = ref<Date[]>([])
+
+// Monday to Friday
+function isWorkingDay (day: unknown) {
+  return day instanceof Date && day.getDay() !== 0 && day.getDay() !== 6
+}
+</script>

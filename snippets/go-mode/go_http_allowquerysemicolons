@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_allowquerysemicolons
+# key: go_http_allowquerysemicolons
+# --
+http.AllowQuerySemicolons($1)$0

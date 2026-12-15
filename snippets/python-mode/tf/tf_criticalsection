@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_criticalsection
+# key: tf_criticalsection
+# group: tf
+# --
+tf.CriticalSection($1)$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_filepath_islocal
+# key: go_filepath_islocal
+# --
+filepath.IsLocal($1)$0

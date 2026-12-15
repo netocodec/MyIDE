@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: @field_validator for all fields ('*')
+# key: pydantic_field_validator_all
+# group: pydantic.validators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@field_validator('*', mode='${1:before}')
+@classmethod
+def ${2:validate_all}(cls, value: Any) -> Any:
+    ${0:return value}

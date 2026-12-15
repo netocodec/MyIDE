@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_json_valid
+# key: go_json_valid
+# --
+json.Valid($1)$0

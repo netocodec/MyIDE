@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_optimizer_set_experimental_options
+# key: tf_config_optimizer_set_experimental_options
+# group: tf.config.optimizer
+# --
+tf.config.optimizer.set_experimental_options(${1:\{"layout_optimizer": True\}})$0

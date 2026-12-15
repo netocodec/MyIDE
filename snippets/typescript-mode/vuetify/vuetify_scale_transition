@@ -1,0 +1,72 @@
+# -*- mode: snippet -*-
+# name: vuetify_scale_transition
+# key: vuetify_scale_transition
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border class="position-relative" flat max-width="420">
+    <div
+      ref="scroller"
+      aria-label="Release notes"
+      class="notes pa-4"
+      role="region"
+      tabindex="0"
+      @scroll="onScroll"
+    >
+      <p v-for="note in notes" :key="note" class="mt-0 mb-4">{{ note }}</p>
+    </div>
+
+    <!-- the button grows from a point and shrinks back into it; origin is the
+         point it grows from -->
+    <v-scale-transition origin="center center">
+      <v-btn
+        v-show="scrolled"
+        aria-label="Back to top"
+        class="to-top"
+        color="primary"
+        icon="mdi-arrow-up"
+        size="small"
+        @click="toTop"
+      />
+    </v-scale-transition>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { ref, useTemplateRef } from 'vue'
+
+const notes = Array.from({ length: 12 }, (_, index) =>
+  \`Version 2.\${12 - index}: faster search, smaller downloads and a number of fixes reported by customers.\`)
+
+const scroller = useTemplateRef<HTMLElement>('scroller')
+
+// true once the reader has moved away from the top
+const scrolled = ref(false)
+
+function onScroll () {
+  scrolled.value = (scroller.value?.scrollTop ?? 0) > 80
+}
+
+function toTop () {
+  const instant = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  // the button is about to disappear, so the focus moves to the region. It
+  // moves first, and without scrolling: focusing an element afterwards would
+  // stop the smooth scrolling that has just begun.
+  scroller.value?.focus({ preventScroll: true })
+  scroller.value?.scrollTo({ top: 0, behavior: instant ? 'auto' : 'smooth' })
+}
+</script>
+
+<style scoped>
+.notes {
+  height: 240px;
+  overflow-y: auto;
+}
+
+.to-top {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+}
+</style>

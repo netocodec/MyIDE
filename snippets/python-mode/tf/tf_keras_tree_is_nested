@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_tree_is_nested
+# key: tf_keras_tree_is_nested
+# group: tf.keras.tree
+# --
+tf.keras.tree.is_nested(${1:structure})$0

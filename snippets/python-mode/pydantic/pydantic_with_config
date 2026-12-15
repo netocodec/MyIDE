@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: @with_config for TypedDict
+# key: pydantic_with_config
+# group: pydantic.config
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@with_config(ConfigDict(${1:str_to_lower=True}))
+class ${2:Model}(TypedDict):
+    ${3:x}: ${4:str}
+$0

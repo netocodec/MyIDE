@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_ones_initializer
+# key: tf_ones_initializer
+# group: tf
+# --
+tf.ones_initializer()$0

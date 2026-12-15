@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_strategy_scope
+# key: tf_distribute_strategy_scope
+# group: tf.distribute.Strategy
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with ${1:strategy}.scope():
+    ${2:pass}$0

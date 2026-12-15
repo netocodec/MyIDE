@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_atrous_conv2d
+# key: tf_nn_atrous_conv2d
+# group: tf.nn
+# --
+tf.nn.atrous_conv2d(${1:value}, ${2:filters}, ${3:rate}, ${4:padding})$0

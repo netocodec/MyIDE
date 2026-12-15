@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_regularizers_serialize
+# key: tf_keras_regularizers_serialize
+# group: tf.keras.regularizers
+# --
+tf.keras.regularizers.serialize(${1:regularizer})$0

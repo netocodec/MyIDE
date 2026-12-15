@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tensorarray_scatter
+# key: tf_tensorarray_scatter
+# group: tf.TensorArray
+# --
+${1:array} = $1.scatter(${2:indices}, ${3:value})$0

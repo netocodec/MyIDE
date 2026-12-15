@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_softsign
+# key: tf_nn_softsign
+# group: tf.nn
+# --
+tf.nn.softsign(${1:features})$0

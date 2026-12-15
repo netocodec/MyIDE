@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_preprocessing_image_smart_resize
+# key: tf_keras_preprocessing_image_smart_resize
+# group: tf.keras.preprocessing.image
+# --
+tf.keras.preprocessing.image.smart_resize(${1:x}, ${2:size}, interpolation=${3:"bilinear"})$0

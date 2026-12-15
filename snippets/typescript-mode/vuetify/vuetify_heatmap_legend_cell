@@ -1,0 +1,63 @@
+# -*- mode: snippet -*-
+# name: vuetify_heatmap_legend_cell
+# key: vuetify_heatmap_legend_cell
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-heatmap
+    aria-label="Response time by region"
+    :items="items"
+    legend
+    role="group"
+    :thresholds="thresholds"
+  >
+    <!-- v-heatmap-legend-cell is one swatch of the legend. With it the legend
+         slot can show a legend of your own: here every range is spelled out,
+         as a button that takes its cells out of the heatmap and back in. -->
+    <template #legend="{ activeBuckets, toggle }">
+      <div aria-label="Ranges" class="d-flex flex-wrap ga-1 mt-3" role="group">
+        <v-btn
+          v-for="(range, index) in ranges"
+          :key="range.label"
+          :aria-pressed="activeBuckets.includes(index)"
+          size="small"
+          variant="text"
+          @click="toggle(index)"
+        >
+          <v-heatmap-legend-cell
+            class="me-2"
+            :color="range.color"
+            :disabled="!activeBuckets.includes(index)"
+            height="14"
+            width="14"
+          />
+          {{ range.label }}
+        </v-btn>
+      </div>
+    </template>
+  </v-heatmap>
+</template>
+
+<script setup lang="ts">
+import { VHeatmap, VHeatmapLegendCell } from 'vuetify/labs/VHeatmap'
+
+// milliseconds; a range starts at min and ends where the next one starts
+const ranges = [
+  { min: 0, color: '#2E7D32', label: 'Under 200 ms' },
+  { min: 200, color: '#F9A825', label: '200 to 500 ms' },
+  { min: 500, color: '#C62828', label: 'Over 500 ms' },
+]
+
+const thresholds = ranges.map(({ min, color }) => ({ min, color }))
+
+const regions = ['Europe', 'Americas', 'Asia']
+const hours = ['00', '04', '08', '12', '16', '20']
+
+// sample data: row, column and value are the field names a heatmap looks for
+const items = regions.flatMap((row, region) => hours.map((column, hour) => ({
+  row,
+  column,
+  value: Math.round(140 + region * 130 + 190 * Math.abs(Math.sin(hour * 1.1 + region))),
+})))
+</script>

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_random_binomial
+# key: tf_keras_random_binomial
+# group: tf.keras.random
+# --
+tf.keras.random.binomial(${1:shape}, ${2:counts}, ${3:probabilities})$0

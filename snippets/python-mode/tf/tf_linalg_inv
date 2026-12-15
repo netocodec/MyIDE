@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_inv
+# key: tf_linalg_inv
+# group: tf.linalg
+# --
+tf.linalg.inv(${1:input}, adjoint=${2:False})$0

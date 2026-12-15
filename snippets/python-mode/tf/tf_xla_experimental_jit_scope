@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_xla_experimental_jit_scope
+# key: tf_xla_experimental_jit_scope
+# group: tf.xla.experimental
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with tf.xla.experimental.jit_scope():
+    ${1:pass}$0

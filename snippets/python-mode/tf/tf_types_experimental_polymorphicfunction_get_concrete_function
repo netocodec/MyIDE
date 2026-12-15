@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_types_experimental_polymorphicfunction_get_concrete_function
+# key: tf_types_experimental_polymorphicfunction_get_concrete_function
+# group: tf.types.experimental.PolymorphicFunction
+# --
+${1:concrete_fn} = ${2:fn}.get_concrete_function(${3:tf.TensorSpec(shape=[None], dtype=tf.float32)})$0

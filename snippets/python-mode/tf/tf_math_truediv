@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_truediv
+# key: tf_math_truediv
+# group: tf.math
+# --
+tf.math.truediv(${1:x}, ${2:y})$0

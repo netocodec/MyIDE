@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_randomcolorjitter
+# key: tf_keras_layers_randomcolorjitter
+# group: tf.keras.layers
+# --
+tf.keras.layers.RandomColorJitter(brightness_factor=${1:0.2}, contrast_factor=${2:0.2}, saturation_factor=${3:(0.4, 0.6)}, hue_factor=${4:0.1})$0

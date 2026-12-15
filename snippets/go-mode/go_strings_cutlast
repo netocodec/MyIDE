@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_cutlast
+# key: go_strings_cutlast
+# --
+strings.CutLast($1)$0

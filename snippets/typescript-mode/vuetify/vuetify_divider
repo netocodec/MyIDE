@@ -1,0 +1,23 @@
+# -*- mode: snippet -*-
+# name: vuetify_divider
+# key: vuetify_divider
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-sheet class="pa-4" max-width="360">
+    <v-btn block color="primary">Continue with email</v-btn>
+
+    <v-divider class="my-4">or</v-divider>
+
+    <v-btn block prepend-icon="mdi-shield-key-outline" variant="outlined">Continue with single sign-on</v-btn>
+
+    <div class="d-flex align-center justify-center ga-4 mt-6 text-body-small text-medium-emphasis">
+      <span>Terms</span>
+      <v-divider length="16" vertical />
+      <span>Privacy</span>
+      <v-divider length="16" vertical />
+      <span>Help</span>
+    </div>
+  </v-sheet>
+</template>

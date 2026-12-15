@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_minimum
+# key: tf_minimum
+# group: tf
+# --
+tf.minimum(${1:x}, ${2:y})$0

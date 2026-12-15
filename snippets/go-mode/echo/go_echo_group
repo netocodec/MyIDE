@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: echo group
+# key: go_echo_group
+# --
+${1:api} := e.Group("/${2:api/v1}", ${3:middleware.KeyAuth(validate)})
+$0

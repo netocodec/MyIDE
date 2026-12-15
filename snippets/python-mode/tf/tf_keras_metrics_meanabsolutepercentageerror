@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_meanabsolutepercentageerror
+# key: tf_keras_metrics_meanabsolutepercentageerror
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.MeanAbsolutePercentageError($1)$0

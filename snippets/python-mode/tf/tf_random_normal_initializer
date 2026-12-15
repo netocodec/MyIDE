@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_normal_initializer
+# key: tf_random_normal_initializer
+# group: tf
+# --
+tf.random_normal_initializer(mean=${1:0.0}, stddev=${2:0.05})$0

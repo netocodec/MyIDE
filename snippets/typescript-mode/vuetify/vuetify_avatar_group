@@ -1,0 +1,63 @@
+# -*- mode: snippet -*-
+# name: vuetify_avatar_group
+# key: vuetify_avatar_group
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div class="d-flex align-center ga-3">
+    <!-- items builds the avatars: a string is taken as an image address, an
+         object as v-avatar props. limit cuts the row short, and the last
+         place then counts the ones left out. gap is the space between
+         avatars; a negative value overlaps them, here by less than the
+         default 12px so that no initial is covered. The row is exposed as a
+         single image whose label names the people. -->
+    <v-avatar-group
+      :aria-label="summary"
+      gap="-8"
+      :items="avatars"
+      :limit="limit"
+      role="img"
+      size="40"
+    />
+
+    <span class="text-body-medium text-medium-emphasis">{{ members.length }} members</span>
+  </div>
+</template>
+
+<script setup lang="ts">
+interface Member {
+  name: string
+  color: string
+}
+
+const limit = 4
+
+const members: Member[] = [
+  { name: 'Ada Lovelace', color: 'primary' },
+  { name: 'Grace Hopper', color: 'secondary' },
+  { name: 'Alan Turing', color: 'success' },
+  { name: 'Katherine Johnson', color: 'warning' },
+  { name: 'Margaret Hamilton', color: 'info' },
+  { name: 'Annie Easley', color: 'error' },
+]
+
+function initials (name: string) {
+  return name
+    .split(' ')
+    .map((part) => part.charAt(0))
+    .join('')
+    .slice(0, 2)
+    .toUpperCase()
+}
+
+const avatars = members.map((member) => ({
+  text: initials(member.name),
+  color: member.color,
+  class: 'text-label-large',
+}))
+
+// with a limit, the last place is taken by the counter
+const shown = members.slice(0, limit - 1).map((member) => member.name)
+const summary = \`\${shown.join(', ')} and \${members.length - shown.length} more\`
+</script>

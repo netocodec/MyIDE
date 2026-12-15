@@ -1,0 +1,40 @@
+# -*- mode: snippet -*-
+# name: tf_model_multi_io
+# key: tf_model_multi_io
+# group: tf.model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+num_tags = ${1:12}  # Number of unique issue tags
+num_words = ${2:10000}  # Size of the vocabulary
+num_departments = ${3:4}  # Number of departments for predictions
+
+title_input = tf.keras.Input(shape=(None,), name="title")  # Variable-length sequence of ints
+body_input = tf.keras.Input(shape=(None,), name="body")  # Variable-length sequence of ints
+tags_input = tf.keras.Input(shape=(num_tags,), name="tags")  # Binary vectors of size num_tags
+
+# Embed each word into a 64-dimensional vector
+title_features = tf.keras.layers.Embedding(num_words, 64)(title_input)
+body_features = tf.keras.layers.Embedding(num_words, 64)(body_input)
+
+# Reduce each sequence of embedded words into a single vector
+title_features = tf.keras.layers.LSTM(128)(title_features)
+body_features = tf.keras.layers.LSTM(32)(body_features)
+
+# Merge all available features into a single large vector
+x = tf.keras.layers.Concatenate()([title_features, body_features, tags_input])
+
+priority_pred = tf.keras.layers.Dense(1, name="priority")(x)
+department_pred = tf.keras.layers.Dense(num_departments, name="department")(x)
+
+${4:model} = tf.keras.Model(
+    inputs=[title_input, body_input, tags_input],
+    outputs={"priority": priority_pred, "department": department_pred},
+)
+$4.compile(
+    optimizer=tf.keras.optimizers.RMSprop(${5:1e-3}),
+    loss={
+        "priority": tf.keras.losses.BinaryCrossentropy(from_logits=True),
+        "department": tf.keras.losses.CategoricalCrossentropy(from_logits=True),
+    },
+    loss_weights={"priority": 1.0, "department": 0.2},
+)$0

@@ -1,0 +1,50 @@
+# -*- mode: snippet -*-
+# name: vuetify_expand_both_transition
+# key: vuetify_expand_both_transition
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div>
+    <v-btn
+      :aria-controls="legendId"
+      :aria-expanded="open"
+      prepend-icon="mdi-map-legend"
+      variant="tonal"
+      @click="open = !open"
+    >
+      Legend
+    </v-btn>
+
+    <!-- the content grows in width and in height at once, as if it unfolded
+         from its corner -->
+    <v-expand-both-transition>
+      <v-sheet
+        v-show="open"
+        :id="legendId"
+        border
+        class="mt-2 pa-3"
+        rounded="lg"
+        width="220"
+      >
+        <div v-for="entry in legend" :key="entry.label" class="d-flex align-center ga-2 py-1">
+          <v-icon :color="entry.color" icon="mdi-circle" size="x-small" />
+          <span class="text-body-medium">{{ entry.label }}</span>
+        </div>
+      </v-sheet>
+    </v-expand-both-transition>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, useId } from 'vue'
+
+const legend = [
+  { label: 'On schedule', color: 'success' },
+  { label: 'At risk', color: 'warning' },
+  { label: 'Delayed', color: 'error' },
+]
+
+const legendId = useId()
+const open = ref(false)
+</script>

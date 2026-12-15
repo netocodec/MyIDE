@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: BaseModel from ORM / attributes
+# key: pydantic_base_model_orm
+# group: pydantic.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Model}(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    ${2:id}: ${3:int}
+    $0
+
+
+${4:model} = $1.model_validate(${5:orm_obj})

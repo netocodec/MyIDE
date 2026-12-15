@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_parameterserverstrategy
+# key: tf_distribute_parameterserverstrategy
+# group: tf.distribute
+# --
+tf.distribute.ParameterServerStrategy(${1:cluster_resolver}, variable_partitioner=${2:None})$0

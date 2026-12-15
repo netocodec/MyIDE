@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_gfile_listdir
+# key: tf_io_gfile_listdir
+# group: tf.io.gfile
+# --
+tf.io.gfile.listdir(${1:path})$0

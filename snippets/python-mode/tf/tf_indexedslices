@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_indexedslices
+# key: tf_indexedslices
+# group: tf
+# --
+tf.IndexedSlices(${1:values}, ${2:indices}, dense_shape=${3:None})$0

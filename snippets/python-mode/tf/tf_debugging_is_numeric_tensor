@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_debugging_is_numeric_tensor
+# key: tf_debugging_is_numeric_tensor
+# group: tf.debugging
+# --
+tf.debugging.is_numeric_tensor(${1:tensor})$0

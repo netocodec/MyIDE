@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_randomcolordegeneration
+# key: tf_keras_layers_randomcolordegeneration
+# group: tf.keras.layers
+# --
+tf.keras.layers.RandomColorDegeneration(factor=${1:0.5})$0

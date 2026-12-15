@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_wrappers_sklearnclassifier
+# key: tf_keras_wrappers_sklearnclassifier
+# group: tf.keras.wrappers
+# --
+tf.keras.wrappers.SKLearnClassifier(${1:model})$0

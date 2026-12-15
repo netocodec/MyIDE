@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: GetPydanticSchema
+# key: pydantic_get_pydantic_schema
+# group: pydantic.types
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:HandleAsAny} = GetPydanticSchema(lambda _s, h: h(${2:Any}))
+$0

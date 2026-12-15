@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: StringConstraints
+# key: pydantic_string_constraints
+# group: pydantic.types
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:ConstrainedStr} = Annotated[
+    str,
+    StringConstraints(${2:strip_whitespace=True, to_lower=True, min_length=1, max_length=50${3:, pattern=r'${4:^[a-z0-9_]+\$}'}}),
+]
+$0

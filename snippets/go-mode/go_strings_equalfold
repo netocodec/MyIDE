@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_equalfold
+# key: go_strings_equalfold
+# --
+strings.EqualFold($1)$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_new
+# key: go_new
+# --
+new(${1:T})$0

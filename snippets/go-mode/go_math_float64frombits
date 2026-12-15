@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_float64frombits
+# key: go_math_float64frombits
+# --
+math.Float64frombits($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_cluster_resolver_unionresolver
+# key: tf_distribute_cluster_resolver_unionresolver
+# group: tf.distribute.cluster_resolver
+# --
+tf.distribute.cluster_resolver.UnionResolver(${1:resolver_a}, ${2:resolver_b})$0

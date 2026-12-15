@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: Raise PydanticCustomError
+# key: pydantic_custom_error
+# group: pydantic.validators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+raise PydanticCustomError(
+    '${1:the_answer_error}',
+    '{${3:number}} ${2:is the answer!}',
+    {'$3': ${4:value}},
+)
+$0

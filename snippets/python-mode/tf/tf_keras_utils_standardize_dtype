@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_standardize_dtype
+# key: tf_keras_utils_standardize_dtype
+# group: tf.keras.utils
+# --
+tf.keras.utils.standardize_dtype(${1:dtype})$0

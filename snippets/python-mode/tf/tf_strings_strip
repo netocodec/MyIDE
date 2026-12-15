@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_strings_strip
+# key: tf_strings_strip
+# group: tf.strings
+# --
+tf.strings.strip(${1:input})$0

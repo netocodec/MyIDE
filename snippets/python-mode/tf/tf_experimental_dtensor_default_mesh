@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_default_mesh
+# key: tf_experimental_dtensor_default_mesh
+# group: tf.experimental.dtensor
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with tf.experimental.dtensor.default_mesh(${1:mesh}):
+    ${2:pass}$0

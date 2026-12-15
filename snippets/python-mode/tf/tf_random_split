@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_split
+# key: tf_random_split
+# group: tf.random
+# --
+tf.random.split(${1:seed}, num=${2:2})$0

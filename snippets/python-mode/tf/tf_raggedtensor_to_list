@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_raggedtensor_to_list
+# key: tf_raggedtensor_to_list
+# group: tf.RaggedTensor
+# --
+${1:rt}.to_list()$0

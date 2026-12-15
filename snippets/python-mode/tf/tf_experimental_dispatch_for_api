@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dispatch_for_api
+# key: tf_experimental_dispatch_for_api
+# group: tf.experimental
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@tf.experimental.dispatch_for_api(${1:tf.math.add}, {${2:"x"}: ${3:MaskedTensor}, ${4:"y"}: ${5:MaskedTensor}})
+def ${6:masked_add}(x, y, name=None):
+    ${7:pass}$0

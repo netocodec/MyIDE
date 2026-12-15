@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_plot_model
+# key: tf_keras_utils_plot_model
+# group: tf.keras.utils
+# --
+tf.keras.utils.plot_model(${1:model}, to_file=${2:"model.png"}, show_shapes=${3:True})$0

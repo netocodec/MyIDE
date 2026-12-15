@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_stack
+# key: tf_stack
+# group: tf
+# --
+tf.stack([${1:a}, ${2:b}], axis=${3:0})$0

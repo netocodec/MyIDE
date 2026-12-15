@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: vuetify_time_picker
+# key: vuetify_time_picker
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- the model is a 24-hour "HH:mm" string, whichever format is displayed.
+       min and max bound the choice, here to the opening hours, and
+       allowed-minutes narrows it to quarter hours. -->
+  <v-time-picker
+    v-model="time"
+    :allowed-minutes="isQuarterHour"
+    color="primary"
+    format="24hr"
+    max="18:00"
+    min="08:00"
+    title="Pickup time"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+// null while no time is chosen
+const time = ref<string | null>('09:30')
+
+function isQuarterHour (minute: number) {
+  return minute % 15 === 0
+}
+</script>

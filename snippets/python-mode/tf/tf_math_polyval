@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_polyval
+# key: tf_math_polyval
+# group: tf.math
+# --
+tf.math.polyval(${1:coeffs}, ${2:x})$0

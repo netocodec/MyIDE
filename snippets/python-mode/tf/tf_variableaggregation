@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_variableaggregation
+# key: tf_variableaggregation
+# group: tf
+# --
+tf.VariableAggregation.${1:NONE}$0

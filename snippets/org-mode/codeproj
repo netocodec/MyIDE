@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: Code project
+# key: codeproj
+# --
+* ${1:Project name} :code:
+:PROPERTIES:
+:REPO: ${2:https://}
+:STACK: ${3:language, framework}
+:END:
+** Overview
+$0
+** Setup
+#+begin_src sh
+
+#+end_src
+** Decisions
+- 

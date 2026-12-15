@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_random
+# key: tf_data_dataset_random
+# group: tf.data.Dataset
+# --
+${1:dataset} = tf.data.Dataset.random(seed=${2:42})$0

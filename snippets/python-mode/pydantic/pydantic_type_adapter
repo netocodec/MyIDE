@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: TypeAdapter
+# key: pydantic_type_adapter
+# group: pydantic.type_adapter
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:adapter} = TypeAdapter(${2:list[User]})
+${3:items} = $1.validate_python(${4:data})
+$0

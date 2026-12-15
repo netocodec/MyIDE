@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_read_file
+# key: tf_io_read_file
+# group: tf.io
+# --
+tf.io.read_file(${1:filename})$0

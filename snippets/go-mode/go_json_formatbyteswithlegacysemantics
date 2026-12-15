@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_json_formatbyteswithlegacysemantics
+# key: go_json_formatbyteswithlegacysemantics
+# --
+json.FormatBytesWithLegacySemantics($1)$0

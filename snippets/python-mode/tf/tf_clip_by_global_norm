@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_clip_by_global_norm
+# key: tf_clip_by_global_norm
+# group: tf
+# --
+${1:gradients}, ${2:global_norm} = tf.clip_by_global_norm($1, clip_norm=${3:1.0})$0

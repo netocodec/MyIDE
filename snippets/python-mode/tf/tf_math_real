@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_real
+# key: tf_math_real
+# group: tf.math
+# --
+tf.math.real(${1:input})$0

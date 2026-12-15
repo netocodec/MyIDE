@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_linearoperatorpermutation
+# key: tf_linalg_linearoperatorpermutation
+# group: tf.linalg
+# --
+tf.linalg.LinearOperatorPermutation(${1:perm}, dtype=${2:tf.float32})$0

@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Mount a sub-application
+# key: fastapi_mount
+# group: FastAPI.App
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:sub_app} = FastAPI(title="${2:Sub API}")
+
+app.mount("${3:/subapi}", $1)
+$0

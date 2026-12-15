@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_inputspec
+# key: tf_keras_layers_inputspec
+# group: tf.keras.layers
+# --
+tf.keras.layers.InputSpec(ndim=${1:3})$0

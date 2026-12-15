@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_image_gradients
+# key: tf_image_image_gradients
+# group: tf.image
+# --
+${1:dy}, ${2:dx} = tf.image.image_gradients(${3:image})$0

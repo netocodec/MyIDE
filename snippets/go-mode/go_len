@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_len
+# key: go_len
+# --
+len(${1:v})$0

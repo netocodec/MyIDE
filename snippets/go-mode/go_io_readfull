@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_io_readfull
+# key: go_io_readfull
+# --
+io.ReadFull($1)$0

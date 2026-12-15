@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_coordinator_experimental_get_current_worker_index
+# key: tf_distribute_coordinator_experimental_get_current_worker_index
+# group: tf.distribute.coordinator
+# --
+tf.distribute.coordinator.experimental_get_current_worker_index()$0

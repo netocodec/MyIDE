@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_callbacks_history
+# key: tf_keras_callbacks_history
+# group: tf.keras.callbacks
+# --
+tf.keras.callbacks.History()$0

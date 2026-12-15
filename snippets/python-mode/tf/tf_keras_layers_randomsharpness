@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_randomsharpness
+# key: tf_keras_layers_randomsharpness
+# group: tf.keras.layers
+# --
+tf.keras.layers.RandomSharpness(factor=${1:(0.4, 0.6)})$0

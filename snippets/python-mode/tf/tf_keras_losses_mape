@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_losses_mape
+# key: tf_keras_losses_mape
+# group: tf.keras.losses
+# --
+tf.keras.losses.MAPE(${1:y_true}, ${2:y_pred})$0

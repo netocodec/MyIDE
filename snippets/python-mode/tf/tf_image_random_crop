@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_random_crop
+# key: tf_image_random_crop
+# group: tf.image
+# --
+tf.image.random_crop(${1:image}, size=[${2:224}, ${3:224}, ${4:3}])$0

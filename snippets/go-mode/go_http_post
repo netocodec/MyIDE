@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_post
+# key: go_http_post
+# --
+http.Post($1)$0

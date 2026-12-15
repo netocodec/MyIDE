@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tpu_experimental_embedding_sparsecoreembeddingconfig
+# key: tf_tpu_experimental_embedding_sparsecoreembeddingconfig
+# group: tf.tpu.experimental.embedding
+# --
+tf.tpu.experimental.embedding.SparseCoreEmbeddingConfig($1)$0

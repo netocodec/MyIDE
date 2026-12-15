@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_json_defaultoptionsv1
+# key: go_json_defaultoptionsv1
+# --
+json.DefaultOptionsV1($1)$0

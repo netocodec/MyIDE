@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_distribution_distribute_tensor
+# key: tf_keras_distribution_distribute_tensor
+# group: tf.keras.distribution
+# --
+tf.keras.distribution.distribute_tensor(${1:tensor}, ${2:layout})$0

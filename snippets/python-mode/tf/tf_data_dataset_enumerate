@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_enumerate
+# key: tf_data_dataset_enumerate
+# group: tf.data.Dataset
+# --
+${1:dataset} = $1.enumerate(start=${2:0})$0

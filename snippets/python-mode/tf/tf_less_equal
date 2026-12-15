@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_less_equal
+# key: tf_less_equal
+# group: tf
+# --
+tf.less_equal(${1:x}, ${2:y})$0

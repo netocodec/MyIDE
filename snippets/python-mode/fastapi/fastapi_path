@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Validated path parameter
+# key: fastapi_path
+# group: FastAPI.Parameters
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:item_id}: Annotated[${2:int}, Path(title="${3:The ID of the item}", ${4:ge=1})]$0

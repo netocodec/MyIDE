@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_erfc
+# key: tf_math_erfc
+# group: tf.math
+# --
+tf.math.erfc(${1:x})$0

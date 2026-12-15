@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_coordinator_perworkervalue
+# key: tf_distribute_coordinator_perworkervalue
+# group: tf.distribute.coordinator
+# --
+tf.distribute.coordinator.PerWorkerValue(${1:values})$0

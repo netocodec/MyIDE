@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_cumulative_logsumexp
+# key: tf_math_cumulative_logsumexp
+# group: tf.math
+# --
+tf.math.cumulative_logsumexp(${1:x}, axis=${2:0}, exclusive=${3:False})$0

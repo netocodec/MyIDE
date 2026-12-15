@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_ncclallreduce
+# key: tf_distribute_ncclallreduce
+# group: tf.distribute
+# --
+tf.distribute.NcclAllReduce($1)$0

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: tf_keras_model_compile
+# key: tf_keras_model_compile
+# group: tf.keras.Model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model}.compile(
+    optimizer=${2:tf.keras.optimizers.Adam(learning_rate=1e-3)},
+    loss=${3:tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True)},
+    metrics=[${4:"accuracy"}],
+)$0

@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: FastAPI: SQLModel user table for JWT auth (hashed password never exposed)
+# key: fastapi_user_model
+# group: FastAPI.Security
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from pydantic import EmailStr
+from sqlmodel import Field, SQLModel
+
+
+class UserBase(SQLModel):
+    ${1:username}: str = Field(index=True, unique=True, min_length=3, max_length=64)
+    email: EmailStr | None = Field(default=None, unique=True)
+    is_active: bool = True
+
+
+class User(UserBase, table=True):
+    id: int | None = Field(default=None, primary_key=True)
+    hashed_password: str
+
+
+class UserCreate(UserBase):
+    password: str = Field(min_length=${2:12}, max_length=128)
+
+
+class UserPublic(UserBase):
+    id: int
+$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_config_backend
+# key: tf_keras_config_backend
+# group: tf.keras.config
+# --
+tf.keras.config.backend()$0

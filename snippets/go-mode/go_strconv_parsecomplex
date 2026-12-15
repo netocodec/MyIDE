@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strconv_parsecomplex
+# key: go_strconv_parsecomplex
+# --
+strconv.ParseComplex($1)$0

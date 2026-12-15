@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: redirect
+# key: redirect
+# --
+redirect()->route('${1:home}')->with('${2:status}', '${3:message}')$0

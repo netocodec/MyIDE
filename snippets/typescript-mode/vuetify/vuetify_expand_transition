@@ -1,0 +1,50 @@
+# -*- mode: snippet -*-
+# name: vuetify_expand_transition
+# key: vuetify_expand_transition
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="420">
+    <v-card-item subtitle="3 items · \$149.00" title="Order 1042">
+      <template #append>
+        <v-btn
+          :aria-controls="detailsId"
+          :aria-expanded="open"
+          aria-label="Order details"
+          :icon="open ? 'mdi-chevron-up' : 'mdi-chevron-down'"
+          size="small"
+          variant="text"
+          @click="open = !open"
+        />
+      </template>
+    </v-card-item>
+
+    <!-- the content grows and shrinks in height. v-show keeps it in the page
+         while it is closed, so aria-controls always has something to point at. -->
+    <v-expand-transition>
+      <div v-show="open" :id="detailsId">
+        <v-divider />
+
+        <v-list aria-label="Items" density="compact">
+          <v-list-item v-for="item in items" :key="item.name" :title="item.name">
+            <template #append>{{ item.price }}</template>
+          </v-list-item>
+        </v-list>
+      </div>
+    </v-expand-transition>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { ref, useId } from 'vue'
+
+const items = [
+  { name: 'Wireless keyboard', price: '\$79.00' },
+  { name: 'USB-C cable, 2 m', price: '\$25.00' },
+  { name: 'Laptop stand', price: '\$45.00' },
+]
+
+const detailsId = useId()
+const open = ref(false)
+</script>

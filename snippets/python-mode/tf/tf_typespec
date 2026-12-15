@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_typespec
+# key: tf_typespec
+# group: tf
+# --
+isinstance(${1:spec}, tf.TypeSpec)$0

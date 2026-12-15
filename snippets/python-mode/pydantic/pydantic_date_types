@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Past/Future date & aware/naive datetime
+# key: pydantic_date_types
+# group: pydantic.types
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:when}: ${2:$$(yas-choose-value '("PastDate" "FutureDate" "PastDatetime" "FutureDatetime" "AwareDatetime" "NaiveDatetime"))}
+$0

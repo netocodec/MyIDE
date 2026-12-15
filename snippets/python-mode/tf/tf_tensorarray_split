@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tensorarray_split
+# key: tf_tensorarray_split
+# group: tf.TensorArray
+# --
+${1:array} = $1.split(${2:value}, ${3:lengths})$0

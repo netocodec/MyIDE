@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lookup_experimental_mutablehashtable_insert
+# key: tf_lookup_experimental_mutablehashtable_insert
+# group: tf.lookup.experimental.MutableHashTable
+# --
+${1:table}.insert(${2:keys}, ${3:values})$0

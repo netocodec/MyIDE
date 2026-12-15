@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_special_bessel_k0e
+# key: tf_math_special_bessel_k0e
+# group: tf.math.special
+# --
+tf.math.special.bessel_k0e(${1:x})$0

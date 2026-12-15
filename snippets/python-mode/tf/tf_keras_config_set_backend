@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_config_set_backend
+# key: tf_keras_config_set_backend
+# group: tf.keras.config
+# --
+tf.keras.config.set_backend(${1:"tensorflow"})$0

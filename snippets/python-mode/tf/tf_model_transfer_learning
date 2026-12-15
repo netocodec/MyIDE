@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: tf_model_transfer_learning
+# key: tf_model_transfer_learning
+# group: tf.model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:base_model} = tf.keras.applications.MobileNetV2(
+    input_shape=${2:(160, 160, 3)},
+    include_top=False,
+    weights=${3:"imagenet"},
+)
+$1.trainable = False
+
+inputs = tf.keras.Input(shape=$2)
+x = tf.keras.layers.RandomFlip("horizontal")(inputs)
+x = tf.keras.layers.RandomRotation(0.2)(x)
+x = tf.keras.layers.Rescaling(1.0 / 127.5, offset=-1)(x)
+x = $1(x, training=False)
+x = tf.keras.layers.GlobalAveragePooling2D()(x)
+x = tf.keras.layers.Dropout(0.2)(x)
+outputs = tf.keras.layers.Dense(1, activation="sigmoid")(x)
+
+${4:model} = tf.keras.Model(inputs, outputs)
+$4.compile(
+    optimizer=tf.keras.optimizers.Adam(learning_rate=${5:1e-4}),
+    loss=tf.keras.losses.BinaryCrossentropy(),
+    metrics=[tf.keras.metrics.BinaryAccuracy(threshold=0.5, name="accuracy")],
+)$0

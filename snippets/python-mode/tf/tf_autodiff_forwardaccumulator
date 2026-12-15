@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_autodiff_forwardaccumulator
+# key: tf_autodiff_forwardaccumulator
+# group: tf.autodiff
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with tf.autodiff.ForwardAccumulator(primals=${1:x}, tangents=${2:tf.ones_like(x)}) as ${3:acc}:
+    ${4:y} = ${5:fn}($1)
+${6:jvp} = $3.jvp($4)$0

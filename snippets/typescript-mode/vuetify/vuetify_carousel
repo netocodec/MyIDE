@@ -1,0 +1,47 @@
+# -*- mode: snippet -*-
+# name: vuetify_carousel
+# key: vuetify_carousel
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- cycle is left off: slides that advance by themselves are hard to read
+       and to operate. The arrows stay visible, because show-arrows="hover"
+       only reveals them to a pointer, not to keyboard focus. The strip behind
+       the dots is kept as well: it is what makes them visible on a light
+       photo. -->
+  <v-carousel
+    v-model="slide"
+    aria-label="Featured destinations"
+    aria-roledescription="carousel"
+    height="360"
+    role="region"
+  >
+    <v-carousel-item
+      v-for="item in slides"
+      :key="item.src"
+      :alt="item.alt"
+      cover
+      :src="item.src"
+    />
+  </v-carousel>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+interface Slide {
+  src: string
+  // describes the picture for people who cannot see it
+  alt: string
+}
+
+const slides: Slide[] = [
+  { src: 'https://picsum.photos/id/1015/1200/480', alt: 'River winding through a canyon' },
+  { src: 'https://picsum.photos/id/1035/1200/480', alt: 'Waterfall seen from a cliff' },
+  { src: 'https://picsum.photos/id/1043/1200/480', alt: 'Mountain road at dusk' },
+]
+
+// index of the slide on show
+const slide = ref(0)
+</script>

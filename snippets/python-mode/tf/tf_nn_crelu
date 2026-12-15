@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_crelu
+# key: tf_nn_crelu
+# group: tf.nn
+# --
+tf.nn.crelu(${1:features}, axis=${2:-1})$0

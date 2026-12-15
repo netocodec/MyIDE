@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_layout
+# key: tf_experimental_dtensor_layout
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.Layout(${1:sharding_specs}, ${2:mesh})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_cosh
+# key: tf_math_cosh
+# group: tf.math
+# --
+tf.math.cosh(${1:x})$0

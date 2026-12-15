@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tensorarrayspec
+# key: tf_tensorarrayspec
+# group: tf
+# --
+tf.TensorArraySpec(element_shape=${1:None}, dtype=${2:tf.float32})$0

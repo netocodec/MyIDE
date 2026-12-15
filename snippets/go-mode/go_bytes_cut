@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_cut
+# key: go_bytes_cut
+# --
+bytes.Cut($1)$0

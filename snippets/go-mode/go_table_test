@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: table test
+# key: go_table_test
+# --
+func Test${1:Name}(t *testing.T) {
+	tests := []struct {
+		name string
+		in   ${2:int}
+		want ${3:int}
+	}{
+		{name: "${4:basic}", in: ${5:1}, want: ${6:1}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := ${7:Func}(tt.in)
+			if got != tt.want {
+				t.Errorf("got %v, want %v", got, tt.want)
+			}
+		})
+	}
+}$0

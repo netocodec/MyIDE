@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: func with error
+# key: go_func
+# --
+// ${1:name} ${2:does something}.
+func ${1:name}(${3:ctx context.Context}) (${4:T}, error) {
+	${5:var zero $4}
+	$0
+	return zero, nil
+}

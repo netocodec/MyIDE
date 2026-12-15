@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Union with left_to_right mode
+# key: pydantic_field_union_mode
+# group: pydantic.fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:value}: ${2:int | str} = Field(union_mode='left_to_right')
+$0

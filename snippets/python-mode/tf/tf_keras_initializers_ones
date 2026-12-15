@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_initializers_ones
+# key: tf_keras_initializers_ones
+# group: tf.keras.initializers
+# --
+tf.keras.initializers.Ones()$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_redirecthandler
+# key: go_http_redirecthandler
+# --
+http.RedirectHandler($1)$0

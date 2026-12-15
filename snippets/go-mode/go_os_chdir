@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_chdir
+# key: go_os_chdir
+# --
+os.Chdir($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_callbacks_orbaxcheckpoint
+# key: tf_keras_callbacks_orbaxcheckpoint
+# group: tf.keras.callbacks
+# --
+tf.keras.callbacks.OrbaxCheckpoint(directory=${1:"checkpoints"}, monitor=${2:"val_loss"}, save_best_only=${3:True})$0

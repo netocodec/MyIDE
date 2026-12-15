@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_registergradient
+# key: tf_registergradient
+# group: tf
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@tf.RegisterGradient(${1:"CustomOp"})
+def ${2:_custom_op_grad}(op, grad):
+    return ${3:grad}$0

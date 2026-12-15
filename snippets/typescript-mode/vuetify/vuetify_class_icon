@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: vuetify_class_icon
+# key: vuetify_class_icon
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-class-icon turns class names into an element, which is how every
+       class-based icon font works. v-icon uses it for such fonts and for
+       icon="class:..." and adds size and colour. Used directly, the glyph
+       sits in the text and follows its size; tag is required. The icon
+       stands for a word here, so that word is supplied as hidden text. -->
+  <p class="text-body-large ma-0">
+    Made with
+    <v-class-icon class="text-error" icon="mdi mdi-heart" tag="i" />
+    <span class="d-sr-only">love</span>
+    in Lisbon
+  </p>
+</template>

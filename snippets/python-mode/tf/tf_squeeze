@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_squeeze
+# key: tf_squeeze
+# group: tf
+# --
+tf.squeeze(${1:input}, axis=${2:None})$0

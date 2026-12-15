@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_ragged_map_flat_values
+# key: tf_ragged_map_flat_values
+# group: tf.ragged
+# --
+tf.ragged.map_flat_values(${1:tf.math.square}, ${2:rt})$0

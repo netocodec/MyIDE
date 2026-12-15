@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_applications_efficientnet_preprocess_input
+# key: tf_keras_applications_efficientnet_preprocess_input
+# group: tf.keras.applications.efficientnet
+# --
+tf.keras.applications.efficientnet.preprocess_input(${1:x})$0

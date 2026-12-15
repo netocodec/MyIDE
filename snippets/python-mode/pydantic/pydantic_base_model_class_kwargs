@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: BaseModel with config as class kwargs
+# key: pydantic_base_model_class_kwargs
+# group: pydantic.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Model}(BaseModel, ${2:frozen=True, extra='forbid'}):
+    ${3:field}: ${4:str}
+    $0

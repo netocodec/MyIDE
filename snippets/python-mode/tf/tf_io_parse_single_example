@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: tf_io_parse_single_example
+# key: tf_io_parse_single_example
+# group: tf.io
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def ${1:parse_example}(${2:serialized}):
+    ${3:feature_description} = {
+        ${4:"image"}: tf.io.FixedLenFeature([], tf.string),
+        ${5:"label"}: tf.io.FixedLenFeature([], tf.int64),
+    }
+    return tf.io.parse_single_example($2, $3)$0

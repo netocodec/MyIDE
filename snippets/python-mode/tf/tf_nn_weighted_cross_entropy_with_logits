@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_weighted_cross_entropy_with_logits
+# key: tf_nn_weighted_cross_entropy_with_logits
+# group: tf.nn
+# --
+tf.nn.weighted_cross_entropy_with_logits(labels=${1:labels}, logits=${2:logits}, pos_weight=${3:1.0})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_searchsorted
+# key: tf_searchsorted
+# group: tf
+# --
+tf.searchsorted(${1:sorted_sequence}, ${2:values}, side=${3:"left"})$0

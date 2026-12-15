@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_imag
+# key: go_imag
+# --
+imag(${1:c})$0

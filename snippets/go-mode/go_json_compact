@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_json_compact
+# key: go_json_compact
+# --
+json.Compact($1)$0

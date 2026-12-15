@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_train_checkpoints_iterator
+# key: tf_train_checkpoints_iterator
+# group: tf.train
+# expand-env: ((yas-indent-line 'fixed))
+# --
+for ${1:checkpoint_path} in tf.train.checkpoints_iterator(${2:checkpoint_dir}):
+    ${3:pass}$0

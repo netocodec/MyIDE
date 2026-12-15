@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_batchableextensiontype
+# key: tf_experimental_batchableextensiontype
+# group: tf.experimental
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:MaskedTensor}(tf.experimental.BatchableExtensionType):
+    ${2:values}: tf.Tensor
+    ${3:mask}: tf.Tensor$0

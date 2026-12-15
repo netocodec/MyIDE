@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_totitle
+# key: go_strings_totitle
+# --
+strings.ToTitle($1)$0

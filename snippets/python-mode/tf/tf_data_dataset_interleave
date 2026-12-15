@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_interleave
+# key: tf_data_dataset_interleave
+# group: tf.data.Dataset
+# --
+${1:dataset} = $1.interleave(${2:tf.data.TFRecordDataset}, cycle_length=${3:4}, num_parallel_calls=${4:tf.data.AUTOTUNE})$0

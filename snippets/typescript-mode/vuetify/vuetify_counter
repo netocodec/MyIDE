@@ -1,0 +1,48 @@
+# -*- mode: snippet -*-
+# name: vuetify_counter
+# key: vuetify_counter
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div>
+    <div class="d-flex align-center justify-space-between mb-1">
+      <span :id="labelId" class="text-title-small">Interests</span>
+
+      <!-- v-counter is the "value / max" readout of text fields, usable
+           with any control that has a limit -->
+      <v-counter active :max="maxInterests" :value="selected.length" />
+    </div>
+
+    <!-- chips expose no role or state of their own, so both are added here -->
+    <v-chip-group
+      v-model="selected"
+      :aria-labelledby="labelId"
+      column
+      filter
+      :max="maxInterests"
+      multiple
+      role="group"
+    >
+      <v-chip
+        v-for="interest in interests"
+        :key="interest"
+        :aria-pressed="selected.includes(interest)"
+        role="button"
+        :text="interest"
+        :value="interest"
+      />
+    </v-chip-group>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, useId } from 'vue'
+
+const maxInterests = 3
+
+const interests = ['Design', 'Engineering', 'Marketing', 'Product', 'Research', 'Sales']
+
+const labelId = useId()
+const selected = ref<string[]>(['Design'])
+</script>

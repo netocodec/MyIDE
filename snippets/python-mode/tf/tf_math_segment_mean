@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_segment_mean
+# key: tf_math_segment_mean
+# group: tf.math
+# --
+tf.math.segment_mean(${1:data}, ${2:segment_ids})$0

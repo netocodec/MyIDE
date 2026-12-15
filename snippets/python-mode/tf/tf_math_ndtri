@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_ndtri
+# key: tf_math_ndtri
+# group: tf.math
+# --
+tf.math.ndtri(${1:x})$0

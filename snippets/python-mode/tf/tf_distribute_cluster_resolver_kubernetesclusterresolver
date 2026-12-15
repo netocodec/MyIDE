@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_cluster_resolver_kubernetesclusterresolver
+# key: tf_distribute_cluster_resolver_kubernetesclusterresolver
+# group: tf.distribute.cluster_resolver
+# --
+tf.distribute.cluster_resolver.KubernetesClusterResolver($1)$0

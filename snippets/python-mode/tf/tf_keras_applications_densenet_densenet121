@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: tf_keras_applications_densenet_densenet121
+# key: tf_keras_applications_densenet_densenet121
+# group: tf.keras.applications.densenet
+# expand-env: ((yas-indent-line 'fixed))
+# --
+tf.keras.applications.densenet.DenseNet121(
+    input_shape=${1:(224, 224, 3)},
+    include_top=${2:False},
+    weights=${3:"imagenet"},
+)$0

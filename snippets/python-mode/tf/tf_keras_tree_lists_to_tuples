@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_tree_lists_to_tuples
+# key: tf_keras_tree_lists_to_tuples
+# group: tf.keras.tree
+# --
+tf.keras.tree.lists_to_tuples(${1:structure})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strconv_quoterunetoascii
+# key: go_strconv_quoterunetoascii
+# --
+strconv.QuoteRuneToASCII($1)$0

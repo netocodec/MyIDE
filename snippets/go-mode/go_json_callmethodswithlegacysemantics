@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_json_callmethodswithlegacysemantics
+# key: go_json_callmethodswithlegacysemantics
+# --
+json.CallMethodsWithLegacySemantics($1)$0

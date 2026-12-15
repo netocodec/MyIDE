@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_mixed_precision_dtype_policy
+# key: tf_keras_mixed_precision_dtype_policy
+# group: tf.keras.mixed_precision
+# --
+tf.keras.mixed_precision.dtype_policy()$0

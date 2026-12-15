@@ -1,0 +1,37 @@
+# -*- mode: snippet -*-
+# name: vuetify_component_icon
+# key: vuetify_component_icon
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-component-icon wraps an icon that comes as a component, the form in
+       which icon libraries for Vue deliver theirs. v-icon uses it whenever
+       its icon prop is a component, and adds size and colour. Used directly
+       it has neither, so the wrapper is styled here; tag is required. -->
+  <div class="d-flex align-center ga-2 text-body-large">
+    <v-component-icon class="mark" :icon="CheckMark" tag="span" />
+    All systems operational
+  </div>
+</template>
+
+<script setup lang="ts">
+import { h } from 'vue'
+import type { FunctionalComponent } from 'vue'
+
+// stands in for an icon component from a library
+const CheckMark: FunctionalComponent = () =>
+  h('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'aria-hidden': 'true' }, [
+    h('circle', { cx: 12, cy: 12, r: 9 }),
+    h('path', { d: 'M8 12.5 11 15.5 16 9', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
+  ])
+</script>
+
+<style scoped>
+.mark {
+  display: inline-flex;
+  width: 1.5em;
+  height: 1.5em;
+  color: rgb(var(--v-theme-success));
+}
+</style>

@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: waitgroup
+# key: go_waitgroup
+# --
+var wg sync.WaitGroup
+for ${1:_, item} := range ${2:items} {
+	wg.Add(1)
+	go func() {
+		defer wg.Done()
+		${3:// work on item}
+	}()
+}
+wg.Wait()$0

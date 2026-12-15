@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_draw_bounding_boxes
+# key: tf_image_draw_bounding_boxes
+# group: tf.image
+# --
+tf.image.draw_bounding_boxes(${1:images}, ${2:boxes}, ${3:colors})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_atan2
+# key: tf_atan2
+# group: tf
+# --
+tf.atan2(${1:y}, ${2:x})$0

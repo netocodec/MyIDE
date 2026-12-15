@@ -1,0 +1,73 @@
+# -*- mode: snippet -*-
+# name: vuetify_command_palette
+# key: vuetify_command_palette
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-btn prepend-icon="mdi-magnify" variant="tonal" @click="open = true">
+    Search commands
+    <v-hotkey class="ms-3" :keys="hotkey" />
+  </v-btn>
+
+  <!-- hotkey opens and closes the palette from anywhere on the page. items
+       mixes commands with subheaders and dividers. A command with to is a
+       link; any other runs its onClick when it is chosen, by click or with
+       Enter. The palette closes afterwards. The dialog and its list of
+       results have no name of their own, so both are given one. -->
+  <v-command-palette
+    v-model="open"
+    aria-label="Command palette"
+    :hotkey="hotkey"
+    :items="items"
+    :list-props="listProps"
+    placeholder="Type a command or search"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import { VCommandPalette } from 'vuetify/labs/VCommandPalette'
+
+type Command =
+  | { type: 'subheader', title: string }
+  | { type: 'divider' }
+  | { title: string, subtitle?: string, prependIcon: string, to?: string, onClick?: () => void }
+
+const emit = defineEmits<{
+  command: [name: 'new-project' | 'invite' | 'toggle-theme']
+}>()
+
+// "cmd" stands for Command on a Mac and Control elsewhere
+const hotkey = 'cmd+k'
+
+const items: Command[] = [
+  { type: 'subheader', title: 'Go to' },
+  { title: 'Dashboard', prependIcon: 'mdi-view-dashboard-outline', to: '/' },
+  { title: 'Projects', prependIcon: 'mdi-folder-outline', to: '/projects' },
+  { title: 'Settings', prependIcon: 'mdi-cog-outline', to: '/settings' },
+  { type: 'divider' },
+  { type: 'subheader', title: 'Actions' },
+  {
+    title: 'New project',
+    subtitle: 'Start from an empty project',
+    prependIcon: 'mdi-folder-plus-outline',
+    onClick: () => emit('command', 'new-project'),
+  },
+  {
+    title: 'Invite a teammate',
+    prependIcon: 'mdi-account-plus-outline',
+    onClick: () => emit('command', 'invite'),
+  },
+  {
+    title: 'Switch theme',
+    prependIcon: 'mdi-theme-light-dark',
+    onClick: () => emit('command', 'toggle-theme'),
+  },
+]
+
+// attributes for the list of results: its name
+const listProps: Record<string, string> = { 'aria-label': 'Commands' }
+
+const open = ref(false)
+</script>

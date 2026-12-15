@@ -1,0 +1,52 @@
+# -*- mode: snippet -*-
+# name: vuetify_autocomplete
+# key: vuetify_autocomplete
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- filter-keys searches the title (name) and the email of the raw item -->
+  <v-autocomplete
+    v-model="assigneeId"
+    auto-select-first
+    clearable
+    :filter-keys="['title', 'raw.email']"
+    item-title="name"
+    item-value="id"
+    :items="people"
+    label="Assignee"
+    no-data-text="No matching people"
+    placeholder="Search by name or email"
+  >
+    <!-- item is the raw object from the items array -->
+    <template #item="{ props: itemProps, item }">
+      <v-list-item v-bind="itemProps" :subtitle="item.email">
+        <template #prepend>
+          <v-avatar color="primary" size="32" variant="tonal">
+            <span class="text-label-medium">{{ item.name.charAt(0) }}</span>
+          </v-avatar>
+        </template>
+      </v-list-item>
+    </template>
+  </v-autocomplete>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+interface Person {
+  id: number
+  name: string
+  email: string
+}
+
+const people: Person[] = [
+  { id: 1, name: 'Ada Lovelace', email: 'ada@example.com' },
+  { id: 2, name: 'Alan Turing', email: 'alan@example.com' },
+  { id: 3, name: 'Grace Hopper', email: 'grace@example.com' },
+  { id: 4, name: 'Katherine Johnson', email: 'katherine@example.com' },
+  { id: 5, name: 'Margaret Hamilton', email: 'margaret@example.com' },
+]
+
+const assigneeId = ref<number | null>(null)
+</script>

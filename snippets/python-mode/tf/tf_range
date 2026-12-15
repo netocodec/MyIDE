@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_range
+# key: tf_range
+# group: tf
+# --
+tf.range(${1:start}, ${2:limit}, delta=${3:1})$0

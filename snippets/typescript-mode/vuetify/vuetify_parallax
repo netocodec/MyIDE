@@ -1,0 +1,25 @@
+# -*- mode: snippet -*-
+# name: vuetify_parallax
+# key: vuetify_parallax
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- the picture moves more slowly than the page as it scrolls past, and
+       stands still for people who have asked their system to reduce motion.
+       Content in the default slot is laid over it; the dark layer keeps the
+       text readable on any picture. -->
+  <v-parallax alt="" height="360" src="https://picsum.photos/id/1043/1600/900">
+    <div class="hero d-flex flex-column align-center justify-center fill-height text-center text-white pa-6">
+      <h1 class="text-display-small mt-0 mb-2">Find your next trail</h1>
+      <p class="text-body-large mt-0 mb-6">Hand-picked routes for every season.</p>
+      <v-btn color="primary" size="large" to="/trails">Browse trails</v-btn>
+    </div>
+  </v-parallax>
+</template>
+
+<style scoped>
+.hero {
+  background: rgba(0, 0, 0, 0.45);
+}
+</style>

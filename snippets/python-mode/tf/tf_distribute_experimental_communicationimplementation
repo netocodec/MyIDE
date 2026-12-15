@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_experimental_communicationimplementation
+# key: tf_distribute_experimental_communicationimplementation
+# group: tf.distribute.experimental
+# --
+tf.distribute.experimental.CommunicationImplementation.${1:AUTO}$0

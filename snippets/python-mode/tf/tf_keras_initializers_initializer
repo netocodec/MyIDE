@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: tf_keras_initializers_initializer
+# key: tf_keras_initializers_initializer
+# group: tf.keras.initializers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:ScaledNormal}(tf.keras.initializers.Initializer):
+    def __init__(self, ${2:stddev}=${3:0.05}):
+        self.$2 = $2
+
+    def __call__(self, shape, dtype=None):
+        return tf.random.normal(shape, stddev=self.$2, dtype=dtype)
+
+    def get_config(self):
+        return {"$2": self.$2}$0

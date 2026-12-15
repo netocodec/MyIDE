@@ -1,0 +1,38 @@
+# -*- mode: snippet -*-
+# name: FastAPI: WebSocket endpoint with connection manager
+# key: fastapi_websocket
+# group: FastAPI.Realtime
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from fastapi import WebSocket, WebSocketDisconnect
+
+
+class ConnectionManager:
+    def __init__(self) -> None:
+        self.active: set[WebSocket] = set()
+
+    async def connect(self, websocket: WebSocket) -> None:
+        await websocket.accept()
+        self.active.add(websocket)
+
+    def disconnect(self, websocket: WebSocket) -> None:
+        self.active.discard(websocket)
+
+    async def broadcast(self, message: str) -> None:
+        for connection in list(self.active):
+            await connection.send_text(message)
+
+
+manager = ConnectionManager()
+
+
+@${1:router}.websocket("/${2:ws}/{client_id}")
+async def ${3:websocket_endpoint}(websocket: WebSocket, ${4:client_id: str}) -> None:
+    await manager.connect(websocket)
+    try:
+        while True:
+            data = await websocket.receive_text()
+            $0
+            await manager.broadcast(data)
+    except WebSocketDisconnect:
+        manager.disconnect(websocket)

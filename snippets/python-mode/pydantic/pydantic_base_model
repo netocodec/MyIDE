@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: BaseModel class
+# key: pydantic_base_model
+# group: pydantic.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Model}(BaseModel):
+    ${2:id}: ${3:int}
+    ${4:name}: ${5:str} = ${6:'Jane Doe'}
+    $0

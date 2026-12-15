@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Form data model (requires python-multipart)
+# key: fastapi_form
+# group: FastAPI.Parameters
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Login}Form(BaseModel):
+    model_config = {"extra": "forbid"}
+
+    ${2:username}: str
+    ${3:password}: str
+
+
+@${4:router}.post("${5:/login}")
+async def ${6:login}(data: Annotated[$1Form, Form()]):
+    $0

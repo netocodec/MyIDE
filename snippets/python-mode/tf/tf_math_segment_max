@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_segment_max
+# key: tf_math_segment_max
+# group: tf.math
+# --
+tf.math.segment_max(${1:data}, ${2:segment_ids})$0

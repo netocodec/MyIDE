@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_bitwise_right_shift
+# key: tf_bitwise_right_shift
+# group: tf.bitwise
+# --
+tf.bitwise.right_shift(${1:x}, ${2:y})$0

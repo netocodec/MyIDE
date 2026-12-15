@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_initializers_variancescaling
+# key: tf_keras_initializers_variancescaling
+# group: tf.keras.initializers
+# --
+tf.keras.initializers.VarianceScaling(scale=${1:1.0}, mode=${2:"fan_in"}, distribution=${3:"truncated_normal"})$0

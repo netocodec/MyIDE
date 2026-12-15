@@ -1,0 +1,182 @@
+# -*- mode: snippet -*-
+# name: vuetify_login_page
+# key: vuetify_login_page
+# group: vuetify.blocks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-container class="d-flex align-center justify-center fill-height">
+    <v-card class="w-100 pa-2" max-width="420">
+      <v-card-item>
+        <v-card-title class="text-headline-small my-0" tag="h1">Sign in</v-card-title>
+        <v-card-subtitle>Enter your details to continue.</v-card-subtitle>
+      </v-card-item>
+
+      <v-card-text>
+        <!-- one message for every failed attempt: saying which of the two was
+             wrong would tell a stranger which addresses have an account -->
+        <v-alert
+          v-if="error"
+          class="mb-4"
+          density="compact"
+          :text="error"
+          type="error"
+          variant="tonal"
+        />
+
+        <!-- readonly rather than disabled while the request runs, so the
+             field that has the focus keeps it -->
+        <v-form
+          ref="form"
+          :readonly="submitting"
+          validate-on="invalid-input"
+          @submit.prevent="submit"
+        >
+          <v-text-field
+            v-model="credentials.email"
+            autocomplete="username"
+            autofocus
+            label="Email"
+            name="email"
+            :rules="[rules.required, rules.email]"
+            type="email"
+          />
+
+          <v-text-field
+            v-model="credentials.password"
+            autocomplete="current-password"
+            label="Password"
+            name="password"
+            :rules="[rules.required]"
+            :type="passwordVisible ? 'text' : 'password'"
+          >
+            <template #append-inner>
+              <v-btn
+                aria-label="Show password"
+                :aria-pressed="passwordVisible"
+                density="comfortable"
+                :icon="passwordVisible ? 'mdi-eye-off-outline' : 'mdi-eye-outline'"
+                size="small"
+                variant="text"
+                @click="passwordVisible = !passwordVisible"
+              />
+            </template>
+          </v-text-field>
+
+          <div class="d-flex flex-wrap align-center justify-space-between ga-2 mb-4">
+            <v-checkbox
+              v-model="credentials.remember"
+              density="compact"
+              hide-details
+              label="Keep me signed in"
+              name="remember"
+            />
+            <router-link class="text-primary text-body-medium" to="/forgot-password">
+              Forgot password?
+            </router-link>
+          </div>
+
+          <v-btn
+            block
+            color="primary"
+            :loading="submitting"
+            size="large"
+            type="submit"
+          >
+            Sign in
+          </v-btn>
+        </v-form>
+      </v-card-text>
+
+      <v-card-text class="text-center text-body-medium pt-0">
+        New here?
+        <router-link class="text-primary" to="/register">Create an account</router-link>
+      </v-card-text>
+    </v-card>
+  </v-container>
+</template>
+
+<script setup lang="ts">
+import { reactive, ref, useTemplateRef } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import type { SubmitEventPromise } from 'vuetify'
+
+interface Credentials {
+  email: string
+  password: string
+  remember: boolean
+}
+
+const rules = {
+  required: (value: string | null) => !!value?.trim() || 'This field is required',
+  email: (value: string | null) => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+\$/.test(value ?? '') || 'Enter a valid email address',
+}
+
+const route = useRoute()
+const router = useRouter()
+
+const form = useTemplateRef('form')
+
+const credentials = reactive<Credentials>({
+  email: '',
+  password: '',
+  remember: false,
+})
+
+const passwordVisible = ref(false)
+const submitting = ref(false)
+const error = ref('')
+
+async function submit (event: SubmitEventPromise) {
+  // the submit event resolves once every field has been validated
+  const { valid, errors } = await event
+  if (!valid) {
+    focusField(errors[0]?.id)
+    return
+  }
+
+  submitting.value = true
+  error.value = ''
+  try {
+    await signIn(credentials)
+    await router.replace(destination())
+  } catch (cause) {
+    if (cause instanceof InvalidCredentialsError) {
+      error.value = 'The email or the password is not correct.'
+      credentials.password = ''
+      focusField('password')
+    } else {
+      error.value = 'We could not sign you in. Check your connection and try again.'
+    }
+  } finally {
+    submitting.value = false
+  }
+}
+
+// After signing in, return to the page that asked for it (?redirect=/orders).
+// Only paths inside this site are accepted, so a prepared link cannot send
+// people somewhere else.
+function destination () {
+  const redirect = route.query.redirect
+  return typeof redirect === 'string' && redirect.startsWith('/') && !redirect.startsWith('//')
+    ? redirect
+    : '/'
+}
+
+// Puts the focus in the field with the given name. The form reports invalid
+// fields by their name.
+function focusField (name: string | number | undefined) {
+  const element: HTMLElement | undefined = form.value?.\$el
+  element?.querySelector<HTMLElement>(\`[name="\${name}"]\`)?.focus()
+}
+
+// Stand-in for the API: replace with a request to your server that throws
+// InvalidCredentialsError when the email and the password do not match.
+class InvalidCredentialsError extends Error {}
+
+async function signIn ({ password }: Credentials): Promise<void> {
+  await new Promise<void>((resolve) => setTimeout(resolve, 800))
+  // for trying the page out: the password "wrong" is turned down
+  if (password === 'wrong') throw new InvalidCredentialsError()
+}
+</script>

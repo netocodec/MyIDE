@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_exponentialmovingaverage
+# key: tf_train_exponentialmovingaverage
+# group: tf.train
+# --
+tf.train.ExponentialMovingAverage(decay=${1:0.999})$0

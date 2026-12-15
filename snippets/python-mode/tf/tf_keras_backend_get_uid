@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_backend_get_uid
+# key: tf_keras_backend_get_uid
+# group: tf.keras.backend
+# --
+tf.keras.backend.get_uid($1)$0

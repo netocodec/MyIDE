@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_concat
+# key: tf_concat
+# group: tf
+# --
+tf.concat([${1:a}, ${2:b}], axis=${3:0})$0

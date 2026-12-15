@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_tfrecordwriter_write
+# key: tf_io_tfrecordwriter_write
+# group: tf.io.TFRecordWriter
+# --
+${1:writer}.write(${2:example}.SerializeToString())$0

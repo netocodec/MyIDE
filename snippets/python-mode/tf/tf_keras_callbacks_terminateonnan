@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_callbacks_terminateonnan
+# key: tf_keras_callbacks_terminateonnan
+# group: tf.keras.callbacks
+# --
+tf.keras.callbacks.TerminateOnNaN($1)$0

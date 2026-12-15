@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_linearoperatorblockdiag
+# key: tf_linalg_linearoperatorblockdiag
+# group: tf.linalg
+# --
+tf.linalg.LinearOperatorBlockDiag(${1:operators})$0

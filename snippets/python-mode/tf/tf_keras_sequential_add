@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_sequential_add
+# key: tf_keras_sequential_add
+# group: tf.keras.Sequential
+# --
+${1:model}.add(${2:tf.keras.layers.Dense(64, activation="relu")})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_softplus
+# key: tf_nn_softplus
+# group: tf.nn
+# --
+tf.nn.softplus(${1:features})$0

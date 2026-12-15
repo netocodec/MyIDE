@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_gfile_rmtree
+# key: tf_io_gfile_rmtree
+# group: tf.io.gfile
+# --
+tf.io.gfile.rmtree(${1:path})$0

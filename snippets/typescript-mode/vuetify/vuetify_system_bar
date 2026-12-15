@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: vuetify_system_bar
+# key: vuetify_system_bar
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- a thin strip above the app bar, useful for environment or status notices -->
+  <v-system-bar color="surface-variant" role="status">
+    <v-icon class="me-2" icon="mdi-flask-outline" />
+    <span class="text-truncate">Staging environment. Data is reset every night.</span>
+
+    <v-spacer />
+
+    <span class="text-no-wrap">v{{ version }}</span>
+  </v-system-bar>
+</template>
+
+<script setup lang="ts">
+const version = '2.4.1'
+</script>

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_types_experimental_distributed_mirrored
+# key: tf_types_experimental_distributed_mirrored
+# group: tf.types.experimental.distributed
+# --
+tf.types.experimental.distributed.Mirrored$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_convolution
+# key: tf_nn_convolution
+# group: tf.nn
+# --
+tf.nn.convolution(${1:input}, ${2:filters}, strides=${3:None}, padding=${4:"VALID"})$0

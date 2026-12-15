@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_linearoperatortoeplitz
+# key: tf_linalg_linearoperatortoeplitz
+# group: tf.linalg
+# --
+tf.linalg.LinearOperatorToeplitz(${1:col}, ${2:row})$0

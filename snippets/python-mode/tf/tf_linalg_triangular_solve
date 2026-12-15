@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_triangular_solve
+# key: tf_linalg_triangular_solve
+# group: tf.linalg
+# --
+tf.linalg.triangular_solve(${1:matrix}, ${2:rhs}, lower=${3:True}, adjoint=${4:False})$0

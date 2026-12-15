@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_autograph_experimental_feature
+# key: tf_autograph_experimental_feature
+# group: tf.autograph.experimental
+# --
+tf.autograph.experimental.Feature.${1:ALL}$0

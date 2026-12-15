@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_experimental_maxshardsizepolicy
+# key: tf_train_experimental_maxshardsizepolicy
+# group: tf.train.experimental
+# --
+tf.train.experimental.MaxShardSizePolicy(${1:max_shard_size})$0

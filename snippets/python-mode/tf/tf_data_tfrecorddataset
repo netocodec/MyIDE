@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_tfrecorddataset
+# key: tf_data_tfrecorddataset
+# group: tf.data
+# --
+tf.data.TFRecordDataset(${1:filenames}, num_parallel_reads=${2:tf.data.AUTOTUNE})$0

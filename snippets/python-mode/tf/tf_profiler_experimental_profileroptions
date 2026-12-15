@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_profiler_experimental_profileroptions
+# key: tf_profiler_experimental_profileroptions
+# group: tf.profiler.experimental
+# --
+tf.profiler.experimental.ProfilerOptions($1)$0

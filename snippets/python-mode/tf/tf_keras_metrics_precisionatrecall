@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_precisionatrecall
+# key: tf_keras_metrics_precisionatrecall
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.PrecisionAtRecall(recall=${1:0.5})$0

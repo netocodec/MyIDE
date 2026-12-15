@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_datasetinitializer
+# key: tf_data_experimental_datasetinitializer
+# group: tf.data.experimental
+# --
+tf.data.experimental.DatasetInitializer(${1:dataset})$0

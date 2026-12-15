@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_erosion2d
+# key: tf_nn_erosion2d
+# group: tf.nn
+# --
+tf.nn.erosion2d(${1:value}, ${2:filters}, ${3:strides}, ${4:padding}, ${5:data_format}, ${6:dilations})$0

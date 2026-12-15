@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_activations_elu
+# key: tf_keras_activations_elu
+# group: tf.keras.activations
+# --
+tf.keras.activations.elu(${1:x}, alpha=${2:1.0})$0

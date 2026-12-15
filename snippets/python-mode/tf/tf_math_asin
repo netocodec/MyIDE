@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_asin
+# key: tf_math_asin
+# group: tf.math
+# --
+tf.math.asin(${1:x})$0

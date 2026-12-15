@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_indexany
+# key: go_bytes_indexany
+# --
+bytes.IndexAny($1)$0

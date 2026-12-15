@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_integerlookup
+# key: tf_keras_layers_integerlookup
+# group: tf.keras.layers
+# --
+tf.keras.layers.IntegerLookup(vocabulary=${1:vocabulary})$0

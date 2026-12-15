@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_visualization_plot_segmentation_mask_gallery
+# key: tf_keras_visualization_plot_segmentation_mask_gallery
+# group: tf.keras.visualization
+# --
+tf.keras.visualization.plot_segmentation_mask_gallery(${1:images}, ${2:num_classes}, alpha=${3:0.8})$0

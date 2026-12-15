@@ -1,0 +1,55 @@
+# -*- mode: snippet -*-
+# name: vuetify_field
+# key: vuetify_field
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-field is the visual shell shared by all text inputs: variants,
+       floating label, inner icons. It takes its spacing from v-input, so it
+       is used inside one. Bind the default slot's props to your control. -->
+  <v-input hide-details max-width="420">
+    <v-field active label="Workspace ID">
+      <template #default="{ props: fieldProps }">
+        <output v-bind="fieldProps">
+          <span class="text-truncate">{{ workspaceId }}</span>
+        </output>
+      </template>
+
+      <template #append-inner>
+        <v-btn
+          :aria-label="copied ? 'Copied' : 'Copy workspace ID'"
+          :icon="copied ? 'mdi-check' : 'mdi-content-copy'"
+          size="small"
+          variant="text"
+          @click="copy"
+        />
+      </template>
+    </v-field>
+  </v-input>
+</template>
+
+<script setup lang="ts">
+import { onBeforeUnmount, ref } from 'vue'
+
+const workspaceId = 'ws-7f3a9c2e-41b8-4d5e-9a61-0c2b7e55d913'
+
+const copied = ref(false)
+let timer: ReturnType<typeof setTimeout> | undefined
+
+async function copy () {
+  try {
+    await navigator.clipboard.writeText(workspaceId)
+  } catch {
+    // clipboard access can be refused (permissions, insecure context)
+    return
+  }
+  copied.value = true
+  clearTimeout(timer)
+  timer = setTimeout(() => {
+    copied.value = false
+  }, 2000)
+}
+
+onBeforeUnmount(() => clearTimeout(timer))
+</script>

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_strategy_experimental_distribute_values_from_function
+# key: tf_distribute_strategy_experimental_distribute_values_from_function
+# group: tf.distribute.Strategy
+# --
+${1:dist_values} = ${2:strategy}.experimental_distribute_values_from_function(${3:value_fn})$0

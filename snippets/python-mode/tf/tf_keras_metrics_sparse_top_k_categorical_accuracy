@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_sparse_top_k_categorical_accuracy
+# key: tf_keras_metrics_sparse_top_k_categorical_accuracy
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.sparse_top_k_categorical_accuracy(${1:y_true}, ${2:y_pred}, k=${3:5})$0

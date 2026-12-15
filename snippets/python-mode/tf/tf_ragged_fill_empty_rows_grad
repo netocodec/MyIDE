@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_ragged_fill_empty_rows_grad
+# key: tf_ragged_fill_empty_rows_grad
+# group: tf
+# --
+tf.ragged_fill_empty_rows_grad(${1:reverse_index_map}, ${2:grad_values})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_sort_sort
+# key: go_sort_sort
+# --
+sort.Sort($1)$0

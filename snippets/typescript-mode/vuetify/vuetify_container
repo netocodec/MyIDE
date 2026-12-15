@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: vuetify_container
+# key: vuetify_container
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-container max-width="960">
+    <header class="d-flex flex-wrap align-center justify-space-between ga-4 mb-6">
+      <div>
+        <h1 class="text-headline-medium ma-0">Team settings</h1>
+        <p class="text-body-medium text-medium-emphasis mt-1 mb-0">
+          Manage members, roles and billing for this workspace.
+        </p>
+      </div>
+
+      <v-btn color="primary" prepend-icon="mdi-account-plus-outline">Invite member</v-btn>
+    </header>
+
+    <v-sheet border class="pa-6" rounded="lg">
+      Page content
+    </v-sheet>
+  </v-container>
+</template>

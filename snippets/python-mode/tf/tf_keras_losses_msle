@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_losses_msle
+# key: tf_keras_losses_msle
+# group: tf.keras.losses
+# --
+tf.keras.losses.MSLE(${1:y_true}, ${2:y_pred})$0

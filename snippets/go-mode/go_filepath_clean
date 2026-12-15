@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_filepath_clean
+# key: go_filepath_clean
+# --
+filepath.Clean($1)$0

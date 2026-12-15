@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_yn
+# key: go_math_yn
+# --
+math.Yn($1)$0

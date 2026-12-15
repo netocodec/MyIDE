@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nonetensorspec
+# key: tf_nonetensorspec
+# group: tf
+# --
+tf.NoneTensorSpec()$0

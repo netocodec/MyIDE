@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strconv_quoterune
+# key: go_strconv_quoterune
+# --
+strconv.QuoteRune($1)$0

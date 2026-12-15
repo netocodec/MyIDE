@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_newresponsecontroller
+# key: go_http_newresponsecontroller
+# --
+http.NewResponseController($1)$0

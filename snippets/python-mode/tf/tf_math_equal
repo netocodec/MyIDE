@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_equal
+# key: tf_math_equal
+# group: tf.math
+# --
+tf.math.equal(${1:x}, ${2:y})$0

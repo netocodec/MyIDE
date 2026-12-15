@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_errors_is
+# key: go_errors_is
+# --
+errors.Is($1)$0

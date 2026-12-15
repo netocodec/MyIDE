@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: IPvAny* field
+# key: pydantic_ip_address
+# group: pydantic.networks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:ip}: ${2:$$(yas-choose-value '("IPvAnyAddress" "IPvAnyInterface" "IPvAnyNetwork"))}
+$0

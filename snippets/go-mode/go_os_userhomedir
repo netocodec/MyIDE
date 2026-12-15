@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_userhomedir
+# key: go_os_userhomedir
+# --
+os.UserHomeDir($1)$0

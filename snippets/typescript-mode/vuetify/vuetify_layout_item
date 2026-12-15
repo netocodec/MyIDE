@@ -1,0 +1,50 @@
+# -*- mode: snippet -*-
+# name: vuetify_layout_item
+# key: vuetify_layout_item
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-layout-item reserves one side of the layout for custom content and
+       v-main shrinks to fit; here the panel docks to the bottom on phones -->
+  <v-layout-item
+    :model-value="open"
+    :position="mobile ? 'bottom' : 'right'"
+    :size="mobile ? 220 : 320"
+  >
+    <v-sheet
+      aria-label="Details"
+      :border="mobile ? 't' : 's'"
+      class="d-flex flex-column h-100"
+      role="complementary"
+    >
+      <div class="d-flex align-center ps-4 pe-2 py-2">
+        <span class="text-title-medium">Details</span>
+        <v-spacer />
+        <v-btn
+          aria-label="Close details"
+          icon="mdi-close"
+          size="small"
+          variant="text"
+          @click="open = false"
+        />
+      </div>
+
+      <v-divider />
+
+      <div class="pa-4 overflow-y-auto">
+        <slot>
+          <span class="text-body-medium text-medium-emphasis">Select an item to see its details.</span>
+        </slot>
+      </div>
+    </v-sheet>
+  </v-layout-item>
+</template>
+
+<script setup lang="ts">
+import { useDisplay } from 'vuetify'
+
+const open = defineModel<boolean>({ default: true })
+
+const { mobile } = useDisplay()
+</script>

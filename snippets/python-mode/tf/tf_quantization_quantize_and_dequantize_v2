@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_quantization_quantize_and_dequantize_v2
+# key: tf_quantization_quantize_and_dequantize_v2
+# group: tf.quantization
+# --
+tf.quantization.quantize_and_dequantize_v2(${1:input}, ${2:input_min}, ${3:input_max}, axis=${4:None})$0

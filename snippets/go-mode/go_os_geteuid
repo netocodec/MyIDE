@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_geteuid
+# key: go_os_geteuid
+# --
+os.Geteuid($1)$0

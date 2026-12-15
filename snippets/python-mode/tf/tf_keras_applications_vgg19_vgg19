@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: tf_keras_applications_vgg19_vgg19
+# key: tf_keras_applications_vgg19_vgg19
+# group: tf.keras.applications.vgg19
+# expand-env: ((yas-indent-line 'fixed))
+# --
+tf.keras.applications.vgg19.VGG19(
+    input_shape=${1:(224, 224, 3)},
+    include_top=${2:False},
+    weights=${3:"imagenet"},
+)$0

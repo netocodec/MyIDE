@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_matmul
+# key: tf_matmul
+# group: tf
+# --
+tf.matmul(${1:a}, ${2:b})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_create_mesh
+# key: tf_experimental_dtensor_create_mesh
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.create_mesh($1)$0

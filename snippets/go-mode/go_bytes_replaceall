@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_replaceall
+# key: go_bytes_replaceall
+# --
+bytes.ReplaceAll($1)$0

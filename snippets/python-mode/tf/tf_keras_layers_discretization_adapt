@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_discretization_adapt
+# key: tf_keras_layers_discretization_adapt
+# group: tf.keras.layers.Discretization
+# --
+${1:discretizer}.adapt(${2:data})$0

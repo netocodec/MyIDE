@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_edit_distance
+# key: tf_edit_distance
+# group: tf
+# --
+tf.edit_distance(${1:hypothesis}, ${2:truth}, normalize=${3:True})$0

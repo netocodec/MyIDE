@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_tanh
+# key: tf_nn_tanh
+# group: tf.nn
+# --
+tf.nn.tanh(${1:x})$0

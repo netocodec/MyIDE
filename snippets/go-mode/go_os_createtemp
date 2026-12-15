@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_createtemp
+# key: go_os_createtemp
+# --
+os.CreateTemp($1)$0

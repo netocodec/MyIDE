@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_abs
+# key: go_math_abs
+# --
+math.Abs($1)$0

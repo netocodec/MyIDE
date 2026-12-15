@@ -1,0 +1,51 @@
+# -*- mode: snippet -*-
+# name: vuetify_slide_x_reverse_transition
+# key: vuetify_slide_x_reverse_transition
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div class="d-flex flex-wrap align-center ga-2">
+    <v-btn
+      v-if="!confirming"
+      color="error"
+      prepend-icon="mdi-trash-can-outline"
+      variant="tonal"
+      @click="ask"
+    >
+      Delete draft
+    </v-btn>
+
+    <!-- the question slides in from the right, and leaves the same way -->
+    <v-slide-x-reverse-transition>
+      <div v-if="confirming" class="d-flex flex-wrap align-center ga-2" role="group">
+        <span class="text-body-medium">Delete this draft?</span>
+        <v-btn ref="no" size="small" variant="text" @click="confirming = false">No</v-btn>
+        <v-btn color="error" size="small" variant="flat" @click="confirm">Yes, delete</v-btn>
+      </div>
+    </v-slide-x-reverse-transition>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { nextTick, ref, useTemplateRef } from 'vue'
+
+const emit = defineEmits<{
+  delete: []
+}>()
+
+const no = useTemplateRef('no')
+const confirming = ref(false)
+
+// the question starts with the focus on the answer that does no harm
+async function ask () {
+  confirming.value = true
+  await nextTick()
+  no.value?.\$el.focus()
+}
+
+function confirm () {
+  confirming.value = false
+  emit('delete')
+}
+</script>

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Database DSN field
+# key: pydantic_dsn
+# group: pydantic.networks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:dsn}: ${2:$$(yas-choose-value '("PostgresDsn" "MySQLDsn" "MariaDBDsn" "RedisDsn" "MongoDsn" "AmqpDsn" "KafkaDsn" "NatsDsn" "ClickHouseDsn" "SnowflakeDsn" "CockroachDsn"))}${3: = '${4:postgres://user:pass@localhost:5432/db}'}
+$0

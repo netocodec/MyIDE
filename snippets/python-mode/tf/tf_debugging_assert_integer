@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_debugging_assert_integer
+# key: tf_debugging_assert_integer
+# group: tf.debugging
+# --
+tf.debugging.assert_integer(${1:x}, message=${2:None})$0

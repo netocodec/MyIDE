@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_reductiontoonedevice
+# key: tf_distribute_reductiontoonedevice
+# group: tf.distribute
+# --
+tf.distribute.ReductionToOneDevice($1)$0

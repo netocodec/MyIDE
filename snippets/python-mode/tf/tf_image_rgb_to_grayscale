@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_rgb_to_grayscale
+# key: tf_image_rgb_to_grayscale
+# group: tf.image
+# --
+tf.image.rgb_to_grayscale(${1:images})$0

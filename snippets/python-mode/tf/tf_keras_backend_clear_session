@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_backend_clear_session
+# key: tf_keras_backend_clear_session
+# group: tf.keras.backend
+# --
+tf.keras.backend.clear_session($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_melspectrogram
+# key: tf_keras_layers_melspectrogram
+# group: tf.keras.layers
+# --
+tf.keras.layers.MelSpectrogram(fft_length=${1:2048}, sequence_stride=${2:512}, sampling_rate=${3:16000}, num_mel_bins=${4:128})$0

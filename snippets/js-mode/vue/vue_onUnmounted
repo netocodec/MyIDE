@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: onUnmounted
+# key: vue_onUnmounted
+# --
+onUnmounted(() => {
+  $0
+});

@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: tf_train_experimental_pythonstate
+# key: tf_train_experimental_pythonstate
+# group: tf.train.experimental
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:StepCounter}(tf.train.experimental.PythonState):
+    def __init__(self, ${2:count}=${3:0}):
+        self.$2 = $2
+
+    def serialize(self):
+        return str(self.$2)
+
+    def deserialize(self, string_value):
+        self.$2 = int(string_value)$0

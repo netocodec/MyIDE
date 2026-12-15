@@ -1,0 +1,87 @@
+# -*- mode: snippet -*-
+# name: vuetify_video_controls
+# key: vuetify_video_controls
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-sheet border class="overflow-hidden" max-width="640" rounded="lg">
+    <video
+      ref="video"
+      aria-label="Time-lapse of a flower opening"
+      class="d-block w-100"
+      playsinline
+      preload="metadata"
+      :src="src"
+      @durationchange="onDurationChange"
+      @pause="playing = false"
+      @play="playing = true"
+      @timeupdate="onTimeUpdate"
+    />
+
+    <!-- the control bar of v-video for a video element of your own. It keeps
+         no state: playing, progress (a percentage), duration (in seconds)
+         and volume (0 to 100) come in as props, and every action comes back
+         as an event, which is passed on to the element here. -->
+    <v-video-controls
+      :duration="duration"
+      hide-fullscreen
+      :playing="playing"
+      :progress="progress"
+      :volume="volume"
+      @update:playing="toggle"
+      @update:progress="seek"
+      @update:volume="setVolume"
+    />
+  </v-sheet>
+</template>
+
+<script setup lang="ts">
+import { ref, useTemplateRef } from 'vue'
+import { VVideoControls } from 'vuetify/labs/VVideo'
+
+// a sample file: replace with the address of your own video
+const src = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4'
+
+const video = useTemplateRef<HTMLVideoElement>('video')
+
+const playing = ref(false)
+const duration = ref(0)
+const progress = ref(0)
+const volume = ref(100)
+
+function onDurationChange () {
+  const seconds = video.value?.duration ?? 0
+  duration.value = Number.isFinite(seconds) ? seconds : 0
+}
+
+function onTimeUpdate () {
+  const element = video.value
+  if (element && duration.value > 0) progress.value = element.currentTime / duration.value * 100
+}
+
+function toggle (play: boolean) {
+  if (!play) {
+    video.value?.pause()
+    return
+  }
+  // play() is refused when the browser does not allow playback to start
+  video.value?.play().catch(() => {
+    playing.value = false
+  })
+}
+
+function seek (percent: number) {
+  const element = video.value
+  if (element && duration.value > 0) element.currentTime = percent / 100 * duration.value
+}
+
+function setVolume (value: number) {
+  volume.value = value
+  const element = video.value
+  if (!element) return
+
+  element.volume = value / 100
+  element.muted = value === 0
+}
+</script>

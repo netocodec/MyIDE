@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_zero_fraction
+# key: tf_math_zero_fraction
+# group: tf.math
+# --
+tf.math.zero_fraction(${1:value})$0

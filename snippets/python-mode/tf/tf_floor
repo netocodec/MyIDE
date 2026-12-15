@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_floor
+# key: tf_floor
+# group: tf
+# --
+tf.floor(${1:x})$0

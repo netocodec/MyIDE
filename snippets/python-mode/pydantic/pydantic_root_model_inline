@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: RootModel inline alias
+# key: pydantic_root_model_inline
+# group: pydantic.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:Pets} = RootModel[${2:list[str]}]
+$0

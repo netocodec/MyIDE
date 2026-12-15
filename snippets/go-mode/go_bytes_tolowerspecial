@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_tolowerspecial
+# key: go_bytes_tolowerspecial
+# --
+bytes.ToLowerSpecial($1)$0

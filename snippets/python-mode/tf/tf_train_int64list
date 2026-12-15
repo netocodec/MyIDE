@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_int64list
+# key: tf_train_int64list
+# group: tf.train
+# --
+tf.train.Int64List(value=[${1:value}])$0

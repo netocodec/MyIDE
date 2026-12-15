@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_range
+# key: tf_data_dataset_range
+# group: tf.data.Dataset
+# --
+${1:dataset} = tf.data.Dataset.range(${2:10})$0

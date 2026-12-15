@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_autoshardpolicy
+# key: tf_data_experimental_autoshardpolicy
+# group: tf.data.experimental
+# --
+tf.data.experimental.AutoShardPolicy.${1:OFF}$0

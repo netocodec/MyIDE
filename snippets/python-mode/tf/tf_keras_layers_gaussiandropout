@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_gaussiandropout
+# key: tf_keras_layers_gaussiandropout
+# group: tf.keras.layers
+# --
+tf.keras.layers.GaussianDropout(${1:0.2})$0

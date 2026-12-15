@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_acosh
+# key: tf_acosh
+# group: tf
+# --
+tf.acosh(${1:x})$0

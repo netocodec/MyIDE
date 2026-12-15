@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_get_logical_device_configuration
+# key: tf_config_get_logical_device_configuration
+# group: tf.config
+# --
+tf.config.get_logical_device_configuration(${1:device})$0

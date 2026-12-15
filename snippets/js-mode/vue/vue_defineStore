@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: defineStore
+# key: vue_defineStore
+# --
+import { defineStore } from 'pinia';
+import { ref } from 'vue';
+
+export const use${1:Counter}Store = defineStore('${2:counter}', () => {
+  const ${3:count} = ref(${4:0});
+
+  function ${5:increment}() {
+    ${3:count}.value++;
+  }
+
+  return { ${3:count}, ${5:increment} };
+});

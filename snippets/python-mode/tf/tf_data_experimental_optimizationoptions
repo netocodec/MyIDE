@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_optimizationoptions
+# key: tf_data_experimental_optimizationoptions
+# group: tf.data.experimental
+# --
+tf.data.experimental.OptimizationOptions()$0

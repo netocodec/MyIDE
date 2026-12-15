@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_binary_crossentropy
+# key: tf_keras_metrics_binary_crossentropy
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.binary_crossentropy(${1:y_true}, ${2:y_pred}, from_logits=${3:False}, label_smoothing=${4:0.0})$0

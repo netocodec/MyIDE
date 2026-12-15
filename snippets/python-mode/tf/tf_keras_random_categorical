@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_random_categorical
+# key: tf_keras_random_categorical
+# group: tf.keras.random
+# --
+tf.keras.random.categorical(${1:logits}, ${2:num_samples}, dtype=${3:"int32"})$0

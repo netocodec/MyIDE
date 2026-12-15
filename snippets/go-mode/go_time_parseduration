@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_time_parseduration
+# key: go_time_parseduration
+# --
+time.ParseDuration($1)$0

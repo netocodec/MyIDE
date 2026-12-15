@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_lu_solve
+# key: tf_linalg_lu_solve
+# group: tf.linalg
+# --
+tf.linalg.lu_solve(${1:lower_upper}, ${2:perm}, ${3:rhs})$0

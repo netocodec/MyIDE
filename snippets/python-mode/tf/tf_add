@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_add
+# key: tf_add
+# group: tf
+# --
+tf.add(${1:x}, ${2:y})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_with_space_to_batch
+# key: tf_nn_with_space_to_batch
+# group: tf.nn
+# --
+tf.nn.with_space_to_batch(${1:input}, ${2:dilation_rate}, ${3:padding}, ${4:op})$0

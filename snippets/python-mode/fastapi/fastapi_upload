@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Single file upload with type and size validation
+# key: fastapi_upload
+# group: FastAPI.Parameters
+# expand-env: ((yas-indent-line 'fixed))
+# --
+ALLOWED_CONTENT_TYPES = {${1:"image/png", "image/jpeg"}}
+MAX_UPLOAD_BYTES = ${2:5} * 1024 * 1024
+CHUNK_SIZE = 1024 * 1024
+
+
+@${3:router}.post("${4:/upload}", status_code=status.HTTP_201_CREATED)
+async def ${5:upload_file}(file: UploadFile) -> dict[str, str | int]:
+    if file.content_type not in ALLOWED_CONTENT_TYPES:
+        raise HTTPException(status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, "Unsupported file type")
+
+    size = 0
+    while chunk := await file.read(CHUNK_SIZE):
+        size += len(chunk)
+        if size > MAX_UPLOAD_BYTES:
+            raise HTTPException(status.HTTP_413_CONTENT_TOO_LARGE, "File too large")
+        $0  # write chunk to storage
+
+    return {"filename": file.filename or "", "size": size}

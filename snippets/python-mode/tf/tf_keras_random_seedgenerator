@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_random_seedgenerator
+# key: tf_keras_random_seedgenerator
+# group: tf.keras.random
+# --
+tf.keras.random.SeedGenerator(seed=${1:42})$0

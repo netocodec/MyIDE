@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_gradients
+# key: tf_gradients
+# group: tf
+# --
+tf.gradients(${1:ys}, ${2:xs})$0

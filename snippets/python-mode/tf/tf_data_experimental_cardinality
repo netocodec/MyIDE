@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_cardinality
+# key: tf_data_experimental_cardinality
+# group: tf.data.experimental
+# --
+tf.data.experimental.cardinality(${1:dataset})$0

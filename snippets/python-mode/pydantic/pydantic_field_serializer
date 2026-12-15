@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: @field_serializer (plain)
+# key: pydantic_field_serializer
+# group: pydantic.serializers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@field_serializer('${1:field}'${2:, mode='plain'})
+def ${3:serialize_$1}(self, value: ${4:Any}) -> ${5:Any}:
+    return ${0:value}

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_exp
+# key: tf_exp
+# group: tf
+# --
+tf.exp(${1:x})$0

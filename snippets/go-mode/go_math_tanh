@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_tanh
+# key: go_math_tanh
+# --
+math.Tanh($1)$0

@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: FastAPI: HTTP Basic authentication (timing-safe)
+# key: fastapi_http_basic
+# group: FastAPI.Security
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import secrets
+from typing import Annotated
+
+from fastapi import Depends, HTTPException, status
+from fastapi.security import HTTPBasic, HTTPBasicCredentials
+
+security = HTTPBasic()
+
+
+def get_current_username(
+    credentials: Annotated[HTTPBasicCredentials, Depends(security)],
+) -> str:
+    ok_user = secrets.compare_digest(credentials.username.encode(), b"${1:admin}")
+    ok_pass = secrets.compare_digest(credentials.password.encode(), ${2:settings.admin_password.encode()})
+    if not (ok_user and ok_pass):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Incorrect username or password",
+            headers={"WWW-Authenticate": "Basic"},
+        )
+    return credentials.username
+$0

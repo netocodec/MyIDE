@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_cbrt
+# key: go_math_cbrt
+# --
+math.Cbrt($1)$0

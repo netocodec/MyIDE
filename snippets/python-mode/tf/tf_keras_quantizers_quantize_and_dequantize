@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_quantizers_quantize_and_dequantize
+# key: tf_keras_quantizers_quantize_and_dequantize
+# group: tf.keras.quantizers
+# --
+tf.keras.quantizers.quantize_and_dequantize(${1:inputs}, ${2:scale}, ${3:quantized_dtype}, ${4:compute_dtype})$0

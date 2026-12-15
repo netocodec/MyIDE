@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_bounding_boxes_affine_transform
+# key: tf_keras_utils_bounding_boxes_affine_transform
+# group: tf.keras.utils.bounding_boxes
+# --
+tf.keras.utils.bounding_boxes.affine_transform(${1:boxes}, ${2:angle}, ${3:translate_x}, ${4:translate_y}, ${5:scale}, ${6:shear_x}, ${7:shear_y}, ${8:height}, ${9:width})$0

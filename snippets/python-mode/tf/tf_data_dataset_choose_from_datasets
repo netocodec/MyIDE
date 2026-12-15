@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_choose_from_datasets
+# key: tf_data_dataset_choose_from_datasets
+# group: tf.data.Dataset
+# --
+${1:dataset} = tf.data.Dataset.choose_from_datasets(${2:datasets}, ${3:choice_dataset})$0

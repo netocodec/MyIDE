@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_types_experimental_distributed_perreplica
+# key: tf_types_experimental_distributed_perreplica
+# group: tf.types.experimental.distributed
+# --
+tf.types.experimental.distributed.PerReplica$0

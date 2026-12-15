@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_service_register_dataset
+# key: tf_data_experimental_service_register_dataset
+# group: tf.data.experimental.service
+# --
+tf.data.experimental.service.register_dataset(${1:service}, ${2:dataset})$0

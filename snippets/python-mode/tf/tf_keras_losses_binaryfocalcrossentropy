@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_losses_binaryfocalcrossentropy
+# key: tf_keras_losses_binaryfocalcrossentropy
+# group: tf.keras.losses
+# --
+tf.keras.losses.BinaryFocalCrossentropy(gamma=${1:2.0}, from_logits=${2:True})$0

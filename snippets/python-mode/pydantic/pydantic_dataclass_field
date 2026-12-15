@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: pydantic dataclass with Field
+# key: pydantic_dataclass_field
+# group: pydantic.dataclasses
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@dataclass
+class ${1:User}:
+    ${2:height}: ${3:int | None} = Field(default=None, ${4:ge=50, le=300})
+    ${5:tags}: list[str] = dataclasses.field(default_factory=list)
+    $0

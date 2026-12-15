@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_lastindex
+# key: go_strings_lastindex
+# --
+strings.LastIndex($1)$0

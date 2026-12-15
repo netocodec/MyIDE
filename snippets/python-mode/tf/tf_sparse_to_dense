@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_to_dense
+# key: tf_sparse_to_dense
+# group: tf.sparse
+# --
+tf.sparse.to_dense(${1:sp_input}, default_value=${2:None})$0

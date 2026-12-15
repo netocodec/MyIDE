@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_summary_trace_on
+# key: tf_summary_trace_on
+# group: tf.summary
+# --
+tf.summary.trace_on(graph=${1:True})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_io_readatleast
+# key: go_io_readatleast
+# --
+io.ReadAtLeast($1)$0

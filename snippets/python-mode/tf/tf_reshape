@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_reshape
+# key: tf_reshape
+# group: tf
+# --
+tf.reshape(${1:tensor}, ${2:shape})$0

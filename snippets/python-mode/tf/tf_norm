@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_norm
+# key: tf_norm
+# group: tf
+# --
+tf.norm(${1:tensor}, ord=${2:"euclidean"}, axis=${3:None})$0

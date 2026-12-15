@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_kerastensor
+# key: tf_keras_kerastensor
+# group: tf.keras
+# --
+tf.keras.KerasTensor(${1:shape}, dtype=${2:"float32"})$0

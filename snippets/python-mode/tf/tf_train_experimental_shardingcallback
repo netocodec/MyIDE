@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: tf_train_experimental_shardingcallback
+# key: tf_train_experimental_shardingcallback
+# group: tf.train.experimental
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:AllInOnePolicy}(tf.train.experimental.ShardingCallback):
+    @property
+    def description(self):
+        return ${2:"Place all tensors in a single shard."}
+
+    def __call__(self, shardable_tensors):
+        tensors = {}
+        for shardable_tensor in shardable_tensors:
+            checkpoint_key = shardable_tensor.checkpoint_key
+            slice_spec = shardable_tensor.slice_spec
+            tensors.setdefault(checkpoint_key, {})[slice_spec] = shardable_tensor.tensor
+        return [tensors]$0

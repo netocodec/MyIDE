@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_config_max_epochs
+# key: tf_keras_config_max_epochs
+# group: tf.keras.config
+# --
+tf.keras.config.max_epochs()$0

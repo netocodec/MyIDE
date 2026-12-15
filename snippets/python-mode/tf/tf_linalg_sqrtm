@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_sqrtm
+# key: tf_linalg_sqrtm
+# group: tf.linalg
+# --
+tf.linalg.sqrtm(${1:input})$0

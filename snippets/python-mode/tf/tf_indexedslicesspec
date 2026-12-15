@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_indexedslicesspec
+# key: tf_indexedslicesspec
+# group: tf
+# --
+tf.IndexedSlicesSpec(shape=${1:None}, dtype=${2:tf.float32})$0

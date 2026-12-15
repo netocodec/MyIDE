@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: @validate_call decorator
+# key: pydantic_validate_call
+# group: pydantic.validators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@validate_call${1:(validate_return=True)}
+def ${2:func}(${3:s: str, count: int}) -> ${4:str}:
+    ${0:...}

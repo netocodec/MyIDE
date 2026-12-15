@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_options
+# key: tf_data_dataset_options
+# group: tf.data.Dataset
+# --
+${1:dataset}.options()$0

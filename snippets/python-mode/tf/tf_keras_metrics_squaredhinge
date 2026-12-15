@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_squaredhinge
+# key: tf_keras_metrics_squaredhinge
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.SquaredHinge($1)$0

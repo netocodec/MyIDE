@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_normalize
+# key: tf_keras_utils_normalize
+# group: tf.keras.utils
+# --
+tf.keras.utils.normalize(${1:x}, axis=${2:-1})$0

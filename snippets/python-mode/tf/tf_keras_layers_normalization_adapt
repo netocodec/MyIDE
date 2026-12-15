@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_normalization_adapt
+# key: tf_keras_layers_normalization_adapt
+# group: tf.keras.layers.Normalization
+# --
+${1:normalizer}.adapt(${2:data})$0

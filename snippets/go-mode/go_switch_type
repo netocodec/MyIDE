@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: type switch
+# key: go_switch_type
+# --
+switch ${1:v} := ${2:x}.(type) {
+case ${3:int}:
+	$0
+default:
+	_ = $1
+}

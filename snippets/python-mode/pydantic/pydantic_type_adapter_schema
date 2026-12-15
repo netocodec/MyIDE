@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: TypeAdapter json_schema
+# key: pydantic_type_adapter_schema
+# group: pydantic.type_adapter
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:schema} = TypeAdapter(${2:list[int]}).json_schema()
+$0

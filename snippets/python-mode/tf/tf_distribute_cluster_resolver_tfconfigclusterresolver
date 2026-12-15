@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_cluster_resolver_tfconfigclusterresolver
+# key: tf_distribute_cluster_resolver_tfconfigclusterresolver
+# group: tf.distribute.cluster_resolver
+# --
+tf.distribute.cluster_resolver.TFConfigClusterResolver($1)$0

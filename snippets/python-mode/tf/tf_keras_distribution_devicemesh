@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_distribution_devicemesh
+# key: tf_keras_distribution_devicemesh
+# group: tf.keras.distribution
+# --
+tf.keras.distribution.DeviceMesh(${1:shape}, ${2:axis_names})$0

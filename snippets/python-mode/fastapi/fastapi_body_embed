@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Multiple bodies / embedded single body
+# key: fastapi_body_embed
+# group: FastAPI.Parameters
+# expand-env: ((yas-indent-line 'fixed))
+# --
+async def ${1:update_item}(
+    ${2:item}: Annotated[${3:Item}, Body(embed=True)],
+    ${4:importance}: Annotated[int, Body(gt=0)],
+):
+    $0

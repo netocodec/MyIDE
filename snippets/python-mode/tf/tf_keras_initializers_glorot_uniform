@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_initializers_glorot_uniform
+# key: tf_keras_initializers_glorot_uniform
+# group: tf.keras.initializers
+# --
+tf.keras.initializers.glorot_uniform($1)$0

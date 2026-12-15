@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_special_bessel_i1e
+# key: tf_math_special_bessel_i1e
+# group: tf.math.special
+# --
+tf.math.special.bessel_i1e(${1:x})$0

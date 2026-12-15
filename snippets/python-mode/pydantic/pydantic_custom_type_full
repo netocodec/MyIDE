@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: Annotated type: validate + serialize + schema
+# key: pydantic_custom_type_full
+# group: pydantic.types
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:TruncatedFloat} = Annotated[
+    ${2:float},
+    AfterValidator(lambda x: ${3:round(x, 1)}),
+    PlainSerializer(${4:lambda x: str(x)}, return_type=${5:str}),
+    WithJsonSchema({'type': '${6:string}'}, mode='serialization'),
+]
+$0

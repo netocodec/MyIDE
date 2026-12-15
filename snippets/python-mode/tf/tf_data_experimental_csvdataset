@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_csvdataset
+# key: tf_data_experimental_csvdataset
+# group: tf.data.experimental
+# --
+tf.data.experimental.CsvDataset(${1:filenames}, record_defaults=${2:[tf.float32, tf.int32, tf.string]}, header=${3:True})$0

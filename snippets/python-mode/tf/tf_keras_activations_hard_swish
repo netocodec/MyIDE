@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_activations_hard_swish
+# key: tf_keras_activations_hard_swish
+# group: tf.keras.activations
+# --
+tf.keras.activations.hard_swish(${1:x})$0

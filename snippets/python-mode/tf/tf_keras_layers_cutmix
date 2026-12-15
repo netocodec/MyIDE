@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_cutmix
+# key: tf_keras_layers_cutmix
+# group: tf.keras.layers
+# --
+tf.keras.layers.CutMix(factor=${1:1.0})$0

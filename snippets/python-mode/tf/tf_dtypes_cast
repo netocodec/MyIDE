@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_dtypes_cast
+# key: tf_dtypes_cast
+# group: tf.dtypes
+# --
+tf.dtypes.cast(${1:x}, ${2:tf.float32})$0

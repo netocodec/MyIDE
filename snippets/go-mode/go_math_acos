@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_acos
+# key: go_math_acos
+# --
+math.Acos($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tpu_experimental_tpusystemmetadata
+# key: tf_tpu_experimental_tpusystemmetadata
+# group: tf.tpu.experimental
+# --
+tf.tpu.experimental.TPUSystemMetadata(${1:num_cores}, ${2:num_hosts}, ${3:num_of_cores_per_host}, ${4:topology}, ${5:devices})$0

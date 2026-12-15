@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_repeat
+# key: go_bytes_repeat
+# --
+bytes.Repeat($1)$0

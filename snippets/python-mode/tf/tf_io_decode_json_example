@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_decode_json_example
+# key: tf_io_decode_json_example
+# group: tf.io
+# --
+tf.io.decode_json_example(${1:json_examples})$0

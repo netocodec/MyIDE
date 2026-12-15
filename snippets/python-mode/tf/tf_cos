@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_cos
+# key: tf_cos
+# group: tf
+# --
+tf.cos(${1:x})$0

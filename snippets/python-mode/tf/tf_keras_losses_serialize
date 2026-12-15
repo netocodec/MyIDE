@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_losses_serialize
+# key: tf_keras_losses_serialize
+# group: tf.keras.losses
+# --
+tf.keras.losses.serialize(${1:loss})$0

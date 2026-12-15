@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_sampled_softmax_loss
+# key: tf_nn_sampled_softmax_loss
+# group: tf.nn
+# --
+tf.nn.sampled_softmax_loss(weights=${1:weights}, biases=${2:biases}, labels=${3:labels}, inputs=${4:inputs}, num_sampled=${5:num_sampled}, num_classes=${6:num_classes})$0

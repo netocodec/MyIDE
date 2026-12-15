@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_io_gfile_walk
+# key: tf_io_gfile_walk
+# group: tf.io.gfile
+# expand-env: ((yas-indent-line 'fixed))
+# --
+for ${1:dirname}, ${2:dirnames}, ${3:filenames} in tf.io.gfile.walk(${4:top}):
+    ${5:pass}$0

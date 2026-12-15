@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: tf_keras_model_compute_metrics
+# key: tf_keras_model_compute_metrics
+# group: tf.keras.Model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def compute_metrics(self, x, y, y_pred, sample_weight=None):
+    metric_results = super().compute_metrics(x, y, y_pred, sample_weight)
+    ${1:pass}
+    return metric_results$0

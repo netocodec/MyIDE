@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_model_predict
+# key: tf_keras_model_predict
+# group: tf.keras.Model
+# --
+${1:predictions} = ${2:model}.predict(${3:x})$0

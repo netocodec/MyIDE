@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sets_union
+# key: tf_sets_union
+# group: tf.sets
+# --
+tf.sets.union(${1:a}, ${2:b})$0

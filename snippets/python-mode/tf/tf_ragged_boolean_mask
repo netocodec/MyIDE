@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_ragged_boolean_mask
+# key: tf_ragged_boolean_mask
+# group: tf.ragged
+# --
+tf.ragged.boolean_mask(${1:data}, ${2:mask})$0

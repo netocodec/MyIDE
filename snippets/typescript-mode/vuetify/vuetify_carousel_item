@@ -1,0 +1,65 @@
+# -*- mode: snippet -*-
+# name: vuetify_carousel_item
+# key: vuetify_carousel_item
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-carousel
+    aria-label="Current offers"
+    aria-roledescription="carousel"
+    height="400"
+    hide-delimiter-background
+    role="region"
+  >
+    <!-- content in the default slot is laid over the image; the gradient
+         darkens the picture so the text and the dots stay readable on any
+         photo. The side padding keeps the text clear of the arrows at every
+         width. The image is decorative here (alt=""): the text carries the
+         message. -->
+    <v-carousel-item
+      v-for="offer in offers"
+      :key="offer.id"
+      alt=""
+      cover
+      gradient="to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.1)"
+      :src="offer.image"
+    >
+      <div class="d-flex flex-column justify-end align-start fill-height px-16 pt-6 pb-14 text-white">
+        <h2 class="text-headline-medium mt-0 mb-2">{{ offer.title }}</h2>
+        <p class="text-body-large mt-0 mb-4">{{ offer.text }}</p>
+        <v-btn color="primary" :to="offer.to">{{ offer.action }}</v-btn>
+      </div>
+    </v-carousel-item>
+  </v-carousel>
+</template>
+
+<script setup lang="ts">
+interface Offer {
+  id: number
+  title: string
+  text: string
+  action: string
+  to: string
+  image: string
+}
+
+const offers: Offer[] = [
+  {
+    id: 1,
+    title: 'Summer on the river',
+    text: 'Guided canoe trips for every level, from two hours to two days.',
+    action: 'See the trips',
+    to: '/trips/river',
+    image: 'https://picsum.photos/id/1015/1200/520',
+  },
+  {
+    id: 2,
+    title: 'Walk to the waterfalls',
+    text: 'Three marked trails start at the visitor centre. Dogs are welcome.',
+    action: 'Plan your walk',
+    to: '/trips/waterfalls',
+    image: 'https://picsum.photos/id/1035/1200/520',
+  },
+]
+</script>

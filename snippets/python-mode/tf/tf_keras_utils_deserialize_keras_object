@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_deserialize_keras_object
+# key: tf_keras_utils_deserialize_keras_object
+# group: tf.keras.utils
+# --
+tf.keras.utils.deserialize_keras_object(${1:config})$0

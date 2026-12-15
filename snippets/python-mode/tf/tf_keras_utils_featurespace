@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_featurespace
+# key: tf_keras_utils_featurespace
+# group: tf.keras.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:feature_space} = tf.keras.utils.FeatureSpace(
+    features={
+        ${2:"age"}: ${3:"float_normalized"},
+        ${4:"category"}: ${5:"string_categorical"},
+    },
+    output_mode=${6:"concat"},
+)
+$1.adapt(${7:dataset})$0

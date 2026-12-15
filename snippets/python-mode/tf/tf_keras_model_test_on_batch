@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_model_test_on_batch
+# key: tf_keras_model_test_on_batch
+# group: tf.keras.Model
+# --
+${1:logs} = ${2:model}.test_on_batch(${3:x}, ${4:y}, return_dict=${5:True})$0

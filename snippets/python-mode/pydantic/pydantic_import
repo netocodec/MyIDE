@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: from pydantic import ...
+# key: pydantic_import
+# group: pydantic.imports
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from pydantic import ${1:BaseModel, ConfigDict, Field}
+$0

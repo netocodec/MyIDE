@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: vuetify_otp_group
+# key: vuetify_otp_group
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-otp-group visually joins the fields it contains; merged removes the
+       gaps so the group reads as one block -->
+  <v-otp-input v-model="code" aria-label="Verification code" type="number">
+    <template #fields>
+      <v-otp-group merged>
+        <v-otp-field :index="0" />
+        <v-otp-field :index="1" />
+        <v-otp-field :index="2" />
+      </v-otp-group>
+
+      <v-otp-separator>&ndash;</v-otp-separator>
+
+      <v-otp-group merged>
+        <v-otp-field :index="3" />
+        <v-otp-field :index="4" />
+        <v-otp-field :index="5" />
+      </v-otp-group>
+    </template>
+  </v-otp-input>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const code = ref('')
+</script>

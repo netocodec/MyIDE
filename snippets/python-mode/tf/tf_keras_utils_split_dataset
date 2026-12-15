@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_split_dataset
+# key: tf_keras_utils_split_dataset
+# group: tf.keras.utils
+# --
+${1:train_ds}, ${2:val_ds} = tf.keras.utils.split_dataset(${3:dataset}, left_size=${4:0.8})$0

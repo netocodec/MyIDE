@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_concordancecorrelation
+# key: tf_keras_metrics_concordancecorrelation
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.ConcordanceCorrelation(axis=${1:-1})$0

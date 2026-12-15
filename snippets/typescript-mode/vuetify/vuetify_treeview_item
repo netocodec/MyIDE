@@ -1,0 +1,63 @@
+# -*- mode: snippet -*-
+# name: vuetify_treeview_item
+# key: vuetify_treeview_item
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-treeview
+    aria-label="Mailboxes"
+    density="compact"
+    item-value="id"
+    :items="mailboxes"
+    open-all
+  >
+    <!-- the item slot replaces the rows without children; binding its props
+         keeps their position, state and keyboard handling -->
+    <template #item="{ item, props: itemProps }">
+      <v-treeview-item v-bind="itemProps" :prepend-icon="item.icon">
+        <template #append>
+          <v-chip
+            v-if="item.unread"
+            :aria-label="\`\${item.unread} unread\`"
+            color="primary"
+            size="x-small"
+            variant="tonal"
+          >
+            {{ item.unread }}
+          </v-chip>
+        </template>
+      </v-treeview-item>
+    </template>
+  </v-treeview>
+</template>
+
+<script setup lang="ts">
+interface Mailbox {
+  id: string
+  title: string
+  icon?: string
+  unread?: number
+  children?: Mailbox[]
+}
+
+const mailboxes: Mailbox[] = [
+  {
+    id: 'work',
+    title: 'Work',
+    children: [
+      { id: 'work-inbox', title: 'Inbox', icon: 'mdi-inbox-outline', unread: 12 },
+      { id: 'work-sent', title: 'Sent', icon: 'mdi-send-outline' },
+      { id: 'work-drafts', title: 'Drafts', icon: 'mdi-file-outline', unread: 2 },
+    ],
+  },
+  {
+    id: 'personal',
+    title: 'Personal',
+    children: [
+      { id: 'personal-inbox', title: 'Inbox', icon: 'mdi-inbox-outline', unread: 3 },
+      { id: 'personal-archive', title: 'Archive', icon: 'mdi-archive-outline' },
+    ],
+  },
+]
+</script>

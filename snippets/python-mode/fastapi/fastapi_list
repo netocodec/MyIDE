@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: FastAPI: GET endpoint returning a collection
+# key: fastapi_list
+# group: FastAPI.Routing
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@${1:router}.get("/")
+async def ${2:list_items}(
+    offset: Annotated[int, Query(ge=0)] = 0,
+    limit: Annotated[int, Query(ge=1, le=100)] = ${3:20},
+) -> list[${4:ItemPublic}]:
+    $0

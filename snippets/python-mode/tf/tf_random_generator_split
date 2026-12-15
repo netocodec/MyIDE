@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_generator_split
+# key: tf_random_generator_split
+# group: tf.random.Generator
+# --
+${1:rngs} = ${2:rng}.split(${3:2})$0

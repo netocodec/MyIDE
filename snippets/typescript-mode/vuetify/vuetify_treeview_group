@@ -1,0 +1,81 @@
+# -*- mode: snippet -*-
+# name: vuetify_treeview_group
+# key: vuetify_treeview_group
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-treeview builds its branches from the items prop; v-treeview-group is
+       the branch component it uses. A tree written by hand has to supply what
+       v-treeview adds itself: the tree role, the slim spacing, and the level
+       and expanded state of each row. An icon on the leaves reserves the
+       space that lines them up under their branch. -->
+  <v-list
+    v-model:opened="opened"
+    aria-label="Documentation"
+    class="v-treeview"
+    density="compact"
+    open-strategy="multiple"
+    role="tree"
+    slim
+  >
+    <v-treeview-group v-for="section in sections" :key="section.id" :value="section.id">
+      <template #activator="{ isOpen, props: activatorProps }">
+        <v-treeview-item
+          v-bind="activatorProps"
+          :aria-expanded="isOpen"
+          aria-level="1"
+          :title="section.title"
+        />
+      </template>
+
+      <v-treeview-item
+        v-for="page in section.pages"
+        :key="page.to"
+        aria-level="2"
+        prepend-icon="mdi-file-document-outline"
+        :title="page.title"
+        :to="page.to"
+        :value="page.to"
+      />
+    </v-treeview-group>
+  </v-list>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+interface DocPage {
+  title: string
+  to: string
+}
+
+interface DocSection {
+  id: string
+  title: string
+  pages: DocPage[]
+}
+
+const sections: DocSection[] = [
+  {
+    id: 'getting-started',
+    title: 'Getting started',
+    pages: [
+      { title: 'Installation', to: '/docs/installation' },
+      { title: 'Quick start', to: '/docs/quick-start' },
+    ],
+  },
+  {
+    id: 'guides',
+    title: 'Guides',
+    pages: [
+      { title: 'Authentication', to: '/docs/authentication' },
+      { title: 'Deployment', to: '/docs/deployment' },
+      { title: 'Testing', to: '/docs/testing' },
+    ],
+  },
+]
+
+// values of the branches that are open
+const opened = ref<string[]>(['getting-started'])
+</script>

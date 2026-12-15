@@ -1,0 +1,40 @@
+# -*- mode: snippet -*-
+# name: vuetify_text_field
+# key: vuetify_text_field
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-text-field
+    v-model="email"
+    autocomplete="email"
+    clearable
+    :counter="maxLength"
+    :hint="\`We will send the receipt to \${email || 'this address'}\`"
+    label="Email address"
+    name="email"
+    persistent-hint
+    placeholder="name@company.com"
+    prepend-inner-icon="mdi-email-outline"
+    :rules="rules"
+    type="email"
+    validate-on="blur"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { ValidationRule } from 'vuetify'
+
+const maxLength = 254
+const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+\$/
+
+// clearing the field (or resetting its form) sets the model to null
+const email = ref<string | null>('')
+
+const rules: ValidationRule[] = [
+  (value: string | null) => !!value || 'Email is required',
+  (value: string | null) => emailPattern.test(value ?? '') || 'Enter a valid email address',
+  (value: string | null) => (value?.length ?? 0) <= maxLength || \`Use at most \${maxLength} characters\`,
+]
+</script>

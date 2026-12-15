@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_json_formatbytearrayasarray
+# key: go_json_formatbytearrayasarray
+# --
+json.FormatByteArrayAsArray($1)$0

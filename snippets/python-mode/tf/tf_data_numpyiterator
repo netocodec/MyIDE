@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_numpyiterator
+# key: tf_data_numpyiterator
+# group: tf.data
+# --
+tf.data.NumpyIterator(${1:dataset})$0

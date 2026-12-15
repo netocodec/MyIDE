@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_experimental_reset_memory_stats
+# key: tf_config_experimental_reset_memory_stats
+# group: tf.config.experimental
+# --
+tf.config.experimental.reset_memory_stats(${1:"GPU:0"})$0

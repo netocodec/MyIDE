@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: tf_model_cnn
+# key: tf_model_cnn
+# group: tf.model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model} = tf.keras.Sequential([
+    tf.keras.Input(shape=${2:(32, 32, 3)}),
+    tf.keras.layers.Conv2D(${3:32}, (3, 3), activation="relu"),
+    tf.keras.layers.MaxPooling2D((2, 2)),
+    tf.keras.layers.Conv2D(${4:64}, (3, 3), activation="relu"),
+    tf.keras.layers.MaxPooling2D((2, 2)),
+    tf.keras.layers.Conv2D(${5:64}, (3, 3), activation="relu"),
+    tf.keras.layers.Flatten(),
+    tf.keras.layers.Dense(${6:64}, activation="relu"),
+    tf.keras.layers.Dense(${7:10}),
+])
+$1.compile(
+    optimizer=${8:"adam"},
+    loss=tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True),
+    metrics=["accuracy"],
+)$0

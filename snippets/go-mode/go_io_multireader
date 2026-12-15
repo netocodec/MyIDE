@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_io_multireader
+# key: go_io_multireader
+# --
+io.MultiReader($1)$0

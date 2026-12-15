@@ -1,0 +1,57 @@
+# -*- mode: snippet -*-
+# name: vuetify_time_picker_controls
+# key: vuetify_time_picker_controls
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-sheet max-width="320">
+    <div :id="labelId" class="text-title-small text-center mb-2">Opening time</div>
+
+    <!-- v-time-picker-controls is the row of fields at the top of
+         v-time-picker, usable on its own where the dial would take too much
+         room. It keeps no state: the hour (0 to 23), the minute and the
+         period come in as props, and every change comes back as an event. -->
+    <div :aria-labelledby="labelId" role="group">
+      <v-time-picker-controls
+        ampm
+        color="primary"
+        :hour="hour"
+        :minute="minute"
+        :period="period"
+        :view-mode="viewMode"
+        @update:hour="hour = \$event"
+        @update:minute="minute = \$event"
+        @update:period="setPeriod"
+        @update:view-mode="viewMode = \$event"
+      />
+    </div>
+
+    <p aria-live="polite" class="text-body-medium text-medium-emphasis text-center mt-2 mb-0">
+      Opens at {{ time }}
+    </p>
+  </v-sheet>
+</template>
+
+<script setup lang="ts">
+import { computed, ref, useId } from 'vue'
+
+const labelId = useId()
+
+// the hour is kept in 24-hour form
+const hour = ref(9)
+const minute = ref(30)
+
+// the field that has the focus
+const viewMode = ref<'hour' | 'minute' | 'second'>('hour')
+
+const period = computed(() => (hour.value >= 12 ? 'pm' : 'am'))
+
+function setPeriod (value: 'am' | 'pm') {
+  if (value === 'pm' && hour.value < 12) hour.value += 12
+  if (value === 'am' && hour.value >= 12) hour.value -= 12
+}
+
+// "HH:mm", ready to be stored
+const time = computed(() => \`\${String(hour.value).padStart(2, '0')}:\${String(minute.value).padStart(2, '0')}\`)
+</script>

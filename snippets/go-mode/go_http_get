@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_get
+# key: go_http_get
+# --
+http.Get($1)$0

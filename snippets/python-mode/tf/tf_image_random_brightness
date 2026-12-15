@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_random_brightness
+# key: tf_image_random_brightness
+# group: tf.image
+# --
+tf.image.random_brightness(${1:image}, max_delta=${2:0.2})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_io_multiwriter
+# key: go_io_multiwriter
+# --
+io.MultiWriter($1)$0

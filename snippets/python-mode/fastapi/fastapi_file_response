@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: FastAPI: FileResponse download
+# key: fastapi_file_response
+# group: FastAPI.Responses
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from fastapi.responses import FileResponse
+
+
+@${1:router}.get("/${2:download}/{file_id}")
+async def ${3:download}(${4:file_id: str}) -> FileResponse:
+    path = ${5:resolve_path(file_id)}
+    $0
+    return FileResponse(path, media_type="${6:application/octet-stream}", filename=path.name)

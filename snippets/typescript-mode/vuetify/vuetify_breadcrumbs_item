@@ -1,0 +1,26 @@
+# -*- mode: snippet -*-
+# name: vuetify_breadcrumbs_item
+# key: vuetify_breadcrumbs_item
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <nav aria-label="Breadcrumb">
+    <v-breadcrumbs class="pa-0">
+      <v-breadcrumbs-item to="/">
+        <v-icon class="me-1" icon="mdi-home-outline" size="small" />
+        Home
+      </v-breadcrumbs-item>
+
+      <v-breadcrumbs-divider />
+
+      <v-breadcrumbs-item to="/library">Library</v-breadcrumbs-item>
+
+      <v-breadcrumbs-divider />
+
+      <!-- active marks the current page (aria-current="page"); an active item
+           takes its colour from active-color rather than color -->
+      <v-breadcrumbs-item active active-color="primary">Data structures</v-breadcrumbs-item>
+    </v-breadcrumbs>
+  </nav>
+</template>

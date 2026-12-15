@@ -1,0 +1,61 @@
+# -*- mode: snippet -*-
+# name: vuetify_skeleton_loader
+# key: vuetify_skeleton_loader
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="420" title="Team">
+    <!-- while loading is true the skeleton stands in for the content. type
+         names the shape to draw and @3 repeats it. Without a default slot
+         the skeleton is always shown. -->
+    <v-skeleton-loader :loading="loading" type="list-item-avatar-two-line@3">
+      <v-list aria-label="Team members" lines="two">
+        <v-list-item
+          v-for="member in members"
+          :key="member.id"
+          :subtitle="member.role"
+          :title="member.name"
+        >
+          <template #prepend>
+            <v-avatar color="primary" variant="tonal">
+              <span class="text-label-large">{{ member.initials }}</span>
+            </v-avatar>
+          </template>
+        </v-list-item>
+      </v-list>
+    </v-skeleton-loader>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+
+interface Member {
+  id: number
+  name: string
+  initials: string
+  role: string
+}
+
+const members = ref<Member[]>([])
+const loading = ref(true)
+
+onMounted(async () => {
+  try {
+    members.value = await fetchMembers()
+  } finally {
+    loading.value = false
+  }
+})
+
+// Stand-in for the API: replace with a request to your server.
+async function fetchMembers (): Promise<Member[]> {
+  await new Promise<void>((resolve) => setTimeout(resolve, 1200))
+  return [
+    { id: 1, name: 'Ada Lovelace', initials: 'AL', role: 'Owner' },
+    { id: 2, name: 'Grace Hopper', initials: 'GH', role: 'Admin' },
+    { id: 3, name: 'Alan Turing', initials: 'AT', role: 'Member' },
+  ]
+}
+</script>

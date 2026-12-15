@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_newbufferstring
+# key: go_bytes_newbufferstring
+# --
+bytes.NewBufferString($1)$0

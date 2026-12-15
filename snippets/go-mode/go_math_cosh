@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_cosh
+# key: go_math_cosh
+# --
+math.Cosh($1)$0

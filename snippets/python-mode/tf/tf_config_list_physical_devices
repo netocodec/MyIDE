@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_list_physical_devices
+# key: tf_config_list_physical_devices
+# group: tf.config
+# --
+tf.config.list_physical_devices(${1:"GPU"})$0

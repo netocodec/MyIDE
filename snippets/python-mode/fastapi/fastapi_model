@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Pydantic model with field constraints and example
+# key: fastapi_model
+# group: FastAPI.Schemas
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Item}(BaseModel):
+    model_config = ConfigDict(
+        json_schema_extra={"examples": [{"${2:name}": "${3:Foo}"}]},
+    )
+
+    $2: ${4:str} = Field(${5:min_length=1, max_length=255})
+    $0

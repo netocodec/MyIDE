@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: echo handler test
+# key: go_echo_test
+# --
+func Test${1:Handler}(t *testing.T) {
+	e := echo.New()
+	req := httptest.NewRequest(http.MethodGet, "/${2:path}", nil)
+	rec := httptest.NewRecorder()
+	c := e.NewContext(req, rec)
+	c.SetPath("/${2:path}")
+	c.SetParamNames("id")
+	c.SetParamValues("${3:1}")
+
+	if err := ${4:handler}(c); err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if rec.Code != http.StatusOK {
+		t.Errorf("status = %d, want %d", rec.Code, http.StatusOK)
+	}$0
+}

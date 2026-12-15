@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_add_n
+# key: tf_math_add_n
+# group: tf.math
+# --
+tf.math.add_n(${1:inputs})$0

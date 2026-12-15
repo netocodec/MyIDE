@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_special_spence
+# key: tf_math_special_spence
+# group: tf.math.special
+# --
+tf.math.special.spence(${1:x})$0

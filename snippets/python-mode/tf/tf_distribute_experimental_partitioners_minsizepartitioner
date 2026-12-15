@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_experimental_partitioners_minsizepartitioner
+# key: tf_distribute_experimental_partitioners_minsizepartitioner
+# group: tf.distribute.experimental.partitioners
+# --
+tf.distribute.experimental.partitioners.MinSizePartitioner(min_shard_bytes=${1:256 << 10}, max_shards=${2:num_ps})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_parse_tensor
+# key: tf_io_parse_tensor
+# group: tf.io
+# --
+tf.io.parse_tensor(${1:serialized}, out_type=${2:tf.float32})$0

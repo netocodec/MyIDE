@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_gradienttape_batch_jacobian
+# key: tf_gradienttape_batch_jacobian
+# group: tf.GradientTape
+# --
+${1:jacobian} = ${2:tape}.batch_jacobian(${3:y}, ${4:x})$0

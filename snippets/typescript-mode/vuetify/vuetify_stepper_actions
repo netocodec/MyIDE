@@ -1,0 +1,76 @@
+# -*- mode: snippet -*-
+# name: vuetify_stepper_actions
+# key: vuetify_stepper_actions
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-stepper v-model="step" :mobile="mobile">
+    <template #default="{ prev, next }">
+      <v-stepper-header>
+        <template v-for="(title, index) in steps" :key="title">
+          <v-divider v-if="index > 0" />
+          <!-- aria-label names the step where mobile removes its title -->
+          <v-stepper-item
+            :aria-label="title"
+            :complete="step > index + 1"
+            :title="title"
+            :value="index + 1"
+          />
+        </template>
+      </v-stepper-header>
+
+      <v-stepper-window>
+        <v-stepper-window-item v-for="(title, index) in steps" :key="title" :value="index + 1">
+          {{ title }} details go here.
+        </v-stepper-window-item>
+      </v-stepper-window>
+
+      <!-- v-stepper-actions renders the two buttons and reports clicks; moving
+           between steps is done with prev and next from the stepper's slot.
+           disabled takes 'prev', 'next' or true. On the last step the next
+           slot swaps the button for the one that completes the process. -->
+      <v-stepper-actions
+        color="primary"
+        :disabled="placing || (step === 1 ? 'prev' : false)"
+        next-text="Continue"
+        prev-text="Back"
+        @click:next="next"
+        @click:prev="prev"
+      >
+        <template v-if="step === steps.length" #next>
+          <v-btn color="primary" :loading="placing" variant="flat" @click="placeOrder">
+            Place order
+          </v-btn>
+        </template>
+      </v-stepper-actions>
+    </template>
+  </v-stepper>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import { useDisplay } from 'vuetify'
+
+const emit = defineEmits<{
+  placed: []
+}>()
+
+const steps = ['Shipping', 'Payment', 'Review']
+
+const { mobile } = useDisplay()
+
+const step = ref(1)
+const placing = ref(false)
+
+async function placeOrder () {
+  placing.value = true
+  try {
+    // replace with a request to your API
+    await new Promise<void>((resolve) => setTimeout(resolve, 1000))
+    emit('placed')
+  } finally {
+    placing.value = false
+  }
+}
+</script>

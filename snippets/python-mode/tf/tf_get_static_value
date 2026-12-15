@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_get_static_value
+# key: tf_get_static_value
+# group: tf
+# --
+tf.get_static_value(${1:tensor})$0

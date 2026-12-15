@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_autograph_trace
+# key: tf_autograph_trace
+# group: tf.autograph
+# --
+tf.autograph.trace(${1:x})$0

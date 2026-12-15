@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_distillation_logitsdistillation
+# key: tf_keras_distillation_logitsdistillation
+# group: tf.keras.distillation
+# --
+tf.keras.distillation.LogitsDistillation($1)$0

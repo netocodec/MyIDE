@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sysconfig_get_lib
+# key: tf_sysconfig_get_lib
+# group: tf.sysconfig
+# --
+tf.sysconfig.get_lib()$0

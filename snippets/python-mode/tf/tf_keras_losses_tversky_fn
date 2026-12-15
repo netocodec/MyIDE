@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_losses_tversky_fn
+# key: tf_keras_losses_tversky_fn
+# group: tf.keras.losses
+# --
+tf.keras.losses.tversky(${1:y_true}, ${2:y_pred}, alpha=${3:0.5}, beta=${4:0.5})$0

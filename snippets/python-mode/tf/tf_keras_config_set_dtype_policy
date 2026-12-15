@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_config_set_dtype_policy
+# key: tf_keras_config_set_dtype_policy
+# group: tf.keras.config
+# --
+tf.keras.config.set_dtype_policy(${1:"mixed_float16"})$0

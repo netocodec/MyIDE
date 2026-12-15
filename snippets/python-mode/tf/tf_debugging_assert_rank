@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_debugging_assert_rank
+# key: tf_debugging_assert_rank
+# group: tf.debugging
+# --
+tf.debugging.assert_rank(${1:x}, ${2:rank}, message=${3:None})$0

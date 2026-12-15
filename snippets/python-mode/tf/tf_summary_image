@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_summary_image
+# key: tf_summary_image
+# group: tf.summary
+# --
+tf.summary.image(${1:"images"}, ${2:images}, step=${3:step}, max_outputs=${4:3})$0

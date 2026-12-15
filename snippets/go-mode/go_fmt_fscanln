@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_fmt_fscanln
+# key: go_fmt_fscanln
+# --
+fmt.Fscanln($1)$0

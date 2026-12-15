@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: method
+# key: go_method
+# --
+// ${1:Name} ${2:does something}.
+func (${3:s} *${4:Type}) ${1:Name}(${5}) ${6:error} {
+	$0
+}

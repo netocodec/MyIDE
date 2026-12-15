@@ -1,0 +1,52 @@
+# -*- mode: snippet -*-
+# name: vuetify_checkbox_group
+# key: vuetify_checkbox_group
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- the group owns the array model, the label and the validation; each
+       checkbox only contributes its value -->
+  <v-checkbox-group
+    v-model="topics"
+    hint="We only email you about the topics you pick."
+    label="Topics to follow"
+    persistent-hint
+    :rules="rules"
+  >
+    <v-checkbox
+      v-for="topic in options"
+      :key="topic.value"
+      :label="topic.title"
+      :value="topic.value"
+    />
+  </v-checkbox-group>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { ValidationRule } from 'vuetify'
+import { VCheckboxGroup } from 'vuetify/labs/VCheckboxGroup'
+
+interface Topic {
+  value: string
+  title: string
+}
+
+const maxTopics = 3
+
+const options: Topic[] = [
+  { value: 'product', title: 'Product updates' },
+  { value: 'engineering', title: 'Engineering blog' },
+  { value: 'events', title: 'Events and webinars' },
+  { value: 'security', title: 'Security advisories' },
+]
+
+const topics = ref<string[]>(['product'])
+
+// rules accept null: resetting the group or its form sets the model to null
+const rules: ValidationRule[] = [
+  (value: string[] | null) => (value?.length ?? 0) > 0 || 'Select at least one topic',
+  (value: string[] | null) => (value?.length ?? 0) <= maxTopics || \`Select at most \${maxTopics} topics\`,
+]
+</script>

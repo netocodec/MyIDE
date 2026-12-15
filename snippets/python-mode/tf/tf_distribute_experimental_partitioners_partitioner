@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_experimental_partitioners_partitioner
+# key: tf_distribute_experimental_partitioners_partitioner
+# group: tf.distribute.experimental.partitioners
+# --
+isinstance(${1:partitioner}, tf.distribute.experimental.partitioners.Partitioner)$0

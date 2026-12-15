@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_strided_slice
+# key: tf_strided_slice
+# group: tf
+# --
+tf.strided_slice(${1:input_}, ${2:begin}, ${3:end}, strides=${4:None})$0

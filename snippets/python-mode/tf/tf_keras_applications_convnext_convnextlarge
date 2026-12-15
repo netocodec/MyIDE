@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: tf_keras_applications_convnext_convnextlarge
+# key: tf_keras_applications_convnext_convnextlarge
+# group: tf.keras.applications.convnext
+# expand-env: ((yas-indent-line 'fixed))
+# --
+tf.keras.applications.convnext.ConvNeXtLarge(
+    input_shape=${1:(224, 224, 3)},
+    include_top=${2:False},
+    weights=${3:"imagenet"},
+)$0

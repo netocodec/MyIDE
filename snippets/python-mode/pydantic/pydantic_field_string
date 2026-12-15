@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Field with string constraints
+# key: pydantic_field_string
+# group: pydantic.fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:name}: str = Field(min_length=${2:1}, max_length=${3:50}${4:, pattern=r'${5:^[a-z]+\$}'})
+$0

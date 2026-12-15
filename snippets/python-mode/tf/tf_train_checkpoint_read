@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_checkpoint_read
+# key: tf_train_checkpoint_read
+# group: tf.train.Checkpoint
+# --
+${1:checkpoint}.read(${2:save_path})$0

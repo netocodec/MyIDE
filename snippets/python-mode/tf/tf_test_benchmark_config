@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_test_benchmark_config
+# key: tf_test_benchmark_config
+# group: tf.test
+# --
+tf.test.benchmark_config()$0

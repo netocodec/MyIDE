@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: @field_validator with ValidationInfo
+# key: pydantic_field_validator_info
+# group: pydantic.validators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@field_validator('${1:password_repeat}')
+@classmethod
+def ${2:check_$1}(cls, value: ${3:str}, info: ValidationInfo) -> $3:
+    if value != info.data['${4:password}']:
+        raise ValueError('${5:Passwords do not match}')
+    return value
+$0

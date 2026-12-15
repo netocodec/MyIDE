@@ -1,0 +1,47 @@
+# -*- mode: snippet -*-
+# name: tf_model_siamese
+# key: tf_model_siamese
+# group: tf.model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def euclidean_distance(vects):
+    x, y = vects
+    sum_square = tf.reduce_sum(tf.square(x - y), axis=1, keepdims=True)
+    return tf.sqrt(tf.maximum(sum_square, tf.keras.backend.epsilon()))
+
+
+def contrastive_loss(margin=1.0):
+    # mean((1 - y_true) * square(y_pred) + y_true * square(max(margin - y_pred, 0)))
+    def loss(y_true, y_pred):
+        y_true = tf.cast(y_true, y_pred.dtype)
+        square_pred = tf.square(y_pred)
+        margin_square = tf.square(tf.maximum(margin - y_pred, 0))
+        return tf.reduce_mean((1 - y_true) * square_pred + y_true * margin_square)
+
+    return loss
+
+
+inputs = tf.keras.Input(${1:(28, 28, 1)})
+x = tf.keras.layers.BatchNormalization()(inputs)
+x = tf.keras.layers.Conv2D(4, (5, 5), activation="tanh")(x)
+x = tf.keras.layers.AveragePooling2D(pool_size=(2, 2))(x)
+x = tf.keras.layers.Conv2D(16, (5, 5), activation="tanh")(x)
+x = tf.keras.layers.AveragePooling2D(pool_size=(2, 2))(x)
+x = tf.keras.layers.Flatten()(x)
+x = tf.keras.layers.BatchNormalization()(x)
+x = tf.keras.layers.Dense(${2:10}, activation="tanh")(x)
+embedding_network = tf.keras.Model(inputs, x, name="embedding")
+
+input_1 = tf.keras.Input($1)
+input_2 = tf.keras.Input($1)
+
+# Both towers share the weights of the embedding network
+tower_1 = embedding_network(input_1)
+tower_2 = embedding_network(input_2)
+
+merge_layer = tf.keras.layers.Lambda(euclidean_distance, output_shape=(1,))([tower_1, tower_2])
+normal_layer = tf.keras.layers.BatchNormalization()(merge_layer)
+output_layer = tf.keras.layers.Dense(1, activation="sigmoid")(normal_layer)
+
+${3:siamese} = tf.keras.Model(inputs=[input_1, input_2], outputs=output_layer)
+$3.compile(loss=contrastive_loss(margin=${4:1.0}), optimizer="rmsprop", metrics=["accuracy"])$0

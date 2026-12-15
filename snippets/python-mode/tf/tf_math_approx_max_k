@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_approx_max_k
+# key: tf_math_approx_max_k
+# group: tf.math
+# --
+tf.math.approx_max_k(${1:operand}, ${2:k})$0

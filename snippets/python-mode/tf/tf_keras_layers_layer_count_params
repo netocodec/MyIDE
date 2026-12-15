@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_layer_count_params
+# key: tf_keras_layers_layer_count_params
+# group: tf.keras.layers.Layer
+# --
+${1:layer}.count_params()$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sinh
+# key: tf_sinh
+# group: tf
+# --
+tf.sinh(${1:x})$0

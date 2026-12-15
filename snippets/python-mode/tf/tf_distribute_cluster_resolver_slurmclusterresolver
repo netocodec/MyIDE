@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_cluster_resolver_slurmclusterresolver
+# key: tf_distribute_cluster_resolver_slurmclusterresolver
+# group: tf.distribute.cluster_resolver
+# --
+tf.distribute.cluster_resolver.SlurmClusterResolver($1)$0

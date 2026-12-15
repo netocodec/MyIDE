@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_rank
+# key: tf_rank
+# group: tf
+# --
+tf.rank(${1:input})$0

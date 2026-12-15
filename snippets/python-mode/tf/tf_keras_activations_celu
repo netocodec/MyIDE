@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_activations_celu
+# key: tf_keras_activations_celu
+# group: tf.keras.activations
+# --
+tf.keras.activations.celu(${1:x}, alpha=${2:1.0})$0

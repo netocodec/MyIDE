@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: form request
+# key: formrequest
+# --
+<?php
+
+namespace App\\Http\\Requests;
+
+use Illuminate\\Foundation\\Http\\FormRequest;
+
+class ${1:Store}Request extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return ${2:true};
+    }
+
+    public function rules(): array
+    {
+        return [
+            '${3:name}' => ['${4:required}', 'string', 'max:255'],
+        ];
+    }
+}

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_adaptiveaveragepooling1d
+# key: tf_keras_layers_adaptiveaveragepooling1d
+# group: tf.keras.layers
+# --
+tf.keras.layers.AdaptiveAveragePooling1D(output_size=${1:1})$0

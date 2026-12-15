@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_activations_sparsemax
+# key: tf_keras_activations_sparsemax
+# group: tf.keras.activations
+# --
+tf.keras.activations.sparsemax(${1:x}, axis=${2:-1})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_linearoperatorzeros
+# key: tf_linalg_linearoperatorzeros
+# group: tf.linalg
+# --
+tf.linalg.LinearOperatorZeros(${1:num_rows}, num_columns=${2:None})$0

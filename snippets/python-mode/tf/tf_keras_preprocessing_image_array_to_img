@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_preprocessing_image_array_to_img
+# key: tf_keras_preprocessing_image_array_to_img
+# group: tf.keras.preprocessing.image
+# --
+tf.keras.preprocessing.image.array_to_img(${1:x})$0

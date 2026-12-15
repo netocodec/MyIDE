@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_normalize_moments
+# key: tf_nn_normalize_moments
+# group: tf.nn
+# --
+tf.nn.normalize_moments(${1:counts}, ${2:mean_ss}, ${3:variance_ss}, ${4:shift})$0

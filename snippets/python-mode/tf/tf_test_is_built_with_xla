@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_test_is_built_with_xla
+# key: tf_test_is_built_with_xla
+# group: tf.test
+# --
+tf.test.is_built_with_xla()$0

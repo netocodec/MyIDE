@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_fma
+# key: go_math_fma
+# --
+math.FMA($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_per_image_standardization
+# key: tf_image_per_image_standardization
+# group: tf.image
+# --
+tf.image.per_image_standardization(${1:image})$0

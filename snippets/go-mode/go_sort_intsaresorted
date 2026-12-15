@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_sort_intsaresorted
+# key: go_sort_intsaresorted
+# --
+sort.IntsAreSorted($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_clip_by_norm
+# key: tf_clip_by_norm
+# group: tf
+# --
+tf.clip_by_norm(${1:t}, clip_norm=${2:1.0})$0

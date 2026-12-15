@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_optimizers_schedules_deserialize
+# key: tf_keras_optimizers_schedules_deserialize
+# group: tf.keras.optimizers.schedules
+# --
+tf.keras.optimizers.schedules.deserialize(${1:config})$0

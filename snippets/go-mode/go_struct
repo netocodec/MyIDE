@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: struct with constructor
+# key: go_struct
+# --
+// ${1:Name} ${2:represents ...}.
+type ${1:Name} struct {
+	ID        int64     `json:"id"`
+	${3:Field} ${4:string} `json:"${5:field}"`
+	CreatedAt time.Time `json:"created_at"`
+}
+
+// New$1 returns a ready-to-use $1.
+func New$1() *$1 {
+	return &$1{
+		CreatedAt: time.Now(),
+	}
+}$0

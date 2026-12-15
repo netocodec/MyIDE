@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_gfile_stat
+# key: tf_io_gfile_stat
+# group: tf.io.gfile
+# --
+tf.io.gfile.stat(${1:path})$0

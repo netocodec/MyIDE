@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tensorshape_is_fully_defined
+# key: tf_tensorshape_is_fully_defined
+# group: tf.TensorShape
+# --
+${1:shape}.is_fully_defined()$0

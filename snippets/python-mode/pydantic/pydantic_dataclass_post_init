@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: dataclass __post_init__
+# key: pydantic_dataclass_post_init
+# group: pydantic.dataclasses
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def __post_init__(self) -> None:
+    ${0:pass}

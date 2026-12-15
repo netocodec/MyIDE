@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_context_withvalue
+# key: go_context_withvalue
+# --
+context.WithValue($1)$0

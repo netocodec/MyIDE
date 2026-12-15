@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_strategy
+# key: tf_distribute_strategy
+# group: tf.distribute
+# --
+${1:strategy} = tf.distribute.get_strategy()$0

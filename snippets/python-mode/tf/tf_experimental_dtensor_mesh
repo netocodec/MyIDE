@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_mesh
+# key: tf_experimental_dtensor_mesh
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.Mesh(${1:dim_names}, ${2:global_device_ids}, ${3:local_device_ids}, ${4:local_devices})$0

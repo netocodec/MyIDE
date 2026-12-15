@@ -1,0 +1,61 @@
+# -*- mode: snippet -*-
+# name: vuetify_expand_x_transition
+# key: vuetify_expand_x_transition
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-toolbar border density="comfortable" rounded="lg" title="Documents">
+    <template #append>
+      <!-- the content grows and shrinks in width, so it needs a width of its
+           own to grow to -->
+      <v-expand-x-transition>
+        <div v-show="searching" class="search">
+          <v-text-field
+            ref="field"
+            v-model="query"
+            density="compact"
+            hide-details
+            label="Search documents"
+            single-line
+            variant="outlined"
+            @keydown.esc="close"
+          />
+        </div>
+      </v-expand-x-transition>
+
+      <v-btn
+        :aria-expanded="searching"
+        aria-label="Search"
+        :icon="searching ? 'mdi-close' : 'mdi-magnify'"
+        @click="searching ? close() : open()"
+      />
+    </template>
+  </v-toolbar>
+</template>
+
+<script setup lang="ts">
+import { nextTick, ref, useTemplateRef } from 'vue'
+
+const field = useTemplateRef('field')
+
+const searching = ref(false)
+const query = ref('')
+
+async function open () {
+  searching.value = true
+  await nextTick()
+  field.value?.focus()
+}
+
+function close () {
+  searching.value = false
+  query.value = ''
+}
+</script>
+
+<style scoped>
+.search {
+  width: 220px;
+}
+</style>

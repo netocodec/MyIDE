@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_backend_set_floatx
+# key: tf_keras_backend_set_floatx
+# group: tf.keras.backend
+# --
+tf.keras.backend.set_floatx(${1:"float32"})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_serverdef
+# key: tf_train_serverdef
+# group: tf.train
+# --
+tf.train.ServerDef(cluster=${1:cluster_def}, job_name=${2:"worker"}, task_index=${3:0}, protocol=${4:"grpc"})$0

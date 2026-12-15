@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_regularizers_get
+# key: tf_keras_regularizers_get
+# group: tf.keras.regularizers
+# --
+tf.keras.regularizers.get(${1:identifier})$0

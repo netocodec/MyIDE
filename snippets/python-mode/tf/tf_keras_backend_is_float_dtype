@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_backend_is_float_dtype
+# key: tf_keras_backend_is_float_dtype
+# group: tf.keras.backend
+# --
+tf.keras.backend.is_float_dtype(${1:dtype})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_signal_inverse_stft
+# key: tf_signal_inverse_stft
+# group: tf.signal
+# --
+tf.signal.inverse_stft(${1:stfts}, frame_length=${2:255}, frame_step=${3:128})$0

@@ -1,0 +1,60 @@
+# -*- mode: snippet -*-
+# name: vuetify_menu
+# key: vuetify_menu
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-menu location="bottom end" min-width="220">
+    <template #activator="{ props: activatorProps }">
+      <v-btn v-bind="activatorProps" aria-label="Account menu" icon>
+        <v-avatar color="primary" size="36">
+          <span class="text-label-large">AL</span>
+        </v-avatar>
+      </v-btn>
+    </template>
+
+    <v-list density="compact">
+      <v-list-item subtitle="ada@example.com" title="Ada Lovelace" />
+
+      <v-divider class="my-1" />
+
+      <v-list-item
+        v-for="item in items"
+        :key="item.id"
+        :prepend-icon="item.icon"
+        :title="item.title"
+        @click="emit('select', item.id)"
+      />
+
+      <v-divider class="my-1" />
+
+      <v-list-item
+        base-color="error"
+        prepend-icon="mdi-logout"
+        title="Sign out"
+        @click="emit('select', 'sign-out')"
+      />
+    </v-list>
+  </v-menu>
+</template>
+
+<script setup lang="ts">
+type MenuAction = 'profile' | 'settings' | 'billing' | 'sign-out'
+
+interface MenuItem {
+  id: MenuAction
+  title: string
+  icon: string
+}
+
+const emit = defineEmits<{
+  select: [action: MenuAction]
+}>()
+
+const items: MenuItem[] = [
+  { id: 'profile', title: 'Profile', icon: 'mdi-account-outline' },
+  { id: 'settings', title: 'Settings', icon: 'mdi-cog-outline' },
+  { id: 'billing', title: 'Billing', icon: 'mdi-credit-card-outline' },
+]
+</script>

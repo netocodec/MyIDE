@@ -1,0 +1,119 @@
+# -*- mode: snippet -*-
+# name: vuetify_infinite_scroll
+# key: vuetify_infinite_scroll
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="480">
+    <!-- load fires when the end of the content scrolls into view. Answer it by
+         calling done: 'ok' when entries were added, 'empty' when there are no
+         more, 'error' when the request failed. The error slot has no default
+         content; binding its props to a button retries the load. -->
+    <v-infinite-scroll
+      aria-label="Activity"
+      height="360"
+      role="region"
+      tabindex="0"
+      @load="load"
+    >
+      <div role="list">
+        <v-list-item
+          v-for="entry in entries"
+          :key="entry.id"
+          lines="two"
+          :prepend-icon="entry.icon"
+          role="listitem"
+          :subtitle="entry.time"
+          :title="entry.text"
+        />
+      </div>
+
+      <template #loading>
+        <div class="d-flex align-center ga-2 text-body-medium text-medium-emphasis" role="status">
+          <v-progress-circular
+            aria-hidden="true"
+            color="primary"
+            indeterminate
+            size="20"
+            width="2"
+          />
+          Loading more activity…
+        </div>
+      </template>
+
+      <template #empty>
+        <span class="text-body-medium text-medium-emphasis">You have reached the start of the history.</span>
+      </template>
+
+      <template #error="{ props: retryProps }">
+        <div class="d-flex flex-wrap align-center justify-center ga-2 text-body-medium" role="alert">
+          More activity could not be loaded.
+          <v-btn v-bind="retryProps" size="small" variant="tonal">Try again</v-btn>
+        </div>
+      </template>
+    </v-infinite-scroll>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+type LoadStatus = 'ok' | 'empty' | 'error'
+
+interface ActivityEntry {
+  id: number
+  text: string
+  time: string
+  icon: string
+}
+
+const pageSize = 15
+
+const entries = ref<ActivityEntry[]>([])
+
+async function load ({ done }: { done: (status: LoadStatus) => void }) {
+  try {
+    const page = await fetchActivity(entries.value.length, pageSize)
+    entries.value.push(...page)
+    // a short page means the end has been reached
+    done(page.length < pageSize ? 'empty' : 'ok')
+  } catch {
+    done('error')
+  }
+}
+
+// Stand-in for the API: replace with a request for \`limit\` entries after \`offset\`.
+const total = 50
+const people = ['Ada Lovelace', 'Alan Turing', 'Grace Hopper', 'Katherine Johnson']
+const actions = [
+  { text: 'commented on the Q3 roadmap', icon: 'mdi-comment-outline' },
+  { text: 'uploaded a new design file', icon: 'mdi-upload-outline' },
+  { text: 'closed an issue', icon: 'mdi-check-circle-outline' },
+  { text: 'invited a new member', icon: 'mdi-account-plus-outline' },
+  { text: 'updated the billing details', icon: 'mdi-credit-card-outline' },
+]
+
+const relativeTime = new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
+
+function timeAgo (minutes: number) {
+  if (minutes < 60) return relativeTime.format(-minutes, 'minute')
+  if (minutes < 60 * 24) return relativeTime.format(-Math.round(minutes / 60), 'hour')
+  return relativeTime.format(-Math.round(minutes / (60 * 24)), 'day')
+}
+
+async function fetchActivity (offset: number, limit: number): Promise<ActivityEntry[]> {
+  await new Promise<void>((resolve) => setTimeout(resolve, 600))
+
+  return Array.from({ length: Math.max(0, Math.min(limit, total - offset)) }, (_, index) => {
+    const position = offset + index
+    const action = actions[position % actions.length]!
+    return {
+      id: position + 1,
+      text: \`\${people[position % people.length]!} \${action.text}\`,
+      time: timeAgo((position + 1) * 47),
+      icon: action.icon,
+    }
+  })
+}
+</script>

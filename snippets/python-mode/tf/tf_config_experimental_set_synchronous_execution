@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_experimental_set_synchronous_execution
+# key: tf_config_experimental_set_synchronous_execution
+# group: tf.config.experimental
+# --
+tf.config.experimental.set_synchronous_execution(${1:enable})$0

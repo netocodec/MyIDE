@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Multi-value query parameter (?tag=a&tag=b)
+# key: fastapi_query_list
+# group: FastAPI.Parameters
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:tags}: Annotated[list[${2:str}], Query(alias="${3:tag}")] = []$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_input
+# key: tf_keras_input
+# group: tf.keras
+# --
+tf.keras.Input(shape=${1:(28, 28, 1)})$0

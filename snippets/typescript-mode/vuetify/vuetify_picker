@@ -1,0 +1,85 @@
+# -*- mode: snippet -*-
+# name: vuetify_picker
+# key: vuetify_picker
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-picker is the shell every picker is built on: a title, a header for
+       the current choice, a body and a row of actions. Here it frames a
+       picker of our own. Buttons in the actions slot are text buttons unless
+       they say otherwise. -->
+  <v-picker divided max-width="328" title="Select quarter">
+    <template #header>
+      <div aria-live="polite" class="text-headline-medium px-6 pb-4">Q{{ draft.quarter }} {{ draft.year }}</div>
+    </template>
+
+    <div class="pa-4">
+      <div class="d-flex align-center justify-space-between mb-4">
+        <v-btn
+          aria-label="Previous year"
+          icon="mdi-chevron-left"
+          size="small"
+          variant="text"
+          @click="draft.year--"
+        />
+        <span class="text-title-medium">{{ draft.year }}</span>
+        <v-btn
+          aria-label="Next year"
+          icon="mdi-chevron-right"
+          size="small"
+          variant="text"
+          @click="draft.year++"
+        />
+      </div>
+
+      <v-btn-toggle
+        v-model="draft.quarter"
+        aria-label="Quarter"
+        class="w-100"
+        color="primary"
+        divided
+        mandatory
+        role="group"
+        variant="outlined"
+      >
+        <v-btn
+          v-for="quarter in 4"
+          :key="quarter"
+          class="flex-grow-1"
+          :value="quarter"
+        >
+          Q{{ quarter }}
+        </v-btn>
+      </v-btn-toggle>
+    </div>
+
+    <template #actions>
+      <v-btn @click="emit('cancel')">Cancel</v-btn>
+      <v-btn color="primary" @click="emit('select', { ...draft })">OK</v-btn>
+    </template>
+  </v-picker>
+</template>
+
+<script setup lang="ts">
+import { reactive } from 'vue'
+
+interface Quarter {
+  year: number
+  // 1 to 4
+  quarter: number
+}
+
+const emit = defineEmits<{
+  cancel: []
+  select: [value: Quarter]
+}>()
+
+const today = new Date()
+
+// the choice is only handed over when OK is pressed
+const draft = reactive<Quarter>({
+  year: today.getFullYear(),
+  quarter: Math.floor(today.getMonth() / 3) + 1,
+})
+</script>

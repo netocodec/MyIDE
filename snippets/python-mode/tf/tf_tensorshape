@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tensorshape
+# key: tf_tensorshape
+# group: tf
+# --
+tf.TensorShape(${1:[None, 28, 28, 1]})$0

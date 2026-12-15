@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_sort_reverse
+# key: go_sort_reverse
+# --
+sort.Reverse($1)$0

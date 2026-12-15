@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_optimizers_schedules_piecewiseconstantdecay
+# key: tf_keras_optimizers_schedules_piecewiseconstantdecay
+# group: tf.keras.optimizers.schedules
+# --
+tf.keras.optimizers.schedules.PiecewiseConstantDecay(boundaries=${1:[10000, 20000]}, values=${2:[1e-3, 1e-4, 1e-5]})$0

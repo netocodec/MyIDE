@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_remove
+# key: go_os_remove
+# --
+os.Remove($1)$0

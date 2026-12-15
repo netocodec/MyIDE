@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Pipeline transform + predicate
+# key: pydantic_pipeline_transform
+# group: pydantic.experimental
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:password}: Annotated[str, validate_as(str).transform(${2:str.lower}).predicate(lambda x: ${3:x != 'password'})]
+$0

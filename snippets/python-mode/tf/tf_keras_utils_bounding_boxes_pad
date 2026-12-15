@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_bounding_boxes_pad
+# key: tf_keras_utils_bounding_boxes_pad
+# group: tf.keras.utils.bounding_boxes
+# --
+tf.keras.utils.bounding_boxes.pad(${1:boxes}, ${2:top}, ${3:left})$0

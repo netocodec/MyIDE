@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tpu_experimental_topology
+# key: tf_tpu_experimental_topology
+# group: tf.tpu.experimental
+# --
+tf.tpu.experimental.Topology($1)$0

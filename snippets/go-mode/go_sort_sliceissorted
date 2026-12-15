@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_sort_sliceissorted
+# key: go_sort_sliceissorted
+# --
+sort.SliceIsSorted($1)$0

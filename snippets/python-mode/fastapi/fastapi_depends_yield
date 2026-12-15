@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Dependency with yield (setup/teardown) and scope
+# key: fastapi_depends_yield
+# group: FastAPI.Dependencies
+# expand-env: ((yas-indent-line 'fixed))
+# --
+async def ${1:get_resource}() -> AsyncIterator[${2:Resource}]:
+    ${3:resource} = await ${4:acquire}()
+    try:
+        yield $3
+    except Exception:
+        await $3.${5:rollback}()
+        raise
+    finally:
+        await $3.${6:release}()
+
+
+# scope="function": teardown runs before the response is sent.
+# scope="request" (default): teardown runs after the response is sent.
+${7:Resource}Dep = Annotated[$2, Depends($1, scope="${8:function}")]
+$0

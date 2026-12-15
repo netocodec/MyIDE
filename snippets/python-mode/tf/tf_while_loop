@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_while_loop
+# key: tf_while_loop
+# group: tf
+# --
+tf.while_loop(cond=${1:lambda i: i < n}, body=${2:lambda i: [i + 1]}, loop_vars=[${3:i}])$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_distributeddataset
+# key: tf_distribute_distributeddataset
+# group: tf.distribute
+# --
+isinstance(${1:dataset}, tf.distribute.DistributedDataset)$0

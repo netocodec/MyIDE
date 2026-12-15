@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_non_max_suppression
+# key: tf_image_non_max_suppression
+# group: tf.image
+# --
+tf.image.non_max_suppression(${1:boxes}, ${2:scores}, max_output_size=${3:100}, iou_threshold=${4:0.5})$0

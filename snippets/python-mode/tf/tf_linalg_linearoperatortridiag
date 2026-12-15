@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_linearoperatortridiag
+# key: tf_linalg_linearoperatortridiag
+# group: tf.linalg
+# --
+tf.linalg.LinearOperatorTridiag(${1:diagonals})$0

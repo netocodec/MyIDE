@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Strict field
+# key: pydantic_field_strict
+# group: pydantic.fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:age}: ${2:int} = Field(strict=True)
+$0

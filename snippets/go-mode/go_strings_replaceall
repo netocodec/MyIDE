@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_replaceall
+# key: go_strings_replaceall
+# --
+strings.ReplaceAll($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_get_soft_device_placement
+# key: tf_config_get_soft_device_placement
+# group: tf.config
+# --
+tf.config.get_soft_device_placement()$0

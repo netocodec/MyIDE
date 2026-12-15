@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_onehotmeaniou
+# key: tf_keras_metrics_onehotmeaniou
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.OneHotMeanIoU(num_classes=${1:num_classes})$0

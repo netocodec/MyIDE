@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: FastAPI: PUT endpoint (full replace)
+# key: fastapi_put
+# group: FastAPI.Routing
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@${1:router}.put("/{${2:item_id}}")
+async def ${3:replace_item}($2: ${4:int}, payload: ${5:ItemCreate}) -> ${6:ItemPublic}:
+    $0

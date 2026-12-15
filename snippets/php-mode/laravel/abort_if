@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: abort_if
+# key: abort_if
+# --
+abort_if(${1:condition}, ${2:404}, '${3:message}')$0

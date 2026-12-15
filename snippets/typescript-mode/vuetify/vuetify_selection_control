@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: vuetify_selection_control
+# key: vuetify_selection_control
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- the generic control behind checkboxes, radios and switches: set its
+       type and supply the icons for the on and off states -->
+  <v-selection-control
+    v-model="pinned"
+    color="primary"
+    false-icon="mdi-pin-outline"
+    label="Pin to the top of the list"
+    true-icon="mdi-pin"
+    type="checkbox"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const pinned = ref(false)
+</script>

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_count
+# key: go_bytes_count
+# --
+bytes.Count($1)$0

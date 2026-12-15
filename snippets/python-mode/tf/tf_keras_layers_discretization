@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_discretization
+# key: tf_keras_layers_discretization
+# group: tf.keras.layers
+# --
+tf.keras.layers.Discretization(bin_boundaries=${1:[0.0, 1.0, 2.0]})$0

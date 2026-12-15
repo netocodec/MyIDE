@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_sync_oncevalue
+# key: go_sync_oncevalue
+# --
+sync.OnceValue($1)$0

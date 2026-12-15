@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: ConfigDict with common options
+# key: pydantic_config_full
+# group: pydantic.config
+# expand-env: ((yas-indent-line 'fixed))
+# --
+model_config = ConfigDict(
+    extra='${1:forbid}',
+    frozen=${2:False},
+    strict=${3:False},
+    validate_assignment=${4:True},
+    validate_default=${5:False},
+    from_attributes=${6:False},
+    arbitrary_types_allowed=${7:False},
+    str_strip_whitespace=${8:True},
+    use_enum_values=${9:False},
+    validate_by_name=${10:True},
+    validate_by_alias=${11:True},
+    serialize_by_alias=${12:False},
+)
+$0

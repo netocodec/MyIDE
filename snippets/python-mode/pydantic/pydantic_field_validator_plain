@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: @field_validator mode='plain'
+# key: pydantic_field_validator_plain
+# group: pydantic.validators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@field_validator('${1:field}', mode='plain')
+@classmethod
+def ${2:validate_$1}(cls, value: Any) -> Any:
+    ${0:return value}

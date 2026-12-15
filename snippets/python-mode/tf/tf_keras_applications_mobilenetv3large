@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: tf_keras_applications_mobilenetv3large
+# key: tf_keras_applications_mobilenetv3large
+# group: tf.keras.applications
+# expand-env: ((yas-indent-line 'fixed))
+# --
+tf.keras.applications.MobileNetV3Large(
+    input_shape=${1:(224, 224, 3)},
+    include_top=${2:False},
+    weights=${3:"imagenet"},
+)$0

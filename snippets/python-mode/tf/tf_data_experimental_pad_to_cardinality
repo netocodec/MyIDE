@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_pad_to_cardinality
+# key: tf_data_experimental_pad_to_cardinality
+# group: tf.data.experimental
+# --
+${1:dataset} = $1.apply(tf.data.experimental.pad_to_cardinality(${2:cardinality}))$0

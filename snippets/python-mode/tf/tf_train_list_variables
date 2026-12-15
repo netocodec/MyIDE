@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_list_variables
+# key: tf_train_list_variables
+# group: tf.train
+# --
+tf.train.list_variables(${1:ckpt_dir_or_file})$0

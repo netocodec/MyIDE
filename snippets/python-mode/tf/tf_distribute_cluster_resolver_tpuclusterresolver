@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_cluster_resolver_tpuclusterresolver
+# key: tf_distribute_cluster_resolver_tpuclusterresolver
+# group: tf.distribute.cluster_resolver
+# --
+tf.distribute.cluster_resolver.TPUClusterResolver(tpu=${1:"local"})$0

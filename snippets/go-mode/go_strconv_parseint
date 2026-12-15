@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strconv_parseint
+# key: go_strconv_parseint
+# --
+strconv.ParseInt($1)$0

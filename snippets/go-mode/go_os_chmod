@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_chmod
+# key: go_os_chmod
+# --
+os.Chmod($1)$0

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Model.model_validate_strings
+# key: pydantic_model_validate_strings
+# group: pydantic.methods
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model} = ${2:Model}.model_validate_strings(${3:data})
+$0

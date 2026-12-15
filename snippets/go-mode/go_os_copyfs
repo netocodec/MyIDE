@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_copyfs
+# key: go_os_copyfs
+# --
+os.CopyFS($1)$0

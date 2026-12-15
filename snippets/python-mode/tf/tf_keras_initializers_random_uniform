@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_initializers_random_uniform
+# key: tf_keras_initializers_random_uniform
+# group: tf.keras.initializers
+# --
+tf.keras.initializers.random_uniform(minval=${1:-0.05}, maxval=${2:0.05})$0

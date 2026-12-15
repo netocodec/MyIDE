@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_bounding_boxes_encode_box_to_deltas
+# key: tf_keras_utils_bounding_boxes_encode_box_to_deltas
+# group: tf.keras.utils.bounding_boxes
+# --
+tf.keras.utils.bounding_boxes.encode_box_to_deltas(${1:anchors}, ${2:boxes}, ${3:anchor_format}, ${4:box_format})$0

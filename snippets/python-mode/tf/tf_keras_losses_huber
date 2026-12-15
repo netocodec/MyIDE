@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_losses_huber
+# key: tf_keras_losses_huber
+# group: tf.keras.losses
+# --
+tf.keras.losses.Huber(delta=${1:1.0})$0

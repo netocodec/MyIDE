@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: request
+# key: request
+# --
+request('${1:key}', ${2:'default'})$0

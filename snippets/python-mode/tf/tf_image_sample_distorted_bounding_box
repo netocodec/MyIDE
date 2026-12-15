@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_sample_distorted_bounding_box
+# key: tf_image_sample_distorted_bounding_box
+# group: tf.image
+# --
+${1:begin}, ${2:size}, ${3:bbox_for_draw} = tf.image.sample_distorted_bounding_box(${4:tf.shape(image)}, bounding_boxes=${5:bounding_boxes}, min_object_covered=${6:0.1})$0

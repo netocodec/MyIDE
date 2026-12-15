@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_as_numpy_iterator
+# key: tf_data_dataset_as_numpy_iterator
+# group: tf.data.Dataset
+# expand-env: ((yas-indent-line 'fixed))
+# --
+for ${1:element} in ${2:dataset}.as_numpy_iterator():
+    print($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_eye
+# key: tf_sparse_eye
+# group: tf.sparse
+# --
+tf.sparse.eye(${1:num_rows}, num_columns=${2:None}, dtype=${3:tf.float32})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_losses_poisson
+# key: tf_keras_losses_poisson
+# group: tf.keras.losses
+# --
+tf.keras.losses.Poisson($1)$0

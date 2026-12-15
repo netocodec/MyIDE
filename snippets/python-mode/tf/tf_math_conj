@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_conj
+# key: tf_math_conj
+# group: tf.math
+# --
+tf.math.conj(${1:x})$0

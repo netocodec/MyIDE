@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: echo static
+# key: go_echo_static
+# --
+e.Static("/${1:static}", "${2:public}")$0

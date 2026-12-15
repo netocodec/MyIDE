@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_types_experimental_atomicfunction
+# key: tf_types_experimental_atomicfunction
+# group: tf.types.experimental
+# --
+tf.types.experimental.AtomicFunction$0

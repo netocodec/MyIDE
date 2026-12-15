@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: @field_serializer with info/context
+# key: pydantic_field_serializer_info
+# group: pydantic.serializers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@field_serializer('${1:field}')
+def ${2:serialize_$1}(self, value: ${3:str}, info: FieldSerializationInfo) -> $3:
+    if info.context and info.context.get('${4:key}'):
+        ${5:return value.upper()}
+    return value
+$0

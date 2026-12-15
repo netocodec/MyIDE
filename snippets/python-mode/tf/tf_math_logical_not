@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_logical_not
+# key: tf_math_logical_not
+# group: tf.math
+# --
+tf.math.logical_not(${1:x})$0

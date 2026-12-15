@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: FastAPI: TrustedHost and HTTPS redirect middleware
+# key: fastapi_trusted_host
+# group: FastAPI.Middleware
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from fastapi.middleware.httpsredirect import HTTPSRedirectMiddleware
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
+
+${1:app}.add_middleware(TrustedHostMiddleware, allowed_hosts=[${2:"example.com", "*.example.com"}])
+$1.add_middleware(HTTPSRedirectMiddleware)
+$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_solarization
+# key: tf_keras_layers_solarization
+# group: tf.keras.layers
+# --
+tf.keras.layers.Solarization(threshold_factor=${1:0.5})$0

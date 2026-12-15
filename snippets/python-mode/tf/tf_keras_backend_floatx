@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_backend_floatx
+# key: tf_keras_backend_floatx
+# group: tf.keras.backend
+# --
+tf.keras.backend.floatx()$0

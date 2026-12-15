@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_json_marshalindent
+# key: go_json_marshalindent
+# --
+json.MarshalIndent($1)$0

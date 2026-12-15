@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: @model_validator mode='after'
+# key: pydantic_model_validator_after
+# group: pydantic.validators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@model_validator(mode='after')
+def ${1:check_model}(self) -> Self:
+    if ${2:self.password != self.password_repeat}:
+        raise ValueError('${3:Passwords do not match}')
+    return self
+$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_context_withtimeout
+# key: go_context_withtimeout
+# --
+context.WithTimeout($1)$0

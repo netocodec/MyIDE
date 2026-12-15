@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_dtypes_complex
+# key: tf_dtypes_complex
+# group: tf.dtypes
+# --
+tf.dtypes.complex(${1:real}, ${2:imag})$0

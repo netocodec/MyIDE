@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_clusterspec
+# key: tf_train_clusterspec
+# group: tf.train
+# --
+tf.train.ClusterSpec(${1:\{"worker": ["host1:2222", "host2:2222"], "ps": ["host3:2222"]\}})$0

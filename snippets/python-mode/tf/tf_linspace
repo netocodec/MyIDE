@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linspace
+# key: tf_linspace
+# group: tf
+# --
+tf.linspace(${1:start}, ${2:stop}, ${3:num})$0

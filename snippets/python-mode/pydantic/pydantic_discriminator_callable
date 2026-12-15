@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: Callable Discriminator + Tag
+# key: pydantic_discriminator_callable
+# group: pydantic.unions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def ${1:get_discriminator_value}(v: Any) -> str | None:
+    if isinstance(v, dict):
+        return v.get('${2:kind}')
+    return getattr(v, '$2', None)
+
+
+${3:field}: Annotated[
+    Annotated[${4:A}, Tag('${5:a}')] | Annotated[${6:B}, Tag('${7:b}')],
+    Discriminator($1),
+]
+$0

@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Query parameter model (rejects unknown params)
+# key: fastapi_query_model
+# group: FastAPI.Parameters
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Filter}Params(BaseModel):
+    model_config = {"extra": "forbid"}
+
+    limit: int = Field(${2:100}, gt=0, le=100)
+    offset: int = Field(0, ge=0)
+    order_by: Literal[${3:"created_at", "updated_at"}] = "created_at"
+    tags: list[str] = []
+    $0
+
+
+@${4:router}.get("${5:/}")
+async def ${6:list_items}(params: Annotated[$1Params, Query()]):
+    ...

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lite_targetspec
+# key: tf_lite_targetspec
+# group: tf.lite
+# --
+tf.lite.TargetSpec(supported_ops=[${1:tf.lite.OpsSet.TFLITE_BUILTINS}], supported_types=[${2:tf.float16}])$0

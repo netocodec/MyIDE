@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_cross
+# key: tf_linalg_cross
+# group: tf.linalg
+# --
+tf.linalg.cross(${1:a}, ${2:b})$0

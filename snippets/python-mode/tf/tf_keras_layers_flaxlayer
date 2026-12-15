@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_flaxlayer
+# key: tf_keras_layers_flaxlayer
+# group: tf.keras.layers
+# --
+tf.keras.layers.FlaxLayer(${1:module}, method=${2:None})$0

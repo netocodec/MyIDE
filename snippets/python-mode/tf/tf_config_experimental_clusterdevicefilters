@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_experimental_clusterdevicefilters
+# key: tf_config_experimental_clusterdevicefilters
+# group: tf.config.experimental
+# --
+tf.config.experimental.ClusterDeviceFilters()$0

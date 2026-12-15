@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Lifespan exposing shared resources through request.state
+# key: fastapi_lifespan
+# group: FastAPI.App
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from typing import Annotated, Any
+
+from fastapi import Depends, FastAPI, Request
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[dict[str, Any]]:
+    ${1:resource} = await ${2:create_resource}()
+    try:
+        # Keys yielded here become attributes of request.state.
+        yield {"$1": $1}
+    finally:
+        await $1.${3:close}()
+
+
+def get_$1(request: Request) -> ${4:Any}:
+    return request.state.$1
+
+
+${5:Resource}Dep = Annotated[$4, Depends(get_$1)]
+$0

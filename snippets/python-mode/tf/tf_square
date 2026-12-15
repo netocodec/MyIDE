@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_square
+# key: tf_square
+# group: tf
+# --
+tf.square(${1:x})$0

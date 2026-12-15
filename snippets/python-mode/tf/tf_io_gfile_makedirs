@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_gfile_makedirs
+# key: tf_io_gfile_makedirs
+# group: tf.io.gfile
+# --
+tf.io.gfile.makedirs(${1:path})$0

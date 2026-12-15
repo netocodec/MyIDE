@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_losses_kldivergence
+# key: tf_keras_losses_kldivergence
+# group: tf.keras.losses
+# --
+tf.keras.losses.KLDivergence($1)$0

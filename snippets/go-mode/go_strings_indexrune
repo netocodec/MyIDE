@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_indexrune
+# key: go_strings_indexrune
+# --
+strings.IndexRune($1)$0

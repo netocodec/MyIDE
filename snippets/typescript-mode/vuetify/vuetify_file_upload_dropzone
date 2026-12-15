@@ -1,0 +1,47 @@
+# -*- mode: snippet -*-
+# name: vuetify_file_upload_dropzone
+# key: vuetify_file_upload_dropzone
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- the default slot of v-file-upload replaces its built-in layout, so the
+       dropzone and the file list are placed by hand: here side by side on
+       larger screens, stacked on phones. Below the default density the zone
+       has no browse button: the whole zone opens the file dialog, hence
+       role="button". -->
+  <v-file-upload v-model="photos" filter-by-type="image/*" multiple name="photos">
+    <v-row>
+      <v-col cols="12" md="5">
+        <v-file-upload-dropzone
+          density="compact"
+          icon="mdi-image-plus-outline"
+          role="button"
+          title="Drop or choose product photos"
+        />
+      </v-col>
+
+      <v-col cols="12" md="7">
+        <v-file-upload-list clearable show-size>
+          <template #item="{ file, props: itemProps }">
+            <v-file-upload-item v-bind="itemProps">
+              <template #clear="{ props: clearProps }">
+                <v-btn v-bind="clearProps" :aria-label="\`Remove \${file.name}\`" />
+              </template>
+            </v-file-upload-item>
+          </template>
+        </v-file-upload-list>
+
+        <p v-if="photos.length === 0" class="text-body-medium text-medium-emphasis ma-0">
+          No photos added yet.
+        </p>
+      </v-col>
+    </v-row>
+  </v-file-upload>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const photos = ref<File[]>([])
+</script>

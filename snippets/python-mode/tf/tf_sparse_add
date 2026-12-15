@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_add
+# key: tf_sparse_add
+# group: tf.sparse
+# --
+tf.sparse.add(${1:a}, ${2:b}, threshold=${3:0})$0

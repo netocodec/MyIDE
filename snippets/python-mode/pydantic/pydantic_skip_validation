@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: SkipValidation type
+# key: pydantic_skip_validation
+# group: pydantic.validators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:field}: SkipValidation[${2:str}]
+$0

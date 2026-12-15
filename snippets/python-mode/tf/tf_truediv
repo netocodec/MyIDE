@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_truediv
+# key: tf_truediv
+# group: tf
+# --
+tf.truediv(${1:x}, ${2:y})$0

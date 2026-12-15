@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nest_is_nested
+# key: tf_nest_is_nested
+# group: tf.nest
+# --
+tf.nest.is_nested(${1:seq})$0

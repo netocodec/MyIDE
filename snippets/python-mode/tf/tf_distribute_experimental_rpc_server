@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_experimental_rpc_server
+# key: tf_distribute_experimental_rpc_server
+# group: tf.distribute.experimental.rpc
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:server} = tf.distribute.experimental.rpc.Server.create(${2:"grpc"}, ${3:"localhost:50051"})
+$1.register(${4:"method_name"}, ${5:fn})
+$1.start()$0

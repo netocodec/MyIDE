@@ -1,0 +1,63 @@
+# -*- mode: snippet -*-
+# name: vuetify_navigation_drawer
+# key: vuetify_navigation_drawer
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-navigation-drawer v-model="open" aria-label="Main navigation">
+    <template #prepend>
+      <v-list-item class="py-3" lines="two" subtitle="Free plan" title="Acme Inc.">
+        <template #prepend>
+          <v-avatar color="primary" rounded>
+            <span class="text-title-medium">A</span>
+          </v-avatar>
+        </template>
+      </v-list-item>
+
+      <v-divider />
+    </template>
+
+    <v-list density="compact" nav>
+      <v-list-item
+        v-for="link in links"
+        :key="link.to"
+        :prepend-icon="link.icon"
+        :title="link.title"
+        :to="link.to"
+      />
+    </v-list>
+
+    <template #append>
+      <v-divider />
+
+      <div class="pa-2">
+        <v-btn block prepend-icon="mdi-logout" variant="text" @click="emit('signOut')">
+          Sign out
+        </v-btn>
+      </div>
+    </template>
+  </v-navigation-drawer>
+</template>
+
+<script setup lang="ts">
+interface NavLink {
+  title: string
+  icon: string
+  to: string
+}
+
+const emit = defineEmits<{
+  signOut: []
+}>()
+
+// null lets the drawer decide: open on desktop, closed on phones and tablets
+const open = defineModel<boolean | null>({ default: null })
+
+const links: NavLink[] = [
+  { title: 'Dashboard', icon: 'mdi-view-dashboard-outline', to: '/' },
+  { title: 'Projects', icon: 'mdi-folder-outline', to: '/projects' },
+  { title: 'Reports', icon: 'mdi-chart-box-outline', to: '/reports' },
+  { title: 'Settings', icon: 'mdi-cog-outline', to: '/settings' },
+]
+</script>

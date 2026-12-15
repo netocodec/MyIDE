@@ -1,0 +1,65 @@
+# -*- mode: snippet -*-
+# name: vuetify_file_upload
+# key: vuetify_file_upload
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- filter-by-type limits both the file dialog and dropped files; files of
+       another type are left out and reported through the rejected event.
+       The hint states the limits and is replaced by a notice when files were
+       left out. -->
+  <v-file-upload
+    v-model="files"
+    clearable
+    filter-by-type="image/png, image/jpeg, application/pdf"
+    :hint="notice || limits"
+    multiple
+    name="attachments"
+    persistent-hint
+    :rules="rules"
+    show-size
+    title="Drag and drop files here"
+    @rejected="onRejected"
+    @update:model-value="onChange"
+  >
+    <!-- the built-in remove button has no accessible name, so the clear slot
+         supplies one; it keeps the default icon and style -->
+    <template #item="{ file, props: itemProps }">
+      <v-file-upload-item v-bind="itemProps">
+        <template #clear="{ props: clearProps }">
+          <v-btn v-bind="clearProps" :aria-label="\`Remove \${file.name}\`" />
+        </template>
+      </v-file-upload-item>
+    </template>
+  </v-file-upload>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { ValidationRule } from 'vuetify'
+
+const maxFileSize = 5 * 1024 * 1024
+const limits = 'PNG, JPEG or PDF, up to 5 MB each'
+
+const files = ref<File[]>([])
+const notice = ref('')
+
+const rules: ValidationRule[] = [
+  (value: File[] | null) => (value ?? []).every((file) => file.size <= maxFileSize) || 'Each file must be 5 MB or smaller',
+]
+
+// rejected fires before the model update of the same selection, so the notice
+// is kept for that update and cleared by the next one with nothing rejected
+let rejectedInThisSelection = false
+
+function onRejected (skipped: File[]) {
+  rejectedInThisSelection = true
+  notice.value = \`Not added (unsupported type): \${skipped.map((file) => file.name).join(', ')}\`
+}
+
+function onChange () {
+  if (!rejectedInThisSelection) notice.value = ''
+  rejectedInThisSelection = false
+}
+</script>

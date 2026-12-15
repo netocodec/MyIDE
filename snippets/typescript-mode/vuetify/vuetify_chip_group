@@ -1,0 +1,63 @@
+# -*- mode: snippet -*-
+# name: vuetify_chip_group
+# key: vuetify_chip_group
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div>
+    <div class="d-flex align-center justify-space-between mb-1">
+      <span :id="labelId" class="text-title-small">Size</span>
+      <span class="text-body-small text-medium-emphasis">{{ selectedSize?.hint }}</span>
+    </div>
+
+    <!-- one chip at a time, and mandatory keeps one chosen. column wraps the
+         chips onto several lines instead of scrolling them sideways.
+         A selectable chip is focusable and reacts to Enter and Space, but it
+         exposes neither a role nor its state: the group role and the
+         pressed-button semantics on each chip supply them. -->
+    <v-chip-group
+      v-model="size"
+      :aria-labelledby="labelId"
+      color="primary"
+      column
+      mandatory
+      role="group"
+    >
+      <v-chip
+        v-for="option in sizes"
+        :key="option.value"
+        :aria-pressed="size === option.value"
+        :disabled="!option.inStock"
+        role="button"
+        :text="option.value"
+        :value="option.value"
+        variant="outlined"
+      />
+    </v-chip-group>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed, ref, useId } from 'vue'
+
+interface Size {
+  value: string
+  hint: string
+  inStock: boolean
+}
+
+const sizes: Size[] = [
+  { value: 'XS', hint: 'Chest 81 to 86 cm', inStock: true },
+  { value: 'S', hint: 'Chest 86 to 91 cm', inStock: true },
+  { value: 'M', hint: 'Chest 91 to 97 cm', inStock: true },
+  { value: 'L', hint: 'Chest 97 to 104 cm', inStock: false },
+  { value: 'XL', hint: 'Chest 104 to 112 cm', inStock: true },
+]
+
+const labelId = useId()
+
+const size = ref('M')
+
+const selectedSize = computed(() => sizes.find((option) => option.value === size.value))
+</script>

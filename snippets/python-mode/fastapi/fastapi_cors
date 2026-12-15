@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: FastAPI: CORS middleware
+# key: fastapi_cors
+# group: FastAPI.Middleware
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from fastapi.middleware.cors import CORSMiddleware
+
+${1:app}.add_middleware(
+    CORSMiddleware,
+    allow_origins=[${2:"http://localhost:3000"}],
+    allow_credentials=${3:True},
+    allow_methods=[${4:"*"}],
+    allow_headers=[${5:"*"}],
+)
+$0

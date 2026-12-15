@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_debugging_assert_shapes
+# key: tf_debugging_assert_shapes
+# group: tf.debugging
+# --
+tf.debugging.assert_shapes([(${1:x}, ${2:("N", "D")}), (${3:y}, ${4:("N",)})])$0

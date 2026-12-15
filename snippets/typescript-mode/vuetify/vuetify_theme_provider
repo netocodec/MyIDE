@@ -1,0 +1,23 @@
+# -*- mode: snippet -*-
+# name: vuetify_theme_provider
+# key: vuetify_theme_provider
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- everything inside uses the given theme, whichever theme the page around
+       it uses. with-background also paints that theme's background colour
+       behind the content. -->
+  <v-theme-provider class="rounded-lg" theme="dark" with-background>
+    <div class="d-flex flex-wrap align-center justify-space-between ga-4 pa-6">
+      <div>
+        <h2 class="text-title-large mt-0 mb-1">Ready when you are</h2>
+        <p class="text-body-medium text-medium-emphasis ma-0">
+          Try every feature free for 14 days. No card needed.
+        </p>
+      </div>
+
+      <v-btn color="primary" to="/signup">Start free trial</v-btn>
+    </div>
+  </v-theme-provider>
+</template>

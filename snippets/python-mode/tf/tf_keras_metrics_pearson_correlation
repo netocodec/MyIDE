@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_pearson_correlation
+# key: tf_keras_metrics_pearson_correlation
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.pearson_correlation(${1:y_true}, ${2:y_pred}, axis=${3:-1})$0

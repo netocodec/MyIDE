@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_signal_rfft3d
+# key: tf_signal_rfft3d
+# group: tf.signal
+# --
+tf.signal.rfft3d(${1:input_tensor}, fft_length=${2:None})$0

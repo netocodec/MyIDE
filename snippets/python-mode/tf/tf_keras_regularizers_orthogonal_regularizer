@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_regularizers_orthogonal_regularizer
+# key: tf_keras_regularizers_orthogonal_regularizer
+# group: tf.keras.regularizers
+# --
+tf.keras.regularizers.orthogonal_regularizer(factor=${1:0.01}, mode=${2:"rows"})$0

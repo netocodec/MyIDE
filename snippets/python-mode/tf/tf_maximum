@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_maximum
+# key: tf_maximum
+# group: tf
+# --
+tf.maximum(${1:x}, ${2:y})$0

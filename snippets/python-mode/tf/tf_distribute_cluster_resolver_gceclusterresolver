@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_cluster_resolver_gceclusterresolver
+# key: tf_distribute_cluster_resolver_gceclusterresolver
+# group: tf.distribute.cluster_resolver
+# --
+tf.distribute.cluster_resolver.GCEClusterResolver(${1:project}, ${2:zone}, ${3:instance_group}, ${4:port})$0

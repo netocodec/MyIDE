@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_softmax_cross_entropy_with_logits
+# key: tf_nn_softmax_cross_entropy_with_logits
+# group: tf.nn
+# --
+tf.nn.softmax_cross_entropy_with_logits(labels=${1:labels}, logits=${2:logits})$0

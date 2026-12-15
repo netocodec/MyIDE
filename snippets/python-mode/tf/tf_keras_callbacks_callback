@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_keras_callbacks_callback
+# key: tf_keras_callbacks_callback
+# group: tf.keras.callbacks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:MyCallback}(tf.keras.callbacks.Callback):
+    def on_epoch_end(self, epoch, logs=None):
+        ${2:pass}$0

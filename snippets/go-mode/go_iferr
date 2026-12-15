@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: if err
+# key: go_iferr
+# --
+if err != nil {
+	return fmt.Errorf("${1:context}: %w", err)
+}$0

@@ -1,0 +1,44 @@
+# -*- mode: snippet -*-
+# name: vuetify_select
+# key: vuetify_select
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-select
+    v-model="country"
+    autocomplete="country"
+    item-title="name"
+    item-value="code"
+    :items="countries"
+    label="Country"
+    name="country"
+    :rules="rules"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { ValidationRule } from 'vuetify'
+
+interface Country {
+  code: string
+  name: string
+}
+
+const countries: Country[] = [
+  { code: 'BR', name: 'Brazil' },
+  { code: 'CA', name: 'Canada' },
+  { code: 'DE', name: 'Germany' },
+  { code: 'JP', name: 'Japan' },
+  { code: 'PT', name: 'Portugal' },
+  { code: 'US', name: 'United States' },
+]
+
+// holds the item-value (the country code), or null while nothing is selected
+const country = ref<string | null>(null)
+
+const rules: ValidationRule[] = [
+  (value: string | null) => !!value || 'Select a country',
+]
+</script>

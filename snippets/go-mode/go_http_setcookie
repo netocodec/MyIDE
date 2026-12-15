@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_setcookie
+# key: go_http_setcookie
+# --
+http.SetCookie($1)$0

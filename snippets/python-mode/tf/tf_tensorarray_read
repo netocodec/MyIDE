@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tensorarray_read
+# key: tf_tensorarray_read
+# group: tf.TensorArray
+# --
+${1:array}.read(${2:index})$0

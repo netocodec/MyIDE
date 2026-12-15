@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_eigvals
+# key: tf_eigvals
+# group: tf
+# --
+tf.eigvals(${1:tensor})$0

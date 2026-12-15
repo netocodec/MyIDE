@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_xdivy
+# key: tf_math_xdivy
+# group: tf.math
+# --
+tf.math.xdivy(${1:x}, ${2:y})$0

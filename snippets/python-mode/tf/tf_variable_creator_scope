@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_variable_creator_scope
+# key: tf_variable_creator_scope
+# group: tf
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with tf.variable_creator_scope(${1:variable_creator}):
+    ${2:pass}$0

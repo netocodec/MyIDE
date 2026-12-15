@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: tf_model_stacked_lstm
+# key: tf_model_stacked_lstm
+# group: tf.model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model} = tf.keras.Sequential([
+    tf.keras.Input(shape=(None,), dtype="int64"),
+    tf.keras.layers.Embedding(input_dim=${2:1000}, output_dim=${3:64}, mask_zero=True),
+    # return_sequences=True feeds the full sequence to the next recurrent layer
+    tf.keras.layers.Bidirectional(tf.keras.layers.LSTM(${4:64}, return_sequences=True)),
+    tf.keras.layers.Bidirectional(tf.keras.layers.LSTM(${5:32})),
+    tf.keras.layers.Dense(${6:64}, activation="relu"),
+    tf.keras.layers.Dropout(${7:0.5}),
+    tf.keras.layers.Dense(1),
+])
+$1.compile(
+    loss=tf.keras.losses.BinaryCrossentropy(from_logits=True),
+    optimizer=tf.keras.optimizers.Adam(${8:1e-4}),
+    metrics=["accuracy"],
+)$0

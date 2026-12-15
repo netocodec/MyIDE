@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_replicacontext
+# key: tf_distribute_replicacontext
+# group: tf.distribute
+# --
+${1:replica_context} = tf.distribute.get_replica_context()$0

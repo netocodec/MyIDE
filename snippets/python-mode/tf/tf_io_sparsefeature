@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_sparsefeature
+# key: tf_io_sparsefeature
+# group: tf.io
+# --
+tf.io.SparseFeature(${1:index_key}, ${2:value_key}, ${3:dtype}, ${4:size})$0

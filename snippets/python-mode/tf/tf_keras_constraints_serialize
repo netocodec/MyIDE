@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_constraints_serialize
+# key: tf_keras_constraints_serialize
+# group: tf.keras.constraints
+# --
+tf.keras.constraints.serialize(${1:constraint})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_unconnectedgradients
+# key: tf_unconnectedgradients
+# group: tf
+# --
+tf.UnconnectedGradients.${1:NONE}$0

@@ -1,0 +1,72 @@
+# -*- mode: snippet -*-
+# name: vuetify_heatmap_cell
+# key: vuetify_heatmap_cell
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div class="d-flex align-center ga-3">
+    <span :id="labelId" class="text-body-medium">Last 14 days</span>
+
+    <!-- v-heatmap-cell is one square of a heatmap, for a drawing of your own.
+         It is an SVG group, so it goes inside an svg element, placed with x
+         and y. Its colour is the color of its item, and a title in cell-props
+         is its text alternative. -->
+    <svg
+      :aria-labelledby="labelId"
+      :height="size"
+      role="group"
+      :viewBox="\`0 0 \${width} \${size}\`"
+      :width="width"
+    >
+      <v-heatmap-cell
+        v-for="cell in cells"
+        :key="cell.column"
+        :cell-props="{ title: \`\${cell.raw.date}: \${cell.value} commits\` }"
+        :height="size"
+        :item="cell"
+        :width="size"
+        :x="cell.column * (size + gap)"
+        :y="0"
+      />
+    </svg>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { useId } from 'vue'
+import { VHeatmapCell } from 'vuetify/labs/VHeatmap'
+
+// pixels
+const size = 16
+const gap = 4
+
+const dayFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' })
+
+function colorFor (commits: number) {
+  if (commits === 0) return 'rgba(var(--v-border-color), var(--v-border-opacity))'
+  if (commits < 3) return '#90CAF9'
+  if (commits < 6) return '#42A5F5'
+  return '#1565C0'
+}
+
+// Sample data: the last 14 days, oldest first. A cell has the shape a heatmap
+// gives its own cells; for the drawing only color matters.
+const cells = Array.from({ length: 14 }, (_, index) => {
+  const date = new Date()
+  date.setDate(date.getDate() - (13 - index))
+  const commits = (index * 5 + 3) % 9
+  return {
+    value: commits,
+    raw: { date: dayFormat.format(date) },
+    row: 0,
+    column: index,
+    groupKey: '',
+    bucketIndex: -1,
+    color: colorFor(commits),
+  }
+})
+
+const width = cells.length * (size + gap) - gap
+const labelId = useId()
+</script>

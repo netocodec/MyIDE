@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_title
+# key: go_bytes_title
+# --
+bytes.Title($1)$0

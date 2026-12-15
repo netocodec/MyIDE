@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_threadingoptions
+# key: tf_data_threadingoptions
+# group: tf.data
+# --
+tf.data.ThreadingOptions()$0

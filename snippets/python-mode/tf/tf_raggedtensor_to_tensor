@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_raggedtensor_to_tensor
+# key: tf_raggedtensor_to_tensor
+# group: tf.RaggedTensor
+# --
+${1:rt}.to_tensor(default_value=${2:0})$0

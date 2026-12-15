@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_bitwise_bitwise_or
+# key: tf_bitwise_bitwise_or
+# group: tf.bitwise
+# --
+tf.bitwise.bitwise_or(${1:x}, ${2:y})$0

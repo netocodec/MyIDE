@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_experimental_stateless_shuffle
+# key: tf_random_experimental_stateless_shuffle
+# group: tf.random.experimental
+# --
+tf.random.experimental.stateless_shuffle(${1:value}, ${2:seed})$0

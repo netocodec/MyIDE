@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_flip_up_down
+# key: tf_image_flip_up_down
+# group: tf.image
+# --
+tf.image.flip_up_down(${1:image})$0

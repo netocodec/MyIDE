@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_strategy_gather
+# key: tf_distribute_strategy_gather
+# group: tf.distribute.Strategy
+# --
+${1:strategy}.gather(${2:per_replica_result}, axis=${3:0})$0

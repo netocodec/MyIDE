@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_ragged_batch
+# key: tf_data_dataset_ragged_batch
+# group: tf.data.Dataset
+# --
+${1:dataset} = $1.ragged_batch(${2:32})$0

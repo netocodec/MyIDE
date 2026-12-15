@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: echo get handler
+# key: go_echo_get
+# --
+${1:g}.GET("/${2:items}/:id", func(c echo.Context) error {
+	id := c.Param("id")
+	${3:// load $1 by id}
+	return c.JSON(http.StatusOK, map[string]string{"id": id})
+})$0

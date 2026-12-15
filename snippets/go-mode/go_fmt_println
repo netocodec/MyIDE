@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_fmt_println
+# key: go_fmt_println
+# --
+fmt.Println($1)$0

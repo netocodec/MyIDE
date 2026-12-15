@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_distributediterator
+# key: tf_distribute_distributediterator
+# group: tf.distribute
+# --
+isinstance(${1:iterator}, tf.distribute.DistributedIterator)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_strings_lower
+# key: tf_strings_lower
+# group: tf.strings
+# --
+tf.strings.lower(${1:input})$0

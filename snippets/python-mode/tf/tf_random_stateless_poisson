@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_stateless_poisson
+# key: tf_random_stateless_poisson
+# group: tf.random
+# --
+tf.random.stateless_poisson(${1:shape}, ${2:seed}, ${3:lam}, dtype=${4:tf.int32})$0

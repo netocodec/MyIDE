@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_optimizers_schedulefreeadamw
+# key: tf_keras_optimizers_schedulefreeadamw
+# group: tf.keras.optimizers
+# --
+tf.keras.optimizers.ScheduleFreeAdamW(learning_rate=${1:2.5e-3})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_hinge_fn
+# key: tf_keras_metrics_hinge_fn
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.hinge(${1:y_true}, ${2:y_pred})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_is_non_decreasing
+# key: tf_math_is_non_decreasing
+# group: tf.math
+# --
+tf.math.is_non_decreasing(${1:x})$0

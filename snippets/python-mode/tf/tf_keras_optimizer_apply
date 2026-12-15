@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_optimizer_apply
+# key: tf_keras_optimizer_apply
+# group: tf.keras.Optimizer
+# --
+${1:optimizer}.apply(${2:gradients}, ${3:model.trainable_variables})$0

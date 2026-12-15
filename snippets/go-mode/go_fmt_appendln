@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_fmt_appendln
+# key: go_fmt_appendln
+# --
+fmt.Appendln($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_precision
+# key: tf_keras_metrics_precision
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.Precision($1)$0

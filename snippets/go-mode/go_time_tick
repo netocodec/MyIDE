@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_time_tick
+# key: go_time_tick
+# --
+time.Tick($1)$0

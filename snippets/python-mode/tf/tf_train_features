@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_features
+# key: tf_train_features
+# group: tf.train
+# --
+tf.train.Features(feature=${1:feature})$0

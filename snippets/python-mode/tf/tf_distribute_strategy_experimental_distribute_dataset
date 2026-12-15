@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_strategy_experimental_distribute_dataset
+# key: tf_distribute_strategy_experimental_distribute_dataset
+# group: tf.distribute.Strategy
+# --
+${1:dist_dataset} = ${2:strategy}.experimental_distribute_dataset(${3:dataset})$0

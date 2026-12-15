@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tile
+# key: tf_tile
+# group: tf
+# --
+tf.tile(${1:input}, ${2:multiples})$0

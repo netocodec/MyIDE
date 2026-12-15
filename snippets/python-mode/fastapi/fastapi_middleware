@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: FastAPI: HTTP middleware (timing header)
+# key: fastapi_middleware
+# group: FastAPI.Middleware
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@${1:app}.middleware("http")
+async def ${2:add_process_time_header}(request: Request, call_next):
+    start = time.perf_counter()
+    response = await call_next(request)
+    response.headers["${3:X-Process-Time}"] = f"{time.perf_counter() - start:.4f}"
+    $0
+    return response

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tensorshape_num_elements
+# key: tf_tensorshape_num_elements
+# group: tf.TensorShape
+# --
+${1:shape}.num_elements()$0

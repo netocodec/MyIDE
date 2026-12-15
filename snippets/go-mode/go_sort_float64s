@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_sort_float64s
+# key: go_sort_float64s
+# --
+sort.Float64s($1)$0

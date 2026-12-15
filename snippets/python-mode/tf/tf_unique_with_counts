@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_unique_with_counts
+# key: tf_unique_with_counts
+# group: tf
+# --
+${1:y}, ${2:idx}, ${3:count} = tf.unique_with_counts(${4:x})$0

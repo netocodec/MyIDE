@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_filepath_isabs
+# key: go_filepath_isabs
+# --
+filepath.IsAbs($1)$0

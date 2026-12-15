@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_sincos
+# key: go_math_sincos
+# --
+math.Sincos($1)$0

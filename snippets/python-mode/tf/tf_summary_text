@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_summary_text
+# key: tf_summary_text
+# group: tf.summary
+# --
+tf.summary.text(${1:"notes"}, ${2:text}, step=${3:step})$0

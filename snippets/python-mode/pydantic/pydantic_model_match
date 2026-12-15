@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: Structural pattern matching on a model
+# key: pydantic_model_match
+# group: pydantic.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+match ${1:obj}:
+    case ${2:Pet}(${3:species='dog'}, ${4:name=name}):
+        ${0:...}

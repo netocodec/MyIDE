@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Experimental pipeline API
+# key: pydantic_pipeline
+# group: pydantic.experimental
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:name}: Annotated[${2:str}, validate_as($2)${3:.str_strip().str_lower()}]
+$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_save
+# key: tf_data_dataset_save
+# group: tf.data.Dataset
+# --
+${1:dataset}.save(${2:"path/to/dataset"})$0

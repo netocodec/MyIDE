@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tensorarray_write
+# key: tf_tensorarray_write
+# group: tf.TensorArray
+# --
+${1:array} = $1.write(${2:index}, ${3:value})$0

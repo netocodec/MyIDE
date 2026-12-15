@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_zeros
+# key: tf_zeros
+# group: tf
+# --
+tf.zeros(${1:shape}, dtype=${2:tf.float32})$0

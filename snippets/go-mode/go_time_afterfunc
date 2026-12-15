@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_time_afterfunc
+# key: go_time_afterfunc
+# --
+time.AfterFunc($1)$0

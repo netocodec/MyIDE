@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_cutprefix
+# key: go_strings_cutprefix
+# --
+strings.CutPrefix($1)$0

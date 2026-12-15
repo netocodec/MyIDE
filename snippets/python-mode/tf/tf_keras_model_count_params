@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_model_count_params
+# key: tf_keras_model_count_params
+# group: tf.keras.Model
+# --
+${1:model}.count_params()$0

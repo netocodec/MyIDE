@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_tree_flatten_with_path
+# key: tf_keras_tree_flatten_with_path
+# group: tf.keras.tree
+# --
+tf.keras.tree.flatten_with_path(${1:structure})$0

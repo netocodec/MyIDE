@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_initializers_henormal
+# key: tf_keras_initializers_henormal
+# group: tf.keras.initializers
+# --
+tf.keras.initializers.HeNormal($1)$0

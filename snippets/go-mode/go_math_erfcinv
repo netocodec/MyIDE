@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_erfcinv
+# key: go_math_erfcinv
+# --
+math.Erfcinv($1)$0

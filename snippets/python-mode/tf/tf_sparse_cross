@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_cross
+# key: tf_sparse_cross
+# group: tf.sparse
+# --
+tf.sparse.cross(${1:inputs}, separator=${2:None})$0

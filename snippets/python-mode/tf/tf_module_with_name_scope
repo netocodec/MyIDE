@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_module_with_name_scope
+# key: tf_module_with_name_scope
+# group: tf.Module
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@tf.Module.with_name_scope
+def ${1:__call__}(self, ${2:x}):
+    ${3:return x}$0

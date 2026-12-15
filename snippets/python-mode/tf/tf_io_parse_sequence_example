@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_parse_sequence_example
+# key: tf_io_parse_sequence_example
+# group: tf.io
+# --
+tf.io.parse_sequence_example(${1:serialized}, context_features=${2:context_features}, sequence_features=${3:sequence_features})$0

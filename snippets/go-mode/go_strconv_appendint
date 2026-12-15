@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strconv_appendint
+# key: go_strconv_appendint
+# --
+strconv.AppendInt($1)$0

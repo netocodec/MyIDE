@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_slogdet
+# key: tf_linalg_slogdet
+# group: tf.linalg
+# --
+${1:sign}, ${2:log_abs_det} = tf.linalg.slogdet(${3:input})$0

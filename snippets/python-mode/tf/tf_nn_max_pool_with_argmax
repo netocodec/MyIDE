@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_max_pool_with_argmax
+# key: tf_nn_max_pool_with_argmax
+# group: tf.nn
+# --
+${1:output}, ${2:argmax} = tf.nn.max_pool_with_argmax(${3:input}, ksize=${4:2}, strides=${5:2}, padding=${6:"SAME"})$0

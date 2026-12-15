@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Access the raw Request (client, headers, state)
+# key: fastapi_request
+# group: FastAPI.Parameters
+# expand-env: ((yas-indent-line 'fixed))
+# --
+async def ${1:handler}(request: Request):
+    client_host = request.client.host if request.client else None
+    ${2:value} = request.state.${3:attr}
+    $0

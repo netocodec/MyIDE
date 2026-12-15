@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_service_dispatcherconfig
+# key: tf_data_experimental_service_dispatcherconfig
+# group: tf.data.experimental.service
+# --
+tf.data.experimental.service.DispatcherConfig($1)$0

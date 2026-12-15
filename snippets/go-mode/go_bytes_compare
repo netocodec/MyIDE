@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_compare
+# key: go_bytes_compare
+# --
+bytes.Compare($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_signal_inverse_stft_window_fn
+# key: tf_signal_inverse_stft_window_fn
+# group: tf.signal
+# --
+tf.signal.inverse_stft_window_fn(${1:frame_step})$0

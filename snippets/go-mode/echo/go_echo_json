@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: echo json response
+# key: go_echo_json
+# --
+return c.JSON(http.Status${1:OK}, ${2:payload})$0

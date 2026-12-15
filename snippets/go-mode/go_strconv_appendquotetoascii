@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strconv_appendquotetoascii
+# key: go_strconv_appendquotetoascii
+# --
+strconv.AppendQuoteToASCII($1)$0

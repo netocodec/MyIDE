@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_real
+# key: go_real
+# --
+real(${1:c})$0

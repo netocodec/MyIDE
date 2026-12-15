@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_write_graph
+# key: tf_io_write_graph
+# group: tf.io
+# --
+tf.io.write_graph(${1:graph_or_graph_def}, ${2:logdir}, ${3:name})$0

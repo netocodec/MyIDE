@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: tf_lite_interpreter
+# key: tf_lite_interpreter
+# group: tf.lite
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# Deprecated in TensorFlow: ai_edge_litert.interpreter.Interpreter is the drop-in replacement.
+${1:interpreter} = tf.lite.Interpreter(model_path=${2:"model.tflite"})
+$1.allocate_tensors()
+${3:input_details} = $1.get_input_details()
+${4:output_details} = $1.get_output_details()
+$1.set_tensor($3[0]["index"], ${5:input_data})
+$1.invoke()
+${6:output_data} = $1.get_tensor($4[0]["index"])$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_parsehttpversion
+# key: go_http_parsehttpversion
+# --
+http.ParseHTTPVersion($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_assert_less
+# key: tf_assert_less
+# group: tf
+# --
+tf.assert_less(${1:x}, ${2:y}, message=${3:None})$0

@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: vuetify_toolbar
+# key: vuetify_toolbar
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-toolbar border density="comfortable" rounded="lg">
+    <v-btn aria-label="Back" icon="mdi-arrow-left" @click="emit('back')" />
+
+    <v-toolbar-title>Invoices</v-toolbar-title>
+
+    <template #append>
+      <v-btn aria-label="Search invoices" icon="mdi-magnify" />
+      <v-btn aria-label="Filter invoices" icon="mdi-filter-variant" />
+      <v-btn class="ms-2" color="primary" prepend-icon="mdi-plus" variant="flat" @click="emit('create')">
+        New invoice
+      </v-btn>
+    </template>
+  </v-toolbar>
+</template>
+
+<script setup lang="ts">
+const emit = defineEmits<{
+  back: []
+  create: []
+}>()
+</script>

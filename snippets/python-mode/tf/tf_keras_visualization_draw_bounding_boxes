@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_visualization_draw_bounding_boxes
+# key: tf_keras_visualization_draw_bounding_boxes
+# group: tf.keras.visualization
+# --
+tf.keras.visualization.draw_bounding_boxes(${1:images}, ${2:bounding_boxes}, ${3:bounding_box_format})$0

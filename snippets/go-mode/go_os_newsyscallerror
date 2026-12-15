@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_newsyscallerror
+# key: go_os_newsyscallerror
+# --
+os.NewSyscallError($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_get_structure
+# key: tf_data_experimental_get_structure
+# group: tf.data.experimental
+# --
+tf.data.experimental.get_structure(${1:dataset_or_iterator})$0

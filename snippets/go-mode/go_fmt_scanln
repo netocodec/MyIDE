@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_fmt_scanln
+# key: go_fmt_scanln
+# --
+fmt.Scanln($1)$0

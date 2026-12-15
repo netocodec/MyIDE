@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_coordinator_clustercoordinator_schedule
+# key: tf_distribute_coordinator_clustercoordinator_schedule
+# group: tf.distribute.coordinator.ClusterCoordinator
+# --
+${1:remote_value} = ${2:coordinator}.schedule(${3:step_fn}, args=(${4:per_worker_iterator},))$0

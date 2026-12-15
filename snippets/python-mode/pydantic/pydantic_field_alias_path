@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Field with AliasPath
+# key: pydantic_field_alias_path
+# group: pydantic.fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:first_name}: ${2:str} = Field(validation_alias=AliasPath('${3:names}', ${4:0}))
+$0

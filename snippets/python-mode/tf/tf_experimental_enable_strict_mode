@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_enable_strict_mode
+# key: tf_experimental_enable_strict_mode
+# group: tf.experimental
+# --
+tf.experimental.enable_strict_mode()$0

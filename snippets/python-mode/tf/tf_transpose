@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_transpose
+# key: tf_transpose
+# group: tf
+# --
+tf.transpose(${1:a}, perm=${2:None})$0

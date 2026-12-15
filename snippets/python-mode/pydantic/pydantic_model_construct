@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Model.model_construct (no validation)
+# key: pydantic_model_construct
+# group: pydantic.methods
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model} = ${2:Model}.model_construct(${3:**data})
+$0

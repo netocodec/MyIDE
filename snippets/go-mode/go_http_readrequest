@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_readrequest
+# key: go_http_readrequest
+# --
+http.ReadRequest($1)$0

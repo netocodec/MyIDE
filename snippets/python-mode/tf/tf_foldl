@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_foldl
+# key: tf_foldl
+# group: tf
+# --
+tf.foldl(${1:lambda acc, x: acc + x}, ${2:elems})$0

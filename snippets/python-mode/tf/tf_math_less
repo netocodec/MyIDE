@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_less
+# key: tf_math_less
+# group: tf.math
+# --
+tf.math.less(${1:x}, ${2:y})$0

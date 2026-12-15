@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_randaugment
+# key: tf_keras_layers_randaugment
+# group: tf.keras.layers
+# --
+tf.keras.layers.RandAugment(num_ops=${1:2}, factor=${2:0.5})$0

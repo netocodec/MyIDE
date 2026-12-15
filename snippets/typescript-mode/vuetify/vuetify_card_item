@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: vuetify_card_item
+# key: vuetify_card_item
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="460">
+    <v-card-item
+      prepend-icon="mdi-shield-check-outline"
+      subtitle="Ask for a code when signing in"
+      title="Two-factor authentication"
+    >
+      <template #append>
+        <v-switch
+          v-model="enabled"
+          aria-label="Two-factor authentication"
+          color="primary"
+          hide-details
+          inset
+        />
+      </template>
+    </v-card-item>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const enabled = ref(true)
+</script>

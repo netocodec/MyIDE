@@ -1,0 +1,44 @@
+# -*- mode: snippet -*-
+# name: vuetify_slide_x_transition
+# key: vuetify_slide_x_transition
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="420">
+    <v-card-item :subtitle="\`Tip \${index + 1} of \${tips.length}\`" title="Getting started" />
+
+    <!-- the new tip slides in from the left once the old one has left
+         (mode="out-in"); the key makes each tip an element of its own -->
+    <v-card-text aria-live="polite" class="tip">
+      <v-slide-x-transition mode="out-in">
+        <p :key="index" class="ma-0">{{ tips[index] }}</p>
+      </v-slide-x-transition>
+    </v-card-text>
+
+    <v-card-actions>
+      <v-btn :disabled="index === 0" @click="index--">Back</v-btn>
+      <v-spacer />
+      <v-btn color="primary" :disabled="index === tips.length - 1" variant="flat" @click="index++">Next</v-btn>
+    </v-card-actions>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const tips = [
+  'Create a project for every goal, and keep its tasks and files together.',
+  'Invite your team by email. Each person decides which projects to follow.',
+  'Press ? at any time to see the keyboard shortcuts.',
+]
+
+const index = ref(0)
+</script>
+
+<style scoped>
+/* room for the longest tip, so the buttons below do not move */
+.tip {
+  min-height: 72px;
+}
+</style>

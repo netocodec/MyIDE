@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_copysign
+# key: go_math_copysign
+# --
+math.Copysign($1)$0

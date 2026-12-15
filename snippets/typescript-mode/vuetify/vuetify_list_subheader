@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: vuetify_list_subheader
+# key: vuetify_list_subheader
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-list aria-label="Contacts" border max-height="320" max-width="360" rounded="lg">
+    <template v-for="group in groups" :key="group.letter">
+      <!-- sticky keeps the current section label visible while scrolling -->
+      <v-list-subheader sticky :title="group.letter" />
+
+      <v-list-item
+        v-for="contact in group.contacts"
+        :key="contact"
+        prepend-icon="mdi-account-circle-outline"
+        :title="contact"
+      />
+    </template>
+  </v-list>
+</template>
+
+<script setup lang="ts">
+interface ContactGroup {
+  letter: string
+  contacts: string[]
+}
+
+const groups: ContactGroup[] = [
+  { letter: 'A', contacts: ['Ada Lovelace', 'Alan Turing', 'Annie Easley'] },
+  { letter: 'G', contacts: ['Grace Hopper', 'Guido van Rossum'] },
+  { letter: 'K', contacts: ['Katherine Johnson', 'Ken Thompson'] },
+  { letter: 'M', contacts: ['Margaret Hamilton', 'Mary Jackson'] },
+]
+</script>

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: ImportString field
+# key: pydantic_import_string
+# group: pydantic.types
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:obj}: ImportString${2:[Callable[[Any], Any]]}
+$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_writefile
+# key: go_os_writefile
+# --
+os.WriteFile($1)$0

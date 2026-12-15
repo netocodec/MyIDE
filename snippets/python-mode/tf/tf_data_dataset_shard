@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_shard
+# key: tf_data_dataset_shard
+# group: tf.data.Dataset
+# --
+${1:dataset} = $1.shard(num_shards=${2:num_workers}, index=${3:worker_index})$0

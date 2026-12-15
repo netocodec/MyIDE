@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_strings_unicode_decode_with_offsets
+# key: tf_strings_unicode_decode_with_offsets
+# group: tf.strings
+# --
+tf.strings.unicode_decode_with_offsets(${1:input}, ${2:input_encoding})$0

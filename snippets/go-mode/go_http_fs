@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_fs
+# key: go_http_fs
+# --
+http.FS($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_activations_hard_silu
+# key: tf_keras_activations_hard_silu
+# group: tf.keras.activations
+# --
+tf.keras.activations.hard_silu(${1:x})$0

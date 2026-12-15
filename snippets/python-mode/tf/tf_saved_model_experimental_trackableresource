@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: tf_saved_model_experimental_trackableresource
+# key: tf_saved_model_experimental_trackableresource
+# group: tf.saved_model.experimental
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:DemoResource}(tf.saved_model.experimental.TrackableResource):
+    def __init__(self):
+        super().__init__()
+        self._initialize()
+
+    def _create_resource(self):
+        return ${2:tf.raw_ops.VarHandleOp(dtype=tf.float32, shape=[2])}
+
+    def _initialize(self):
+        ${3:tf.raw_ops.AssignVariableOp(resource=self.resource_handle, value=tf.ones([2]))}
+
+    def _destroy_resource(self):
+        ${4:tf.raw_ops.DestroyResourceOp(resource=self.resource_handle)}$0

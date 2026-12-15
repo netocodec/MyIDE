@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_floordiv
+# key: tf_math_floordiv
+# group: tf.math
+# --
+tf.math.floordiv(${1:x}, ${2:y})$0

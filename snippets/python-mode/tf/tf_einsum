@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_einsum
+# key: tf_einsum
+# group: tf
+# --
+tf.einsum(${1:"ij,jk->ik"}, ${2:a}, ${3:b})$0

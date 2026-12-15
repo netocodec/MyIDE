@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_broadcast_to
+# key: tf_broadcast_to
+# group: tf
+# --
+tf.broadcast_to(${1:input}, ${2:shape})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_resize
+# key: tf_image_resize
+# group: tf.image
+# --
+tf.image.resize(${1:images}, [${2:224}, ${3:224}])$0

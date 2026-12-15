@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strconv_quote
+# key: go_strconv_quote
+# --
+strconv.Quote($1)$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_map
+# key: go_strings_map
+# --
+strings.Map($1)$0

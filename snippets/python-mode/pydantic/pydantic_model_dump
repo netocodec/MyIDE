@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: model.model_dump
+# key: pydantic_model_dump
+# group: pydantic.methods
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model}.model_dump(${2:mode='json', by_alias=True, exclude_none=True})
+$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_lu_reconstruct
+# key: tf_linalg_lu_reconstruct
+# group: tf.linalg
+# --
+tf.linalg.lu_reconstruct(${1:lower_upper}, ${2:perm})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_strings_unicode_encode
+# key: tf_strings_unicode_encode
+# group: tf.strings
+# --
+tf.strings.unicode_encode(${1:input}, output_encoding=${2:"UTF-8"})$0

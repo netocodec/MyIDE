@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_datasets_boston_housing_load_data
+# key: tf_keras_datasets_boston_housing_load_data
+# group: tf.keras.datasets.boston_housing
+# --
+(${1:x_train}, ${2:y_train}), (${3:x_test}, ${4:y_test}) = tf.keras.datasets.boston_housing.load_data()$0

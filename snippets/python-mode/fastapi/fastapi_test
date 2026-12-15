@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: FastAPI: pytest test using the TestClient fixture
+# key: fastapi_test
+# group: FastAPI.Testing
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def test_${1:create_item}(client: TestClient) -> None:
+    response = client.${2:post}("${3:/items/}", json={${4:"name": "Foo"}})
+
+    assert response.status_code == ${5:201}, response.text
+    data = response.json()
+    $0

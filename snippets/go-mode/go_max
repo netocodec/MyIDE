@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_max
+# key: go_max
+# --
+max(${1:x}, ${2:y})$0

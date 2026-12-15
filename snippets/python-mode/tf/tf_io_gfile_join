@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_gfile_join
+# key: tf_io_gfile_join
+# group: tf.io.gfile
+# --
+tf.io.gfile.join(${1:path}, ${2:filename})$0

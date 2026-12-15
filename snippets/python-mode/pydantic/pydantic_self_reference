@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: Self-referencing model
+# key: pydantic_self_reference
+# group: pydantic.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Node}(BaseModel):
+    ${2:value}: ${3:int}
+    ${4:children}: list['$1'] = []
+    $0

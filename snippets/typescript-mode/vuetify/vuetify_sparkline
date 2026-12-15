@@ -1,0 +1,57 @@
+# -*- mode: snippet -*-
+# name: vuetify_sparkline
+# key: vuetify_sparkline
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="360">
+    <v-card-item>
+      <v-card-subtitle>Active users</v-card-subtitle>
+      <v-card-title class="text-headline-small">{{ number.format(latest) }}</v-card-title>
+
+      <template #append>
+        <v-chip
+          :color="change >= 0 ? 'success' : 'error'"
+          :prepend-icon="change >= 0 ? 'mdi-trending-up' : 'mdi-trending-down'"
+          size="small"
+          variant="tonal"
+        >
+          {{ percent.format(change) }}
+        </v-chip>
+      </template>
+    </v-card-item>
+
+    <!-- the chart is an SVG without a text alternative of its own: role and
+         aria-label describe the trend to people who cannot see it -->
+    <v-sparkline
+      :aria-label="summary"
+      color="primary"
+      line-width="2"
+      :model-value="weeklyUsers"
+      padding="8"
+      role="img"
+      smooth
+    />
+  </v-card>
+</template>
+
+<script setup lang="ts">
+// one value per week, oldest first
+const weeklyUsers = [2410, 2520, 2480, 2690, 2850, 2790, 3010, 3240, 3180, 3460, 3720, 3980]
+
+const number = new Intl.NumberFormat('en-US')
+const percent = new Intl.NumberFormat('en-US', {
+  style: 'percent',
+  maximumFractionDigits: 1,
+  signDisplay: 'exceptZero',
+})
+
+const first = weeklyUsers[0]!
+const latest = weeklyUsers[weeklyUsers.length - 1]!
+
+// change over the whole period
+const change = (latest - first) / first
+
+const summary = \`Active users over the last \${weeklyUsers.length} weeks: from \${number.format(first)} to \${number.format(latest)}\`
+</script>

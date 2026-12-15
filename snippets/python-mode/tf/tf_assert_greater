@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_assert_greater
+# key: tf_assert_greater
+# group: tf
+# --
+tf.assert_greater(${1:x}, ${2:y}, message=${3:None})$0

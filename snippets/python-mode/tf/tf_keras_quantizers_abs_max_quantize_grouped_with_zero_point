@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_quantizers_abs_max_quantize_grouped_with_zero_point
+# key: tf_keras_quantizers_abs_max_quantize_grouped_with_zero_point
+# group: tf.keras.quantizers
+# --
+tf.keras.quantizers.abs_max_quantize_grouped_with_zero_point(${1:inputs}, ${2:block_size}, dtype=${3:"int8"})$0

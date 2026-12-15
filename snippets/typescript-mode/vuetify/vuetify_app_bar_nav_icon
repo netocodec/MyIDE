@@ -1,0 +1,53 @@
+# -*- mode: snippet -*-
+# name: vuetify_app_bar_nav_icon
+# key: vuetify_app_bar_nav_icon
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-app-bar>
+    <v-app-bar-nav-icon
+      aria-controls="app-navigation"
+      :aria-expanded="drawer"
+      aria-label="Toggle navigation"
+      @click="drawer = !drawer"
+    />
+
+    <v-app-bar-title>Acme</v-app-bar-title>
+  </v-app-bar>
+
+  <v-navigation-drawer
+    id="app-navigation"
+    v-model="drawer"
+    aria-label="Main navigation"
+    temporary
+  >
+    <v-list density="compact" nav>
+      <v-list-item
+        v-for="link in links"
+        :key="link.to"
+        :prepend-icon="link.icon"
+        :title="link.title"
+        :to="link.to"
+      />
+    </v-list>
+  </v-navigation-drawer>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+interface NavLink {
+  title: string
+  icon: string
+  to: string
+}
+
+const links: NavLink[] = [
+  { title: 'Home', icon: 'mdi-home-outline', to: '/' },
+  { title: 'Orders', icon: 'mdi-receipt-text-outline', to: '/orders' },
+  { title: 'Customers', icon: 'mdi-account-group-outline', to: '/customers' },
+]
+
+const drawer = ref(false)
+</script>

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_bucket_by_sequence_length
+# key: tf_data_dataset_bucket_by_sequence_length
+# group: tf.data.Dataset
+# --
+${1:dataset} = $1.bucket_by_sequence_length(element_length_func=${2:lambda x, y: tf.shape(x)[0]}, bucket_boundaries=${3:[50, 100]}, bucket_batch_sizes=${4:[64, 32, 16]})$0

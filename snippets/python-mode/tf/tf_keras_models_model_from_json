@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_models_model_from_json
+# key: tf_keras_models_model_from_json
+# group: tf.keras.models
+# --
+tf.keras.models.model_from_json(${1:json_string})$0

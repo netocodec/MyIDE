@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_onedevicestrategy
+# key: tf_distribute_onedevicestrategy
+# group: tf.distribute
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:strategy} = tf.distribute.OneDeviceStrategy(device=${2:"/gpu:0"})
+with $1.scope():
+    ${3:pass}$0

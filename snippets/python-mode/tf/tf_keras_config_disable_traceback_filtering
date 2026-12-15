@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_config_disable_traceback_filtering
+# key: tf_keras_config_disable_traceback_filtering
+# group: tf.keras.config
+# --
+tf.keras.config.disable_traceback_filtering()$0

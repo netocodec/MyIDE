@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Single header parameter
+# key: fastapi_header
+# group: FastAPI.Parameters
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:x_token}: Annotated[${2:str | None}, Header()] = ${3:None}$0

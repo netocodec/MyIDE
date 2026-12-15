@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_saved_model_contains_saved_model
+# key: tf_saved_model_contains_saved_model
+# group: tf.saved_model
+# --
+tf.saved_model.contains_saved_model(${1:export_dir})$0

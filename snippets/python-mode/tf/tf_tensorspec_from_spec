@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tensorspec_from_spec
+# key: tf_tensorspec_from_spec
+# group: tf.TensorSpec
+# --
+tf.TensorSpec.from_spec(${1:spec}, name=${2:"inputs"})$0

@@ -1,0 +1,47 @@
+# -*- mode: snippet -*-
+# name: vuetify_expansion_panels
+# key: vuetify_expansion_panels
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-expansion-panels v-model="opened" variant="accordion">
+    <v-expansion-panel
+      v-for="question in questions"
+      :key="question.id"
+      :text="question.answer"
+      :title="question.title"
+      :value="question.id"
+    />
+  </v-expansion-panels>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+interface Question {
+  id: string
+  title: string
+  answer: string
+}
+
+const questions: Question[] = [
+  {
+    id: 'billing',
+    title: 'When will I be charged?',
+    answer: 'Your card is charged on the first day of each billing period. You can change the billing date in your account settings.',
+  },
+  {
+    id: 'cancel',
+    title: 'Can I cancel at any time?',
+    answer: 'Yes. Your plan stays active until the end of the period you have already paid for.',
+  },
+  {
+    id: 'invoice',
+    title: 'Where do I find my invoices?',
+    answer: 'Invoices are listed under Billing and are also sent to the billing email address.',
+  },
+]
+
+const opened = ref<string | undefined>('billing')
+</script>

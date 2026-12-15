@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_audio_dataset_from_directory
+# key: tf_keras_utils_audio_dataset_from_directory
+# group: tf.keras.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:train_ds}, ${2:val_ds} = tf.keras.utils.audio_dataset_from_directory(
+    ${3:"data/audio"},
+    validation_split=${4:0.2},
+    subset="both",
+    seed=${5:123},
+    output_sequence_length=${6:16000},
+    batch_size=${7:32},
+)$0

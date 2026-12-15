@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_special_fresnel_sin
+# key: tf_math_special_fresnel_sin
+# group: tf.math.special
+# --
+tf.math.special.fresnel_sin(${1:x})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_isnan
+# key: go_math_isnan
+# --
+math.IsNaN($1)$0

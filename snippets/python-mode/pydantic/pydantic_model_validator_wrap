@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: @model_validator mode='wrap'
+# key: pydantic_model_validator_wrap
+# group: pydantic.validators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@model_validator(mode='wrap')
+@classmethod
+def ${1:log_failed_validation}(cls, data: Any, handler: ModelWrapValidatorHandler[Self]) -> Self:
+    try:
+        return handler(data)
+    except ValidationError:
+        ${2:logging.error('Model %s failed to validate with data %s', cls, data)}
+        raise
+$0

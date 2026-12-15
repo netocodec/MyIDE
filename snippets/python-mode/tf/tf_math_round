@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_round
+# key: tf_math_round
+# group: tf.math
+# --
+tf.math.round(${1:x})$0

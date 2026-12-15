@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_randomhue
+# key: tf_keras_layers_randomhue
+# group: tf.keras.layers
+# --
+tf.keras.layers.RandomHue(factor=${1:0.1})$0

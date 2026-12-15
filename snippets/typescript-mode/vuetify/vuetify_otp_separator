@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: vuetify_otp_separator
+# key: vuetify_otp_separator
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-otp-separator goes between fields or groups and accepts any content -->
+  <v-otp-input
+    v-model="recoveryCode"
+    aria-label="Recovery code"
+    :length="8"
+    pattern="alphanumeric"
+  >
+    <template #fields>
+      <v-otp-field v-for="position in 4" :key="position" :index="position - 1" />
+
+      <v-otp-separator>
+        <v-icon icon="mdi-minus" size="small" />
+      </v-otp-separator>
+
+      <v-otp-field v-for="position in 4" :key="position + 4" :index="position + 3" />
+    </template>
+  </v-otp-input>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const recoveryCode = ref('')
+</script>

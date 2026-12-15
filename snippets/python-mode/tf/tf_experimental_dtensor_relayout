@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_relayout
+# key: tf_experimental_dtensor_relayout
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.relayout(${1:tensor}, ${2:layout})$0

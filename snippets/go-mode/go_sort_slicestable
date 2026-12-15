@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_sort_slicestable
+# key: go_sort_slicestable
+# --
+sort.SliceStable($1)$0

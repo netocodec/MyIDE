@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: echo cors
+# key: go_echo_cors
+# --
+e.Use(middleware.CORSWithConfig(middleware.CORSConfig{
+	AllowOrigins: []string{"${1:https://example.com}"},
+	AllowMethods: []string{http.MethodGet, http.MethodPost, http.MethodPut, http.MethodDelete},
+}))$0

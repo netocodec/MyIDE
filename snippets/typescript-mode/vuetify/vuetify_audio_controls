@@ -1,0 +1,55 @@
+# -*- mode: snippet -*-
+# name: vuetify_audio_controls
+# key: vuetify_audio_controls
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="480" subtitle="Playing on the kitchen speaker" title="Morning news">
+    <!-- the control bar of v-audio without an audio element behind it. The
+         state comes in as props and every action comes back as an event, so
+         it can steer a player that runs somewhere else. progress is a
+         percentage of duration, which is given in seconds. -->
+    <v-audio-controls
+      v-model:playing="playing"
+      v-model:progress="progress"
+      v-model:volume="volume"
+      :actions="['play', '-', 'volume']"
+      class="px-2 pb-2"
+      color="primary"
+      :duration="duration"
+    />
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { onBeforeUnmount, ref, watch } from 'vue'
+import { VAudioControls } from 'vuetify/labs/VAudio'
+
+// length of the programme in seconds
+const duration = 180
+
+const playing = ref(false)
+
+// position as a percentage of the duration
+const progress = ref(25)
+
+// 0 to 100
+const volume = ref(60)
+
+// Stand-in for the remote player: while it plays, the position moves on by
+// one second every second. Replace with the state your player reports.
+let timer: ReturnType<typeof setInterval> | undefined
+
+watch(playing, (isPlaying) => {
+  clearInterval(timer)
+  if (!isPlaying) return
+
+  timer = setInterval(() => {
+    progress.value = Math.min(100, progress.value + 100 / duration)
+    if (progress.value >= 100) playing.value = false
+  }, 1000)
+})
+
+onBeforeUnmount(() => clearInterval(timer))
+</script>

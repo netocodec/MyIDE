@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_debugging_assert_near
+# key: tf_debugging_assert_near
+# group: tf.debugging
+# --
+tf.debugging.assert_near(${1:x}, ${2:y}, atol=${3:1e-6})$0

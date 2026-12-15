@@ -1,0 +1,56 @@
+# -*- mode: snippet -*-
+# name: vuetify_fab_transition
+# key: vuetify_fab_transition
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border class="position-relative" flat max-width="420" min-height="220">
+    <v-tabs v-model="tab" color="primary" grow>
+      <v-tab v-for="(view, name) in views" :key="name" :value="name">{{ view.title }}</v-tab>
+    </v-tabs>
+
+    <v-divider />
+
+    <v-card-text>{{ views[tab].hint }}</v-card-text>
+
+    <!-- made for a floating button that changes with the view: the old one
+         shrinks away before the new one grows in. The key tells the two apart. -->
+    <v-fab-transition>
+      <v-btn
+        :key="tab"
+        :aria-label="views[tab].action"
+        class="action"
+        color="primary"
+        :icon="views[tab].icon"
+        @click="emit('action', tab)"
+      />
+    </v-fab-transition>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+type View = 'messages' | 'contacts' | 'calls'
+
+const emit = defineEmits<{
+  action: [view: View]
+}>()
+
+const views: Record<View, { title: string, hint: string, action: string, icon: string }> = {
+  messages: { title: 'Messages', hint: 'No messages yet.', action: 'New message', icon: 'mdi-pencil-outline' },
+  contacts: { title: 'Contacts', hint: 'No contacts yet.', action: 'Add contact', icon: 'mdi-account-plus-outline' },
+  calls: { title: 'Calls', hint: 'No calls yet.', action: 'Start call', icon: 'mdi-phone-outline' },
+}
+
+const tab = ref<View>('messages')
+</script>
+
+<style scoped>
+.action {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+}
+</style>

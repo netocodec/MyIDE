@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_compute_accidental_hits
+# key: tf_nn_compute_accidental_hits
+# group: tf.nn
+# --
+tf.nn.compute_accidental_hits(${1:true_classes}, ${2:sampled_candidates}, ${3:num_true})$0

@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: vuetify_breadcrumbs
+# key: vuetify_breadcrumbs
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <nav aria-label="Breadcrumb">
+    <!-- the last item is the current page: it is rendered inactive automatically -->
+    <v-breadcrumbs class="pa-0" density="compact" :items="items">
+      <template #divider>
+        <v-icon icon="mdi-chevron-right" size="small" />
+      </template>
+    </v-breadcrumbs>
+  </nav>
+</template>
+
+<script setup lang="ts">
+interface Crumb {
+  title: string
+  to?: string
+}
+
+const items: Crumb[] = [
+  { title: 'Projects', to: '/projects' },
+  { title: 'Website redesign', to: '/projects/website-redesign' },
+  { title: 'Settings' },
+]
+</script>

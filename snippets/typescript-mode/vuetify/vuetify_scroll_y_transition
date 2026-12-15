@@ -1,0 +1,47 @@
+# -*- mode: snippet -*-
+# name: vuetify_scroll_y_transition
+# key: vuetify_scroll_y_transition
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="420">
+    <v-card-item title="Activity">
+      <template #append>
+        <v-btn size="small" variant="tonal" @click="add">Add entry</v-btn>
+      </template>
+    </v-card-item>
+
+    <!-- a new entry drops in from above while it fades in; group animates
+         each element of the list on its own, so each needs a key -->
+    <v-list aria-label="Activity" density="compact">
+      <v-scroll-y-transition group>
+        <v-list-item
+          v-for="entry in entries"
+          :key="entry.id"
+          :title="entry.text"
+        />
+      </v-scroll-y-transition>
+    </v-list>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+interface Entry {
+  id: number
+  text: string
+}
+
+const entries = ref<Entry[]>([
+  { id: 2, text: 'Grace closed an issue' },
+  { id: 1, text: 'Alan uploaded a file' },
+])
+
+// the newest entry goes to the top
+function add () {
+  const id = (entries.value[0]?.id ?? 0) + 1
+  entries.value.unshift({ id, text: \`Ada left comment \${id}\` })
+}
+</script>

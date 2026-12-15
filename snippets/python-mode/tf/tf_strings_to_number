@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_strings_to_number
+# key: tf_strings_to_number
+# group: tf.strings
+# --
+tf.strings.to_number(${1:input}, out_type=${2:tf.float32})$0

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: model.model_copy
+# key: pydantic_model_copy
+# group: pydantic.methods
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:new_model} = ${2:model}.model_copy(update={'${3:field}': ${4:value}}${5:, deep=True})
+$0

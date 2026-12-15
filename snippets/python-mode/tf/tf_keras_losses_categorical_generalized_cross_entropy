@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_losses_categorical_generalized_cross_entropy
+# key: tf_keras_losses_categorical_generalized_cross_entropy
+# group: tf.keras.losses
+# --
+tf.keras.losses.categorical_generalized_cross_entropy(${1:y_true}, ${2:y_pred}, ${3:q})$0

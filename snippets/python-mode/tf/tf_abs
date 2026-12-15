@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_abs
+# key: tf_abs
+# group: tf
+# --
+tf.abs(${1:x})$0

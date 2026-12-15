@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: NoDecode field (skip JSON decoding)
+# key: pydantic_settings_no_decode
+# group: pydantic.settings
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:numbers}: Annotated[${2:list[int]}, NoDecode]
+
+@field_validator('$1', mode='before')
+@classmethod
+def ${3:decode_$1}(cls, value: str) -> $2:
+    return [${4:int(x) for x in value.split(',')}]
+$0

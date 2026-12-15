@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_variable_assign_sub
+# key: tf_variable_assign_sub
+# group: tf.Variable
+# --
+${1:variable}.assign_sub(${2:delta})$0

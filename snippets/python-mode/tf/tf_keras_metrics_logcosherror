@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_logcosherror
+# key: tf_keras_metrics_logcosherror
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.LogCoshError($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_resizing
+# key: tf_keras_layers_resizing
+# group: tf.keras.layers
+# --
+tf.keras.layers.Resizing(${1:224}, ${2:224})$0

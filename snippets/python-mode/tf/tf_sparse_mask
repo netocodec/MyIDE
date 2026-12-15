@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_mask
+# key: tf_sparse_mask
+# group: tf.sparse
+# --
+tf.sparse.mask(${1:a}, ${2:mask_indices})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_rowpartition
+# key: tf_experimental_rowpartition
+# group: tf.experimental
+# --
+tf.experimental.RowPartition.from_row_lengths(${1:row_lengths})$0

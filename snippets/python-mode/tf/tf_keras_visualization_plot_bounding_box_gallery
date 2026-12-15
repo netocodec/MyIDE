@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_visualization_plot_bounding_box_gallery
+# key: tf_keras_visualization_plot_bounding_box_gallery
+# group: tf.keras.visualization
+# --
+tf.keras.visualization.plot_bounding_box_gallery(${1:images}, ${2:bounding_box_format})$0

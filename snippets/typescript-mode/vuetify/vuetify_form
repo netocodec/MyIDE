@@ -1,0 +1,128 @@
+# -*- mode: snippet -*-
+# name: vuetify_form
+# key: vuetify_form
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- invalid-input validates a field when it loses focus, then re-checks it
+       on every keystroke until it is valid again -->
+  <v-form ref="form" validate-on="invalid-input" @submit.prevent="submit">
+    <v-alert
+      v-model="sent"
+      class="mb-4"
+      closable
+      text="Thanks for your message. We will reply within one business day."
+      type="success"
+      variant="tonal"
+    />
+
+    <v-text-field
+      v-model="values.name"
+      autocomplete="name"
+      label="Full name"
+      name="name"
+      :rules="[rules.required]"
+    />
+
+    <v-text-field
+      v-model="values.email"
+      autocomplete="email"
+      label="Email"
+      name="email"
+      :rules="[rules.required, rules.email]"
+      type="email"
+    />
+
+    <v-select
+      v-model="values.topic"
+      :items="topics"
+      label="Topic"
+      name="topic"
+      :rules="[rules.required]"
+    />
+
+    <v-textarea
+      v-model="values.message"
+      auto-grow
+      label="Message"
+      name="message"
+      rows="3"
+      :rules="[rules.required]"
+    />
+
+    <v-checkbox
+      v-model="values.consent"
+      label="I agree to be contacted about this request"
+      :rules="[rules.consent]"
+    />
+
+    <div class="d-flex justify-end ga-2">
+      <v-btn :disabled="submitting" variant="text" @click="reset">Reset</v-btn>
+      <v-btn color="primary" :loading="submitting" type="submit">Send message</v-btn>
+    </div>
+  </v-form>
+</template>
+
+<script setup lang="ts">
+import { reactive, ref, useTemplateRef } from 'vue'
+import type { SubmitEventPromise } from 'vuetify'
+
+interface ContactRequest {
+  name: string
+  email: string
+  topic: string | null
+  message: string
+  consent: boolean
+}
+
+const emit = defineEmits<{
+  submitted: [request: ContactRequest]
+}>()
+
+const topics = ['Sales', 'Support', 'Billing', 'Other']
+
+const rules = {
+  required: (value: string | null) => !!value?.trim() || 'This field is required',
+  email: (value: string | null) => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+\$/.test(value ?? '') || 'Enter a valid email address',
+  consent: (value: boolean) => value || 'Your consent is needed to send this request',
+}
+
+const initialValues = (): ContactRequest => ({
+  name: '',
+  email: '',
+  topic: null,
+  message: '',
+  consent: false,
+})
+
+const form = useTemplateRef('form')
+const values = reactive(initialValues())
+const submitting = ref(false)
+const sent = ref(false)
+
+// Restores the initial values instead of calling form.reset(), which would
+// set every field to null and break the types above.
+function reset () {
+  Object.assign(values, initialValues())
+  form.value?.resetValidation()
+}
+
+async function submit (event: SubmitEventPromise) {
+  // the submit event resolves once every field has been validated
+  const { valid } = await event
+  if (!valid) return
+
+  submitting.value = true
+  sent.value = false
+  try {
+    // replace with a request to your API
+    await new Promise<void>((resolve) => setTimeout(resolve, 1000))
+    emit('submitted', { ...values })
+    reset()
+    sent.value = true
+  } finally {
+    submitting.value = false
+  }
+}
+</script>

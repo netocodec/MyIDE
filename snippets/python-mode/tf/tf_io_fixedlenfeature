@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_fixedlenfeature
+# key: tf_io_fixedlenfeature
+# group: tf.io
+# --
+tf.io.FixedLenFeature(${1:[]}, ${2:tf.string})$0

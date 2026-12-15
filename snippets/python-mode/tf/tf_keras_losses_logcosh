@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_losses_logcosh
+# key: tf_keras_losses_logcosh
+# group: tf.keras.losses
+# --
+tf.keras.losses.LogCosh($1)$0

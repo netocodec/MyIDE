@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_softmax
+# key: tf_keras_layers_softmax
+# group: tf.keras.layers
+# --
+tf.keras.layers.Softmax(axis=${1:-1})$0

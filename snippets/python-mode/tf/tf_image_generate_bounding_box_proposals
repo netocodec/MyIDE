@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_generate_bounding_box_proposals
+# key: tf_image_generate_bounding_box_proposals
+# group: tf.image
+# --
+tf.image.generate_bounding_box_proposals(${1:scores}, ${2:bbox_deltas}, ${3:image_info}, ${4:anchors})$0

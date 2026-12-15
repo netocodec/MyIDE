@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tpu_experimental_deviceassignment
+# key: tf_tpu_experimental_deviceassignment
+# group: tf.tpu.experimental
+# --
+tf.tpu.experimental.DeviceAssignment(${1:topology}, ${2:core_assignment})$0

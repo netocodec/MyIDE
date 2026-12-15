@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_strings_to_hash_bucket_strong
+# key: tf_strings_to_hash_bucket_strong
+# group: tf.strings
+# --
+tf.strings.to_hash_bucket_strong(${1:input}, ${2:num_buckets}, ${3:key})$0

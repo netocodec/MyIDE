@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: useRoute
+# key: vue_useRoute
+# --
+import { useRoute } from 'vue-router';
+
+const route = useRoute();
+const ${1:id} = route.params.${2:id};$0

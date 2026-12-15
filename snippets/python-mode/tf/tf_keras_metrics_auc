@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_auc
+# key: tf_keras_metrics_auc
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.AUC(curve=${1:"ROC"}, name=${2:"auc"})$0

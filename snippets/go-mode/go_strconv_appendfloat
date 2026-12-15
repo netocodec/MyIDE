@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strconv_appendfloat
+# key: go_strconv_appendfloat
+# --
+strconv.AppendFloat($1)$0

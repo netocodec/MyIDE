@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_fixedlensequencefeature
+# key: tf_io_fixedlensequencefeature
+# group: tf.io
+# --
+tf.io.FixedLenSequenceFeature(${1:[]}, ${2:tf.int64}, allow_missing=${3:True})$0

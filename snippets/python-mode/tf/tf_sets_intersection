@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sets_intersection
+# key: tf_sets_intersection
+# group: tf.sets
+# --
+tf.sets.intersection(${1:a}, ${2:b})$0

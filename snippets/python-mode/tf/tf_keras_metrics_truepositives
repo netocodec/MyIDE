@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_truepositives
+# key: tf_keras_metrics_truepositives
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.TruePositives($1)$0

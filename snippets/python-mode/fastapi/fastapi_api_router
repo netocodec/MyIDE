@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Aggregating API router (api/router.py)
+# key: fastapi_api_router
+# group: FastAPI.Routing
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from fastapi import APIRouter
+
+from ${1:app}.api.routes import ${2:items}, ${3:users}
+
+api_router = APIRouter()
+api_router.include_router($2.router)
+api_router.include_router($3.router)
+$0

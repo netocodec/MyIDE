@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_meshgrid
+# key: tf_meshgrid
+# group: tf
+# --
+tf.meshgrid(${1:x}, ${2:y}, indexing=${3:"xy"})$0

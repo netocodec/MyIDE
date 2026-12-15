@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_filepath_toslash
+# key: go_filepath_toslash
+# --
+filepath.ToSlash($1)$0

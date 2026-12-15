@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: tf_model_conv_autoencoder
+# key: tf_model_conv_autoencoder
+# group: tf.model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Denoise}(tf.keras.Model):
+    def __init__(self):
+        super().__init__()
+        self.encoder = tf.keras.Sequential([
+            tf.keras.Input(shape=${2:(28, 28, 1)}),
+            tf.keras.layers.Conv2D(16, (3, 3), activation="relu", padding="same", strides=2),
+            tf.keras.layers.Conv2D(8, (3, 3), activation="relu", padding="same", strides=2),
+        ])
+        self.decoder = tf.keras.Sequential([
+            tf.keras.layers.Conv2DTranspose(
+                8, kernel_size=3, strides=2, activation="relu", padding="same"
+            ),
+            tf.keras.layers.Conv2DTranspose(
+                16, kernel_size=3, strides=2, activation="relu", padding="same"
+            ),
+            tf.keras.layers.Conv2D(1, kernel_size=(3, 3), activation="sigmoid", padding="same"),
+        ])
+
+    def call(self, x):
+        encoded = self.encoder(x)
+        decoded = self.decoder(encoded)
+        return decoded
+
+
+${3:autoencoder} = $1()
+$3.compile(optimizer="adam", loss=tf.keras.losses.MeanSquaredError())$0

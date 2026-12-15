@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_quantizers_serialize
+# key: tf_keras_quantizers_serialize
+# group: tf.keras.quantizers
+# --
+tf.keras.quantizers.serialize(${1:initializer})$0

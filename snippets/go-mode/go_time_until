@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_time_until
+# key: go_time_until
+# --
+time.Until($1)$0

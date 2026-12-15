@@ -1,0 +1,47 @@
+# -*- mode: snippet -*-
+# name: vuetify_date_picker_header
+# key: vuetify_date_picker_header
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-date-picker
+    v-model="date"
+    v-model:month="month"
+    v-model:year="year"
+    color="primary"
+  >
+    <!-- the header slot replaces the line that shows the chosen date. A
+         v-date-picker-header placed in it keeps that text and its colour, and
+         can add a control beside it: here a button that returns to today.
+         The button goes in the append slot, where it takes over the icon of
+         append-icon, because it needs a name of its own. -->
+    <template #header>
+      <v-date-picker-header append-icon="mdi-calendar-today-outline">
+        <template #append>
+          <v-btn aria-label="Go to today" @click="goToToday" />
+        </template>
+      </v-date-picker-header>
+    </template>
+  </v-date-picker>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const today = new Date()
+
+// null until a day is chosen
+const date = ref<Date | null>(null)
+
+// the month (0 to 11) and the year on show
+const month = ref(today.getMonth())
+const year = ref(today.getFullYear())
+
+function goToToday () {
+  const now = new Date()
+  date.value = now
+  month.value = now.getMonth()
+  year.value = now.getFullYear()
+}
+</script>

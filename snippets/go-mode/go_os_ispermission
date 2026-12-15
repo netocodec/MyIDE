@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_ispermission
+# key: go_os_ispermission
+# --
+os.IsPermission($1)$0

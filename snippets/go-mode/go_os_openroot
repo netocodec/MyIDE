@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_openroot
+# key: go_os_openroot
+# --
+os.OpenRoot($1)$0

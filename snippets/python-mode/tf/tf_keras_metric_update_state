@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metric_update_state
+# key: tf_keras_metric_update_state
+# group: tf.keras.Metric
+# --
+${1:metric}.update_state(${2:y_true}, ${3:y_pred})$0

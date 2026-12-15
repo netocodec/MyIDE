@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: TypeAliasType (pre-3.12)
+# key: pydantic_type_alias_type
+# group: pydantic.types
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:PositiveIntList} = TypeAliasType('$1', list[Annotated[${2:int}, ${3:Gt(0)}]])
+$0

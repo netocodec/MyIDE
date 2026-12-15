@@ -1,0 +1,44 @@
+# -*- mode: snippet -*-
+# name: resource controller
+# key: controller
+# --
+<?php
+
+namespace App\\Http\\Controllers;
+
+use App\\Http\\Controllers\\Controller;
+use App\\Http\\Requests\\Store${1:Model}Request;
+use App\\Http\\Requests\\Update${1:Model}Request;
+use App\\Models\\${1:Model};
+
+class ${1:Model}Controller extends Controller
+{
+    public function index()
+    {
+        return ${1:Model}::paginate();
+    }
+
+    public function store(Store${1:Model}Request \$request)
+    {
+        return ${1:Model}::create(\$request->validated());
+    }
+
+    public function show(${1:Model} \$${2:item})
+    {
+        return \$${2:item};
+    }
+
+    public function update(Update${1:Model}Request \$request, ${1:Model} \$${2:item})
+    {
+        \$${2:item}->update(\$request->validated());
+
+        return \$${2:item};
+    }
+
+    public function destroy(${1:Model} \$${2:item})
+    {
+        \$${2:item}->delete();
+
+        return response()->noContent();
+    }
+}

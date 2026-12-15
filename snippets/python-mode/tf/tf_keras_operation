@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: tf_keras_operation
+# key: tf_keras_operation
+# group: tf.keras
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:MyOperation}(tf.keras.Operation):
+    def call(self, x):
+        return ${2:x}
+
+    def compute_output_spec(self, x):
+        return tf.keras.KerasTensor(x.shape, dtype=x.dtype)$0

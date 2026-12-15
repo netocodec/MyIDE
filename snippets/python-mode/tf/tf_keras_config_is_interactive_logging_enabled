@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_config_is_interactive_logging_enabled
+# key: tf_keras_config_is_interactive_logging_enabled
+# group: tf.keras.config
+# --
+tf.keras.config.is_interactive_logging_enabled()$0

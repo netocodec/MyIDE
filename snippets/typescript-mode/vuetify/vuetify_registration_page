@@ -1,0 +1,214 @@
+# -*- mode: snippet -*-
+# name: vuetify_registration_page
+# key: vuetify_registration_page
+# group: vuetify.blocks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-container class="d-flex align-center justify-center fill-height">
+    <v-card class="w-100 pa-2" max-width="460">
+      <!-- shown once the account exists -->
+      <v-card-text v-if="registeredEmail" class="text-center">
+        <v-icon class="mb-4" color="success" icon="mdi-email-check-outline" size="48" />
+        <h1 ref="doneHeading" class="text-headline-small mt-0 mb-2" tabindex="-1">Check your inbox</h1>
+        <p class="text-body-medium text-medium-emphasis mt-0 mb-6">
+          We sent a link to <strong>{{ registeredEmail }}</strong>. Open it to confirm your address
+          and finish setting up your account.
+        </p>
+        <v-btn color="primary" to="/login" variant="tonal">Back to sign in</v-btn>
+      </v-card-text>
+
+      <template v-else>
+        <v-card-item>
+          <v-card-title class="text-headline-small my-0" tag="h1">Create your account</v-card-title>
+          <v-card-subtitle>It takes less than a minute.</v-card-subtitle>
+        </v-card-item>
+
+        <v-card-text>
+          <v-alert
+            v-if="error"
+            class="mb-4"
+            density="compact"
+            :text="error"
+            type="error"
+            variant="tonal"
+          />
+
+          <v-form
+            ref="form"
+            :readonly="submitting"
+            validate-on="invalid-input"
+            @submit.prevent="submit"
+          >
+            <v-text-field
+              v-model="account.name"
+              autocomplete="name"
+              autofocus
+              label="Full name"
+              name="name"
+              :rules="[rules.required]"
+            />
+
+            <!-- error-messages shows what the server found out; it goes away
+                 as soon as the address is edited -->
+            <v-text-field
+              v-model="account.email"
+              autocomplete="email"
+              :error-messages="emailTaken ? 'An account with this address already exists' : ''"
+              label="Email"
+              name="email"
+              :rules="[rules.required, rules.email]"
+              type="email"
+              @update:model-value="emailTaken = false"
+            />
+
+            <!-- one password field that can be revealed, instead of asking
+                 for the password twice -->
+            <v-text-field
+              v-model="account.password"
+              autocomplete="new-password"
+              :hint="\`At least \${minPasswordLength} characters\`"
+              label="Password"
+              name="password"
+              persistent-hint
+              :rules="[rules.required, rules.password]"
+              :type="passwordVisible ? 'text' : 'password'"
+            >
+              <template #append-inner>
+                <v-btn
+                  aria-label="Show password"
+                  :aria-pressed="passwordVisible"
+                  density="comfortable"
+                  :icon="passwordVisible ? 'mdi-eye-off-outline' : 'mdi-eye-outline'"
+                  size="small"
+                  variant="text"
+                  @click="passwordVisible = !passwordVisible"
+                />
+              </template>
+            </v-text-field>
+
+            <v-checkbox
+              v-model="account.terms"
+              class="mt-2"
+              name="terms"
+              :rules="[rules.terms]"
+            >
+              <!-- @click.stop keeps a click on the link from ticking the box -->
+              <template #label>
+                <span>
+                  I agree to the
+                  <a
+                    class="text-primary"
+                    href="/terms"
+                    rel="noopener"
+                    target="_blank"
+                    @click.stop
+                  >terms of service</a>
+                </span>
+              </template>
+            </v-checkbox>
+
+            <v-btn
+              block
+              color="primary"
+              :loading="submitting"
+              size="large"
+              type="submit"
+            >
+              Create account
+            </v-btn>
+          </v-form>
+        </v-card-text>
+
+        <v-card-text class="text-center text-body-medium pt-0">
+          Already have an account?
+          <router-link class="text-primary" to="/login">Sign in</router-link>
+        </v-card-text>
+      </template>
+    </v-card>
+  </v-container>
+</template>
+
+<script setup lang="ts">
+import { nextTick, reactive, ref, useTemplateRef } from 'vue'
+import type { SubmitEventPromise } from 'vuetify'
+
+interface NewAccount {
+  name: string
+  email: string
+  password: string
+  terms: boolean
+}
+
+const minPasswordLength = 12
+
+const rules = {
+  required: (value: string | null) => !!value?.trim() || 'This field is required',
+  email: (value: string | null) => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+\$/.test(value ?? '') || 'Enter a valid email address',
+  password: (value: string | null) => (value?.length ?? 0) >= minPasswordLength || \`Use at least \${minPasswordLength} characters\`,
+  terms: (value: boolean) => value || 'Accept the terms to create an account',
+}
+
+const form = useTemplateRef('form')
+const doneHeading = useTemplateRef<HTMLElement>('doneHeading')
+
+const account = reactive<NewAccount>({
+  name: '',
+  email: '',
+  password: '',
+  terms: false,
+})
+
+const passwordVisible = ref(false)
+const submitting = ref(false)
+const emailTaken = ref(false)
+const error = ref('')
+
+// the address the confirmation went to; empty until the account exists
+const registeredEmail = ref('')
+
+async function submit (event: SubmitEventPromise) {
+  // the submit event resolves once every field has been validated
+  const { valid, errors } = await event
+  if (!valid) {
+    focusField(errors[0]?.id)
+    return
+  }
+
+  submitting.value = true
+  error.value = ''
+  try {
+    await createAccount(account)
+    registeredEmail.value = account.email
+    // the form is gone: continue reading at the confirmation
+    await nextTick()
+    doneHeading.value?.focus()
+  } catch (cause) {
+    if (cause instanceof EmailTakenError) {
+      emailTaken.value = true
+      focusField('email')
+    } else {
+      error.value = 'The account could not be created. Check your connection and try again.'
+    }
+  } finally {
+    submitting.value = false
+  }
+}
+
+// Puts the focus in the field with the given name. The form reports invalid
+// fields by their name.
+function focusField (name: string | number | undefined) {
+  const element: HTMLElement | undefined = form.value?.\$el
+  element?.querySelector<HTMLElement>(\`[name="\${name}"]\`)?.focus()
+}
+
+// Stand-in for the API: replace with a request to your server that throws
+// EmailTakenError when the address already belongs to an account.
+class EmailTakenError extends Error {}
+
+async function createAccount ({ email }: NewAccount): Promise<void> {
+  await new Promise<void>((resolve) => setTimeout(resolve, 800))
+  // for trying the page out: this address counts as taken
+  if (email.toLowerCase() === 'taken@example.com') throw new EmailTakenError()
+}
+</script>

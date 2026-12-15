@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_categoryencoding
+# key: tf_keras_layers_categoryencoding
+# group: tf.keras.layers
+# --
+tf.keras.layers.CategoryEncoding(num_tokens=${1:10}, output_mode=${2:"one_hot"})$0

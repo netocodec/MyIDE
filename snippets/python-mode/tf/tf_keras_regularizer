@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: tf_keras_regularizer
+# key: tf_keras_regularizer
+# group: tf.keras
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:L2Penalty}(tf.keras.Regularizer):
+    def __init__(self, ${2:strength}=${3:0.01}):
+        self.$2 = $2
+
+    def __call__(self, x):
+        return self.$2 * tf.reduce_sum(tf.square(x))
+
+    def get_config(self):
+        return {"$2": self.$2}$0

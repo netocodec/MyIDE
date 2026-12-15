@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_run_functions_eagerly
+# key: tf_config_run_functions_eagerly
+# group: tf.config
+# --
+tf.config.run_functions_eagerly(${1:True})$0

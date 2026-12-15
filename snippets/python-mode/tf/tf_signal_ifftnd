@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_signal_ifftnd
+# key: tf_signal_ifftnd
+# group: tf.signal
+# --
+tf.signal.ifftnd(${1:input_tensor}, fft_length=${2:None}, axes=${3:None})$0

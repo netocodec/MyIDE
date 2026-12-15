@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: tf_quantization_experimental_quantizationcomponentspec
+# key: tf_quantization_experimental_quantizationcomponentspec
+# group: tf.quantization.experimental
+# expand-env: ((yas-indent-line 'fixed))
+# --
+tf.quantization.experimental.QuantizationComponentSpec(
+    quantization_component=tf.quantization.experimental.QuantizationComponentSpec.QuantizationComponent.${1:COMPONENT_WEIGHT},
+    tensor_type=tf.quantization.experimental.QuantizationComponentSpec.TensorType.${2:TENSORTYPE_INT_8},
+)$0

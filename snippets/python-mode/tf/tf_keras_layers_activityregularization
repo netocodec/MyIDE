@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_activityregularization
+# key: tf_keras_layers_activityregularization
+# group: tf.keras.layers
+# --
+tf.keras.layers.ActivityRegularization(l1=${1:0.0}, l2=${2:0.01})$0

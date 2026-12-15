@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: FastAPI: POST endpoint (201 Created)
+# key: fastapi_post
+# group: FastAPI.Routing
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@${1:router}.post("/", status_code=status.HTTP_201_CREATED)
+async def ${2:create_item}(payload: ${3:ItemCreate}) -> ${4:ItemPublic}:
+    $0

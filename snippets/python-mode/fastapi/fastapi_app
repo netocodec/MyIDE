@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Application with lifespan and health check
+# key: fastapi_app
+# group: FastAPI.App
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    # Startup: open connection pools, warm caches, load ML models.
+    ${1:pass}
+    yield
+    # Shutdown: close pools, flush buffers.
+
+
+app = FastAPI(
+    title="${2:My Service}",
+    version="${3:0.1.0}",
+    description="${4:Service description.}",
+    lifespan=lifespan,
+)
+
+
+@app.get("/health", tags=["health"])
+async def health() -> dict[str, str]:
+    return {"status": "ok"}
+$0

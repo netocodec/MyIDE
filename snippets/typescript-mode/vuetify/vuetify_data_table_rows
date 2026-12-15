@@ -1,0 +1,104 @@
+# -*- mode: snippet -*-
+# name: vuetify_data_table_rows
+# key: vuetify_data_table_rows
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat>
+    <!-- the body slot replaces the table body, and v-data-table-rows brings
+         the normal rows back; that leaves room for states the table does not
+         have, such as a failed request. Cell slots and the loading state go
+         on v-data-table-rows, because the table no longer passes them on. -->
+    <v-data-table
+      :headers="headers"
+      hide-default-footer
+      item-value="id"
+      :items="orders"
+      :loading="loading"
+    >
+      <!-- the loader slot replaces the loading bar, which has no accessible
+           name of its own -->
+      <template #loader="{ color, isActive }">
+        <v-progress-linear
+          absolute
+          :active="isActive"
+          aria-label="Loading orders"
+          :color="color"
+          height="2"
+          indeterminate
+        />
+      </template>
+
+      <template #body="{ columns, internalItems }">
+        <tr v-if="error">
+          <td class="py-6" :colspan="columns.length">
+            <div class="d-flex flex-column align-center ga-2" role="alert">
+              <v-icon color="error" icon="mdi-alert-circle-outline" size="large" />
+              <span>{{ error }}</span>
+              <v-btn size="small" variant="tonal" @click="load">Try again</v-btn>
+            </div>
+          </td>
+        </tr>
+
+        <v-data-table-rows v-else :items="internalItems" :loading="loading">
+          <template #item.total="{ item }">
+            {{ currency.format(item.total) }}
+          </template>
+        </v-data-table-rows>
+      </template>
+    </v-data-table>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+import type { DataTableHeader } from 'vuetify'
+
+interface Order {
+  id: number
+  number: string
+  customer: string
+  items: number
+  total: number
+}
+
+const headers: DataTableHeader[] = [
+  { title: 'Order', key: 'number' },
+  { title: 'Customer', key: 'customer' },
+  { title: 'Items', key: 'items', align: 'end' },
+  { title: 'Total', key: 'total', align: 'end' },
+]
+
+const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
+
+const orders = ref<Order[]>([])
+const loading = ref(false)
+const error = ref('')
+
+async function load () {
+  loading.value = true
+  error.value = ''
+  try {
+    orders.value = await fetchOrders()
+  } catch {
+    orders.value = []
+    error.value = 'Orders could not be loaded. Check your connection and try again.'
+  } finally {
+    loading.value = false
+  }
+}
+
+onMounted(load)
+
+// Stand-in for the API: replace with a request to your server.
+async function fetchOrders (): Promise<Order[]> {
+  await new Promise<void>((resolve) => setTimeout(resolve, 600))
+  return [
+    { id: 1, number: 'SO-2201', customer: 'Northwind Traders', items: 3, total: 418.5 },
+    { id: 2, number: 'SO-2202', customer: 'Contoso Ltd', items: 1, total: 59 },
+    { id: 3, number: 'SO-2203', customer: 'Fabrikam Inc', items: 12, total: 2380.75 },
+    { id: 4, number: 'SO-2204', customer: 'Adventure Works', items: 5, total: 812.2 },
+  ]
+}
+</script>

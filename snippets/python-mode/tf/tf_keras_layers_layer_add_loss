@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_layer_add_loss
+# key: tf_keras_layers_layer_add_loss
+# group: tf.keras.layers.Layer
+# --
+self.add_loss(${1:tf.reduce_sum(tf.square(self.kernel))})$0

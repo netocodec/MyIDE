@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_wrappers_sklearntransformer
+# key: tf_keras_wrappers_sklearntransformer
+# group: tf.keras.wrappers
+# --
+tf.keras.wrappers.SKLearnTransformer(${1:model})$0

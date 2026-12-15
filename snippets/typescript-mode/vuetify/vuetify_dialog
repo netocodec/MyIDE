@@ -1,0 +1,61 @@
+# -*- mode: snippet -*-
+# name: vuetify_dialog
+# key: vuetify_dialog
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-dialog v-model="open" :aria-labelledby="titleId" max-width="480">
+    <template #activator="{ props: activatorProps }">
+      <v-btn v-bind="activatorProps" color="primary" prepend-icon="mdi-account-plus-outline">
+        Invite member
+      </v-btn>
+    </template>
+
+    <v-card>
+      <v-card-item prepend-icon="mdi-account-plus-outline">
+        <v-card-title :id="titleId">Invite a team member</v-card-title>
+      </v-card-item>
+
+      <v-card-text>
+        <p class="text-body-medium text-medium-emphasis mt-0 mb-4">
+          They will receive an email with a link to join your workspace.
+        </p>
+
+        <v-text-field
+          v-model="email"
+          autofocus
+          hide-details="auto"
+          label="Email address"
+          type="email"
+        />
+      </v-card-text>
+
+      <v-card-actions>
+        <v-spacer />
+        <v-btn variant="text" @click="open = false">Cancel</v-btn>
+        <v-btn color="primary" :disabled="!email" variant="flat" @click="invite">
+          Send invite
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
+</template>
+
+<script setup lang="ts">
+import { ref, useId } from 'vue'
+
+const emit = defineEmits<{
+  invite: [email: string]
+}>()
+
+const titleId = useId()
+const open = ref(false)
+const email = ref('')
+
+function invite () {
+  emit('invite', email.value)
+  open.value = false
+  email.value = ''
+}
+</script>

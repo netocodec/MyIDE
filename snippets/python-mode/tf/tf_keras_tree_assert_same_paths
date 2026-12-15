@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_tree_assert_same_paths
+# key: tf_keras_tree_assert_same_paths
+# group: tf.keras.tree
+# --
+tf.keras.tree.assert_same_paths(${1:a}, ${2:b})$0

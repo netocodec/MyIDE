@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_dtypes_saturate_cast
+# key: tf_dtypes_saturate_cast
+# group: tf.dtypes
+# --
+tf.dtypes.saturate_cast(${1:value}, ${2:dtype})$0

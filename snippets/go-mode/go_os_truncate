@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_truncate
+# key: go_os_truncate
+# --
+os.Truncate($1)$0

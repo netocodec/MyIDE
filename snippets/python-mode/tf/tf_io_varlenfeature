@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_varlenfeature
+# key: tf_io_varlenfeature
+# group: tf.io
+# --
+tf.io.VarLenFeature(${1:tf.int64})$0

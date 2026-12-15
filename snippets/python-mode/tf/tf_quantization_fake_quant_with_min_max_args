@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_quantization_fake_quant_with_min_max_args
+# key: tf_quantization_fake_quant_with_min_max_args
+# group: tf.quantization
+# --
+tf.quantization.fake_quant_with_min_max_args(${1:inputs}, min=${2:-6}, max=${3:6})$0

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: @model_serializer (plain)
+# key: pydantic_model_serializer
+# group: pydantic.serializers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@model_serializer${1:(mode='plain')}
+def ${2:serialize_model}(self) -> ${3:dict[str, Any]}:
+    return {$0}

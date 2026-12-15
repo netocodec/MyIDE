@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_config_max_steps_per_epoch
+# key: tf_keras_config_max_steps_per_epoch
+# group: tf.keras.config
+# --
+tf.keras.config.max_steps_per_epoch()$0

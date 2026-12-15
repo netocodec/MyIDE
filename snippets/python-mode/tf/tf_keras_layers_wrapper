@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_wrapper
+# key: tf_keras_layers_wrapper
+# group: tf.keras.layers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:MyWrapper}(tf.keras.layers.Wrapper):
+    def call(self, inputs, **kwargs):
+        return ${2:self.layer(inputs, **kwargs)}$0

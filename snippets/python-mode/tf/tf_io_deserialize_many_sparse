@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_deserialize_many_sparse
+# key: tf_io_deserialize_many_sparse
+# group: tf.io
+# --
+tf.io.deserialize_many_sparse(${1:serialized_sparse}, ${2:dtype})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_debugging_enable_traceback_filtering
+# key: tf_debugging_enable_traceback_filtering
+# group: tf.debugging
+# --
+tf.debugging.enable_traceback_filtering()$0

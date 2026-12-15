@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_toupper
+# key: go_strings_toupper
+# --
+strings.ToUpper($1)$0

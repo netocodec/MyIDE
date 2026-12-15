@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_ignore_errors
+# key: tf_data_dataset_ignore_errors
+# group: tf.data.Dataset
+# --
+${1:dataset} = $1.ignore_errors()$0

@@ -1,0 +1,58 @@
+# -*- mode: snippet -*-
+# name: vuetify_speed_dial
+# key: vuetify_speed_dial
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-fab
+    app
+    color="primary"
+    :icon="open ? 'mdi-close' : 'mdi-plus'"
+    location="bottom end"
+    size="large"
+  >
+    <v-icon />
+    <span class="d-sr-only">{{ open ? 'Close actions' : 'Open actions' }}</span>
+
+    <v-speed-dial
+      v-model="open"
+      activator="parent"
+      location="top center"
+      transition="scale-transition"
+    >
+      <v-btn
+        v-for="action in actions"
+        :key="action.id"
+        :aria-label="action.label"
+        color="surface-variant"
+        :icon="action.icon"
+        @click="emit('action', action.id)"
+      />
+    </v-speed-dial>
+  </v-fab>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+type ActionId = 'document' | 'folder' | 'upload'
+
+interface Action {
+  id: ActionId
+  label: string
+  icon: string
+}
+
+const emit = defineEmits<{
+  action: [id: ActionId]
+}>()
+
+const actions: Action[] = [
+  { id: 'document', label: 'New document', icon: 'mdi-file-document-outline' },
+  { id: 'folder', label: 'New folder', icon: 'mdi-folder-plus-outline' },
+  { id: 'upload', label: 'Upload file', icon: 'mdi-upload-outline' },
+]
+
+const open = ref(false)
+</script>

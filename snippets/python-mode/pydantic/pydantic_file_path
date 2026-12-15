@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: FilePath / DirectoryPath / NewPath
+# key: pydantic_file_path
+# group: pydantic.types
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:path}: ${2:$$(yas-choose-value '("FilePath" "DirectoryPath" "NewPath" "SocketPath"))}
+$0

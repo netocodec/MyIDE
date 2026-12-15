@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: BaseSettings with nested env delimiter
+# key: pydantic_settings_nested
+# group: pydantic.settings
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:SubModel}(BaseModel):
+    ${2:v1}: ${3:str}
+
+
+class ${4:Settings}(BaseSettings):
+    model_config = SettingsConfigDict(env_nested_delimiter='__')
+
+    ${5:sub_model}: $1
+    $0

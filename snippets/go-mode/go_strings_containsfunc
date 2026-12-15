@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_containsfunc
+# key: go_strings_containsfunc
+# --
+strings.ContainsFunc($1)$0

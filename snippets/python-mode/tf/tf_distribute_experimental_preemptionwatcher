@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_experimental_preemptionwatcher
+# key: tf_distribute_experimental_preemptionwatcher
+# group: tf.distribute.experimental
+# --
+tf.distribute.experimental.PreemptionWatcher()$0

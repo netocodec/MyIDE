@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_stateless_random_jpeg_quality
+# key: tf_image_stateless_random_jpeg_quality
+# group: tf.image
+# --
+tf.image.stateless_random_jpeg_quality(${1:image}, ${2:min_jpeg_quality}, ${3:max_jpeg_quality}, ${4:seed})$0

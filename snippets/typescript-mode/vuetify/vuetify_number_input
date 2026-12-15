@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: vuetify_number_input
+# key: vuetify_number_input
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-number-input
+    v-model="quantity"
+    control-variant="split"
+    label="Quantity"
+    :max="maxQuantity"
+    max-width="220"
+    :min="1"
+    name="quantity"
+    :rules="rules"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { ValidationRule } from 'vuetify'
+
+const maxQuantity = 99
+
+// null while the field is empty
+const quantity = ref<number | null>(1)
+
+const rules: ValidationRule[] = [
+  (value: number | null) => value != null || 'Quantity is required',
+]
+</script>

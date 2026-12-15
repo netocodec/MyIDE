@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tensorarray_concat
+# key: tf_tensorarray_concat
+# group: tf.TensorArray
+# --
+${1:array}.concat()$0

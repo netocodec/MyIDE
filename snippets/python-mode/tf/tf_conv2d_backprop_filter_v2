@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_conv2d_backprop_filter_v2
+# key: tf_conv2d_backprop_filter_v2
+# group: tf
+# --
+tf.conv2d_backprop_filter_v2(${1:input}, ${2:filter}, ${3:out_backprop}, ${4:strides}, ${5:padding})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_structuredtensor
+# key: tf_experimental_structuredtensor
+# group: tf.experimental
+# --
+tf.experimental.StructuredTensor.from_pyval(${1:\{"a": [1, 2, 3]\}})$0

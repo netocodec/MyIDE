@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_findprocess
+# key: go_os_findprocess
+# --
+os.FindProcess($1)$0

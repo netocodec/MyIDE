@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_argsort
+# key: tf_argsort
+# group: tf
+# --
+tf.argsort(${1:values}, axis=${2:-1}, direction=${3:"ASCENDING"})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_softmax
+# key: tf_nn_softmax
+# group: tf.nn
+# --
+tf.nn.softmax(${1:logits}, axis=${2:-1})$0

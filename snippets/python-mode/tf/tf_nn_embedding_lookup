@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_embedding_lookup
+# key: tf_nn_embedding_lookup
+# group: tf.nn
+# --
+tf.nn.embedding_lookup(${1:params}, ${2:ids})$0

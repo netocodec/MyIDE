@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_mlir_experimental_convert_function
+# key: tf_mlir_experimental_convert_function
+# group: tf.mlir.experimental
+# --
+tf.mlir.experimental.convert_function(${1:concrete_function})$0

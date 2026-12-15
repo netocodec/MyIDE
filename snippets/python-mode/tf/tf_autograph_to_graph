@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_autograph_to_graph
+# key: tf_autograph_to_graph
+# group: tf.autograph
+# --
+tf.autograph.to_graph(${1:entity})$0

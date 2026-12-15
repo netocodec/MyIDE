@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_quantizers_absmaxquantizer
+# key: tf_keras_quantizers_absmaxquantizer
+# group: tf.keras.quantizers
+# --
+tf.keras.quantizers.AbsMaxQuantizer(axis=${1:None})$0

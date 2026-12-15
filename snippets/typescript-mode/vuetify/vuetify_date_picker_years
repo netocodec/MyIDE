@@ -1,0 +1,42 @@
+# -*- mode: snippet -*-
+# name: vuetify_date_picker_years
+# key: vuetify_date_picker_years
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-menu v-model="open" :close-on-content-click="false" location="bottom start">
+    <template #activator="{ props: menuProps }">
+      <v-btn v-bind="menuProps" append-icon="mdi-menu-down" variant="outlined">
+        Model year: {{ year }}
+      </v-btn>
+    </template>
+
+    <v-sheet width="296">
+      <!-- v-date-picker-years is the grid of years a date picker shows when
+           its year label is clicked. Its model is the year as a number, and
+           min and max, given as dates, set the first and the last year. -->
+      <v-date-picker-years
+        v-model="year"
+        color="primary"
+        :max="latest"
+        :min="earliest"
+        @escape="open = false"
+        @update:model-value="open = false"
+      />
+    </v-sheet>
+  </v-menu>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const thisYear = new Date().getFullYear()
+
+// the last 25 model years
+const earliest = new Date(thisYear - 24, 0, 1)
+const latest = new Date(thisYear, 11, 31)
+
+const open = ref(false)
+const year = ref(thisYear)
+</script>

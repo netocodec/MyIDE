@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_time_now
+# key: go_time_now
+# --
+time.Now($1)$0

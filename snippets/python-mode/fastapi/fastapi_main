@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Run with uvicorn when executed as a script
+# key: fastapi_main
+# group: FastAPI.App
+# expand-env: ((yas-indent-line 'fixed))
+# --
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run("${1:main}:${2:app}", host="${3:0.0.0.0}", port=${4:8000}, reload=${5:True})
+$0

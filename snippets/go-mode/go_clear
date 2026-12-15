@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_clear
+# key: go_clear
+# --
+clear(${1:m})$0

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: model_dump exclude_unset
+# key: pydantic_model_dump_unset
+# group: pydantic.methods
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model}.model_dump(exclude_unset=True)
+$0

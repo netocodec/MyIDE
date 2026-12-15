@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: Field with JSON schema metadata
+# key: pydantic_field_json_schema
+# group: pydantic.fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:name}: ${2:str} = Field(
+    title='${3:Title}',
+    description='${4:Description}',
+    examples=[${5:'example'}],
+    json_schema_extra={'${6:key}': ${7:'value'}},
+)
+$0

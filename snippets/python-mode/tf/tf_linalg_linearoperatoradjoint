@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_linearoperatoradjoint
+# key: tf_linalg_linearoperatoradjoint
+# group: tf.linalg
+# --
+tf.linalg.LinearOperatorAdjoint(${1:operator})$0

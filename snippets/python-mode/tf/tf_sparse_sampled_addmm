@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_sampled_addmm
+# key: tf_sparse_sampled_addmm
+# group: tf.sparse
+# --
+tf.sparse.sampled_addmm(${1:indices}, ${2:values}, ${3:dense_shape}, ${4:mat1}, ${5:mat2}, alpha=${6:1.0})$0

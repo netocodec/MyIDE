@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_constraints_non_neg
+# key: tf_keras_constraints_non_neg
+# group: tf.keras.constraints
+# --
+tf.keras.constraints.non_neg()$0

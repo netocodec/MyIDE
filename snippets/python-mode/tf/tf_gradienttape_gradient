@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_gradienttape_gradient
+# key: tf_gradienttape_gradient
+# group: tf.GradientTape
+# --
+${1:gradients} = ${2:tape}.gradient(${3:loss}, ${4:model.trainable_variables})$0

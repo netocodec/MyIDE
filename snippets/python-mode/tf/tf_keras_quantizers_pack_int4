@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_quantizers_pack_int4
+# key: tf_keras_quantizers_pack_int4
+# group: tf.keras.quantizers
+# --
+tf.keras.quantizers.pack_int4(${1:arr}, axis=${2:0}, dtype=${3:"int8"})$0

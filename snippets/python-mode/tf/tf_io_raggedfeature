@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_raggedfeature
+# key: tf_io_raggedfeature
+# group: tf.io
+# --
+tf.io.RaggedFeature(${1:tf.int64})$0

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Annotated with Strict()
+# key: pydantic_strict_annotated
+# group: pydantic.types
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:id}: Annotated[${2:UUID}, Strict()]
+$0

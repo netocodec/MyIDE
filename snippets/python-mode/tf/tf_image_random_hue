@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_random_hue
+# key: tf_image_random_hue
+# group: tf.image
+# --
+tf.image.random_hue(${1:image}, max_delta=${2:0.1})$0

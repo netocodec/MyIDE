@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_recompute_grad
+# key: tf_recompute_grad
+# group: tf
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@tf.recompute_grad
+def ${1:fn}(${2:x}):
+    ${3:return x}$0

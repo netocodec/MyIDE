@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_unregister_dispatch_for
+# key: tf_experimental_unregister_dispatch_for
+# group: tf.experimental
+# --
+tf.experimental.unregister_dispatch_for(${1:dispatch_target})$0

@@ -1,0 +1,71 @@
+# -*- mode: snippet -*-
+# name: vuetify_picker_title
+# key: vuetify_picker_title
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-picker-title is the small heading at the top of every picker.
+       v-picker adds it for its title prop; written by hand it gives a panel
+       of your own the same heading, such as this list of shortcuts for the
+       side of a date picker. -->
+  <v-sheet border rounded="lg" width="220">
+    <v-picker-title :id="titleId">Quick ranges</v-picker-title>
+
+    <div :aria-labelledby="titleId" class="d-flex flex-column px-2 pb-2" role="group">
+      <v-btn
+        v-for="preset in presets"
+        :key="preset.title"
+        class="justify-start"
+        variant="text"
+        @click="emit('select', preset.range())"
+      >
+        {{ preset.title }}
+      </v-btn>
+    </div>
+  </v-sheet>
+</template>
+
+<script setup lang="ts">
+import { useId } from 'vue'
+
+type DateRange = [start: Date, end: Date]
+
+interface Preset {
+  title: string
+  // worked out when it is chosen, so "today" is never out of date
+  range: () => DateRange
+}
+
+const emit = defineEmits<{
+  select: [range: DateRange]
+}>()
+
+const titleId = useId()
+
+function startOfDay (daysAgo: number) {
+  const date = new Date()
+  date.setHours(0, 0, 0, 0)
+  date.setDate(date.getDate() - daysAgo)
+  return date
+}
+
+function endOfToday () {
+  const date = new Date()
+  date.setHours(23, 59, 59, 999)
+  return date
+}
+
+function startOfMonth () {
+  const date = startOfDay(0)
+  date.setDate(1)
+  return date
+}
+
+const presets: Preset[] = [
+  { title: 'Today', range: () => [startOfDay(0), endOfToday()] },
+  { title: 'Last 7 days', range: () => [startOfDay(6), endOfToday()] },
+  { title: 'Last 30 days', range: () => [startOfDay(29), endOfToday()] },
+  { title: 'This month', range: () => [startOfMonth(), endOfToday()] },
+]
+</script>

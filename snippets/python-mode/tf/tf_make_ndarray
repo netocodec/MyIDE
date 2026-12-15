@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_make_ndarray
+# key: tf_make_ndarray
+# group: tf
+# --
+tf.make_ndarray(${1:tensor})$0

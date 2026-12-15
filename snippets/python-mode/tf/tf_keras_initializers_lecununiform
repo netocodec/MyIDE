@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_initializers_lecununiform
+# key: tf_keras_initializers_lecununiform
+# group: tf.keras.initializers
+# --
+tf.keras.initializers.LecunUniform($1)$0

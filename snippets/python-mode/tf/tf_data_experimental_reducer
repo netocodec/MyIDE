@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_reducer
+# key: tf_data_experimental_reducer
+# group: tf.data.experimental
+# --
+tf.data.experimental.Reducer(${1:init_func}, ${2:reduce_func}, ${3:finalize_func})$0

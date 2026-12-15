@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_mlir_experimental_tflite_to_tosa_bytecode
+# key: tf_mlir_experimental_tflite_to_tosa_bytecode
+# group: tf.mlir.experimental
+# --
+tf.mlir.experimental.tflite_to_tosa_bytecode(${1:flatbuffer}, ${2:bytecode})$0

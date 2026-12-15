@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_hessians
+# key: tf_hessians
+# group: tf
+# --
+tf.hessians(${1:ys}, ${2:xs})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_load_variable
+# key: tf_train_load_variable
+# group: tf.train
+# --
+tf.train.load_variable(${1:ckpt_dir_or_file}, ${2:name})$0

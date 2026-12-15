@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_extensiontypebatchencoder
+# key: tf_experimental_extensiontypebatchencoder
+# group: tf.experimental
+# --
+tf.experimental.ExtensionTypeBatchEncoder()$0

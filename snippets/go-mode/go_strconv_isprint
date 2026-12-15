@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strconv_isprint
+# key: go_strconv_isprint
+# --
+strconv.IsPrint($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_group_by_reducer
+# key: tf_data_experimental_group_by_reducer
+# group: tf.data.experimental
+# --
+${1:dataset} = $1.apply(tf.data.experimental.group_by_reducer(${2:key_func}, ${3:reducer}))$0

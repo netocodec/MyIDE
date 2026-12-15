@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lite_optimize
+# key: tf_lite_optimize
+# group: tf.lite
+# --
+tf.lite.Optimize.${1:DEFAULT}$0

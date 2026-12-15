@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: Annotated WrapSerializer
+# key: pydantic_wrap_serializer
+# group: pydantic.serializers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def ${1:ser_value}(value: Any, handler: SerializerFunctionWrapHandler) -> ${2:Any}:
+    return ${3:handler(value)}
+
+
+${4:field}: Annotated[${5:int}, WrapSerializer($1)]
+$0

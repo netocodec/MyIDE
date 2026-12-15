@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_pow
+# key: go_math_pow
+# --
+math.Pow($1)$0

@@ -1,0 +1,55 @@
+# -*- mode: snippet -*-
+# name: vuetify_card
+# key: vuetify_card
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card max-width="420">
+    <v-card-item>
+      <template #prepend>
+        <v-avatar color="primary" icon="mdi-rocket-launch-outline" variant="tonal" />
+      </template>
+
+      <v-card-title>Website redesign</v-card-title>
+      <v-card-subtitle>Due 14 March · Design team</v-card-subtitle>
+
+      <template #append>
+        <v-chip color="success" size="small" variant="tonal">On track</v-chip>
+      </template>
+    </v-card-item>
+
+    <v-card-text>
+      <p class="mt-0 mb-4">
+        New landing pages and a refreshed component library for the marketing site.
+      </p>
+
+      <div class="d-flex justify-space-between text-body-small text-medium-emphasis mb-1">
+        <span>Progress</span>
+        <span>{{ progress }}%</span>
+      </div>
+      <v-progress-linear
+        aria-label="Project progress"
+        color="primary"
+        height="6"
+        :model-value="progress"
+        rounded
+      />
+    </v-card-text>
+
+    <v-divider />
+
+    <v-card-actions>
+      <v-btn color="primary" variant="text">View details</v-btn>
+      <v-spacer />
+      <v-btn aria-label="Share project" icon="mdi-share-variant-outline" size="small" />
+      <v-btn aria-label="More options" icon="mdi-dots-vertical" size="small" />
+    </v-card-actions>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const progress = ref(68)
+</script>

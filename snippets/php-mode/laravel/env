@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: env
+# key: env
+# --
+env('${1:APP_NAME}', ${2:'default'})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_linearoperatorlowertriangular
+# key: tf_linalg_linearoperatorlowertriangular
+# group: tf.linalg
+# --
+tf.linalg.LinearOperatorLowerTriangular(${1:tril})$0

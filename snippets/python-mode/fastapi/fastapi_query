@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Validated query parameter
+# key: fastapi_query
+# group: FastAPI.Parameters
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:q}: Annotated[${2:str | None}, Query(${3:min_length=3, max_length=50})] = ${4:None}$0

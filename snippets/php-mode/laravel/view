@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: view
+# key: view
+# --
+view('${1:folder.view}', [
+    '${2:key}' => ${3:'value'},
+])$0

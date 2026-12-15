@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_summary_scalar
+# key: tf_summary_scalar
+# group: tf.summary
+# --
+tf.summary.scalar(${1:"loss"}, ${2:loss}, step=${3:step})$0

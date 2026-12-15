@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_maximum
+# key: tf_keras_layers_maximum
+# group: tf.keras.layers
+# --
+tf.keras.layers.Maximum()([${1:x1}, ${2:x2}])$0

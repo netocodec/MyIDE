@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lite_tfliteconverter_convert
+# key: tf_lite_tfliteconverter_convert
+# group: tf.lite.TFLiteConverter
+# --
+${1:tflite_model} = ${2:converter}.convert()$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_clearenv
+# key: go_os_clearenv
+# --
+os.Clearenv($1)$0

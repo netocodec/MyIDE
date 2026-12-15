@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: echo post handler
+# key: go_echo_post
+# --
+${1:g}.POST("/${2:items}", func(c echo.Context) error {
+	var req ${3:CreateItemRequest}
+	if err := c.Bind(&req); err != nil {
+		return echo.NewHTTPError(http.StatusBadRequest, "invalid request body").SetInternal(err)
+	}
+	if err := c.Validate(&req); err != nil {
+		return echo.NewHTTPError(http.StatusUnprocessableEntity, err.Error())
+	}
+	$0
+	return c.JSON(http.StatusCreated, req)
+})

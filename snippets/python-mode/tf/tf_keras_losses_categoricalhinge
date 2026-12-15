@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_losses_categoricalhinge
+# key: tf_keras_losses_categoricalhinge
+# group: tf.keras.losses
+# --
+tf.keras.losses.CategoricalHinge($1)$0

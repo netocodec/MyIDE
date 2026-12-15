@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_pipeline
+# key: tf_keras_layers_pipeline
+# group: tf.keras.layers
+# --
+tf.keras.layers.Pipeline([${1:tf.keras.layers.RandomFlip("horizontal")}, ${2:tf.keras.layers.RandomRotation(0.1)}])$0

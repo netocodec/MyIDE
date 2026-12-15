@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dlpack_from_dlpack
+# key: tf_experimental_dlpack_from_dlpack
+# group: tf.experimental.dlpack
+# --
+tf.experimental.dlpack.from_dlpack(${1:dlcapsule})$0

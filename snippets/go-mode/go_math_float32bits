@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_float32bits
+# key: go_math_float32bits
+# --
+math.Float32bits($1)$0

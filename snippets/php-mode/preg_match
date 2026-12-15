@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: preg_match
+# key: preg_match
+# --
+preg_match('/${1:pattern}/${2:u}', \$${3:subject}, \$${4:matches})$0

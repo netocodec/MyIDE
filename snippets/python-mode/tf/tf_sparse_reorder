@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_reorder
+# key: tf_sparse_reorder
+# group: tf.sparse
+# --
+tf.sparse.reorder(${1:sp_input})$0

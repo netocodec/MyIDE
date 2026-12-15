@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_coordinator_clustercoordinator_fetch
+# key: tf_distribute_coordinator_clustercoordinator_fetch
+# group: tf.distribute.coordinator.ClusterCoordinator
+# --
+${1:coordinator}.fetch(${2:remote_value})$0

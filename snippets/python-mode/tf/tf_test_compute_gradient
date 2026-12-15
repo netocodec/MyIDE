@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_test_compute_gradient
+# key: tf_test_compute_gradient
+# group: tf.test
+# --
+${1:theoretical}, ${2:numerical} = tf.test.compute_gradient(${3:f}, [${4:x}])$0

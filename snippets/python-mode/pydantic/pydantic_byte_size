@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: ByteSize field
+# key: pydantic_byte_size
+# group: pydantic.types
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:size}: ByteSize
+$0

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_summary_experimental_summary_scope
+# key: tf_summary_experimental_summary_scope
+# group: tf.summary.experimental
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with tf.summary.experimental.summary_scope(${1:"my_summary"}) as (${2:tag}, ${3:scope}):
+    ${4:pass}$0

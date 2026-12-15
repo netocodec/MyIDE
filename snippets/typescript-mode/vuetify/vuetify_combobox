@@ -1,0 +1,37 @@
+# -*- mode: snippet -*-
+# name: vuetify_combobox
+# key: vuetify_combobox
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- a combobox accepts values that are not in the list: type a tag and
+       press Enter (or a comma) to add it -->
+  <v-combobox
+    v-model="tags"
+    chips
+    closable-chips
+    :delimiters="[',']"
+    hint="Pick a suggestion or type your own and press Enter"
+    :items="suggestions"
+    label="Tags"
+    multiple
+    persistent-hint
+    :rules="rules"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { ValidationRule } from 'vuetify'
+
+const maxTags = 5
+
+const suggestions = ['bug', 'documentation', 'enhancement', 'help wanted', 'question']
+
+const tags = ref<string[]>(['enhancement'])
+
+const rules: ValidationRule[] = [
+  (value: string[]) => value.length <= maxTags || \`Use at most \${maxTags} tags\`,
+]
+</script>

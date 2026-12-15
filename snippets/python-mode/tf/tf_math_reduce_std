@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_reduce_std
+# key: tf_math_reduce_std
+# group: tf.math
+# --
+tf.math.reduce_std(${1:input_tensor}, axis=${2:None}, keepdims=${3:False})$0

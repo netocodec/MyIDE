@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_test_gpu_device_name
+# key: tf_test_gpu_device_name
+# group: tf.test
+# --
+tf.test.gpu_device_name()$0

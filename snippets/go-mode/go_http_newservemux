@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_newservemux
+# key: go_http_newservemux
+# --
+http.NewServeMux($1)$0

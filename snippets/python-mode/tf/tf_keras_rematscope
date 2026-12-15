@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_keras_rematscope
+# key: tf_keras_rematscope
+# group: tf.keras
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with tf.keras.RematScope(mode=${1:"full"}):
+    ${2:pass}$0

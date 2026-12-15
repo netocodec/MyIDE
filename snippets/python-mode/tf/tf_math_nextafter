@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_nextafter
+# key: tf_math_nextafter
+# group: tf.math
+# --
+tf.math.nextafter(${1:x1}, ${2:x2})$0

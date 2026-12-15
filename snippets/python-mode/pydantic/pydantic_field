@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Field(...)
+# key: pydantic_field
+# group: pydantic.fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:name}: ${2:str} = Field(${3:default=${4:None}}${5:, description='${6:}'})
+$0

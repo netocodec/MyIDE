@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_resizemethod
+# key: tf_image_resizemethod
+# group: tf.image
+# --
+tf.image.ResizeMethod.${1:BILINEAR}$0

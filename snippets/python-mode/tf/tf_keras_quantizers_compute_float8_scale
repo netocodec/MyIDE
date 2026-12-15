@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_quantizers_compute_float8_scale
+# key: tf_keras_quantizers_compute_float8_scale
+# group: tf.keras.quantizers
+# --
+tf.keras.quantizers.compute_float8_scale(${1:amax}, ${2:scale}, ${3:dtype_max})$0

@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: vuetify_snackbar_queue
+# key: vuetify_snackbar_queue
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div class="d-flex flex-wrap ga-2">
+    <v-btn @click="notify('Changes saved')">Save</v-btn>
+    <v-btn @click="notify({ text: 'The file could not be uploaded', color: 'error', timeout: 8000 })">
+      Upload
+    </v-btn>
+  </div>
+
+  <!-- the queue shows the messages pushed to its model, a few at a time
+       (total-visible), and takes each one out again when it closes. A
+       message is a plain text, or an object with any v-snackbar props. -->
+  <v-snackbar-queue
+    v-model="messages"
+    closable
+    location="bottom end"
+    :total-visible="3"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import type { SnackbarQueueMessage } from 'vuetify'
+
+const messages = ref<SnackbarQueueMessage[]>([])
+
+function notify (message: SnackbarQueueMessage) {
+  messages.value.push(message)
+}
+</script>

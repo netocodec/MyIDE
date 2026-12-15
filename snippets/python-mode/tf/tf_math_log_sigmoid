@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_log_sigmoid
+# key: tf_math_log_sigmoid
+# group: tf.math
+# --
+tf.math.log_sigmoid(${1:x})$0

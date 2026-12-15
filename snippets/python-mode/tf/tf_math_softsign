@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_softsign
+# key: tf_math_softsign
+# group: tf.math
+# --
+tf.math.softsign(${1:features})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_ispathseparator
+# key: go_os_ispathseparator
+# --
+os.IsPathSeparator($1)$0

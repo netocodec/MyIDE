@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_autograph_experimental_do_not_convert
+# key: tf_autograph_experimental_do_not_convert
+# group: tf.autograph.experimental
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@tf.autograph.experimental.do_not_convert
+def ${1:fn}(${2:x}):
+    ${3:return x}$0

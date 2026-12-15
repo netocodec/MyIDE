@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_expand
+# key: go_os_expand
+# --
+os.Expand($1)$0

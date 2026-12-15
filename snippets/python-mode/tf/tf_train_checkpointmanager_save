@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_checkpointmanager_save
+# key: tf_train_checkpointmanager_save
+# group: tf.train.CheckpointManager
+# --
+${1:save_path} = ${2:manager}.save()$0

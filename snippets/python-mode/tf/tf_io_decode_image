@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_decode_image
+# key: tf_io_decode_image
+# group: tf.io
+# --
+tf.io.decode_image(${1:contents}, channels=${2:3}, expand_animations=${3:False})$0

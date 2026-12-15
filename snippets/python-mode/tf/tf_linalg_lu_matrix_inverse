@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_lu_matrix_inverse
+# key: tf_linalg_lu_matrix_inverse
+# group: tf.linalg
+# --
+tf.linalg.lu_matrix_inverse(${1:lower_upper}, ${2:perm})$0

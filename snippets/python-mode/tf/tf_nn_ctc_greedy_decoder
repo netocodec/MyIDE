@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_ctc_greedy_decoder
+# key: tf_nn_ctc_greedy_decoder
+# group: tf.nn
+# --
+${1:decoded}, ${2:neg_sum_logits} = tf.nn.ctc_greedy_decoder(${3:inputs}, ${4:sequence_length})$0

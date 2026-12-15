@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: SerializeAsAny
+# key: pydantic_serialize_as_any
+# group: pydantic.serializers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:user}: SerializeAsAny[${2:User}]
+$0

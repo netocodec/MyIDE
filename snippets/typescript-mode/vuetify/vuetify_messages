@@ -1,0 +1,48 @@
+# -*- mode: snippet -*-
+# name: vuetify_messages
+# key: vuetify_messages
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div class="d-flex flex-column align-start ga-2">
+    <v-btn :loading="importing" prepend-icon="mdi-upload-outline" @click="runImport">
+      Import contacts
+    </v-btn>
+
+    <!-- v-messages is the message list shown under every input. On its own
+         it is silent, so the wrapper announces new messages. The message slot
+         adds the spacing that several messages need to stay readable. -->
+    <div aria-live="polite" role="status">
+      <v-messages active :color="failed ? 'error' : 'success'" :messages="messages">
+        <template #message="{ message }">
+          <span class="d-block py-1">{{ message }}</span>
+        </template>
+      </v-messages>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const importing = ref(false)
+const failed = ref(false)
+const messages = ref<string[]>([])
+
+async function runImport () {
+  importing.value = true
+  messages.value = []
+  try {
+    // replace with a request to your API and use the problems it reports
+    await new Promise<void>((resolve) => setTimeout(resolve, 800))
+    failed.value = true
+    messages.value = [
+      'Row 4: the email address is missing',
+      'Row 9: the phone number is not valid',
+    ]
+  } finally {
+    importing.value = false
+  }
+}
+</script>

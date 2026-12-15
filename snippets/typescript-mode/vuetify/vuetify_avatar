@@ -1,0 +1,39 @@
+# -*- mode: snippet -*-
+# name: vuetify_avatar
+# key: vuetify_avatar
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div class="d-flex flex-wrap align-center ga-6">
+    <!-- an avatar that stands on its own needs a text alternative. The image
+         prop renders a decorative picture, so here the picture goes in the
+         default slot with an alt text. -->
+    <v-avatar size="48">
+      <v-img alt="Ada Lovelace" cover :src="photo" />
+    </v-avatar>
+
+    <!-- beside the person's name the avatar is decoration, and initials
+         stand in where there is no picture -->
+    <div class="d-flex align-center ga-2">
+      <v-avatar color="primary" variant="tonal">
+        <span class="text-label-large">GH</span>
+      </v-avatar>
+      <span class="text-body-large">Grace Hopper</span>
+    </div>
+
+    <!-- badge adds a status marker without a wrapper around the avatar, and
+         rounded turns the circle into a rounded square -->
+    <v-avatar
+      :badge="{ bordered: true, color: 'success', dot: true, label: 'Online', location: 'bottom end' }"
+      color="secondary"
+      icon="mdi-robot-outline"
+      rounded="lg"
+    />
+  </div>
+</template>
+
+<script setup lang="ts">
+// replace with the address of the person's picture
+const photo = 'https://picsum.photos/id/64/96/96'
+</script>

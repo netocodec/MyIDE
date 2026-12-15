@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_convert_image_dtype
+# key: tf_image_convert_image_dtype
+# group: tf.image
+# --
+tf.image.convert_image_dtype(${1:image}, ${2:tf.float32})$0

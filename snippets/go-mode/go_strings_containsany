@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_containsany
+# key: go_strings_containsany
+# --
+strings.ContainsAny($1)$0

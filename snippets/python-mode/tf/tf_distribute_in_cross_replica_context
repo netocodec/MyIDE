@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_in_cross_replica_context
+# key: tf_distribute_in_cross_replica_context
+# group: tf.distribute
+# --
+tf.distribute.in_cross_replica_context()$0

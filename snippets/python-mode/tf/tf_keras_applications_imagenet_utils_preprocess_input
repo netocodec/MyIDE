@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_applications_imagenet_utils_preprocess_input
+# key: tf_keras_applications_imagenet_utils_preprocess_input
+# group: tf.keras.applications.imagenet_utils
+# --
+tf.keras.applications.imagenet_utils.preprocess_input(${1:x}, mode=${2:"caffe"})$0

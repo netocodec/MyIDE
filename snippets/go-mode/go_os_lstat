@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_lstat
+# key: go_os_lstat
+# --
+os.Lstat($1)$0

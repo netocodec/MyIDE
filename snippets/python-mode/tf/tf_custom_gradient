@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: tf_custom_gradient
+# key: tf_custom_gradient
+# group: tf
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@tf.custom_gradient
+def ${1:clip_gradients}(${2:x}):
+    def grad(upstream):
+        return ${3:tf.clip_by_norm(upstream, 0.5)}
+
+    return tf.identity($2), grad$0

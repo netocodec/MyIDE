@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_types_experimental_tensorlike
+# key: tf_types_experimental_tensorlike
+# group: tf.types.experimental
+# --
+tf.types.experimental.TensorLike$0

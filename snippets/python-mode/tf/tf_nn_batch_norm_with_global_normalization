@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_batch_norm_with_global_normalization
+# key: tf_nn_batch_norm_with_global_normalization
+# group: tf.nn
+# --
+tf.nn.batch_norm_with_global_normalization(${1:input}, ${2:mean}, ${3:variance}, ${4:beta}, ${5:gamma}, ${6:variance_epsilon}, ${7:scale_after_normalization})$0

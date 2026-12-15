@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_io_newsectionreader
+# key: go_io_newsectionreader
+# --
+io.NewSectionReader($1)$0

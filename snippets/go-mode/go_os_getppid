@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_getppid
+# key: go_os_getppid
+# --
+os.Getppid($1)$0

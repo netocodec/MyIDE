@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Common FastAPI imports
+# key: fastapi_imports
+# group: FastAPI.Operations
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from pydantic import BaseModel, Field
+$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tensor
+# key: tf_tensor
+# group: tf
+# --
+isinstance(${1:x}, tf.Tensor)$0

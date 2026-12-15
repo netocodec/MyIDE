@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_profiler_experimental_start
+# key: tf_profiler_experimental_start
+# group: tf.profiler.experimental
+# --
+tf.profiler.experimental.start(${1:logdir})$0

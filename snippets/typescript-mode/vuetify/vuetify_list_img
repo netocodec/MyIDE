@@ -1,0 +1,58 @@
+# -*- mode: snippet -*-
+# name: vuetify_list_img
+# key: vuetify_list_img
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-list-img is a background layer that fills the list behind its items;
+       the dark theme keeps the item text readable on top of the image -->
+  <v-list
+    aria-label="Workspace"
+    class="list-with-image"
+    max-width="300"
+    rounded="lg"
+    theme="dark"
+  >
+    <v-list-img>
+      <v-img
+        alt=""
+        cover
+        gradient="to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.85)"
+        src="https://picsum.photos/id/1043/600/800"
+      />
+    </v-list-img>
+
+    <v-list-item subtitle="12 members" title="Acme workspace" />
+
+    <v-divider class="my-2" />
+
+    <v-list-item
+      v-for="item in items"
+      :key="item.title"
+      :prepend-icon="item.icon"
+      :title="item.title"
+    />
+  </v-list>
+</template>
+
+<script setup lang="ts">
+interface Item {
+  title: string
+  icon: string
+}
+
+const items: Item[] = [
+  { title: 'Overview', icon: 'mdi-view-dashboard-outline' },
+  { title: 'Projects', icon: 'mdi-folder-outline' },
+  { title: 'Members', icon: 'mdi-account-multiple-outline' },
+]
+</script>
+
+<style scoped>
+/* v-list-img uses z-index: -1; a stacking context on the list keeps it
+   above the list background instead of behind it */
+.list-with-image {
+  isolation: isolate;
+}
+</style>

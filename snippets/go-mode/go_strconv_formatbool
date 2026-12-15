@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strconv_formatbool
+# key: go_strconv_formatbool
+# --
+strconv.FormatBool($1)$0

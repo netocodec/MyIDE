@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_losses_poisson_fn
+# key: tf_keras_losses_poisson_fn
+# group: tf.keras.losses
+# --
+tf.keras.losses.poisson(${1:y_true}, ${2:y_pred})$0

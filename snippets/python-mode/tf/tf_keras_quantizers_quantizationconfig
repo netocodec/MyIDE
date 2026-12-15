@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_quantizers_quantizationconfig
+# key: tf_keras_quantizers_quantizationconfig
+# group: tf.keras.quantizers
+# --
+isinstance(${1:config}, tf.keras.quantizers.QuantizationConfig)$0

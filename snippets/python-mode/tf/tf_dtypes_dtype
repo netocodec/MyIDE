@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_dtypes_dtype
+# key: tf_dtypes_dtype
+# group: tf.dtypes
+# --
+isinstance(${1:dtype}, tf.dtypes.DType)$0

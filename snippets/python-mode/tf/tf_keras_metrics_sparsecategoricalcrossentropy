@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_sparsecategoricalcrossentropy
+# key: tf_keras_metrics_sparsecategoricalcrossentropy
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.SparseCategoricalCrossentropy(from_logits=${1:False}, axis=${2:-1})$0

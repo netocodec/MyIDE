@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_control_dependencies
+# key: tf_control_dependencies
+# group: tf
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with tf.control_dependencies([${1:assert_op}]):
+    ${2:pass}$0

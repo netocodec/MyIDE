@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Raise PydanticUseDefault
+# key: pydantic_use_default
+# group: pydantic.validators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+raise PydanticUseDefault()
+$0

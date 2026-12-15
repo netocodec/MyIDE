@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_errors_unwrap
+# key: go_errors_unwrap
+# --
+errors.Unwrap($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_dtypepolicy
+# key: tf_keras_dtypepolicy
+# group: tf.keras
+# --
+tf.keras.DTypePolicy(${1:"mixed_float16"})$0

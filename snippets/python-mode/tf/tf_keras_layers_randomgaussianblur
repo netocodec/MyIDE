@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_randomgaussianblur
+# key: tf_keras_layers_randomgaussianblur
+# group: tf.keras.layers
+# --
+tf.keras.layers.RandomGaussianBlur(factor=${1:1.0}, kernel_size=${2:3}, sigma=${3:1.0})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_json_matchcasesensitivedelimiter
+# key: go_json_matchcasesensitivedelimiter
+# --
+json.MatchCaseSensitiveDelimiter($1)$0

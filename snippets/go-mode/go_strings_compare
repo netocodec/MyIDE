@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_compare
+# key: go_strings_compare
+# --
+strings.Compare($1)$0

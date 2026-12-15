@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Raise HTTPException
+# key: fastapi_http_exception
+# group: FastAPI.Errors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+raise HTTPException(
+    status_code=status.HTTP_${1:404_NOT_FOUND},
+    detail="${2:Item not found}",
+)$0

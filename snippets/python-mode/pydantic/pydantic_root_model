@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: RootModel
+# key: pydantic_root_model
+# group: pydantic.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Pets}(RootModel[${2:list[str]}]):
+    def __iter__(self):
+        return iter(self.root)
+
+    def __getitem__(self, item):
+        return self.root[item]
+$0

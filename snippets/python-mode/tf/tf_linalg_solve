@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_solve
+# key: tf_linalg_solve
+# group: tf.linalg
+# --
+tf.linalg.solve(${1:matrix}, ${2:rhs}, adjoint=${3:False})$0

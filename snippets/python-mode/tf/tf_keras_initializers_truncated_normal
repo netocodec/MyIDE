@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_initializers_truncated_normal
+# key: tf_keras_initializers_truncated_normal
+# group: tf.keras.initializers
+# --
+tf.keras.initializers.truncated_normal(mean=${1:0.0}, stddev=${2:0.05})$0

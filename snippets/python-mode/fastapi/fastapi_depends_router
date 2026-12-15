@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Router-wide dependencies
+# key: fastapi_depends_router
+# group: FastAPI.Dependencies
+# expand-env: ((yas-indent-line 'fixed))
+# --
+router = APIRouter(
+    prefix="/${1:admin}",
+    tags=["$1"],
+    dependencies=[Depends(${2:require_admin})],
+)
+$0

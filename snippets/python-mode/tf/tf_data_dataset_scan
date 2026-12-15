@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_scan
+# key: tf_data_dataset_scan
+# group: tf.data.Dataset
+# --
+${1:dataset} = $1.scan(initial_state=${2:tf.constant(0, tf.int64)}, scan_func=${3:lambda state, x: (state + x, state + x)})$0

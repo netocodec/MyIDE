@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_coordinator_clustercoordinator_done
+# key: tf_distribute_coordinator_clustercoordinator_done
+# group: tf.distribute.coordinator.ClusterCoordinator
+# --
+${1:coordinator}.done()$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_model_predict_on_batch
+# key: tf_keras_model_predict_on_batch
+# group: tf.keras.Model
+# --
+${1:predictions} = ${2:model}.predict_on_batch(${3:x})$0

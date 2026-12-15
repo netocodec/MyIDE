@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: UUID4 field
+# key: pydantic_uuid
+# group: pydantic.types
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:id}: ${2:UUID4} = Field(default_factory=uuid4)
+$0

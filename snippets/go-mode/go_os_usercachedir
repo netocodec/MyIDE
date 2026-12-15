@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_usercachedir
+# key: go_os_usercachedir
+# --
+os.UserCacheDir($1)$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_cutprefix
+# key: go_bytes_cutprefix
+# --
+bytes.CutPrefix($1)$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_max
+# key: go_math_max
+# --
+math.Max($1)$0

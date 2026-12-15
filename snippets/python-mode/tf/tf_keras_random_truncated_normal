@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_random_truncated_normal
+# key: tf_keras_random_truncated_normal
+# group: tf.keras.random
+# --
+tf.keras.random.truncated_normal(${1:shape}, mean=${2:0.0}, stddev=${3:1.0})$0

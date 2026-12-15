@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_experimental_stateless_fold_in
+# key: tf_random_experimental_stateless_fold_in
+# group: tf.random.experimental
+# --
+tf.random.experimental.stateless_fold_in(${1:seed}, ${2:data})$0

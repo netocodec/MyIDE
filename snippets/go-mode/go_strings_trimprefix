@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_trimprefix
+# key: go_strings_trimprefix
+# --
+strings.TrimPrefix($1)$0

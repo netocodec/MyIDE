@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_json_unmarshalarrayfromanylength
+# key: go_json_unmarshalarrayfromanylength
+# --
+json.UnmarshalArrayFromAnyLength($1)$0

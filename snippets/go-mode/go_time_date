@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_time_date
+# key: go_time_date
+# --
+time.Date($1)$0

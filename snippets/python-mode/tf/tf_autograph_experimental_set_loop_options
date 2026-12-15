@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_autograph_experimental_set_loop_options
+# key: tf_autograph_experimental_set_loop_options
+# group: tf.autograph.experimental
+# --
+tf.autograph.experimental.set_loop_options(shape_invariants=[(${1:x}, ${2:tf.TensorShape([None])})])$0

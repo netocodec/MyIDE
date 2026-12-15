@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_autograph_to_code
+# key: tf_autograph_to_code
+# group: tf.autograph
+# --
+tf.autograph.to_code(${1:fn.python_function})$0

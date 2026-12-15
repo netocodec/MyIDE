@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_time_sleep
+# key: go_time_sleep
+# --
+time.Sleep($1)$0

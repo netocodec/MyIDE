@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_toupperspecial
+# key: go_bytes_toupperspecial
+# --
+bytes.ToUpperSpecial($1)$0

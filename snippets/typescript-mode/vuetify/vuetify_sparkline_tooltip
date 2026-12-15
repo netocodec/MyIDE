@@ -1,0 +1,68 @@
+# -*- mode: snippet -*-
+# name: vuetify_sparkline_tooltip
+# key: vuetify_sparkline_tooltip
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="360" title="Response time">
+    <!-- interactive makes the chart focusable and reports the point under the
+         pointer, or the one chosen with the arrow keys, through
+         update:current-index. v-sparkline-tooltip is the tooltip the chart
+         shows for its own tooltip prop; placed by hand it can be anchored to
+         any point of the page: here a readout that stays above the middle of
+         the chart instead of following the pointer. -->
+    <div ref="frame">
+      <v-sparkline
+        :aria-label="\`Response time for the last \${samples.length} hours, in milliseconds\`"
+        color="primary"
+        interactive
+        line-width="2"
+        :model-value="samples"
+        padding="12"
+        role="img"
+        show-markers
+        smooth
+        @update:current-index="onPoint"
+      />
+    </div>
+
+    <v-sparkline-tooltip
+      :index="current"
+      location="top"
+      :model-value="current !== null"
+      :target="anchor"
+      :value="current === null ? 0 : samples[current]"
+    >
+      <template #default="{ index, value }">
+        {{ hoursAgo(index) }}: {{ value }} ms
+      </template>
+    </v-sparkline-tooltip>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { ref, useTemplateRef } from 'vue'
+
+// one sample per hour, oldest first
+const samples = [182, 175, 190, 240, 310, 265, 221, 198, 187, 176, 169, 172]
+
+const frame = useTemplateRef<HTMLElement>('frame')
+
+// index of the highlighted point, or null when there is none
+const current = ref<number | null>(null)
+
+// where the tooltip points: [x, y] in viewport coordinates
+const anchor = ref<[number, number]>()
+
+function onPoint (index: number | null) {
+  const rect = frame.value?.getBoundingClientRect()
+  if (rect) anchor.value = [rect.left + rect.width / 2, rect.top]
+  current.value = index
+}
+
+function hoursAgo (index: number) {
+  const hours = samples.length - 1 - index
+  return hours === 0 ? 'Now' : \`\${hours} h ago\`
+}
+</script>

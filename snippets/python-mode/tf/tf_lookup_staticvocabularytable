@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lookup_staticvocabularytable
+# key: tf_lookup_staticvocabularytable
+# group: tf.lookup
+# --
+tf.lookup.StaticVocabularyTable(${1:initializer}, num_oov_buckets=${2:1})$0

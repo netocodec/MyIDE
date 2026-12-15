@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_debugging_assert_less_equal
+# key: tf_debugging_assert_less_equal
+# group: tf.debugging
+# --
+tf.debugging.assert_less_equal(${1:x}, ${2:y}, message=${3:None})$0

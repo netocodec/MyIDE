@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_switch_case
+# key: tf_switch_case
+# group: tf
+# --
+tf.switch_case(${1:branch_index}, ${2:branch_fns}, default=${3:None})$0

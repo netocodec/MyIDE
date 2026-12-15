@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_parse_example
+# key: tf_io_parse_example
+# group: tf.io
+# --
+tf.io.parse_example(${1:serialized}, ${2:feature_description})$0

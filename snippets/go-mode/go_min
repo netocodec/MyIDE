@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_min
+# key: go_min
+# --
+min(${1:x}, ${2:y})$0

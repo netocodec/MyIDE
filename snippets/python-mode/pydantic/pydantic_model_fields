@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Iterate model_fields
+# key: pydantic_model_fields
+# group: pydantic.methods
+# expand-env: ((yas-indent-line 'fixed))
+# --
+for ${1:name}, ${2:field_info} in ${3:Model}.model_fields.items():
+    ${0:print($1, $2.annotation)}

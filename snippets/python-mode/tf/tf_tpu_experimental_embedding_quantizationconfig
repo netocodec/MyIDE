@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tpu_experimental_embedding_quantizationconfig
+# key: tf_tpu_experimental_embedding_quantizationconfig
+# group: tf.tpu.experimental.embedding
+# --
+tf.tpu.experimental.embedding.QuantizationConfig(${1:num_buckets}, ${2:lower}, ${3:upper})$0

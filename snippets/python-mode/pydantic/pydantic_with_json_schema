@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: WithJsonSchema annotation
+# key: pydantic_with_json_schema
+# group: pydantic.json_schema
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:field}: Annotated[${2:int}, WithJsonSchema({'type': '${3:integer}', 'examples': [${4:1, 0, -1}]})]
+$0

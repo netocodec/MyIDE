@@ -1,0 +1,38 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Pure ASGI middleware (request ID, streaming-safe)
+# key: fastapi_asgi_middleware
+# group: FastAPI.Middleware
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import uuid
+
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
+
+
+class ${1:RequestId}Middleware:
+    """Pure ASGI: no BaseHTTPMiddleware overhead, safe with streaming responses."""
+
+    header = b"${2:x-request-id}"
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        headers = dict(scope["headers"])
+        request_id = headers.get(self.header) or uuid.uuid4().hex.encode()
+        scope.setdefault("state", {})["request_id"] = request_id.decode()
+
+        async def send_wrapper(message: Message) -> None:
+            if message["type"] == "http.response.start":
+                message.setdefault("headers", []).append((self.header, request_id))
+            await send(message)
+
+        await self.app(scope, receive, send_wrapper)
+
+
+# app.add_middleware($1Middleware)
+$0

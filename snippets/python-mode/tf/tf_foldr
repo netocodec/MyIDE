@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_foldr
+# key: tf_foldr
+# group: tf
+# --
+tf.foldr(${1:lambda acc, x: acc + x}, ${2:elems})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_optimizer_get_jit
+# key: tf_config_optimizer_get_jit
+# group: tf.config.optimizer
+# --
+tf.config.optimizer.get_jit()$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_logical_or
+# key: tf_logical_or
+# group: tf
+# --
+tf.logical_or(${1:x}, ${2:y})$0

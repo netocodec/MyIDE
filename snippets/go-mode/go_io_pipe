@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_io_pipe
+# key: go_io_pipe
+# --
+io.Pipe($1)$0

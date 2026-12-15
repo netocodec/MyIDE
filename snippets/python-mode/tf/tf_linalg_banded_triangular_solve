@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_banded_triangular_solve
+# key: tf_linalg_banded_triangular_solve
+# group: tf.linalg
+# --
+tf.linalg.banded_triangular_solve(${1:bands}, ${2:rhs}, lower=${3:True}, adjoint=${4:False})$0

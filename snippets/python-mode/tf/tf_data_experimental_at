@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_at
+# key: tf_data_experimental_at
+# group: tf.data.experimental
+# --
+tf.data.experimental.at(${1:dataset}, ${2:index})$0

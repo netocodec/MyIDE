@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_debugging_assert_less
+# key: tf_debugging_assert_less
+# group: tf.debugging
+# --
+tf.debugging.assert_less(${1:x}, ${2:y}, message=${3:None})$0

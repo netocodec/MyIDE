@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_coordinator_clustercoordinator_create_per_worker_dataset
+# key: tf_distribute_coordinator_clustercoordinator_create_per_worker_dataset
+# group: tf.distribute.coordinator.ClusterCoordinator
+# --
+${1:per_worker_dataset} = ${2:coordinator}.create_per_worker_dataset(${3:dataset_fn})$0

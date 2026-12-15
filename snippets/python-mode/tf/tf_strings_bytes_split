@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_strings_bytes_split
+# key: tf_strings_bytes_split
+# group: tf.strings
+# --
+tf.strings.bytes_split(${1:input})$0

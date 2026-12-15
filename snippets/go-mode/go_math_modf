@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_modf
+# key: go_math_modf
+# --
+math.Modf($1)$0

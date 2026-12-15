@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_generator_reset_from_seed
+# key: tf_random_generator_reset_from_seed
+# group: tf.random.Generator
+# --
+${1:rng}.reset_from_seed(${2:42})$0

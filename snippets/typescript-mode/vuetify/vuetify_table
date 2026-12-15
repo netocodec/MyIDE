@@ -1,0 +1,58 @@
+# -*- mode: snippet -*-
+# name: vuetify_table
+# key: vuetify_table
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-table only styles a plain HTML table; use v-data-table when rows need
+       sorting, paging or selection -->
+  <v-table density="comfortable" hover>
+    <template #caption>
+      <caption class="text-start text-body-small text-medium-emphasis pa-4">
+        What each plan includes
+      </caption>
+    </template>
+
+    <thead>
+      <tr>
+        <th scope="col">Feature</th>
+        <th
+          v-for="plan in plans"
+          :key="plan"
+          class="text-end"
+          scope="col"
+        >
+          {{ plan }}
+        </th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr v-for="row in rows" :key="row.feature">
+        <th class="font-weight-regular" scope="row">{{ row.feature }}</th>
+        <td v-for="(value, index) in row.values" :key="plans[index]" class="text-end">
+          {{ value }}
+        </td>
+      </tr>
+    </tbody>
+  </v-table>
+</template>
+
+<script setup lang="ts">
+interface FeatureRow {
+  feature: string
+  // one value per plan, in the order of \`plans\`
+  values: string[]
+}
+
+const plans = ['Free', 'Team', 'Enterprise']
+
+const rows: FeatureRow[] = [
+  { feature: 'Projects', values: ['3', 'Unlimited', 'Unlimited'] },
+  { feature: 'Members', values: ['1', '25', 'Unlimited'] },
+  { feature: 'Storage', values: ['1 GB', '100 GB', '1 TB'] },
+  { feature: 'Audit log', values: ['No', '30 days', '1 year'] },
+  { feature: 'Support', values: ['Community', 'Email', 'Dedicated manager'] },
+]
+</script>

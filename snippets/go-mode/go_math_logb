@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_logb
+# key: go_math_logb
+# --
+math.Logb($1)$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: response
+# key: response
+# --
+response()->json(${1:[]}, ${2:200})$0

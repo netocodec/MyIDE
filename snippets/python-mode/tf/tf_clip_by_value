@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_clip_by_value
+# key: tf_clip_by_value
+# group: tf
+# --
+tf.clip_by_value(${1:t}, clip_value_min=${2:0.0}, clip_value_max=${3:1.0})$0

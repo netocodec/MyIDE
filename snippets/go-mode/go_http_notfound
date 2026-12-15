@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_notfound
+# key: go_http_notfound
+# --
+http.NotFound($1)$0

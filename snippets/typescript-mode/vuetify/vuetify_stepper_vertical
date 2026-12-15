@@ -1,0 +1,75 @@
+# -*- mode: snippet -*-
+# name: vuetify_stepper_vertical
+# key: vuetify_stepper_vertical
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- the vertical stepper shows every step title at once and opens the
+       content of the current one below it, which suits narrow screens and
+       longer step content. As with v-stepper, items builds the steps and the
+       slots item.1, item.2, ... hold their content. -->
+  <v-stepper-vertical v-model="step" color="primary" :items="steps">
+    <template #item.1>
+      <v-text-field
+        v-model="workspace"
+        hide-details="auto"
+        label="Workspace name"
+        max-width="360"
+      />
+    </template>
+
+    <template #item.2>
+      <v-radio-group v-model="plan" hide-details label="Plan">
+        <v-radio label="Free, for up to 3 people" value="free" />
+        <v-radio label="Team, \$12 per person each month" value="team" />
+      </v-radio-group>
+    </template>
+
+    <template #item.3>
+      <p class="text-body-medium ma-0">
+        <strong>{{ workspace.trim() }}</strong> will be created on the
+        {{ plan === 'team' ? 'Team' : 'Free' }} plan.
+      </p>
+    </template>
+
+    <!-- the next slot draws the "Next" button of every step and receives that
+         step's own number. A bare v-btn takes over the usual text, colour
+         and style. The first step cannot be left without a name, and on the
+         last one, where "Next" has nowhere to go, the button creates the
+         workspace. -->
+    <template #next="{ next, step: own }">
+      <v-btn v-if="own === titles.length" text="Create workspace" variant="flat" @click="create" />
+      <v-btn v-else :disabled="own === 1 && !workspace.trim()" @click="next" />
+    </template>
+  </v-stepper-vertical>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+
+type Plan = 'free' | 'team'
+
+const emit = defineEmits<{
+  create: [workspace: { name: string, plan: Plan }]
+}>()
+
+const titles = ['Name your workspace', 'Choose a plan', 'Confirm']
+
+// steps are numbered from 1
+const step = ref(1)
+
+// props of an item are passed on to its step; the stepper does not mark
+// finished steps by itself, hence complete
+const steps = computed(() => titles.map((title, index) => ({
+  title,
+  props: { complete: step.value > index + 1 },
+})))
+
+const workspace = ref('')
+const plan = ref<Plan>('free')
+
+function create () {
+  emit('create', { name: workspace.value.trim(), plan: plan.value })
+}
+</script>

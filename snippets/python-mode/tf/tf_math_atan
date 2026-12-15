@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_atan
+# key: tf_math_atan
+# group: tf.math
+# --
+tf.math.atan(${1:x})$0

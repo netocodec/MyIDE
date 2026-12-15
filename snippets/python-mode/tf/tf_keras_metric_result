@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metric_result
+# key: tf_keras_metric_result
+# group: tf.keras.Metric
+# --
+${1:metric}.result()$0

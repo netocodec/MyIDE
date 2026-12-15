@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: EmailStr field (needs email-validator)
+# key: pydantic_email_str
+# group: pydantic.networks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:email}: EmailStr
+$0

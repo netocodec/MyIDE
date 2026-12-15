@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_gather_nd
+# key: tf_gather_nd
+# group: tf
+# --
+tf.gather_nd(${1:params}, ${2:indices})$0

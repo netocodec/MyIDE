@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_segment_sqrt_n
+# key: tf_sparse_segment_sqrt_n
+# group: tf.sparse
+# --
+tf.sparse.segment_sqrt_n(${1:data}, ${2:indices}, ${3:segment_ids})$0

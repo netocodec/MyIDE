@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_reduce
+# key: tf_data_dataset_reduce
+# group: tf.data.Dataset
+# --
+${1:result} = ${2:dataset}.reduce(initial_state=${3:tf.constant(0, tf.int64)}, reduce_func=${4:lambda state, x: state + x})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tpu_experimental_embedding_serving_embedding_lookup
+# key: tf_tpu_experimental_embedding_serving_embedding_lookup
+# group: tf.tpu.experimental.embedding
+# --
+tf.tpu.experimental.embedding.serving_embedding_lookup(${1:inputs}, ${2:weights}, ${3:tables}, ${4:feature_config})$0

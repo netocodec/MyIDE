@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: vuetify_responsive
+# key: vuetify_responsive
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-responsive keeps its content at a fixed aspect ratio at any width:
+       the usual way to embed a player, a map or a canvas. The content fills
+       the box. -->
+  <v-responsive :aspect-ratio="16 / 9" class="border rounded-lg" max-width="640">
+    <iframe
+      allowfullscreen
+      class="w-100 h-100 border-0"
+      loading="lazy"
+      :src="src"
+      :title="title"
+    />
+  </v-responsive>
+</template>
+
+<script setup lang="ts">
+withDefaults(defineProps<{
+  // address of the page to embed
+  src?: string
+  // says what the frame contains, for assistive technology
+  title?: string
+}>(), {
+  src: 'about:blank',
+  title: 'Embedded content',
+})
+</script>

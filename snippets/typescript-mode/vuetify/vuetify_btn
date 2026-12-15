@@ -1,0 +1,51 @@
+# -*- mode: snippet -*-
+# name: vuetify_btn
+# key: vuetify_btn
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div class="d-flex flex-wrap align-center ga-3">
+    <v-btn
+      color="primary"
+      prepend-icon="mdi-content-save-outline"
+      :loading="saving"
+      @click="save"
+    >
+      Save changes
+    </v-btn>
+
+    <v-btn variant="tonal" color="primary">Preview</v-btn>
+
+    <v-btn variant="outlined">Cancel</v-btn>
+
+    <v-btn variant="text" append-icon="mdi-open-in-new" href="https://vuetifyjs.com" target="_blank" rel="noopener">
+      Documentation
+    </v-btn>
+
+    <v-btn
+      aria-label="Delete item"
+      color="error"
+      icon="mdi-trash-can-outline"
+      size="small"
+      variant="text"
+    />
+
+    <v-btn disabled>Unavailable</v-btn>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const saving = ref(false)
+
+async function save () {
+  saving.value = true
+  try {
+    await new Promise<void>((resolve) => setTimeout(resolve, 1200))
+  } finally {
+    saving.value = false
+  }
+}
+</script>

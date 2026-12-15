@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_saved_model_loadoptions
+# key: tf_saved_model_loadoptions
+# group: tf.saved_model
+# --
+tf.saved_model.LoadOptions($1)$0

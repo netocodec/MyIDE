@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_lastindex
+# key: go_bytes_lastindex
+# --
+bytes.LastIndex($1)$0

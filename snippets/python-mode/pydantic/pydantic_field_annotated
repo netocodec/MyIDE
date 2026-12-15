@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Annotated field with Field
+# key: pydantic_field_annotated
+# group: pydantic.fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:name}: Annotated[${2:int}, Field(${3:gt=0})]
+$0

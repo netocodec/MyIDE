@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_unpack_x_y_sample_weight
+# key: tf_keras_utils_unpack_x_y_sample_weight
+# group: tf.keras.utils
+# --
+tf.keras.utils.unpack_x_y_sample_weight(${1:data})$0

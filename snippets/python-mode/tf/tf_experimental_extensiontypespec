@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_extensiontypespec
+# key: tf_experimental_extensiontypespec
+# group: tf.experimental
+# --
+isinstance(${1:spec}, tf.experimental.ExtensionTypeSpec)$0

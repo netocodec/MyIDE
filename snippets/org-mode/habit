@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: Habit and mood check-in
+# key: habit
+# --
+* Daily check-in $(format-time-string "<%Y-%m-%d %a>")
+SCHEDULED: $(format-time-string "<%Y-%m-%d %a .+1d>")
+:PROPERTIES:
+:STYLE: habit
+:END:
+Mood: ${1:$$(yas-choose-value '("Great" "Good" "Okay" "Low" "Bad"))}
+Energy: ${2:$$(yas-choose-value '("High" "Medium" "Low"))}
+- [ ] Exercise
+- [ ] Reading
+- [ ] Water (2 L)
+- [ ] Sleep 7+ hours
+Notes: $0

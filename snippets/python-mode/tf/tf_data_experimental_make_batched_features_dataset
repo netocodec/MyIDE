@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_make_batched_features_dataset
+# key: tf_data_experimental_make_batched_features_dataset
+# group: tf.data.experimental
+# --
+tf.data.experimental.make_batched_features_dataset(${1:file_pattern}, ${2:batch_size}, ${3:features})$0

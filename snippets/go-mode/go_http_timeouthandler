@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_timeouthandler
+# key: go_http_timeouthandler
+# --
+http.TimeoutHandler($1)$0

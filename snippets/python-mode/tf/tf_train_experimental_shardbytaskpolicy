@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_experimental_shardbytaskpolicy
+# key: tf_train_experimental_shardbytaskpolicy
+# group: tf.train.experimental
+# --
+tf.train.experimental.ShardByTaskPolicy()$0

@@ -1,0 +1,48 @@
+# -*- mode: snippet -*-
+# name: vuetify_btn_toggle
+# key: vuetify_btn_toggle
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div class="d-flex flex-wrap align-center ga-4">
+    <v-btn-toggle
+      v-model="alignment"
+      aria-label="Text alignment"
+      color="primary"
+      density="comfortable"
+      divided
+      mandatory
+      variant="outlined"
+    >
+      <v-btn aria-label="Align left" icon="mdi-format-align-left" value="left" />
+      <v-btn aria-label="Align center" icon="mdi-format-align-center" value="center" />
+      <v-btn aria-label="Align right" icon="mdi-format-align-right" value="right" />
+      <v-btn aria-label="Justify" icon="mdi-format-align-justify" value="justify" />
+    </v-btn-toggle>
+
+    <v-btn-toggle
+      v-model="formats"
+      aria-label="Text style"
+      color="primary"
+      density="comfortable"
+      divided
+      multiple
+      variant="outlined"
+    >
+      <v-btn aria-label="Bold" icon="mdi-format-bold" value="bold" />
+      <v-btn aria-label="Italic" icon="mdi-format-italic" value="italic" />
+      <v-btn aria-label="Underline" icon="mdi-format-underline" value="underline" />
+    </v-btn-toggle>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+type Alignment = 'left' | 'center' | 'right' | 'justify'
+type Format = 'bold' | 'italic' | 'underline'
+
+const alignment = ref<Alignment>('left')
+const formats = ref<Format[]>(['bold'])
+</script>

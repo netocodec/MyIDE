@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_reverse
+# key: tf_reverse
+# group: tf
+# --
+tf.reverse(${1:tensor}, ${2:axis})$0

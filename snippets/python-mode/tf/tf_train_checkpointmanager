@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_checkpointmanager
+# key: tf_train_checkpointmanager
+# group: tf.train
+# --
+tf.train.CheckpointManager(${1:checkpoint}, directory=${2:"checkpoints"}, max_to_keep=${3:3})$0

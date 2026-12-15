@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: session flash
+# key: session
+# --
+session()->flash('${1:status}', '${2:message}')$0

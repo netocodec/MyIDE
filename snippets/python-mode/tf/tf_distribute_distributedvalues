@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_distributedvalues
+# key: tf_distribute_distributedvalues
+# group: tf.distribute
+# --
+isinstance(${1:value}, tf.distribute.DistributedValues)$0

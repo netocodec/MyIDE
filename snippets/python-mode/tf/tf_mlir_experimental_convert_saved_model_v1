@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_mlir_experimental_convert_saved_model_v1
+# key: tf_mlir_experimental_convert_saved_model_v1
+# group: tf.mlir.experimental
+# --
+tf.mlir.experimental.convert_saved_model_v1(${1:saved_model_path}, ${2:exported_names}, ${3:tags}, ${4:lift_variables}, ${5:include_variables_in_initializers})$0

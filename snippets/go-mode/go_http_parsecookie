@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_parsecookie
+# key: go_http_parsecookie
+# --
+http.ParseCookie($1)$0

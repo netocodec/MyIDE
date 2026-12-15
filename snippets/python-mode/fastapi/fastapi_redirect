@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: FastAPI: RedirectResponse
+# key: fastapi_redirect
+# group: FastAPI.Responses
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from fastapi.responses import RedirectResponse
+
+
+@${1:router}.get("${2:/old}", response_class=RedirectResponse, status_code=${3:307})
+async def ${4:redirect}() -> str:
+    return "${5:/new}"
+$0

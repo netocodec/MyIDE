@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_generator_make_seeds
+# key: tf_random_generator_make_seeds
+# group: tf.random.Generator
+# --
+${1:rng}.make_seeds(${2:2})$0

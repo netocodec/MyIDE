@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: FastAPI: GET endpoint returning one resource
+# key: fastapi_get
+# group: FastAPI.Routing
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@${1:router}.get("/{${2:item_id}}")
+async def ${3:get_item}($2: ${4:int}) -> ${5:ItemPublic}:
+    $0

@@ -1,0 +1,105 @@
+# -*- mode: snippet -*-
+# name: vuetify_date_picker_controls
+# key: vuetify_date_picker_controls
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="360">
+    <!-- v-date-picker-controls is the bar a date picker uses to move between
+         months and years. It keeps no state: the texts come in as props and
+         every button reports back with an event, so it can drive any view
+         that shows one month at a time. disabled takes the names of the
+         buttons to switch off. -->
+    <v-date-picker-controls
+      :disabled="disabled"
+      :month-text="monthName"
+      :year-text="String(year)"
+      @click:month="toggle('months')"
+      @click:next="step(1)"
+      @click:next-year="step(12)"
+      @click:prev="step(-1)"
+      @click:prev-year="step(-12)"
+      @click:year="toggle('years')"
+    />
+
+    <v-divider />
+
+    <!-- the two labels open the grids a date picker uses for the same job -->
+    <v-date-picker-months
+      v-if="panel === 'months'"
+      color="primary"
+      :max="today"
+      :min="earliest"
+      :model-value="month"
+      :year="year"
+      @escape="panel = null"
+      @update:model-value="pick(year, \$event)"
+    />
+    <v-date-picker-years
+      v-else-if="panel === 'years'"
+      color="primary"
+      :max="today"
+      :min="earliest"
+      :model-value="year"
+      @escape="panel = null"
+      @update:model-value="pick(\$event, month)"
+    />
+    <v-card-text v-else aria-live="polite">
+      Showing the report for <strong>{{ monthName }} {{ year }}</strong>.
+    </v-card-text>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+
+type Target = 'prev-month' | 'next-month' | 'prev-year' | 'next-year'
+
+// reports exist from January five years back up to the current month
+const today = new Date()
+const earliest = new Date(today.getFullYear() - 5, 0, 1)
+
+const monthFormat = new Intl.DateTimeFormat('en-US', { month: 'long' })
+
+// the month (0 to 11) and the year on show
+const month = ref(today.getMonth())
+const year = ref(today.getFullYear())
+
+// which grid is open, if any
+const panel = ref<'months' | 'years' | null>(null)
+
+const monthName = computed(() => monthFormat.format(new Date(year.value, month.value, 1)))
+
+// a month as one number, so that periods can be compared and stepped
+const toIndex = (y: number, m: number) => y * 12 + m
+const first = toIndex(earliest.getFullYear(), earliest.getMonth())
+const last = toIndex(today.getFullYear(), today.getMonth())
+const current = computed(() => toIndex(year.value, month.value))
+
+// the buttons that would leave the range of reports
+const disabled = computed(() => {
+  const targets: Target[] = []
+  if (current.value - 1 < first) targets.push('prev-month')
+  if (current.value + 1 > last) targets.push('next-month')
+  if (current.value - 12 < first) targets.push('prev-year')
+  if (current.value + 12 > last) targets.push('next-year')
+  return targets
+})
+
+// shows the given month, moved into the range if it lies outside
+function pick (y: number, m: number) {
+  const target = Math.min(last, Math.max(first, toIndex(y, m)))
+  year.value = Math.floor(target / 12)
+  month.value = target % 12
+  panel.value = null
+}
+
+function step (months: number) {
+  pick(year.value, month.value + months)
+}
+
+function toggle (name: 'months' | 'years') {
+  panel.value = panel.value === name ? null : name
+}
+</script>

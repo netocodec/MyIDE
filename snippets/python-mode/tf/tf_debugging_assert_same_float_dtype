@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_debugging_assert_same_float_dtype
+# key: tf_debugging_assert_same_float_dtype
+# group: tf.debugging
+# --
+tf.debugging.assert_same_float_dtype([${1:x}, ${2:y}])$0

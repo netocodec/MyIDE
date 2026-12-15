@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_conv2d_transpose
+# key: tf_nn_conv2d_transpose
+# group: tf.nn
+# --
+tf.nn.conv2d_transpose(${1:input}, ${2:filters}, output_shape=${3:output_shape}, strides=${4:2}, padding=${5:"SAME"})$0

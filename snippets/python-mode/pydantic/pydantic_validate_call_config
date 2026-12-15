@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: @validate_call with config
+# key: pydantic_validate_call_config
+# group: pydantic.validators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@validate_call(config=ConfigDict(${1:arbitrary_types_allowed=True}))
+def ${2:func}(${3:arg}: ${4:Annotated[int, Field(gt=10)]}) -> ${5:None}:
+    ${0:...}

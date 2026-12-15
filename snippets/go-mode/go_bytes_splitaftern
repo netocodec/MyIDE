@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_splitaftern
+# key: go_bytes_splitaftern
+# --
+bytes.SplitAfterN($1)$0

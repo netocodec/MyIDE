@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_job_name
+# key: tf_experimental_dtensor_job_name
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.job_name()$0

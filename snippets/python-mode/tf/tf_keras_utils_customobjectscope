@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_customobjectscope
+# key: tf_keras_utils_customobjectscope
+# group: tf.keras.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with tf.keras.utils.CustomObjectScope(${1:\{"MyLayer": MyLayer\}}):
+    ${2:model} = tf.keras.models.load_model(${3:"model.keras"})$0

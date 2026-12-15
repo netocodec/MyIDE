@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_rename
+# key: go_os_rename
+# --
+os.Rename($1)$0

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_graph
+# key: tf_graph
+# group: tf
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:graph} = tf.Graph()
+with $1.as_default():
+    ${2:pass}$0

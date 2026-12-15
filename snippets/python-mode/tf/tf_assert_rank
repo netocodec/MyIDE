@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_assert_rank
+# key: tf_assert_rank
+# group: tf
+# --
+tf.assert_rank(${1:x}, ${2:rank}, message=${3:None})$0

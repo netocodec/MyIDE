@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_sort_search
+# key: go_sort_search
+# --
+sort.Search($1)$0

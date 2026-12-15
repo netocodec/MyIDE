@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_reduceop
+# key: tf_distribute_reduceop
+# group: tf.distribute
+# --
+tf.distribute.ReduceOp.${1:SUM}$0

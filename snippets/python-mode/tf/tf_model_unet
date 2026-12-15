@@ -1,0 +1,63 @@
+# -*- mode: snippet -*-
+# name: tf_model_unet
+# key: tf_model_unet
+# group: tf.model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def ${1:unet_model}(img_size, num_classes):
+    inputs = tf.keras.Input(shape=img_size + (3,))
+
+    # Entry block
+    x = tf.keras.layers.Conv2D(32, 3, strides=2, padding="same")(inputs)
+    x = tf.keras.layers.BatchNormalization()(x)
+    x = tf.keras.layers.Activation("relu")(x)
+
+    previous_block_activation = x  # Set aside residual
+
+    # Downsampling: blocks are identical apart from the feature depth
+    for filters in [64, 128, 256]:
+        x = tf.keras.layers.Activation("relu")(x)
+        x = tf.keras.layers.SeparableConv2D(filters, 3, padding="same")(x)
+        x = tf.keras.layers.BatchNormalization()(x)
+
+        x = tf.keras.layers.Activation("relu")(x)
+        x = tf.keras.layers.SeparableConv2D(filters, 3, padding="same")(x)
+        x = tf.keras.layers.BatchNormalization()(x)
+
+        x = tf.keras.layers.MaxPooling2D(3, strides=2, padding="same")(x)
+
+        # Project residual
+        residual = tf.keras.layers.Conv2D(filters, 1, strides=2, padding="same")(
+            previous_block_activation
+        )
+        x = tf.keras.layers.Add()([x, residual])
+        previous_block_activation = x  # Set aside next residual
+
+    # Upsampling
+    for filters in [256, 128, 64, 32]:
+        x = tf.keras.layers.Activation("relu")(x)
+        x = tf.keras.layers.Conv2DTranspose(filters, 3, padding="same")(x)
+        x = tf.keras.layers.BatchNormalization()(x)
+
+        x = tf.keras.layers.Activation("relu")(x)
+        x = tf.keras.layers.Conv2DTranspose(filters, 3, padding="same")(x)
+        x = tf.keras.layers.BatchNormalization()(x)
+
+        x = tf.keras.layers.UpSampling2D(2)(x)
+
+        # Project residual
+        residual = tf.keras.layers.UpSampling2D(2)(previous_block_activation)
+        residual = tf.keras.layers.Conv2D(filters, 1, padding="same")(residual)
+        x = tf.keras.layers.Add()([x, residual])
+        previous_block_activation = x  # Set aside next residual
+
+    # Per-pixel classification layer
+    outputs = tf.keras.layers.Conv2D(num_classes, 3, activation="softmax", padding="same")(x)
+    return tf.keras.Model(inputs, outputs)
+
+
+${2:model} = $1(img_size=${3:(160, 160)}, num_classes=${4:3})
+$2.compile(
+    optimizer=tf.keras.optimizers.Adam(${5:1e-4}),
+    loss="sparse_categorical_crossentropy",
+)$0

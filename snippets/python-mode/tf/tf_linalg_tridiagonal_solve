@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_tridiagonal_solve
+# key: tf_linalg_tridiagonal_solve
+# group: tf.linalg
+# --
+tf.linalg.tridiagonal_solve(${1:diagonals}, ${2:rhs})$0

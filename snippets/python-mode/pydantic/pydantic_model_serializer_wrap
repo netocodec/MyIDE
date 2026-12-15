@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: @model_serializer mode='wrap'
+# key: pydantic_model_serializer_wrap
+# group: pydantic.serializers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@model_serializer(mode='wrap')
+def ${1:serialize_model}(self, handler: SerializerFunctionWrapHandler) -> dict[str, object]:
+    serialized = handler(self)
+    ${2:serialized['${3:extra}'] = ${4:value}}
+    return serialized
+$0

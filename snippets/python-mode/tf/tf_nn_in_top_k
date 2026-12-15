@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_in_top_k
+# key: tf_nn_in_top_k
+# group: tf.nn
+# --
+tf.nn.in_top_k(${1:targets}, ${2:predictions}, ${3:k})$0

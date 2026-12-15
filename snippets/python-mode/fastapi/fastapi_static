@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Serve static files
+# key: fastapi_static
+# group: FastAPI.App
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from fastapi.staticfiles import StaticFiles
+
+app.mount("${1:/static}", StaticFiles(directory="${2:static}"), name="${3:static}")
+$0

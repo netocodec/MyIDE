@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_from_tensor_slices
+# key: tf_data_dataset_from_tensor_slices
+# group: tf.data.Dataset
+# --
+${1:dataset} = tf.data.Dataset.from_tensor_slices((${2:features}, ${3:labels}))$0

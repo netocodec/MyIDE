@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dynamicraggedshape
+# key: tf_experimental_dynamicraggedshape
+# group: tf.experimental
+# --
+tf.experimental.DynamicRaggedShape.from_lengths(${1:[2, (2, 1), 3]})$0

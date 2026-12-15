@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_cluster_resolver_kubernetesexecutablelocation
+# key: tf_distribute_cluster_resolver_kubernetesexecutablelocation
+# group: tf.distribute.cluster_resolver
+# --
+tf.distribute.cluster_resolver.KubernetesExecutableLocation.${1:WITHIN_CLUSTER}$0

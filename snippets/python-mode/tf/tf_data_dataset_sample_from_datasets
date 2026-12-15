@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_sample_from_datasets
+# key: tf_data_dataset_sample_from_datasets
+# group: tf.data.Dataset
+# --
+${1:dataset} = tf.data.Dataset.sample_from_datasets([${2:ds_a}, ${3:ds_b}], weights=[${4:0.5}, ${5:0.5}])$0

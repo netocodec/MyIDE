@@ -1,0 +1,46 @@
+# -*- mode: snippet -*-
+# name: vuetify_file_upload_item
+# key: vuetify_file_upload_item
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-file-upload
+    v-model="files"
+    clearable
+    multiple
+    name="files"
+    show-size
+  >
+    <!-- the item slot customises each row of the built-in list; binding its
+         props keeps the file, size and remove handling wired up. The clear
+         slot replaces the remove button, which needs an accessible name. -->
+    <template #item="{ file, props: itemProps }">
+      <v-file-upload-item v-bind="itemProps" :prepend-icon="iconFor(file)">
+        <template #clear="{ props: clearProps }">
+          <v-btn
+            v-bind="clearProps"
+            :aria-label="\`Remove \${file.name}\`"
+            color="error"
+            icon="mdi-trash-can-outline"
+            size="small"
+            variant="text"
+          />
+        </template>
+      </v-file-upload-item>
+    </template>
+  </v-file-upload>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const files = ref<File[]>([])
+
+function iconFor (file: File) {
+  if (file.type.startsWith('image/')) return 'mdi-file-image-outline'
+  if (file.type === 'application/pdf') return 'mdi-file-pdf-box'
+  if (file.type.startsWith('text/')) return 'mdi-file-document-outline'
+  return 'mdi-file-outline'
+}
+</script>

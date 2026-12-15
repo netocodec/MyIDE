@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_dim
+# key: go_math_dim
+# --
+math.Dim($1)$0

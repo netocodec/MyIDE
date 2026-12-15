@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_upsampling2d
+# key: tf_keras_layers_upsampling2d
+# group: tf.keras.layers
+# --
+tf.keras.layers.UpSampling2D(size=${1:2}, interpolation=${2:"nearest"})$0

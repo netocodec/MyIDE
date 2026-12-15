@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_experimental_collectivehints
+# key: tf_distribute_experimental_collectivehints
+# group: tf.distribute.experimental
+# --
+tf.distribute.experimental.CollectiveHints($1)$0

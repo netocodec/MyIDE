@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_categoricalhinge
+# key: tf_keras_metrics_categoricalhinge
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.CategoricalHinge($1)$0

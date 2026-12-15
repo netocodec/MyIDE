@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_textvectorization
+# key: tf_keras_layers_textvectorization
+# group: tf.keras.layers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:vectorizer} = tf.keras.layers.TextVectorization(
+    max_tokens=${2:10000},
+    output_mode=${3:"int"},
+    output_sequence_length=${4:250},
+)
+$1.adapt(${5:text_dataset})$0

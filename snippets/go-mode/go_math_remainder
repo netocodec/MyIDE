@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_remainder
+# key: go_math_remainder
+# --
+math.Remainder($1)$0

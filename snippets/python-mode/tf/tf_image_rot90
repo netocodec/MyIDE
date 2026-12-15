@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_rot90
+# key: tf_image_rot90
+# group: tf.image
+# --
+tf.image.rot90(${1:image}, k=${2:1})$0

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_keras_device
+# key: tf_keras_device
+# group: tf.keras
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with tf.keras.device(${1:"gpu:0"}):
+    ${2:pass}$0

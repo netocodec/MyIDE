@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_separableconvolution1d
+# key: tf_keras_layers_separableconvolution1d
+# group: tf.keras.layers
+# --
+tf.keras.layers.SeparableConvolution1D(${1:64}, ${2:3}, padding=${3:"same"}, activation=${4:"relu"})$0

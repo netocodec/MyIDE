@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_zeros_like
+# key: tf_zeros_like
+# group: tf
+# --
+tf.zeros_like(${1:input})$0

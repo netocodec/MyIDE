@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layer
+# key: tf_keras_layer
+# group: tf.keras
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Linear}(tf.keras.Layer):
+    def __init__(self, ${2:units}=${3:32}, **kwargs):
+        super().__init__(**kwargs)
+        self.$2 = $2
+
+    def build(self, input_shape):
+        self.kernel = self.add_weight(
+            shape=(input_shape[-1], self.$2),
+            initializer=${4:"glorot_uniform"},
+            trainable=True,
+            name="kernel",
+        )
+        self.bias = self.add_weight(
+            shape=(self.$2,), initializer="zeros", trainable=True, name="bias"
+        )
+
+    def call(self, inputs):
+        return tf.matmul(inputs, self.kernel) + self.bias
+
+    def get_config(self):
+        config = super().get_config()
+        config.update({"$2": self.$2})
+        return config$0

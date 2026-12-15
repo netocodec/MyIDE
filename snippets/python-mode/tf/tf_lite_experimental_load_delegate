@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lite_experimental_load_delegate
+# key: tf_lite_experimental_load_delegate
+# group: tf.lite.experimental
+# --
+tf.lite.experimental.load_delegate(${1:library})$0

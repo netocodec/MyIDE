@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_error
+# key: go_http_error
+# --
+http.Error($1)$0

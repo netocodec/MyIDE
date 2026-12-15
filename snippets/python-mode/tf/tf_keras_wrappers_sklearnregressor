@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_wrappers_sklearnregressor
+# key: tf_keras_wrappers_sklearnregressor
+# group: tf.keras.wrappers
+# --
+tf.keras.wrappers.SKLearnRegressor(${1:model})$0

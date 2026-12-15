@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_categorical
+# key: tf_random_categorical
+# group: tf.random
+# --
+tf.random.categorical(${1:logits}, num_samples=${2:1})$0

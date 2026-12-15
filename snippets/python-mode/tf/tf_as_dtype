@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_as_dtype
+# key: tf_as_dtype
+# group: tf
+# --
+tf.as_dtype(${1:type_value})$0

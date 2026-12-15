@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_stateless_normal
+# key: tf_random_stateless_normal
+# group: tf.random
+# --
+tf.random.stateless_normal(${1:shape}, ${2:seed}, mean=${3:0.0}, stddev=${4:1.0})$0

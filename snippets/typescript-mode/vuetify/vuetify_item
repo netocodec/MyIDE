@@ -1,0 +1,102 @@
+# -*- mode: snippet -*-
+# name: vuetify_item
+# key: vuetify_item
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div class="gallery">
+    <v-img
+      :alt="current.alt"
+      aspect-ratio="4/3"
+      class="mb-3"
+      cover
+      rounded="lg"
+      :src="current.large"
+    />
+
+    <!-- mandatory keeps exactly one picture chosen. Each v-item hands its
+         state to the slot; a real button makes every thumbnail focusable and
+         operable from the keyboard, and aria-pressed tells which one is on. -->
+    <v-item-group
+      v-model="selected"
+      aria-label="Product pictures"
+      class="d-flex ga-2"
+      mandatory
+      role="group"
+    >
+      <v-item
+        v-for="(picture, index) in pictures"
+        :key="picture.id"
+        v-slot="{ isSelected, toggle }"
+        :value="picture.id"
+      >
+        <button
+          :aria-label="\`Picture \${index + 1} of \${pictures.length}: \${picture.alt}\`"
+          :aria-pressed="isSelected"
+          class="gallery__thumbnail"
+          :class="{ 'gallery__thumbnail--selected': isSelected }"
+          type="button"
+          @click="toggle"
+        >
+          <img alt="" height="60" loading="lazy" :src="picture.small" width="80">
+        </button>
+      </v-item>
+    </v-item-group>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+
+interface Picture {
+  id: number
+  alt: string
+  small: string
+  large: string
+}
+
+// sample pictures: replace with your own image URLs
+const pictures: Picture[] = [1015, 1025, 1035, 1043].map((id, index) => ({
+  id,
+  alt: ['River in a canyon', 'Dog in a blanket', 'Waterfall', 'Mountain road'][index]!,
+  small: \`https://picsum.photos/id/\${id}/160/120\`,
+  large: \`https://picsum.photos/id/\${id}/800/600\`,
+}))
+
+// id of the picture on show
+const selected = ref(pictures[0]!.id)
+
+const current = computed(() => pictures.find((picture) => picture.id === selected.value) ?? pictures[0]!)
+</script>
+
+<style scoped>
+.gallery {
+  max-width: 420px;
+}
+
+.gallery__thumbnail {
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+  opacity: 0.7;
+}
+
+.gallery__thumbnail:hover,
+.gallery__thumbnail--selected {
+  opacity: 1;
+}
+
+.gallery__thumbnail--selected {
+  border-color: rgb(var(--v-theme-primary));
+}
+
+.gallery__thumbnail:focus-visible {
+  outline: 2px solid rgb(var(--v-theme-primary));
+  outline-offset: 2px;
+}
+</style>

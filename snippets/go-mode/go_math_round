@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_round
+# key: go_math_round
+# --
+math.Round($1)$0

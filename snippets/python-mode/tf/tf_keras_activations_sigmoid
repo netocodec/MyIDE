@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_activations_sigmoid
+# key: tf_keras_activations_sigmoid
+# group: tf.keras.activations
+# --
+tf.keras.activations.sigmoid(${1:x})$0

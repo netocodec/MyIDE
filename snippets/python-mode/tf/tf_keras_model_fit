@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: tf_keras_model_fit
+# key: tf_keras_model_fit
+# group: tf.keras.Model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:history} = ${2:model}.fit(
+    ${3:train_ds},
+    validation_data=${4:val_ds},
+    epochs=${5:10},
+)$0

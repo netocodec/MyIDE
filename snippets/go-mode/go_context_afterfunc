@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_context_afterfunc
+# key: go_context_afterfunc
+# --
+context.AfterFunc($1)$0

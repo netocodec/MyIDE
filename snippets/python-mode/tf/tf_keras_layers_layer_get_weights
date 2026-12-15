@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_layer_get_weights
+# key: tf_keras_layers_layer_get_weights
+# group: tf.keras.layers.Layer
+# --
+${1:weights} = ${2:layer}.get_weights()$0

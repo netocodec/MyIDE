@@ -1,0 +1,57 @@
+# -*- mode: snippet -*-
+# name: vuetify_confirm_edit
+# key: vuetify_confirm_edit
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="420" title="Display name">
+    <!-- the field edits a copy of the value (draft, a ref: use .value). The
+         bound value only changes on save; cancel restores the copy.
+         hide-actions makes room for buttons of our own, so saving can also be
+         blocked while the draft is not valid. -->
+    <v-confirm-edit v-model="displayName" hide-actions @save="emit('save', \$event)">
+      <template #default="{ model: draft, save, cancel, isPristine }">
+        <!-- Enter saves too: a form does not submit while its submit button
+             is disabled, so an unchanged or invalid draft cannot be saved -->
+        <v-form @submit.prevent="save">
+          <v-card-text>
+            <v-text-field
+              v-model="draft.value"
+              autocomplete="name"
+              label="Display name"
+              :rules="[required]"
+            />
+          </v-card-text>
+
+          <v-card-actions>
+            <v-spacer />
+            <v-btn :disabled="isPristine" variant="text" @click="cancel">Discard</v-btn>
+            <v-btn
+              color="primary"
+              :disabled="isPristine || required(draft.value) !== true"
+              type="submit"
+              variant="flat"
+            >
+              Save
+            </v-btn>
+          </v-card-actions>
+        </v-form>
+      </template>
+    </v-confirm-edit>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const emit = defineEmits<{
+  save: [name: string]
+}>()
+
+const displayName = ref('Ada Lovelace')
+
+function required (value: string | null) {
+  return !!value?.trim() || 'Enter a display name'
+}
+</script>

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_experimental_get_global_generator
+# key: tf_random_experimental_get_global_generator
+# group: tf.random.experimental
+# --
+tf.random.experimental.get_global_generator()$0

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: BaseModel with model_config
+# key: pydantic_base_model_config
+# group: pydantic.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Model}(BaseModel):
+    model_config = ConfigDict(${2:str_strip_whitespace=True, extra='forbid'})
+
+    ${3:field}: ${4:str}
+    $0

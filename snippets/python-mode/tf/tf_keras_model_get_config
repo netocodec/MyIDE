@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: tf_keras_model_get_config
+# key: tf_keras_model_get_config
+# group: tf.keras.Model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def get_config(self):
+    config = super().get_config()
+    config.update({${1:"units"}: self.${2:units}})
+    return config$0

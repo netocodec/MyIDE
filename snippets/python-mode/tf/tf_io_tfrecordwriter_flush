@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_tfrecordwriter_flush
+# key: tf_io_tfrecordwriter_flush
+# group: tf.io.TFRecordWriter
+# --
+${1:writer}.flush()$0

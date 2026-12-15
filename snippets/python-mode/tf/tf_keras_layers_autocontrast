@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_autocontrast
+# key: tf_keras_layers_autocontrast
+# group: tf.keras.layers
+# --
+tf.keras.layers.AutoContrast()$0

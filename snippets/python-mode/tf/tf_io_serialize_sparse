@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_serialize_sparse
+# key: tf_io_serialize_sparse
+# group: tf.io
+# --
+tf.io.serialize_sparse(${1:sp_input})$0

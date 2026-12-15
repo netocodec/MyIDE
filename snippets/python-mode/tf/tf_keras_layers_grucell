@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_grucell
+# key: tf_keras_layers_grucell
+# group: tf.keras.layers
+# --
+tf.keras.layers.GRUCell(${1:64})$0

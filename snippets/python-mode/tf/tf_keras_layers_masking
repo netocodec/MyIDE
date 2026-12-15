@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_masking
+# key: tf_keras_layers_masking
+# group: tf.keras.layers
+# --
+tf.keras.layers.Masking(mask_value=${1:0.0})$0

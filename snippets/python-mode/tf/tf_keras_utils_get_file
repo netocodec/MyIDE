@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_get_file
+# key: tf_keras_utils_get_file
+# group: tf.keras.utils
+# --
+tf.keras.utils.get_file(${1:"dataset.tar.gz"}, origin=${2:url}, extract=${3:True})$0

@@ -1,0 +1,58 @@
+# -*- mode: snippet -*-
+# name: vuetify_rating
+# key: vuetify_rating
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div class="d-flex flex-column ga-6">
+    <!-- an average is only for reading. Its stars would still be buttons in
+         the tab order, so inert takes them out of it and away from assistive
+         technology, and one image with a label says the rating in words. -->
+    <div class="d-flex align-center ga-2">
+      <div :aria-label="\`Rated \${average} out of 5\`" role="img">
+        <v-rating
+          active-color="warning"
+          density="compact"
+          half-increments
+          inert
+          :model-value="average"
+          readonly
+          size="small"
+        />
+      </div>
+
+      <span class="text-body-medium text-medium-emphasis">{{ average }} ({{ reviews }} reviews)</span>
+    </div>
+
+    <!-- for input, every star is a button named "Rating 3 of 5", and
+         clearable lets a second click on the chosen star take the rating
+         back. hover, which previews the rating under the pointer, is left
+         out: with it a rating that was just cleared still looks chosen until
+         the pointer moves away. -->
+    <div>
+      <div :id="labelId" class="text-title-small">Your rating</div>
+
+      <v-rating
+        v-model="rating"
+        active-color="warning"
+        :aria-labelledby="labelId"
+        class="ms-n2"
+        clearable
+        role="group"
+      />
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, useId } from 'vue'
+
+const average = 4.5
+const reviews = 128
+
+const labelId = useId()
+
+// 0 means "not rated yet"
+const rating = ref(0)
+</script>

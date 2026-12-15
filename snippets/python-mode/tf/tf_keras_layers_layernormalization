@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_layernormalization
+# key: tf_keras_layers_layernormalization
+# group: tf.keras.layers
+# --
+tf.keras.layers.LayerNormalization(epsilon=${1:1e-6})$0

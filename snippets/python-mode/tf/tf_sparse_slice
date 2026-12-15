@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_slice
+# key: tf_sparse_slice
+# group: tf.sparse
+# --
+tf.sparse.slice(${1:sp_input}, ${2:start}, ${3:size})$0

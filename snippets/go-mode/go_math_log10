@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_log10
+# key: go_math_log10
+# --
+math.Log10($1)$0

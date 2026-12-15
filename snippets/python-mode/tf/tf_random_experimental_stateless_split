@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_experimental_stateless_split
+# key: tf_random_experimental_stateless_split
+# group: tf.random.experimental
+# --
+tf.random.experimental.stateless_split(${1:seed}, num=${2:2})$0

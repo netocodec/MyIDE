@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_data_options
+# key: tf_data_options
+# group: tf.data
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:options} = tf.data.Options()
+$1.${2:deterministic} = ${3:False}
+${4:dataset} = $4.with_options($1)$0

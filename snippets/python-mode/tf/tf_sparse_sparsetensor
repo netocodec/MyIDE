@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_sparsetensor
+# key: tf_sparse_sparsetensor
+# group: tf.sparse
+# --
+tf.sparse.SparseTensor(indices=${1:[[0, 0], [1, 2]]}, values=${2:[1, 2]}, dense_shape=${3:[3, 4]})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_checkpoint_save
+# key: tf_train_checkpoint_save
+# group: tf.train.Checkpoint
+# --
+${1:save_path} = ${2:checkpoint}.save(file_prefix=${3:"checkpoints/ckpt"})$0

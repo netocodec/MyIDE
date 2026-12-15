@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: onMounted
+# key: vue_onMounted
+# --
+onMounted(() => {
+  $0
+});

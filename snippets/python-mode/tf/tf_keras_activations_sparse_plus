@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_activations_sparse_plus
+# key: tf_keras_activations_sparse_plus
+# group: tf.keras.activations
+# --
+tf.keras.activations.sparse_plus(${1:x})$0

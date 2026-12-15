@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_argmin
+# key: tf_math_argmin
+# group: tf.math
+# --
+tf.math.argmin(${1:input}, axis=${2:-1})$0

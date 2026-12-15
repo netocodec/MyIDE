@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_experimental_enable_op_determinism
+# key: tf_config_experimental_enable_op_determinism
+# group: tf.config.experimental
+# --
+tf.config.experimental.enable_op_determinism()$0

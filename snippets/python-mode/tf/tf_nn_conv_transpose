@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_conv_transpose
+# key: tf_nn_conv_transpose
+# group: tf.nn
+# --
+tf.nn.conv_transpose(${1:input}, ${2:filters}, ${3:output_shape}, ${4:strides}, padding=${5:"SAME"})$0

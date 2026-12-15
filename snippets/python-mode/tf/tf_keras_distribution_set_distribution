@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_distribution_set_distribution
+# key: tf_keras_distribution_set_distribution
+# group: tf.keras.distribution
+# --
+tf.keras.distribution.set_distribution(${1:value})$0

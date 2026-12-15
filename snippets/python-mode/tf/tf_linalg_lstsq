@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_lstsq
+# key: tf_linalg_lstsq
+# group: tf.linalg
+# --
+tf.linalg.lstsq(${1:matrix}, ${2:rhs})$0

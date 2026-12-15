@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: vuetify_toolbar_title
+# key: vuetify_toolbar_title
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-toolbar color="primary">
+    <template #prepend>
+      <v-icon class="ms-2" icon="mdi-folder-open-outline" />
+    </template>
+
+    <v-toolbar-title>
+      Projects
+      <span class="text-body-medium ms-2">{{ count }} active</span>
+    </v-toolbar-title>
+  </v-toolbar>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+const count = ref(12)
+</script>

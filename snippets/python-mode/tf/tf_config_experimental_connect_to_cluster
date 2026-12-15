@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_experimental_connect_to_cluster
+# key: tf_config_experimental_connect_to_cluster
+# group: tf.config
+# --
+tf.config.experimental_connect_to_cluster(${1:cluster_spec_or_resolver})$0

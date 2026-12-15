@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_async_scope
+# key: tf_experimental_async_scope
+# group: tf.experimental
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with tf.experimental.async_scope():
+    ${1:pass}$0

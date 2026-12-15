@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_equalfold
+# key: go_bytes_equalfold
+# --
+bytes.EqualFold($1)$0

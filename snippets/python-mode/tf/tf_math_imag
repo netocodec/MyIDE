@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_imag
+# key: tf_math_imag
+# group: tf.math
+# --
+tf.math.imag(${1:input})$0

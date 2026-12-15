@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_losses_cosinesimilarity
+# key: tf_keras_losses_cosinesimilarity
+# group: tf.keras.losses
+# --
+tf.keras.losses.CosineSimilarity(axis=${1:-1})$0

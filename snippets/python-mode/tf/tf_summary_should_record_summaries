@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_summary_should_record_summaries
+# key: tf_summary_should_record_summaries
+# group: tf.summary
+# --
+tf.summary.should_record_summaries()$0

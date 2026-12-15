@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_experimental_enable_tensor_float_32_execution
+# key: tf_config_experimental_enable_tensor_float_32_execution
+# group: tf.config.experimental
+# --
+tf.config.experimental.enable_tensor_float_32_execution(${1:False})$0

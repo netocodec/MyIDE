@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_mkdir
+# key: go_os_mkdir
+# --
+os.Mkdir($1)$0

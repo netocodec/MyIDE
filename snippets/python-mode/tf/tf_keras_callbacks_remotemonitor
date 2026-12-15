@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_callbacks_remotemonitor
+# key: tf_keras_callbacks_remotemonitor
+# group: tf.keras.callbacks
+# --
+tf.keras.callbacks.RemoteMonitor($1)$0

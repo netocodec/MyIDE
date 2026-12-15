@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_upsampling1d
+# key: tf_keras_layers_upsampling1d
+# group: tf.keras.layers
+# --
+tf.keras.layers.UpSampling1D(size=${1:2})$0

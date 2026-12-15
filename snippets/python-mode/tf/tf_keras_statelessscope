@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_keras_statelessscope
+# key: tf_keras_statelessscope
+# group: tf.keras
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with tf.keras.StatelessScope() as ${1:scope}:
+    ${2:pass}$0

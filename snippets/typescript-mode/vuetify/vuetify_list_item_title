@@ -1,0 +1,54 @@
+# -*- mode: snippet -*-
+# name: vuetify_list_item_title
+# key: vuetify_list_item_title
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-list aria-label="Pull requests" lines="two" max-width="520">
+    <v-list-item
+      v-for="pullRequest in pullRequests"
+      :key="pullRequest.id"
+      prepend-icon="mdi-source-pull"
+    >
+      <v-list-item-title class="d-flex align-center ga-2">
+        <span class="text-truncate">{{ pullRequest.title }}</span>
+        <v-chip
+          class="flex-shrink-0"
+          :color="statusColor[pullRequest.status]"
+          size="x-small"
+          variant="tonal"
+        >
+          {{ pullRequest.status }}
+        </v-chip>
+      </v-list-item-title>
+
+      <v-list-item-subtitle>
+        #{{ pullRequest.id }} opened by {{ pullRequest.author }}
+      </v-list-item-subtitle>
+    </v-list-item>
+  </v-list>
+</template>
+
+<script setup lang="ts">
+type Status = 'open' | 'merged' | 'closed'
+
+interface PullRequest {
+  id: number
+  title: string
+  author: string
+  status: Status
+}
+
+const statusColor: Record<Status, string> = {
+  open: 'success',
+  merged: 'primary',
+  closed: 'error',
+}
+
+const pullRequests: PullRequest[] = [
+  { id: 482, title: 'Add CSV export to the invoices table', author: 'grace', status: 'open' },
+  { id: 479, title: 'Fix timezone offset in the activity feed', author: 'alan', status: 'merged' },
+  { id: 471, title: 'Experiment with a new onboarding checklist', author: 'ada', status: 'closed' },
+]
+</script>

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dlpack_to_dlpack
+# key: tf_experimental_dlpack_to_dlpack
+# group: tf.experimental.dlpack
+# --
+tf.experimental.dlpack.to_dlpack(${1:tf_tensor})$0

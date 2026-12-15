@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_enable_save_as_bf16
+# key: tf_experimental_dtensor_enable_save_as_bf16
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.enable_save_as_bf16(${1:variables})$0

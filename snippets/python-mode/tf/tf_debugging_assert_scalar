@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_debugging_assert_scalar
+# key: tf_debugging_assert_scalar
+# group: tf.debugging
+# --
+tf.debugging.assert_scalar(${1:tensor}, message=${2:None})$0

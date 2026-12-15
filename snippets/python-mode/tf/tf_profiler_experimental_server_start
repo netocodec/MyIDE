@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_profiler_experimental_server_start
+# key: tf_profiler_experimental_server_start
+# group: tf.profiler.experimental.server
+# --
+tf.profiler.experimental.server.start(${1:port})$0

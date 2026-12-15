@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_io_tfrecordwriter
+# key: tf_io_tfrecordwriter
+# group: tf.io
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with tf.io.TFRecordWriter(${1:"data.tfrecord"}) as ${2:writer}:
+    for ${3:example} in ${4:examples}:
+        $2.write($3.SerializeToString())$0

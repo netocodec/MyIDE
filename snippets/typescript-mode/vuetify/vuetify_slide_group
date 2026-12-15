@@ -1,0 +1,79 @@
+# -*- mode: snippet -*-
+# name: vuetify_slide_group
+# key: vuetify_slide_group
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div>
+    <h2 :id="headingId" class="text-title-medium mt-0 mb-2">Delivery date</h2>
+
+    <!-- a single row that scrolls sideways when it does not fit; the arrows
+         appear only then. center-active keeps the chosen day in view. -->
+    <v-slide-group
+      v-model="selected"
+      :aria-labelledby="headingId"
+      center-active
+      mandatory
+      role="group"
+      show-arrows
+    >
+      <v-slide-group-item
+        v-for="day in days"
+        :key="day.value"
+        v-slot="{ isSelected, toggle }"
+        :value="day.value"
+      >
+        <v-btn
+          :aria-label="day.label"
+          :aria-pressed="isSelected"
+          class="ma-1"
+          :color="isSelected ? 'primary' : undefined"
+          height="64"
+          :variant="isSelected ? 'flat' : 'outlined'"
+          width="64"
+          @click="toggle"
+        >
+          <span class="d-flex flex-column align-center">
+            <span class="text-label-small">{{ day.weekday }}</span>
+            <span class="text-title-large">{{ day.day }}</span>
+          </span>
+        </v-btn>
+      </v-slide-group-item>
+    </v-slide-group>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, useId } from 'vue'
+
+interface Day {
+  // YYYY-MM-DD
+  value: string
+  weekday: string
+  day: number
+  // read out in full, e.g. "Friday, March 14"
+  label: string
+}
+
+const weekday = new Intl.DateTimeFormat('en-US', { weekday: 'short' })
+const full = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
+
+// the next 14 days, starting tomorrow
+const days: Day[] = Array.from({ length: 14 }, (_, index) => {
+  const date = new Date()
+  date.setDate(date.getDate() + index + 1)
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return {
+    value: \`\${date.getFullYear()}-\${month}-\${day}\`,
+    weekday: weekday.format(date),
+    day: date.getDate(),
+    label: full.format(date),
+  }
+})
+
+const headingId = useId()
+
+const selected = ref(days[0]!.value)
+</script>

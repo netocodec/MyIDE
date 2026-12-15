@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_experimental_virtualdeviceconfiguration
+# key: tf_config_experimental_virtualdeviceconfiguration
+# group: tf.config.experimental
+# --
+tf.config.experimental.VirtualDeviceConfiguration(memory_limit=${1:4096})$0

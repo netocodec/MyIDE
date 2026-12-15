@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_log_softmax
+# key: tf_math_log_softmax
+# group: tf.math
+# --
+tf.math.log_softmax(${1:logits}, axis=${2:-1})$0

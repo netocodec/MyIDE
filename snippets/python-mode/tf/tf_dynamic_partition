@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_dynamic_partition
+# key: tf_dynamic_partition
+# group: tf
+# --
+tf.dynamic_partition(${1:data}, ${2:partitions}, ${3:num_partitions})$0

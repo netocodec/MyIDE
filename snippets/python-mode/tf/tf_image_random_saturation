@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_random_saturation
+# key: tf_image_random_saturation
+# group: tf.image
+# --
+tf.image.random_saturation(${1:image}, lower=${2:0.8}, upper=${3:1.2})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_globalaveragepooling2d
+# key: tf_keras_layers_globalaveragepooling2d
+# group: tf.keras.layers
+# --
+tf.keras.layers.GlobalAveragePooling2D()$0

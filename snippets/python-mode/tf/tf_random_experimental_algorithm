@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_experimental_algorithm
+# key: tf_random_experimental_algorithm
+# group: tf.random.experimental
+# --
+tf.random.experimental.Algorithm.${1:PHILOX}$0

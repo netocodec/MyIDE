@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: computed
+# key: vue_computed
+# --
+const ${1:doubled} = computed(() => {
+  return $0;
+});

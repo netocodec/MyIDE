@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_experimental_communicationoptions
+# key: tf_distribute_experimental_communicationoptions
+# group: tf.distribute.experimental
+# expand-env: ((yas-indent-line 'fixed))
+# --
+tf.distribute.experimental.CommunicationOptions(
+    bytes_per_pack=${1:50 * 1024 * 1024},
+    timeout_seconds=${2:120.0},
+    implementation=tf.distribute.experimental.CommunicationImplementation.${3:AUTO},
+)$0

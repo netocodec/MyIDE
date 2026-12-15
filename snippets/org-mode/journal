@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: Daily journal entry
+# key: journal
+# --
+* $(format-time-string "[%Y-%m-%d %a]") ${1:Title}
+$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_signal_inverse_mdct
+# key: tf_signal_inverse_mdct
+# group: tf.signal
+# --
+tf.signal.inverse_mdct(${1:mdcts})$0

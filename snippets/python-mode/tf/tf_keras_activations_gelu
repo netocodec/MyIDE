@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_activations_gelu
+# key: tf_keras_activations_gelu
+# group: tf.keras.activations
+# --
+tf.keras.activations.gelu(${1:x})$0

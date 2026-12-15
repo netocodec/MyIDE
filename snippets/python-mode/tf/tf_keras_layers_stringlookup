@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_stringlookup
+# key: tf_keras_layers_stringlookup
+# group: tf.keras.layers
+# --
+tf.keras.layers.StringLookup(vocabulary=${1:vocabulary})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_config_disable_flash_attention
+# key: tf_keras_config_disable_flash_attention
+# group: tf.keras.config
+# --
+tf.keras.config.disable_flash_attention()$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_config_logicaldeviceconfiguration
+# key: tf_config_logicaldeviceconfiguration
+# group: tf.config
+# --
+tf.config.LogicalDeviceConfiguration(memory_limit=${1:4096})$0

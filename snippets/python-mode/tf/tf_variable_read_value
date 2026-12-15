@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_variable_read_value
+# key: tf_variable_read_value
+# group: tf.Variable
+# --
+${1:variable}.read_value()$0

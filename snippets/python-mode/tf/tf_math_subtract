@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_subtract
+# key: tf_math_subtract
+# group: tf.math
+# --
+tf.math.subtract(${1:x}, ${2:y})$0

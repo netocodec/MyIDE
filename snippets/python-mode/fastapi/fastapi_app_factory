@@ -1,0 +1,46 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Application factory (create_app) wiring routers, middleware, handlers
+# key: fastapi_app_factory
+# group: FastAPI.App
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from ${1:app}.api.router import api_router
+from $1.errors import register_exception_handlers
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    yield
+
+
+def create_app() -> FastAPI:
+    app = FastAPI(
+        title="${2:My Service}",
+        version="${3:0.1.0}",
+        lifespan=lifespan,
+        docs_url="/docs",
+        redoc_url=None,
+        openapi_url="/openapi.json",
+    )
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=[${4:"http://localhost:3000"}],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    register_exception_handlers(app)
+    app.include_router(api_router, prefix="${5:/api/v1}")
+    return app
+
+
+app = create_app()
+$0

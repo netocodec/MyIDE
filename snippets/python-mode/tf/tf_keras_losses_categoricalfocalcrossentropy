@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_losses_categoricalfocalcrossentropy
+# key: tf_keras_losses_categoricalfocalcrossentropy
+# group: tf.keras.losses
+# --
+tf.keras.losses.CategoricalFocalCrossentropy(gamma=${1:2.0}, from_logits=${2:True})$0

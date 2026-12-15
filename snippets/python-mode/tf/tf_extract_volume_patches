@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_extract_volume_patches
+# key: tf_extract_volume_patches
+# group: tf
+# --
+tf.extract_volume_patches(${1:input}, ${2:ksizes}, ${3:strides}, ${4:padding})$0

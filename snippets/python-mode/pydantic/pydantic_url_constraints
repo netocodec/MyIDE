@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: UrlConstraints
+# key: pydantic_url_constraints
+# group: pydantic.networks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:MongoUrl} = Annotated[${2:MultiHostUrl}, UrlConstraints(allowed_schemes=[${3:'mongodb', 'mongodb+srv'}])]
+$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_expand_dims
+# key: tf_sparse_expand_dims
+# group: tf.sparse
+# --
+tf.sparse.expand_dims(${1:sp_input}, axis=${2:None})$0

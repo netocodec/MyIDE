@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_randomsaturation
+# key: tf_keras_layers_randomsaturation
+# group: tf.keras.layers
+# --
+tf.keras.layers.RandomSaturation(factor=${1:(0.4, 0.6)})$0

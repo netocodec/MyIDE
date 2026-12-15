@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_replace
+# key: go_strings_replace
+# --
+strings.Replace($1)$0

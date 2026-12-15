@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_append
+# key: go_append
+# --
+append(${1:slice}, ${2:elems})$0

@@ -1,0 +1,62 @@
+# -*- mode: snippet -*-
+# name: vuetify_slide_group_item
+# key: vuetify_slide_group_item
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- each v-slide-group-item hands its state to the slot: isSelected says
+       whether it is chosen, toggle changes that. With multiple, the model is
+       an array of the chosen values. -->
+  <v-slide-group
+    v-model="selected"
+    aria-label="Filter by category"
+    multiple
+    role="group"
+    show-arrows
+  >
+    <v-slide-group-item
+      v-for="category in categories"
+      :key="category.id"
+      v-slot="{ isSelected, toggle }"
+      :value="category.id"
+    >
+      <v-btn
+        :aria-pressed="isSelected"
+        class="ma-1"
+        :color="isSelected ? 'primary' : undefined"
+        :prepend-icon="category.icon"
+        stacked
+        :variant="isSelected ? 'tonal' : 'text'"
+        @click="toggle"
+      >
+        {{ category.title }}
+      </v-btn>
+    </v-slide-group-item>
+  </v-slide-group>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+interface Category {
+  id: string
+  title: string
+  icon: string
+}
+
+const categories: Category[] = [
+  { id: 'laptops', title: 'Laptops', icon: 'mdi-laptop' },
+  { id: 'phones', title: 'Phones', icon: 'mdi-cellphone' },
+  { id: 'tablets', title: 'Tablets', icon: 'mdi-tablet' },
+  { id: 'audio', title: 'Audio', icon: 'mdi-headphones' },
+  { id: 'cameras', title: 'Cameras', icon: 'mdi-camera-outline' },
+  { id: 'watches', title: 'Watches', icon: 'mdi-watch' },
+  { id: 'gaming', title: 'Gaming', icon: 'mdi-controller-classic-outline' },
+  { id: 'printers', title: 'Printers', icon: 'mdi-printer-outline' },
+  { id: 'storage', title: 'Storage', icon: 'mdi-harddisk' },
+]
+
+// ids of the chosen categories
+const selected = ref<string[]>(['laptops'])
+</script>

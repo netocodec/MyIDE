@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_tensor_set_shape
+# key: tf_tensor_set_shape
+# group: tf.Tensor
+# --
+${1:tensor}.set_shape(${2:[None, 28, 28, 1]})$0

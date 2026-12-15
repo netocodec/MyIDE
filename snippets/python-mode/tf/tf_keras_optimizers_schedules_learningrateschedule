@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: tf_keras_optimizers_schedules_learningrateschedule
+# key: tf_keras_optimizers_schedules_learningrateschedule
+# group: tf.keras.optimizers.schedules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:LinearWarmup}(tf.keras.optimizers.schedules.LearningRateSchedule):
+    def __init__(self, ${2:peak_learning_rate}=${3:1e-3}, ${4:warmup_steps}=${5:1000}):
+        self.$2 = $2
+        self.$4 = $4
+
+    def __call__(self, step):
+        step = tf.cast(step, tf.float32)
+        return self.$2 * tf.minimum(1.0, step / self.$4)
+
+    def get_config(self):
+        return {"$2": self.$2, "$4": self.$4}$0

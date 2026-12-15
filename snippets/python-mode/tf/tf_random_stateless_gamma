@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_random_stateless_gamma
+# key: tf_random_stateless_gamma
+# group: tf.random
+# --
+tf.random.stateless_gamma(${1:shape}, ${2:seed}, ${3:alpha}, dtype=${4:tf.float32})$0

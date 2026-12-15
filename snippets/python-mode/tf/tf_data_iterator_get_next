@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_iterator_get_next
+# key: tf_data_iterator_get_next
+# group: tf.data.Iterator
+# --
+${1:element} = ${2:iterator}.get_next()$0

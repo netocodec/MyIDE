@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_distribution_layoutmap
+# key: tf_keras_distribution_layoutmap
+# group: tf.keras.distribution
+# --
+tf.keras.distribution.LayoutMap(${1:device_mesh})$0

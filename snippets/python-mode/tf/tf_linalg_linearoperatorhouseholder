@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_linearoperatorhouseholder
+# key: tf_linalg_linearoperatorhouseholder
+# group: tf.linalg
+# --
+tf.linalg.LinearOperatorHouseholder(${1:reflection_axis})$0

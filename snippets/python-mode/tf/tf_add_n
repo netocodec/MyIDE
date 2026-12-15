@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_add_n
+# key: tf_add_n
+# group: tf
+# --
+tf.add_n(${1:inputs})$0

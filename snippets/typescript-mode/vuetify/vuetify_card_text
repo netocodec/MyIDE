@@ -1,0 +1,25 @@
+# -*- mode: snippet -*-
+# name: vuetify_card_text
+# key: vuetify_card_text
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card max-width="460" title="Release 2.4">
+    <v-card-text>
+      <p class="mt-0 mb-3">
+        This release focuses on faster search and a simpler onboarding flow.
+      </p>
+
+      <ul class="mt-0 mb-3 ps-5">
+        <li>Search results load up to three times faster</li>
+        <li>New members can be invited in bulk from a CSV file</li>
+        <li>Exports now include archived projects</li>
+      </ul>
+
+      <p class="text-medium-emphasis ma-0">
+        No action is required. The update is applied automatically.
+      </p>
+    </v-card-text>
+  </v-card>
+</template>

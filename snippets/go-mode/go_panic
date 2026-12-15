@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_panic
+# key: go_panic
+# --
+panic(${1:v})$0

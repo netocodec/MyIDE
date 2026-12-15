@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: tf_model_bilstm
+# key: tf_model_bilstm
+# group: tf.model
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model} = tf.keras.Sequential([
+    tf.keras.Input(shape=(None,), dtype="int64"),
+    # Use masking to handle the variable sequence lengths
+    tf.keras.layers.Embedding(input_dim=${2:1000}, output_dim=${3:64}, mask_zero=True),
+    tf.keras.layers.Bidirectional(tf.keras.layers.LSTM(${4:64})),
+    tf.keras.layers.Dense(${5:64}, activation="relu"),
+    tf.keras.layers.Dense(1),
+])
+$1.compile(
+    loss=tf.keras.losses.BinaryCrossentropy(from_logits=True),
+    optimizer=tf.keras.optimizers.Adam(${6:1e-4}),
+    metrics=["accuracy"],
+)$0

@@ -1,0 +1,44 @@
+# -*- mode: snippet -*-
+# name: vuetify_media_progress_bar
+# key: vuetify_media_progress_bar
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="480" :subtitle="\`\${clock(position)} of \${clock(duration)}\`" title="Chapter 3: The harbour">
+    <v-card-text>
+      <!-- the seek bar of the audio and video players on its own. The model
+           and max are in seconds, and chapters split the bar at each start. -->
+      <v-media-progress-bar
+        v-model="position"
+        :chapters="sections"
+        color="primary"
+        :max="duration"
+        variant="pill"
+      />
+    </v-card-text>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import { VMediaProgressBar } from 'vuetify/labs/VMediaProgressBar'
+
+// length of the chapter in seconds
+const duration = 1260
+
+// start is given in seconds
+const sections = [
+  { start: 0, title: 'Arrival' },
+  { start: 420, title: 'The market' },
+  { start: 900, title: 'Night ferry' },
+]
+
+// position in seconds
+const position = ref(540)
+
+function clock (seconds: number) {
+  const whole = Math.floor(seconds)
+  return \`\${Math.floor(whole / 60)}:\${String(whole % 60).padStart(2, '0')}\`
+}
+</script>

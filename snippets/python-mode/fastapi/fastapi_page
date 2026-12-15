@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Generic paginated response model and pagination params
+# key: fastapi_page
+# group: FastAPI.Schemas
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from typing import Annotated, Generic, TypeVar
+
+from fastapi import Depends, Query
+from pydantic import BaseModel, Field
+
+T = TypeVar("T")
+
+
+class PageParams(BaseModel):
+    model_config = {"extra": "forbid"}
+
+    page: int = Field(1, ge=1)
+    size: int = Field(${1:20}, ge=1, le=${2:100})
+
+    @property
+    def offset(self) -> int:
+        return (self.page - 1) * self.size
+
+
+class Page(BaseModel, Generic[T]):
+    items: list[T]
+    total: int
+    page: int
+    size: int
+
+
+PageParamsDep = Annotated[PageParams, Query()]
+$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_os_lchown
+# key: go_os_lchown
+# --
+os.Lchown($1)$0

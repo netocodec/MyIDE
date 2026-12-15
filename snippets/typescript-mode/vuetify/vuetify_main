@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: vuetify_main
+# key: vuetify_main
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-main is sized by the surrounding layout: it leaves room for the app
+       bar, drawers and footer registered in the same v-app or v-layout -->
+  <v-main>
+    <v-container class="py-6" max-width="1200">
+      <slot />
+    </v-container>
+  </v-main>
+</template>

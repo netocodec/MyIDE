@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_context_withdeadlinecause
+# key: go_context_withdeadlinecause
+# --
+context.WithDeadlineCause($1)$0

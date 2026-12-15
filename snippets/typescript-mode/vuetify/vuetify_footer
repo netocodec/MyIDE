@@ -1,0 +1,42 @@
+# -*- mode: snippet -*-
+# name: vuetify_footer
+# key: vuetify_footer
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-footer border="t" class="d-flex flex-column align-center ga-2 py-6">
+    <nav aria-label="Footer" class="d-flex flex-wrap justify-center ga-1">
+      <v-btn
+        v-for="link in links"
+        :key="link.to"
+        size="small"
+        :to="link.to"
+        variant="text"
+      >
+        {{ link.title }}
+      </v-btn>
+    </nav>
+
+    <div class="text-body-small text-medium-emphasis">
+      &copy; {{ year }} Acme Inc. All rights reserved.
+    </div>
+  </v-footer>
+</template>
+
+<script setup lang="ts">
+interface FooterLink {
+  title: string
+  to: string
+}
+
+const links: FooterLink[] = [
+  { title: 'About', to: '/about' },
+  { title: 'Pricing', to: '/pricing' },
+  { title: 'Privacy', to: '/privacy' },
+  { title: 'Terms', to: '/terms' },
+  { title: 'Contact', to: '/contact' },
+]
+
+const year = new Date().getFullYear()
+</script>

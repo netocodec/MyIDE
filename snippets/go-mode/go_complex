@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_complex
+# key: go_complex
+# --
+complex(${1:r}, ${2:i})$0

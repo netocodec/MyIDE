@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_distribution_tensorlayout
+# key: tf_keras_distribution_tensorlayout
+# group: tf.keras.distribution
+# --
+tf.keras.distribution.TensorLayout(${1:axes})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_pool
+# key: tf_nn_pool
+# group: tf.nn
+# --
+tf.nn.pool(${1:input}, ${2:window_shape}, ${3:pooling_type}, strides=${4:None}, padding=${5:"VALID"})$0

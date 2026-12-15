@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_decode_bmp
+# key: tf_io_decode_bmp
+# group: tf.io
+# --
+tf.io.decode_bmp(${1:contents}, channels=${2:0})$0

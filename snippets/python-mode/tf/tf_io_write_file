@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_write_file
+# key: tf_io_write_file
+# group: tf.io
+# --
+tf.io.write_file(${1:filename}, ${2:contents})$0

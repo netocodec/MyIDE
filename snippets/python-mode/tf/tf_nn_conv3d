@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_conv3d
+# key: tf_nn_conv3d
+# group: tf.nn
+# --
+tf.nn.conv3d(${1:input}, ${2:filters}, strides=${3:[1, 1, 1, 1, 1]}, padding=${4:"SAME"})$0

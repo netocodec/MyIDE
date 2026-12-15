@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: tf_keras_applications_xception_xception
+# key: tf_keras_applications_xception_xception
+# group: tf.keras.applications.xception
+# expand-env: ((yas-indent-line 'fixed))
+# --
+tf.keras.applications.xception.Xception(
+    input_shape=${1:(299, 299, 3)},
+    include_top=${2:False},
+    weights=${3:"imagenet"},
+)$0

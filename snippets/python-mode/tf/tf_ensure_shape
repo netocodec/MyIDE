@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_ensure_shape
+# key: tf_ensure_shape
+# group: tf
+# --
+tf.ensure_shape(${1:x}, ${2:[None, 28, 28, 1]})$0

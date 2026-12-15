@@ -1,0 +1,54 @@
+# -*- mode: snippet -*-
+# name: vuetify_code
+# key: vuetify_code
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="520" title="Install the command line tool">
+    <v-card-text>
+      <!-- v-code styles inline code; it does not highlight syntax -->
+      <p class="mt-0 mb-4">
+        Run the command below in your project folder. It adds <v-code>acme</v-code> to
+        <v-code>devDependencies</v-code> in your <v-code>package.json</v-code>.
+      </p>
+
+      <v-sheet border class="d-flex align-center ga-2 ps-4 pe-2 py-2" rounded>
+        <v-code class="flex-grow-1 bg-transparent pa-0 text-truncate">{{ command }}</v-code>
+
+        <v-btn
+          :aria-label="copied ? 'Copied' : 'Copy command'"
+          :icon="copied ? 'mdi-check' : 'mdi-content-copy'"
+          size="small"
+          variant="text"
+          @click="copy"
+        />
+      </v-sheet>
+    </v-card-text>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { onBeforeUnmount, ref } from 'vue'
+
+const command = 'npm install --save-dev acme'
+
+const copied = ref(false)
+let timer: ReturnType<typeof setTimeout> | undefined
+
+async function copy () {
+  try {
+    await navigator.clipboard.writeText(command)
+  } catch {
+    // clipboard access can be refused (permissions, insecure context)
+    return
+  }
+  copied.value = true
+  clearTimeout(timer)
+  timer = setTimeout(() => {
+    copied.value = false
+  }, 2000)
+}
+
+onBeforeUnmount(() => clearTimeout(timer))
+</script>

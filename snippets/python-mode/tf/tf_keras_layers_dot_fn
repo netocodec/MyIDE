@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_dot_fn
+# key: tf_keras_layers_dot_fn
+# group: tf.keras.layers
+# --
+tf.keras.layers.dot([${1:x1}, ${2:x2}], axes=${3:1})$0

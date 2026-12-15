@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_lines
+# key: go_strings_lines
+# --
+strings.Lines($1)$0

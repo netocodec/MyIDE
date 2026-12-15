@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_dtype_policies_quantizeddtypepolicy
+# key: tf_keras_dtype_policies_quantizeddtypepolicy
+# group: tf.keras.dtype_policies
+# --
+tf.keras.dtype_policies.QuantizedDTypePolicy(${1:mode})$0

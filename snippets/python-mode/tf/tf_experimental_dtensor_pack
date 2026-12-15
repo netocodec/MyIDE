@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_pack
+# key: tf_experimental_dtensor_pack
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.pack(${1:tensors}, ${2:layout})$0

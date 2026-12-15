@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_iterator_get_next_as_optional
+# key: tf_data_iterator_get_next_as_optional
+# group: tf.data.Iterator
+# --
+${1:optional} = ${2:iterator}.get_next_as_optional()$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: config
+# key: config
+# --
+config('${1:app.name}', ${2:'default'})$0

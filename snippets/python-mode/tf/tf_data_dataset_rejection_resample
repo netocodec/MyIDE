@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_rejection_resample
+# key: tf_data_dataset_rejection_resample
+# group: tf.data.Dataset
+# --
+${1:dataset} = $1.rejection_resample(class_func=${2:lambda x, y: y}, target_dist=${3:[0.5, 0.5]})$0

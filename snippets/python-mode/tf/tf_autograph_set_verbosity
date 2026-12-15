@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_autograph_set_verbosity
+# key: tf_autograph_set_verbosity
+# group: tf.autograph
+# --
+tf.autograph.set_verbosity(${1:0})$0

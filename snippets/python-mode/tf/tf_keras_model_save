@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_model_save
+# key: tf_keras_model_save
+# group: tf.keras.Model
+# --
+${1:model}.save(${2:"model.keras"})$0

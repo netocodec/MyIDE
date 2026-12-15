@@ -1,0 +1,59 @@
+# -*- mode: snippet -*-
+# name: vuetify_bottom_sheet
+# key: vuetify_bottom_sheet
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-bottom-sheet v-model="open" :aria-labelledby="titleId" inset>
+    <template #activator="{ props: activatorProps }">
+      <v-btn v-bind="activatorProps" prepend-icon="mdi-share-variant-outline" variant="tonal">
+        Share
+      </v-btn>
+    </template>
+
+    <v-card>
+      <v-card-title :id="titleId">Share this document</v-card-title>
+
+      <v-list>
+        <v-list-item
+          v-for="target in targets"
+          :key="target.id"
+          :prepend-icon="target.icon"
+          :title="target.title"
+          @click="share(target.id)"
+        />
+      </v-list>
+    </v-card>
+  </v-bottom-sheet>
+</template>
+
+<script setup lang="ts">
+import { ref, useId } from 'vue'
+
+type TargetId = 'link' | 'email' | 'download'
+
+interface ShareTarget {
+  id: TargetId
+  title: string
+  icon: string
+}
+
+const emit = defineEmits<{
+  share: [target: TargetId]
+}>()
+
+const targets: ShareTarget[] = [
+  { id: 'link', title: 'Copy link', icon: 'mdi-link-variant' },
+  { id: 'email', title: 'Send by email', icon: 'mdi-email-outline' },
+  { id: 'download', title: 'Download as PDF', icon: 'mdi-file-pdf-box' },
+]
+
+const titleId = useId()
+const open = ref(false)
+
+function share (target: TargetId) {
+  emit('share', target)
+  open.value = false
+}
+</script>

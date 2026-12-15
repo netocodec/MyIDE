@@ -1,0 +1,38 @@
+# -*- mode: snippet -*-
+# name: vuetify_alert_title
+# key: vuetify_alert_title
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- an error summary for the top of a form. v-alert-title makes the heading
+       a real one, and every entry is a link that jumps to its field. -->
+  <v-alert v-if="problems.length > 0" type="error" variant="tonal">
+    <v-alert-title class="mt-0 mb-2" tag="h2">
+      {{ problems.length === 1 ? '1 field needs' : \`\${problems.length} fields need\` }} your attention
+    </v-alert-title>
+
+    <ul class="my-0 ps-5">
+      <li v-for="problem in problems" :key="problem.field">
+        <a class="text-error" :href="\`#\${problem.field}\`">{{ problem.message }}</a>
+      </li>
+    </ul>
+  </v-alert>
+</template>
+
+<script setup lang="ts">
+interface Problem {
+  // id of the form field the message is about
+  field: string
+  message: string
+}
+
+withDefaults(defineProps<{
+  problems?: Problem[]
+}>(), {
+  problems: () => [
+    { field: 'email', message: 'Enter an email address' },
+    { field: 'password', message: 'The password needs at least 12 characters' },
+  ],
+})
+</script>

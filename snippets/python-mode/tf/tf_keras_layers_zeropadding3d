@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_zeropadding3d
+# key: tf_keras_layers_zeropadding3d
+# group: tf.keras.layers
+# --
+tf.keras.layers.ZeroPadding3D(padding=${1:1})$0

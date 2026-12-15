@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_signal_mfccs_from_log_mel_spectrograms
+# key: tf_signal_mfccs_from_log_mel_spectrograms
+# group: tf.signal
+# --
+tf.signal.mfccs_from_log_mel_spectrograms(${1:log_mel_spectrograms})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_is_dtensor
+# key: tf_experimental_dtensor_is_dtensor
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.is_dtensor(${1:tensor})$0

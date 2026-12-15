@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_tfsmlayer
+# key: tf_keras_layers_tfsmlayer
+# group: tf.keras.layers
+# --
+tf.keras.layers.TFSMLayer(${1:"saved_model/1"}, call_endpoint=${2:"serve"})$0

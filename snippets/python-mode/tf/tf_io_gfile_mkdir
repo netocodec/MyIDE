@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_gfile_mkdir
+# key: tf_io_gfile_mkdir
+# group: tf.io.gfile
+# --
+tf.io.gfile.mkdir(${1:path})$0

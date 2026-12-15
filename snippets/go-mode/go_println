@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_println
+# key: go_println
+# --
+println(${1:args})$0

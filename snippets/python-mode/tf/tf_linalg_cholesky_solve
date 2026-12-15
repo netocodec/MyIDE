@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_cholesky_solve
+# key: tf_linalg_cholesky_solve
+# group: tf.linalg
+# --
+tf.linalg.cholesky_solve(${1:chol}, ${2:rhs})$0

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tf_keras_distillation_distillationloss
+# key: tf_keras_distillation_distillationloss
+# group: tf.keras.distillation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:MyDistillationLoss}(tf.keras.distillation.DistillationLoss):
+    def compute_loss(self, teacher_outputs, student_outputs, **kwargs):
+        return ${2:tf.reduce_mean(tf.square(teacher_outputs - student_outputs))}$0

@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: FastAPI: Document an outgoing webhook in OpenAPI
+# key: fastapi_webhook
+# group: FastAPI.App
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Subscription}Event(BaseModel):
+    ${2:id}: ${3:str}
+    ${4:created_at}: ${5:datetime}
+
+
+@app.webhooks.post("${6:new-subscription}")
+def ${7:new_subscription}(body: $1Event) -> None:
+    """Sent to subscribers when ${8:a new subscription is created}."""
+$0

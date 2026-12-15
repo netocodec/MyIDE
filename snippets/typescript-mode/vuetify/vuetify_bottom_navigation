@@ -1,0 +1,44 @@
+# -*- mode: snippet -*-
+# name: vuetify_bottom_navigation
+# key: vuetify_bottom_navigation
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-bottom-navigation
+    v-model="current"
+    aria-label="Primary"
+    color="primary"
+    grow
+    mandatory
+    role="navigation"
+  >
+    <v-btn
+      v-for="destination in destinations"
+      :key="destination.value"
+      :value="destination.value"
+    >
+      <v-icon :icon="destination.icon" />
+      <span>{{ destination.title }}</span>
+    </v-btn>
+  </v-bottom-navigation>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+interface Destination {
+  value: string
+  title: string
+  icon: string
+}
+
+const destinations: Destination[] = [
+  { value: 'home', title: 'Home', icon: 'mdi-home-outline' },
+  { value: 'search', title: 'Search', icon: 'mdi-magnify' },
+  { value: 'saved', title: 'Saved', icon: 'mdi-bookmark-outline' },
+  { value: 'profile', title: 'Profile', icon: 'mdi-account-outline' },
+]
+
+const current = ref('home')
+</script>

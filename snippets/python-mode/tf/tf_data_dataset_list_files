@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_list_files
+# key: tf_data_dataset_list_files
+# group: tf.data.Dataset
+# --
+${1:dataset} = tf.data.Dataset.list_files(${2:"data/*.jpg"}, shuffle=${3:True})$0

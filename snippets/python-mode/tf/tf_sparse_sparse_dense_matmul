@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_sparse_dense_matmul
+# key: tf_sparse_sparse_dense_matmul
+# group: tf.sparse
+# --
+tf.sparse.sparse_dense_matmul(${1:sp_a}, ${2:b})$0

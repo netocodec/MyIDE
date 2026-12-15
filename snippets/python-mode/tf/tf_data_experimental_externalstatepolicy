@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_externalstatepolicy
+# key: tf_data_experimental_externalstatepolicy
+# group: tf.data.experimental
+# --
+tf.data.experimental.ExternalStatePolicy.${1:WARN}$0

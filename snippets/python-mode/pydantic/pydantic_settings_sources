@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: settings_customise_sources
+# key: pydantic_settings_sources
+# group: pydantic.settings
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@classmethod
+def settings_customise_sources(
+    cls,
+    settings_cls: type[BaseSettings],
+    init_settings: PydanticBaseSettingsSource,
+    env_settings: PydanticBaseSettingsSource,
+    dotenv_settings: PydanticBaseSettingsSource,
+    file_secret_settings: PydanticBaseSettingsSource,
+) -> tuple[PydanticBaseSettingsSource, ...]:
+    return ${1:env_settings, init_settings, file_secret_settings}
+$0

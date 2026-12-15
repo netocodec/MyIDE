@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_special_fresnel_cos
+# key: tf_math_special_fresnel_cos
+# group: tf.math.special
+# --
+tf.math.special.fresnel_cos(${1:x})$0

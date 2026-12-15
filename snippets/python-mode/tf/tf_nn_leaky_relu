@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_leaky_relu
+# key: tf_nn_leaky_relu
+# group: tf.nn
+# --
+tf.nn.leaky_relu(${1:features}, alpha=${2:0.2})$0

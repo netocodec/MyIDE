@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_strings_containsrune
+# key: go_strings_containsrune
+# --
+strings.ContainsRune($1)$0

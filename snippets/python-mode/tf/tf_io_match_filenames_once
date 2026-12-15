@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_match_filenames_once
+# key: tf_io_match_filenames_once
+# group: tf.io
+# --
+tf.io.match_filenames_once(${1:pattern})$0

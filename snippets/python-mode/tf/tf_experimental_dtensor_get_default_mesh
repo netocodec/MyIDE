@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_dtensor_get_default_mesh
+# key: tf_experimental_dtensor_get_default_mesh
+# group: tf.experimental.dtensor
+# --
+tf.experimental.dtensor.get_default_mesh()$0

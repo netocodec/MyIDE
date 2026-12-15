@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_greater_equal
+# key: tf_greater_equal
+# group: tf
+# --
+tf.greater_equal(${1:x}, ${2:y})$0

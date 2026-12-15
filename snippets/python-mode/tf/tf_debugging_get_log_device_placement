@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_debugging_get_log_device_placement
+# key: tf_debugging_get_log_device_placement
+# group: tf.debugging
+# --
+tf.debugging.get_log_device_placement()$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_square
+# key: tf_math_square
+# group: tf.math
+# --
+tf.math.square(${1:x})$0

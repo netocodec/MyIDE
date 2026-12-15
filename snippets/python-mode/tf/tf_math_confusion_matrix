@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_confusion_matrix
+# key: tf_math_confusion_matrix
+# group: tf.math
+# --
+tf.math.confusion_matrix(${1:labels}, ${2:predictions}, num_classes=${3:num_classes})$0

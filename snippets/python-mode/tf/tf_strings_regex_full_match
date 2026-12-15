@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_strings_regex_full_match
+# key: tf_strings_regex_full_match
+# group: tf.strings
+# --
+tf.strings.regex_full_match(${1:input}, pattern=${2:"[a-z]+"})$0

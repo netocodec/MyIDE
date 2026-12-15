@@ -1,0 +1,56 @@
+# -*- mode: snippet -*-
+# name: vuetify_slide_y_transition
+# key: vuetify_slide_y_transition
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-sheet max-width="360">
+    <!-- v-model:focused follows whether the field has the focus -->
+    <v-text-field
+      v-model="password"
+      v-model:focused="focused"
+      :aria-describedby="rulesId"
+      autocomplete="new-password"
+      hide-details
+      label="New password"
+      type="password"
+    />
+
+    <!-- the checklist slides down from under the field while the field has
+         the focus, and slides back up afterwards -->
+    <v-slide-y-transition>
+      <ul v-show="focused" :id="rulesId" class="rules text-body-small mt-2 mb-0 pa-0">
+        <li v-for="rule in rules" :key="rule.label" class="d-flex align-center ga-1">
+          <v-icon
+            :color="rule.met ? 'success' : undefined"
+            :icon="rule.met ? 'mdi-check-circle' : 'mdi-circle-outline'"
+            size="x-small"
+          />
+          {{ rule.label }}
+          <span class="d-sr-only">{{ rule.met ? '(met)' : '(not met)' }}</span>
+        </li>
+      </ul>
+    </v-slide-y-transition>
+  </v-sheet>
+</template>
+
+<script setup lang="ts">
+import { computed, ref, useId } from 'vue'
+
+const rulesId = useId()
+
+const password = ref('')
+const focused = ref(false)
+
+const rules = computed(() => [
+  { label: 'At least 12 characters', met: password.value.length >= 12 },
+  { label: 'A letter and a number', met: /[a-z]/i.test(password.value) && /\\d/.test(password.value) },
+])
+</script>
+
+<style scoped>
+.rules {
+  list-style: none;
+}
+</style>

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_abs
+# key: tf_math_abs
+# group: tf.math
+# --
+tf.math.abs(${1:x})$0

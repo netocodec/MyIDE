@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_lite_interpreter_get_signature_runner
+# key: tf_lite_interpreter_get_signature_runner
+# group: tf.lite.Interpreter
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:runner} = ${2:interpreter}.get_signature_runner(${3:"serving_default"})
+${4:output} = $1(${5:x}=${6:input_data})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_sinh
+# key: go_math_sinh
+# --
+math.Sinh($1)$0

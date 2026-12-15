@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_shape
+# key: tf_shape
+# group: tf
+# --
+tf.shape(${1:input})$0

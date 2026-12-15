@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_experimental_copy_to_device
+# key: tf_data_experimental_copy_to_device
+# group: tf.data.experimental
+# --
+${1:dataset} = $1.apply(tf.data.experimental.copy_to_device(${2:"/GPU:0"}))$0

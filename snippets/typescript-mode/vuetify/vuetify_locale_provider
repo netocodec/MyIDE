@@ -1,0 +1,42 @@
+# -*- mode: snippet -*-
+# name: vuetify_locale_provider
+# key: vuetify_locale_provider
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- rtl mirrors the layout of everything inside: here a menu in Arabic on a
+       page that reads left to right. The locale prop goes further and
+       switches the built-in texts of the components too, for a language whose
+       messages are registered in createVuetify. lang tells browsers and
+       screen readers which language the text is in. -->
+  <v-locale-provider rtl>
+    <v-card border flat lang="ar" max-width="280">
+      <v-list density="compact" nav>
+        <v-list-item
+          v-for="item in items"
+          :key="item.to"
+          :prepend-icon="item.icon"
+          :title="item.title"
+          :to="item.to"
+        />
+      </v-list>
+    </v-card>
+  </v-locale-provider>
+</template>
+
+<script setup lang="ts">
+interface MenuItem {
+  title: string
+  icon: string
+  to: string
+}
+
+// Home, Profile, Settings, Sign out
+const items: MenuItem[] = [
+  { title: 'الرئيسية', icon: 'mdi-home-outline', to: '/ar' },
+  { title: 'الملف الشخصي', icon: 'mdi-account-outline', to: '/ar/profile' },
+  { title: 'الإعدادات', icon: 'mdi-cog-outline', to: '/ar/settings' },
+  { title: 'تسجيل الخروج', icon: 'mdi-logout', to: '/ar/sign-out' },
+]
+</script>

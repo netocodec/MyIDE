@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_preprocessing_sequence_pad_sequences
+# key: tf_keras_preprocessing_sequence_pad_sequences
+# group: tf.keras.preprocessing.sequence
+# --
+tf.keras.preprocessing.sequence.pad_sequences(${1:sequences}, maxlen=${2:maxlen}, padding=${3:"post"})$0

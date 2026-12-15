@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_layer_call
+# key: tf_keras_layers_layer_call
+# group: tf.keras.layers.Layer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def call(self, inputs, training=None):
+    ${1:return inputs}$0

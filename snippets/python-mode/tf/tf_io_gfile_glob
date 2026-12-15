@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_gfile_glob
+# key: tf_io_gfile_glob
+# group: tf.io.gfile
+# --
+tf.io.gfile.glob(${1:"data/*.tfrecord"})$0

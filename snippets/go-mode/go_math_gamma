@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_gamma
+# key: go_math_gamma
+# --
+math.Gamma($1)$0

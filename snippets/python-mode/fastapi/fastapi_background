@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: FastAPI: BackgroundTasks in an endpoint
+# key: fastapi_background
+# group: FastAPI.Responses
+# expand-env: ((yas-indent-line 'fixed))
+# --
+async def ${1:send_notification}(${2:email: str}, ${3:message: str}) -> None:
+    ...
+
+
+@${4:router}.post("${5:/notify}", status_code=status.HTTP_202_ACCEPTED)
+async def ${6:notify}(${7:email: str}, background_tasks: BackgroundTasks) -> dict[str, str]:
+    background_tasks.add_task($1, ${8:email, "Hello"})
+    $0
+    return {"status": "queued"}

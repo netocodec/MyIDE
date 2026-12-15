@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_unbatch
+# key: tf_data_dataset_unbatch
+# group: tf.data.Dataset
+# --
+${1:dataset} = $1.unbatch()$0

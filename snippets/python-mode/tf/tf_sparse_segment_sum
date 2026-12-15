@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_sparse_segment_sum
+# key: tf_sparse_segment_sum
+# group: tf.sparse
+# --
+tf.sparse.segment_sum(${1:data}, ${2:indices}, ${3:segment_ids})$0

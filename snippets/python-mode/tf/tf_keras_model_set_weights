@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_model_set_weights
+# key: tf_keras_model_set_weights
+# group: tf.keras.Model
+# --
+${1:model}.set_weights(${2:weights})$0

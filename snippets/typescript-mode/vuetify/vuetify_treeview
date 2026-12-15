@@ -1,0 +1,74 @@
+# -*- mode: snippet -*-
+# name: vuetify_treeview
+# key: vuetify_treeview
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-treeview
+    v-model:activated="activated"
+    v-model:opened="opened"
+    activatable
+    aria-label="Project files"
+    color="primary"
+    density="compact"
+    item-value="path"
+    :items="files"
+    open-on-click
+  >
+    <!-- item is the original object from the items array -->
+    <template #prepend="{ item, isOpen }">
+      <v-icon :icon="iconFor(item, isOpen)" />
+    </template>
+  </v-treeview>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+interface FileNode {
+  path: string
+  title: string
+  children?: FileNode[]
+}
+
+const files: FileNode[] = [
+  {
+    path: 'src',
+    title: 'src',
+    children: [
+      {
+        path: 'src/components',
+        title: 'components',
+        children: [
+          { path: 'src/components/AppHeader.vue', title: 'AppHeader.vue' },
+          { path: 'src/components/AppFooter.vue', title: 'AppFooter.vue' },
+        ],
+      },
+      {
+        path: 'src/pages',
+        title: 'pages',
+        children: [
+          { path: 'src/pages/index.vue', title: 'index.vue' },
+          { path: 'src/pages/settings.vue', title: 'settings.vue' },
+        ],
+      },
+      { path: 'src/main.ts', title: 'main.ts' },
+    ],
+  },
+  { path: 'package.json', title: 'package.json' },
+  { path: 'README.md', title: 'README.md' },
+]
+
+// both models hold item values (here: paths)
+const opened = ref<string[]>(['src'])
+const activated = ref<string[]>([])
+
+function iconFor (node: FileNode, isOpen: boolean) {
+  if (node.children) return isOpen ? 'mdi-folder-open-outline' : 'mdi-folder-outline'
+  if (node.title.endsWith('.vue')) return 'mdi-file-code-outline'
+  if (node.title.endsWith('.ts')) return 'mdi-code-braces'
+  if (node.title.endsWith('.json')) return 'mdi-code-json'
+  return 'mdi-file-document-outline'
+}
+</script>

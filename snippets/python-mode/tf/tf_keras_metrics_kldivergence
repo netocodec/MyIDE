@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_kldivergence
+# key: tf_keras_metrics_kldivergence
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.KLDivergence($1)$0

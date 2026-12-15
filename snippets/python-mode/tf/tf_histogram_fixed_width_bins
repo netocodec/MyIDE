@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_histogram_fixed_width_bins
+# key: tf_histogram_fixed_width_bins
+# group: tf
+# --
+tf.histogram_fixed_width_bins(${1:values}, ${2:[0.0, 1.0]}, nbins=${3:10})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_debugging_assert_all_finite
+# key: tf_debugging_assert_all_finite
+# group: tf.debugging
+# --
+tf.debugging.assert_all_finite(${1:x}, message=${2:"tensor contains NaN or Inf"})$0

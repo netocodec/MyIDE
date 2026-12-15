@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_adjust_contrast
+# key: tf_image_adjust_contrast
+# group: tf.image
+# --
+tf.image.adjust_contrast(${1:images}, contrast_factor=${2:2.0})$0

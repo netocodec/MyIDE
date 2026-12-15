@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_data_dataset_zip
+# key: tf_data_dataset_zip
+# group: tf.data.Dataset
+# --
+${1:dataset} = tf.data.Dataset.zip((${2:features_ds}, ${3:labels_ds}))$0

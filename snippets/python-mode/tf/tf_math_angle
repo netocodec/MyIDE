@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_angle
+# key: tf_math_angle
+# group: tf.math
+# --
+tf.math.angle(${1:input})$0

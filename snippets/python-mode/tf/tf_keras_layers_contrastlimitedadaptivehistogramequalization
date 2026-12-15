@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_contrastlimitedadaptivehistogramequalization
+# key: tf_keras_layers_contrastlimitedadaptivehistogramequalization
+# group: tf.keras.layers
+# --
+tf.keras.layers.ContrastLimitedAdaptiveHistogramEqualization(clip_limit=${1:4.0}, tile_grid_size=${2:(8, 8)})$0

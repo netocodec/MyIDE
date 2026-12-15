@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lookup_statichashtable_size
+# key: tf_lookup_statichashtable_size
+# group: tf.lookup.StaticHashTable
+# --
+${1:table}.size()$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_signal_idct
+# key: tf_signal_idct
+# group: tf.signal
+# --
+tf.signal.idct(${1:input}, axis=${2:-1})$0

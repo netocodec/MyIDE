@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_model_summary
+# key: tf_keras_model_summary
+# group: tf.keras.Model
+# --
+${1:model}.summary()$0

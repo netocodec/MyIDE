@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_no_gradient
+# key: tf_no_gradient
+# group: tf
+# --
+tf.no_gradient(${1:op_type})$0

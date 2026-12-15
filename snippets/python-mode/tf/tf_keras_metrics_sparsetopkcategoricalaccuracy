@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_sparsetopkcategoricalaccuracy
+# key: tf_keras_metrics_sparsetopkcategoricalaccuracy
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.SparseTopKCategoricalAccuracy(k=${1:5})$0

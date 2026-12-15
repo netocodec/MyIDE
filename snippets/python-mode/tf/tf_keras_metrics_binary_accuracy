@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_binary_accuracy
+# key: tf_keras_metrics_binary_accuracy
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.binary_accuracy(${1:y_true}, ${2:y_pred}, threshold=${3:0.5})$0

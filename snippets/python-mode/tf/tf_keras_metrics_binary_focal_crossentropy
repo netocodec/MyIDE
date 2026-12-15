@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_metrics_binary_focal_crossentropy
+# key: tf_keras_metrics_binary_focal_crossentropy
+# group: tf.keras.metrics
+# --
+tf.keras.metrics.binary_focal_crossentropy(${1:y_true}, ${2:y_pred}, alpha=${3:0.25}, from_logits=${4:False})$0

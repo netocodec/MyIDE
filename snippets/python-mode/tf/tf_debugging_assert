@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_debugging_assert
+# key: tf_debugging_assert
+# group: tf.debugging
+# --
+tf.debugging.Assert(${1:condition}, [${2:x}])$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: watchEffect
+# key: vue_watchEffect
+# --
+watchEffect(() => {
+  $0
+});

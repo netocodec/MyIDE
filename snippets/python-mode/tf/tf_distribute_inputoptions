@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_inputoptions
+# key: tf_distribute_inputoptions
+# group: tf.distribute
+# --
+tf.distribute.InputOptions($1)$0

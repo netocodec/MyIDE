@@ -1,0 +1,74 @@
+# -*- mode: snippet -*-
+# name: vuetify_timeline_item
+# key: vuetify_timeline_item
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-timeline
+    aria-label="Release history"
+    :density="mobile ? 'compact' : 'default'"
+    role="list"
+    :side="mobile ? 'end' : undefined"
+  >
+    <v-timeline-item
+      v-for="release in releases"
+      :key="release.version"
+      :dot-color="release.color"
+      fill-dot
+      :icon="release.icon"
+      role="listitem"
+      size="small"
+    >
+      <!-- the opposite slot sits across the line from the content. The
+           compact density has no room for it, so on a phone the date moves
+           into the card. -->
+      <template #opposite>
+        <span class="text-body-medium text-medium-emphasis">{{ release.date }}</span>
+      </template>
+
+      <v-card border flat>
+        <v-card-item :subtitle="mobile ? release.date : undefined" :title="\`Version \${release.version}\`" />
+        <v-card-text>{{ release.summary }}</v-card-text>
+      </v-card>
+    </v-timeline-item>
+  </v-timeline>
+</template>
+
+<script setup lang="ts">
+import { useDisplay } from 'vuetify'
+
+interface Release {
+  version: string
+  date: string
+  summary: string
+  icon: string
+  color: string
+}
+
+const releases: Release[] = [
+  {
+    version: '2.4',
+    date: 'March 14',
+    summary: 'Search is up to three times faster, and members can be invited in bulk from a CSV file.',
+    icon: 'mdi-rocket-launch-outline',
+    color: 'primary',
+  },
+  {
+    version: '2.3.1',
+    date: 'February 27',
+    summary: 'Fixes the time zone offset in the activity feed.',
+    icon: 'mdi-bug-outline',
+    color: 'error',
+  },
+  {
+    version: '2.3',
+    date: 'February 12',
+    summary: 'Exports now include archived projects.',
+    icon: 'mdi-rocket-launch-outline',
+    color: 'primary',
+  },
+]
+
+const { mobile } = useDisplay()
+</script>

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_lstmcell
+# key: tf_keras_layers_lstmcell
+# group: tf.keras.layers
+# --
+tf.keras.layers.LSTMCell(${1:64})$0

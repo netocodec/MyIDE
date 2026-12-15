@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: vuetify_col
+# key: vuetify_col
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-row>
+    <!-- full width on phones, two thirds from the md breakpoint up; the
+         order-* utility classes show the sidebar first on phones only -->
+    <v-col class="order-2 order-md-1" cols="12" md="8">
+      <v-sheet border class="pa-6" min-height="240" rounded="lg">
+        Main content
+      </v-sheet>
+    </v-col>
+
+    <v-col class="order-1 order-md-2" cols="12" md="4">
+      <v-sheet border class="pa-6" rounded="lg">
+        Sidebar
+      </v-sheet>
+    </v-col>
+
+    <!-- offset-md shifts the column two columns to the right, centring it -->
+    <v-col class="order-3" cols="12" md="8" offset-md="2">
+      <v-sheet border class="pa-6 text-center" rounded="lg">
+        Centred footer block
+      </v-sheet>
+    </v-col>
+  </v-row>
+</template>

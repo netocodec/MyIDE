@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: Discriminated union (field)
+# key: pydantic_discriminated_union
+# group: pydantic.unions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Cat}(BaseModel):
+    ${3:pet_type}: Literal['${4:cat}']
+
+
+class ${2:Dog}(BaseModel):
+    $3: Literal['${5:dog}']
+
+
+class ${6:Model}(BaseModel):
+    ${7:pet}: $1 | $2 = Field(discriminator='$3')
+    $0

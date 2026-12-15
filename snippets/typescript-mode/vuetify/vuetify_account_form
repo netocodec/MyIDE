@@ -1,0 +1,232 @@
+# -*- mode: snippet -*-
+# name: vuetify_account_form
+# key: vuetify_account_form
+# group: vuetify.blocks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat max-width="640">
+    <v-card-item>
+      <v-card-title class="my-0" tag="h2">Account information</v-card-title>
+      <v-card-subtitle>How we reach you about your account.</v-card-subtitle>
+    </v-card-item>
+
+    <v-form
+      ref="form"
+      :readonly="saving"
+      validate-on="invalid-input"
+      @submit.prevent="submit"
+    >
+      <v-card-text>
+        <v-alert
+          v-model="saved"
+          class="mb-4"
+          closable
+          density="compact"
+          text="Your changes have been saved."
+          type="success"
+          variant="tonal"
+        />
+        <v-alert
+          v-if="error"
+          class="mb-4"
+          density="compact"
+          :text="error"
+          type="error"
+          variant="tonal"
+        />
+
+        <v-row density="comfortable">
+          <v-col cols="12" sm="6">
+            <v-text-field
+              v-model="values.name"
+              autocomplete="name"
+              label="Full name"
+              name="name"
+              :rules="[rules.required]"
+            />
+          </v-col>
+
+          <v-col cols="12" sm="6">
+            <v-text-field
+              v-model="values.phone"
+              autocomplete="tel"
+              hint="Optional. Start with the country code, as in +351 912 345 678"
+              label="Phone number"
+              name="phone"
+              :rules="[rules.phone]"
+              type="tel"
+            />
+          </v-col>
+
+          <v-col cols="12">
+            <v-text-field
+              v-model="values.email"
+              autocomplete="email"
+              :hint="emailChanged ? 'We will send a link to the new address to confirm it' : ''"
+              label="Email"
+              name="email"
+              persistent-hint
+              :rules="[rules.required, rules.email]"
+              type="email"
+            />
+          </v-col>
+        </v-row>
+
+        <v-divider class="my-4" />
+
+        <!-- facts that cannot be edited are shown as text, not as disabled
+             fields -->
+        <dl class="details text-body-medium ma-0">
+          <dt class="text-medium-emphasis">Account ID</dt>
+          <dd>{{ account.id }}</dd>
+
+          <dt class="text-medium-emphasis">Member since</dt>
+          <dd>
+            <time :datetime="account.createdAt">{{ dateFormat.format(new Date(account.createdAt)) }}</time>
+          </dd>
+
+          <dt class="text-medium-emphasis">Last sign-in</dt>
+          <dd>
+            <time :datetime="account.lastSignInAt">{{ dateTimeFormat.format(new Date(account.lastSignInAt)) }}</time>
+          </dd>
+        </dl>
+      </v-card-text>
+
+      <v-card-actions>
+        <v-spacer />
+        <v-btn :disabled="!changed || saving" @click="discard">Discard changes</v-btn>
+        <v-btn
+          color="primary"
+          :disabled="!changed"
+          :loading="saving"
+          type="submit"
+          variant="flat"
+        >
+          Save changes
+        </v-btn>
+      </v-card-actions>
+    </v-form>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import { computed, reactive, ref, useTemplateRef } from 'vue'
+import type { SubmitEventPromise } from 'vuetify'
+
+interface Account {
+  id: string
+  name: string
+  email: string
+  phone: string
+  // ISO 8601 date-times
+  createdAt: string
+  lastSignInAt: string
+}
+
+type Editable = Pick<Account, 'name' | 'email' | 'phone'>
+
+const rules = {
+  required: (value: string | null) => !!value?.trim() || 'This field is required',
+  email: (value: string | null) => /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+\$/.test(value ?? '') || 'Enter a valid email address',
+  // optional; digits with the usual separators, 7 to 15 digits in all
+  phone: (value: string | null) => {
+    if (!value?.trim()) return true
+    const digits = value.replace(/\\D/g, '')
+    return (/^\\+?[\\d\\s().-]+\$/.test(value) && digits.length >= 7 && digits.length <= 15) || 'Enter a valid phone number'
+  },
+}
+
+const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'long' })
+const dateTimeFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeStyle: 'short' })
+
+// the account as the server has it: replace with your own data
+const account = reactive<Account>({
+  id: 'ACC-20931',
+  name: 'Ada Lovelace',
+  email: 'ada@example.com',
+  phone: '+44 20 7946 0958',
+  createdAt: '2023-03-14T09:26:00Z',
+  lastSignInAt: '2025-03-10T17:42:00Z',
+})
+
+const form = useTemplateRef('form')
+
+// the fields edit a copy, so nothing changes before it is saved
+const values = reactive<Editable>(editable(account))
+
+const saving = ref(false)
+const saved = ref(false)
+const error = ref('')
+
+const emailChanged = computed(() => values.email.trim() !== account.email)
+
+// there is something to save or to discard
+const changed = computed(() =>
+  values.name.trim() !== account.name ||
+  values.phone.trim() !== account.phone ||
+  emailChanged.value)
+
+function editable ({ name, email, phone }: Account): Editable {
+  return { name, email, phone }
+}
+
+function discard () {
+  Object.assign(values, editable(account))
+  form.value?.resetValidation()
+}
+
+async function submit (event: SubmitEventPromise) {
+  // the submit event resolves once every field has been validated
+  const { valid, errors } = await event
+  if (!valid) {
+    focusField(errors[0]?.id)
+    return
+  }
+
+  saving.value = true
+  saved.value = false
+  error.value = ''
+  try {
+    const changes: Editable = {
+      name: values.name.trim(),
+      email: values.email.trim(),
+      phone: values.phone.trim(),
+    }
+    await saveAccount(changes)
+    // what was saved is now the state to compare with
+    Object.assign(account, changes)
+    Object.assign(values, changes)
+    saved.value = true
+  } catch {
+    error.value = 'Your changes could not be saved. Check your connection and try again.'
+  } finally {
+    saving.value = false
+  }
+}
+
+// Puts the focus in the field with the given name. The form reports invalid
+// fields by their name.
+function focusField (name: string | number | undefined) {
+  const element: HTMLElement | undefined = form.value?.\$el
+  element?.querySelector<HTMLElement>(\`[name="\${name}"]\`)?.focus()
+}
+
+// Stand-in for the API: replace with a request to your server.
+async function saveAccount (_changes: Editable): Promise<void> {
+  await new Promise<void>((resolve) => setTimeout(resolve, 800))
+}
+</script>
+
+<style scoped>
+/* labels in the first column, values in the second */
+.details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 24px;
+}
+
+.details dd {
+  margin: 0;
+}
+</style>

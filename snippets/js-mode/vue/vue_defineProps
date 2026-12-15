@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: defineProps
+# key: vue_defineProps
+# --
+const props = defineProps({
+  ${1:title}: { type: ${2:String}, required: ${3:true} },
+});

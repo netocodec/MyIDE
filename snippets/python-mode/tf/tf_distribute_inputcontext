@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_inputcontext
+# key: tf_distribute_inputcontext
+# group: tf.distribute
+# --
+tf.distribute.InputContext($1)$0

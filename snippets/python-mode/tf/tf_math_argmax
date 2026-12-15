@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_argmax
+# key: tf_math_argmax
+# group: tf.math
+# --
+tf.math.argmax(${1:input}, axis=${2:-1})$0

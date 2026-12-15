@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_make_tensor_proto
+# key: tf_make_tensor_proto
+# group: tf
+# --
+tf.make_tensor_proto(${1:values}, shape=${2:None})$0

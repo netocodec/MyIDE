@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_ragged_row_splits_to_segment_ids
+# key: tf_ragged_row_splits_to_segment_ids
+# group: tf.ragged
+# --
+tf.ragged.row_splits_to_segment_ids(${1:splits})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_utils_save_img
+# key: tf_keras_utils_save_img
+# group: tf.keras.utils
+# --
+tf.keras.utils.save_img(${1:path}, ${2:x})$0

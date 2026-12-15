@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_join
+# key: go_bytes_join
+# --
+bytes.Join($1)$0

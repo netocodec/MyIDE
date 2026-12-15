@@ -1,0 +1,48 @@
+# -*- mode: snippet -*-
+# name: vuetify_selection_control_group
+# key: vuetify_selection_control_group
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- shares one model between generic selection controls; with type="radio"
+       the group is exposed as a radio group -->
+  <v-selection-control-group
+    v-model="mood"
+    aria-label="How was your experience?"
+    color="primary"
+    inline
+    type="radio"
+  >
+    <v-selection-control
+      v-for="option in moods"
+      :key="option.value"
+      :aria-label="option.label"
+      :false-icon="option.icon"
+      :true-icon="option.activeIcon"
+      :value="option.value"
+    />
+  </v-selection-control-group>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+
+type Mood = 'bad' | 'okay' | 'good' | 'great'
+
+interface MoodOption {
+  value: Mood
+  label: string
+  icon: string
+  activeIcon: string
+}
+
+const moods: MoodOption[] = [
+  { value: 'bad', label: 'Bad', icon: 'mdi-emoticon-sad-outline', activeIcon: 'mdi-emoticon-sad' },
+  { value: 'okay', label: 'Okay', icon: 'mdi-emoticon-neutral-outline', activeIcon: 'mdi-emoticon-neutral' },
+  { value: 'good', label: 'Good', icon: 'mdi-emoticon-happy-outline', activeIcon: 'mdi-emoticon-happy' },
+  { value: 'great', label: 'Great', icon: 'mdi-emoticon-excited-outline', activeIcon: 'mdi-emoticon-excited' },
+]
+
+const mood = ref<Mood | null>(null)
+</script>

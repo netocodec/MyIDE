@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_devicespec
+# key: tf_devicespec
+# group: tf
+# --
+tf.DeviceSpec(device_type=${1:"GPU"}, device_index=${2:0})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_quantization_experimental_tfrecordrepresentativedatasetsaver
+# key: tf_quantization_experimental_tfrecordrepresentativedatasetsaver
+# group: tf.quantization.experimental
+# --
+tf.quantization.experimental.TfRecordRepresentativeDatasetSaver(${1:path_map})$0

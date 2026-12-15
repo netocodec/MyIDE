@@ -1,0 +1,57 @@
+# -*- mode: snippet -*-
+# name: vuetify_pie_segment
+# key: vuetify_pie_segment
+# group: vuetify.labs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <div class="gauge">
+    <!-- v-pie-segment is one slice, for a drawing of your own. It is an SVG
+         group made for a viewBox of 100 by 100: value is its share in
+         percent, rotate the angle it starts at, in degrees, and inner-cut
+         with hide-slice hollows it out. color takes a CSS colour. Here two
+         slices on top of each other make a gauge. -->
+    <svg :aria-label="\`\${used}% of the storage is used\`" role="img" viewBox="0 0 100 100">
+      <v-pie-segment
+        color="rgba(var(--v-border-color), var(--v-border-opacity))"
+        hide-slice
+        :hover-scale="0"
+        inner-cut="78"
+        :value="100"
+      />
+      <v-pie-segment
+        color="rgb(var(--v-theme-primary))"
+        hide-slice
+        :hover-scale="0"
+        inner-cut="78"
+        :value="used"
+      />
+    </svg>
+
+    <div aria-hidden="true" class="gauge__value text-title-large">{{ used }}%</div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import { VPieSegment } from 'vuetify/labs/VPie'
+
+// percent
+const used = ref(68)
+</script>
+
+<style scoped>
+.gauge {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.gauge__value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+</style>

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_decode_and_crop_jpeg
+# key: tf_io_decode_and_crop_jpeg
+# group: tf.io
+# --
+tf.io.decode_and_crop_jpeg(${1:contents}, ${2:crop_window}, channels=${3:0}, ratio=${4:1})$0

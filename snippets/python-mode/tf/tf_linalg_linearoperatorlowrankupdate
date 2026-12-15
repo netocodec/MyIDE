@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_linearoperatorlowrankupdate
+# key: tf_linalg_linearoperatorlowrankupdate
+# group: tf.linalg
+# --
+tf.linalg.LinearOperatorLowRankUpdate(${1:base_operator}, ${2:u})$0

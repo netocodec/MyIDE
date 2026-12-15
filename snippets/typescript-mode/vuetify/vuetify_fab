@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: vuetify_fab
+# key: vuetify_fab
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-fab
+    app
+    color="primary"
+    extended
+    location="bottom end"
+    prepend-icon="mdi-plus"
+    size="large"
+    text="New project"
+    @click="emit('create')"
+  />
+</template>
+
+<script setup lang="ts">
+const emit = defineEmits<{
+  create: []
+}>()
+</script>

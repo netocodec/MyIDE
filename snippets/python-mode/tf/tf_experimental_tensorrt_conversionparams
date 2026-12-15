@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_experimental_tensorrt_conversionparams
+# key: tf_experimental_tensorrt_conversionparams
+# group: tf.experimental.tensorrt
+# --
+tf.experimental.tensorrt.ConversionParams($1)$0

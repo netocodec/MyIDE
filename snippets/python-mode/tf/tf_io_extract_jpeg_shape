@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_io_extract_jpeg_shape
+# key: tf_io_extract_jpeg_shape
+# group: tf.io
+# --
+tf.io.extract_jpeg_shape(${1:contents})$0

@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_math_expm1
+# key: go_math_expm1
+# --
+math.Expm1($1)$0

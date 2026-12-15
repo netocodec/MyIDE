@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_ragged_stack
+# key: tf_ragged_stack
+# group: tf.ragged
+# --
+tf.ragged.stack(${1:values}, axis=${2:0})$0

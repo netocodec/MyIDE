@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: Field with validation/serialization alias
+# key: pydantic_field_validation_alias
+# group: pydantic.fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:name}: ${2:str} = Field(
+    validation_alias='${3:userName}',
+    serialization_alias='${4:user_name}',
+)
+$0

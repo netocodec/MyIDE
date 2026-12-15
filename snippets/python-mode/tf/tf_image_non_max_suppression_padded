@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_image_non_max_suppression_padded
+# key: tf_image_non_max_suppression_padded
+# group: tf.image
+# --
+tf.image.non_max_suppression_padded(${1:boxes}, ${2:scores}, ${3:max_output_size})$0

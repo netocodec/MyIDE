@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_io_copy
+# key: go_io_copy
+# --
+io.Copy($1)$0

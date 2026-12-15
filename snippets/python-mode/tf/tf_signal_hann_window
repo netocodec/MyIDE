@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_signal_hann_window
+# key: tf_signal_hann_window
+# group: tf.signal
+# --
+tf.signal.hann_window(${1:window_length})$0

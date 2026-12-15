@@ -1,0 +1,70 @@
+# -*- mode: snippet -*-
+# name: vuetify_data_table_footer
+# key: vuetify_data_table_footer
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <v-card border flat>
+    <v-data-table
+      :headers="headers"
+      item-value="id"
+      :items="products"
+      :items-per-page="5"
+      :items-per-page-options="pageSizes"
+    >
+      <!-- v-data-table-footer reads the paging state of the table around it,
+           so it works anywhere inside the table: here the paging controls are
+           repeated above the rows -->
+      <template #top>
+        <v-data-table-footer :items-per-page-options="pageSizes">
+          <template #prepend>
+            <span class="text-body-medium text-medium-emphasis">{{ products.length }} products</span>
+            <v-spacer />
+          </template>
+        </v-data-table-footer>
+
+        <v-divider />
+      </template>
+
+      <template #item.price="{ item }">
+        {{ currency.format(item.price) }}
+      </template>
+    </v-data-table>
+  </v-card>
+</template>
+
+<script setup lang="ts">
+import type { DataTableHeader } from 'vuetify'
+
+interface Product {
+  id: number
+  name: string
+  category: string
+  stock: number
+  price: number
+}
+
+const headers: DataTableHeader[] = [
+  { title: 'Product', key: 'name' },
+  { title: 'Category', key: 'category' },
+  { title: 'In stock', key: 'stock', align: 'end' },
+  { title: 'Price', key: 'price', align: 'end' },
+]
+
+const pageSizes = [5, 10, 25]
+
+const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
+
+// sample data
+const categories = ['Audio', 'Cameras', 'Laptops', 'Phones']
+const names = ['Aurora', 'Breeze', 'Comet', 'Drift', 'Ember', 'Flare']
+
+const products: Product[] = Array.from({ length: 23 }, (_, index) => ({
+  id: index + 1,
+  name: \`\${names[index % names.length]!} \${100 + index * 10}\`,
+  category: categories[index % categories.length]!,
+  stock: (index * 7) % 40,
+  price: 49 + ((index * 37) % 900),
+}))
+</script>

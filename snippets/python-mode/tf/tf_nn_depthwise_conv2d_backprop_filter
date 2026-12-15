@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_depthwise_conv2d_backprop_filter
+# key: tf_nn_depthwise_conv2d_backprop_filter
+# group: tf.nn
+# --
+tf.nn.depthwise_conv2d_backprop_filter(${1:input}, ${2:filter_sizes}, ${3:out_backprop}, ${4:strides}, ${5:padding})$0

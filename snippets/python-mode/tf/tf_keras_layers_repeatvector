@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_repeatvector
+# key: tf_keras_layers_repeatvector
+# group: tf.keras.layers
+# --
+tf.keras.layers.RepeatVector(${1:n})$0

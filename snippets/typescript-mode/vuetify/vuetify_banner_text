@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: vuetify_banner_text
+# key: vuetify_banner_text
+# group: vuetify
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<template>
+  <!-- v-banner-text holds the message when it is more than plain text, such
+       as a sentence with a link. The role is set because v-banner would
+       otherwise claim the page-header landmark. -->
+  <v-banner aria-label="Cookie notice" icon="mdi-cookie-outline" role="region">
+    <v-banner-text>
+      We use cookies to keep you signed in and to see how the site is used.
+      Our <a class="text-primary" href="/privacy">privacy policy</a> explains the details.
+    </v-banner-text>
+
+    <template #actions>
+      <v-btn @click="emit('answer', 'necessary')">Only necessary</v-btn>
+      <v-btn color="primary" @click="emit('answer', 'all')">Accept all</v-btn>
+    </template>
+  </v-banner>
+</template>
+
+<script setup lang="ts">
+const emit = defineEmits<{
+  answer: [choice: 'necessary' | 'all']
+}>()
+</script>

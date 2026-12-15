@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_bytes_newreader
+# key: go_bytes_newreader
+# --
+bytes.NewReader($1)$0

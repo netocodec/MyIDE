@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_depth_to_space
+# key: tf_nn_depth_to_space
+# group: tf.nn
+# --
+tf.nn.depth_to_space(${1:input}, block_size=${2:2})$0

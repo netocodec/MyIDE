@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Deprecated field
+# key: pydantic_field_deprecated
+# group: pydantic.fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:old_field}: ${2:int} = Field(deprecated='${3:Use new_field instead}')
+$0

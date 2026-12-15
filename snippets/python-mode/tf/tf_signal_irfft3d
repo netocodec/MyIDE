@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_signal_irfft3d
+# key: tf_signal_irfft3d
+# group: tf.signal
+# --
+tf.signal.irfft3d(${1:input_tensor}, fft_length=${2:None})$0

@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: @field_serializer mode='wrap'
+# key: pydantic_field_serializer_wrap
+# group: pydantic.serializers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@field_serializer('${1:field}', mode='wrap')
+def ${2:serialize_$1}(self, value: Any, handler: SerializerFunctionWrapHandler) -> ${3:Any}:
+    ${4:serialized = handler(value)}
+    return ${0:serialized}

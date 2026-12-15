@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: @field_validator (after)
+# key: pydantic_field_validator
+# group: pydantic.validators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@field_validator('${1:field}'${2:, mode='after'})
+@classmethod
+def ${3:validate_$1}(cls, value: ${4:str}) -> $4:
+    ${5:if not value:
+        raise ValueError('${6:invalid value}')}
+    return value
+$0

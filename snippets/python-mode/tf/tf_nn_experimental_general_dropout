@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_nn_experimental_general_dropout
+# key: tf_nn_experimental_general_dropout
+# group: tf.nn.experimental
+# --
+tf.nn.experimental.general_dropout(${1:x}, ${2:rate}, ${3:uniform_sampler})$0

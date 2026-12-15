@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_eye
+# key: tf_linalg_eye
+# group: tf.linalg
+# --
+tf.linalg.eye(${1:num_rows})$0

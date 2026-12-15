@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: Field with numeric constraints
+# key: pydantic_field_numeric
+# group: pydantic.fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:value}: ${2:int} = Field(${3:ge=${4:0}}, ${5:le=${6:100}})
+$0

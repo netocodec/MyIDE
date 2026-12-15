@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_math_sinh
+# key: tf_math_sinh
+# group: tf.math
+# --
+tf.math.sinh(${1:x})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_distribute_experimental_coordinator_perworkervalues
+# key: tf_distribute_experimental_coordinator_perworkervalues
+# group: tf.distribute.experimental.coordinator
+# --
+tf.distribute.experimental.coordinator.PerWorkerValues(${1:values})$0

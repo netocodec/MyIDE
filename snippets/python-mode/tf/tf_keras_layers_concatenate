@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_layers_concatenate
+# key: tf_keras_layers_concatenate
+# group: tf.keras.layers
+# --
+tf.keras.layers.Concatenate(axis=${1:-1})([${2:x1}, ${3:x2}])$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_train_checkpointview
+# key: tf_train_checkpointview
+# group: tf.train
+# --
+tf.train.CheckpointView(${1:save_path})$0

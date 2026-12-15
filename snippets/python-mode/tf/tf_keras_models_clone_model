@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_keras_models_clone_model
+# key: tf_keras_models_clone_model
+# group: tf.keras.models
+# --
+tf.keras.models.clone_model(${1:model})$0

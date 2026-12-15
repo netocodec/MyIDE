@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_lite_experimental_opresolvertype
+# key: tf_lite_experimental_opresolvertype
+# group: tf.lite.experimental
+# --
+tf.lite.experimental.OpResolverType.${1:AUTO}$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_lu
+# key: tf_linalg_lu
+# group: tf.linalg
+# --
+${1:lu}, ${2:p} = tf.linalg.lu(${3:input})$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_normalize
+# key: tf_linalg_normalize
+# group: tf.linalg
+# --
+${1:normalized}, ${2:norm} = tf.linalg.normalize(${3:tensor}, axis=${4:-1})$0

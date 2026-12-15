@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_linalg_expm
+# key: tf_linalg_expm
+# group: tf.linalg
+# --
+tf.linalg.expm(${1:input})$0

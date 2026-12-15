@@ -1,0 +1,5 @@
+# -*- mode: snippet -*-
+# name: go_http_servecontent
+# key: go_http_servecontent
+# --
+http.ServeContent($1)$0

@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: tf_bitwise_bitwise_xor
+# key: tf_bitwise_bitwise_xor
+# group: tf.bitwise
+# --
+tf.bitwise.bitwise_xor(${1:x}, ${2:y})$0

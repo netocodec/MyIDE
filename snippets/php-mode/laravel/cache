@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: cache remember
+# key: cache
+# --
+cache()->remember('${1:key}', ${2:now()->addMinutes(10)}, function () {
+    return $0;
+});
