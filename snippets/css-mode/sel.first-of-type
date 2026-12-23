@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sel.first-of-type - a:first-of-type
+# key: sel.first-of-type
+# group: css selectors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:a}:first-of-type {
+  $0
+}

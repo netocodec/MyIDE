@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: thead - <thead>
+# key: thead
+# group: elements
+# condition: (not (looking-back "<[^<>]*" (max (point-min) (- (point) 300))))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<thead>
+  <tr>
+    <th scope="col">$0</th>
+  </tr>
+</thead>

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: dominant.baseline - dominant-baseline
+# key: dominant.baseline
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+dominant-baseline: ${1:$$(yas-choose-value '("auto" "alphabetic" "ideographic" "middle" "central" "mathematical" "hanging"))};

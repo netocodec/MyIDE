@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: font.weight - font-weight
+# key: font.weight
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+font-weight: ${1:600};

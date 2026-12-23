@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_optimum_onnx_diffusers — ONNX Stable Diffusion pipeline
+# key: hf_optimum_onnx_diffusers
+# group: huggingface.optimum
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from optimum.onnxruntime import ORTStableDiffusionPipeline
+
+${1:pipe} = ORTStableDiffusionPipeline.from_pretrained("${2:stable-diffusion-v1-5/stable-diffusion-v1-5}", export=True)
+${3:image} = $1("${4:sailing ship in storm by Leonardo da Vinci}").images[0]$0

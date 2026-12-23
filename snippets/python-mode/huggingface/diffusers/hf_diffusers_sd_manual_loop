@@ -1,0 +1,36 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_sd_manual_loop — manual SD loop: text encoder + UNet + VAE (CFG)
+# key: hf_diffusers_sd_manual_loop
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import CLIPTextModel, CLIPTokenizer
+from diffusers import AutoencoderKL, UNet2DConditionModel, UniPCMultistepScheduler
+
+repo = "${1:stable-diffusion-v1-5/stable-diffusion-v1-5}"
+vae = AutoencoderKL.from_pretrained(repo, subfolder="vae").to("cuda")
+tokenizer = CLIPTokenizer.from_pretrained(repo, subfolder="tokenizer")
+text_encoder = CLIPTextModel.from_pretrained(repo, subfolder="text_encoder").to("cuda")
+unet = UNet2DConditionModel.from_pretrained(repo, subfolder="unet").to("cuda")
+scheduler = UniPCMultistepScheduler.from_pretrained(repo, subfolder="scheduler")
+
+prompt, guidance_scale, steps = ["${2:a photograph of an astronaut riding a horse}"], ${3:7.5}, ${4:25}
+def encode(texts):
+    ids = tokenizer(texts, padding="max_length", max_length=tokenizer.model_max_length, truncation=True, return_tensors="pt").input_ids
+    with torch.no_grad():
+        return text_encoder(ids.to("cuda"))[0]
+text_embeddings = torch.cat([encode([""] * len(prompt)), encode(prompt)])
+
+latents = torch.randn((len(prompt), unet.config.in_channels, 64, 64), device="cuda") * scheduler.init_noise_sigma
+scheduler.set_timesteps(steps)
+for t in scheduler.timesteps:
+    latent_in = scheduler.scale_model_input(torch.cat([latents] * 2), timestep=t)
+    with torch.no_grad():
+        noise_pred = unet(latent_in, t, encoder_hidden_states=text_embeddings).sample
+    uncond, text = noise_pred.chunk(2)
+    noise_pred = uncond + guidance_scale * (text - uncond)
+    latents = scheduler.step(noise_pred, t, latents).prev_sample
+
+with torch.no_grad():
+    image = vae.decode(latents / vae.config.scaling_factor).sample$0

@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_ddpm_loop — low-level UNet + scheduler denoising loop
+# key: hf_diffusers_ddpm_loop
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from diffusers import DDPMScheduler, UNet2DModel
+from PIL import Image
+import numpy as np
+
+scheduler = DDPMScheduler.from_pretrained("${1:google/ddpm-cat-256}")
+model = UNet2DModel.from_pretrained("$1").to("cuda")
+scheduler.set_timesteps(${2:50})
+
+sample_size = model.config.sample_size
+sample = torch.randn((1, 3, sample_size, sample_size), device="cuda")
+for t in scheduler.timesteps:
+    with torch.no_grad():
+        noise_pred = model(sample, t).sample
+    sample = scheduler.step(noise_pred, t, sample).prev_sample
+
+image = (sample / 2 + 0.5).clamp(0, 1).squeeze().permute(1, 2, 0).cpu().numpy()
+Image.fromarray((image * 255).round().astype(np.uint8)).save("${3:ddpm.png}")$0

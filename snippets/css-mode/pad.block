@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: pad.block - padding-block
+# key: pad.block
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+padding-block: ${1:1rem};

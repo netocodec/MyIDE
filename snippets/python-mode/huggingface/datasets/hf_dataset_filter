@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_filter — filter examples
+# key: hf_dataset_filter
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:dataset} = $1.filter(lambda ${2:x}: ${3:len($2["text"]) > 0}${4:, num_proc=${5:4}})
+$0

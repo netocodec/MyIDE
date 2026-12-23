@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sel.popover-open - [popover]:popover-open
+# key: sel.popover-open
+# group: css selectors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:[popover]}:popover-open {
+  $0
+}

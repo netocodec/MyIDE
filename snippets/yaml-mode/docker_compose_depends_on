@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: docker_compose_depends_on - depends_on with healthy condition
+# key: docker_compose_depends_on
+# group: docker compose/blocks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+depends_on:
+  ${1:db}:
+    condition: ${2:service_healthy}
+    restart: true
+$0

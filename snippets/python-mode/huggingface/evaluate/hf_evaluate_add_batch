@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_evaluate_add_batch — incremental metric computation with add_batch
+# key: hf_evaluate_add_batch
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import evaluate
+
+${1:metric} = evaluate.load("${2:accuracy}")
+for batch in ${3:dataloader}:
+    preds = ${4:model(**batch).logits.argmax(-1)}
+    $1.add_batch(predictions=preds, references=batch["labels"])
+print($1.compute())
+$0

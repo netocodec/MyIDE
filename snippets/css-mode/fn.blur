@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.blur - blur()
+# key: fn.blur
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+blur(${1:8px})

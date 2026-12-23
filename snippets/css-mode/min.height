@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: min.height - min-height
+# key: min.height
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+min-height: ${1:100dvh};

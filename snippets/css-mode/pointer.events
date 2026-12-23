@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: pointer.events - pointer-events
+# key: pointer.events
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+pointer-events: ${1:$$(yas-choose-value '("auto" "none" "visiblePainted" "visibleFill" "visibleStroke" "visible" "painted" "fill" "stroke" "all"))};

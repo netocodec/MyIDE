@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: screen.wake-lock - keep the screen on
+# key: screen.wake-lock
+# group: microphone, camera and screen
+# expand-env: ((yas-indent-line 'fixed))
+# --
+let wakeLock = null;
+async function keepAwake() {
+  try {
+    wakeLock = await navigator.wakeLock.request("screen");
+  } catch (error) {
+    console.warn("Wake lock refused:", error.message);
+  }
+}
+// The lock is released when the tab is hidden: ask again when it comes back
+document.addEventListener("visibilitychange", () => {
+  if (wakeLock && document.visibilityState === "visible") keepAwake();
+});
+await keepAwake();

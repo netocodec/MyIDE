@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_kto_dataset_format — Convert paired preferences into unpaired KTO format
+# key: hf_finetune_kto_dataset_format
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import concatenate_datasets
+
+def to_kto(ds, column, label):
+    return ds.map(
+        lambda ex: {"prompt": ex["prompt"], "completion": ex[column], "label": label},
+        remove_columns=ds.column_names,
+    )
+
+kto_dataset = concatenate_datasets([
+    to_kto(${1:dataset}, "chosen", True),
+    to_kto($1, "rejected", False),
+]).shuffle(seed=42)
+$0

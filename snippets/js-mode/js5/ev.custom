@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: ev.custom - dispatch a custom event
+# key: ev.custom
+# group: events
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:element}.dispatchEvent(
+  new CustomEvent("${2:item-selected}", { detail: { ${3:id} }, bubbles: true }),
+);

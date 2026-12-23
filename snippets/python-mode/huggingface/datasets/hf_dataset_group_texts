@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_group_texts — concatenate and chunk texts for causal LM pretraining
+# key: hf_dataset_group_texts
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from itertools import chain
+
+block_size = ${1:1024}
+
+
+def tokenize(batch):
+    return tokenizer(batch["${2:text}"])
+
+
+def group_texts(examples):
+    concatenated = {k: list(chain(*examples[k])) for k in examples.keys()}
+    total_length = len(concatenated[list(examples.keys())[0]])
+    total_length = (total_length // block_size) * block_size
+    result = {
+        k: [t[i : i + block_size] for i in range(0, total_length, block_size)]
+        for k, t in concatenated.items()
+    }
+    result["labels"] = result["input_ids"].copy()
+    return result
+
+
+tokenized = ${3:dataset}.map(tokenize, batched=True, num_proc=${4:4}, remove_columns=$3["train"].column_names)
+${5:lm_dataset} = tokenized.map(group_texts, batched=True, num_proc=$4)
+$0

@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_count_tokens — Inspect token length distribution to choose max_length
+# key: hf_finetune_count_tokens
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import numpy as np
+
+lengths = [len(tokenizer(t)["input_ids"]) for t in dataset["${1:text}"][: ${2:2000}]]
+print(f"mean={np.mean(lengths):.0f} p50={np.percentile(lengths, 50):.0f} "
+      f"p95={np.percentile(lengths, 95):.0f} p99={np.percentile(lengths, 99):.0f} max={max(lengths)}")
+$0

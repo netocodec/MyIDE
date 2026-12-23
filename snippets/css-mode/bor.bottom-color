@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bor.bottom-color - border-bottom-color
+# key: bor.bottom-color
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+border-bottom-color: ${1:currentColor};

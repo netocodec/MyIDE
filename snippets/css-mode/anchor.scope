@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: anchor.scope - anchor-scope [new]
+# key: anchor.scope
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+anchor-scope: ${1:--trigger};

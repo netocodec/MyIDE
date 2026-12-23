@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: contain - contain
+# key: contain
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*contain" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+contain: ${1:content};

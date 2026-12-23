@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: cam.photo - take a photo from a <video>
+# key: cam.photo
+# group: microphone, camera and screen
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const canvas = document.createElement("canvas");
+canvas.width = ${1:video}.videoWidth;
+canvas.height = $1.videoHeight;
+canvas.getContext("2d").drawImage($1, 0, 0);
+const ${2:photo} = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.9));

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sel.active - a:active
+# key: sel.active
+# group: css selectors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:a}:active {
+  $0
+}

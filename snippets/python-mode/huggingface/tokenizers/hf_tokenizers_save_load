@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_save_load — save/load a tokenizers Tokenizer
+# key: hf_tokenizers_save_load
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from tokenizers import Tokenizer
+
+${1:tokenizer}.save("${2:tokenizer.json}")
+$1 = Tokenizer.from_file("$2")
+# or from the Hub:
+$1 = Tokenizer.from_pretrained("${3:bert-base-uncased}")
+$0

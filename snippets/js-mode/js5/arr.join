@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.join - join
+# key: arr.join
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:text} = ${2:items}.join("${3:, }");

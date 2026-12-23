@@ -1,0 +1,48 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_seq2seq_lora — Complete script: LoRA on a large seq2seq model (Flan-T5-XL) in 8-bit
+# key: hf_finetune_seq2seq_lora
+# group: huggingface.finetune.nlp
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Parameter-efficient fine-tuning of a large encoder-decoder."""
+from datasets import load_dataset
+from peft import LoraConfig, TaskType, get_peft_model, prepare_model_for_kbit_training
+from transformers import (
+    AutoModelForSeq2SeqLM, AutoTokenizer, BitsAndBytesConfig, DataCollatorForSeq2Seq,
+    Seq2SeqTrainer, Seq2SeqTrainingArguments,
+)
+
+MODEL_ID = "${1:google/flan-t5-xl}"
+DATASET_ID = "${2:knkarthick/samsum}"
+SOURCE_COL, TARGET_COL = "${3:dialogue}", "${4:summary}"
+OUTPUT_DIR = "${5:outputs/flan-t5-lora}"
+
+tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+dataset = load_dataset(DATASET_ID)
+tokenized = dataset.map(
+    lambda b: tokenizer(["summarize: " + x for x in b[SOURCE_COL]], text_target=b[TARGET_COL],
+                        max_length=512, truncation=True),
+    batched=True, remove_columns=dataset["train"].column_names,
+)
+
+model = AutoModelForSeq2SeqLM.from_pretrained(
+    MODEL_ID, quantization_config=BitsAndBytesConfig(load_in_8bit=True), device_map="auto",
+)
+model = prepare_model_for_kbit_training(model)
+model = get_peft_model(model, LoraConfig(
+    task_type=TaskType.SEQ_2_SEQ_LM, r=${6:16}, lora_alpha=32, lora_dropout=0.05, target_modules=["q", "v"],
+))
+model.print_trainable_parameters()
+
+trainer = Seq2SeqTrainer(
+    model=model,
+    args=Seq2SeqTrainingArguments(
+        output_dir=OUTPUT_DIR, num_train_epochs=${7:3}, learning_rate=${8:1e-3},
+        per_device_train_batch_size=8, logging_steps=50, save_strategy="epoch", report_to="none",
+    ),
+    train_dataset=tokenized["train"],
+    data_collator=DataCollatorForSeq2Seq(tokenizer, model=model, label_pad_token_id=-100, pad_to_multiple_of=8),
+)
+trainer.train()
+trainer.save_model(OUTPUT_DIR)
+$0

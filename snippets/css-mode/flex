@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: flex - flex
+# key: flex
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*flex" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+flex: ${1:1};

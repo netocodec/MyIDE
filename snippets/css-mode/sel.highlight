@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sel.highlight - ::highlight(search) [new]
+# key: sel.highlight
+# group: css selectors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+::highlight(${1:search}) {
+  $0
+}

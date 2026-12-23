@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_trainer_preprocess_logits_for_metrics — preprocess_logits_for_metrics (save memory on LM eval)
+# key: hf_trainer_preprocess_logits_for_metrics
+# group: huggingface.transformers.trainer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def preprocess_logits_for_metrics(logits, labels):
+    if isinstance(logits, tuple):
+        logits = logits[0]
+    return logits.argmax(dim=-1)
+
+# Trainer(..., preprocess_logits_for_metrics=preprocess_logits_for_metrics)
+$0

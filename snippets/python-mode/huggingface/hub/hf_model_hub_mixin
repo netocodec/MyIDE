@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: hf_model_hub_mixin — PyTorch model with save/load/push via PyTorchModelHubMixin
+# key: hf_model_hub_mixin
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch.nn as nn
+from huggingface_hub import PyTorchModelHubMixin
+
+
+class ${1:MyModel}(
+    nn.Module,
+    PyTorchModelHubMixin,
+    repo_url="${2:https://github.com/user/repo}",
+    pipeline_tag="${3:text-classification}",
+    license="${4:mit}",
+):
+    def __init__(self, ${5:hidden_size: int = 128, num_classes: int = 2}):
+        super().__init__()
+        self.layer = nn.Linear(hidden_size, num_classes)
+
+    def forward(self, x):
+        return self.layer(x)
+
+
+model = $1()
+model.save_pretrained("${6:my-model}")
+model.push_to_hub("${7:username/my-model}")
+reloaded = $1.from_pretrained("$7")
+$0

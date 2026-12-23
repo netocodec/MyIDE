@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_automodel_text_to_spectrogram — AutoModelForTextToWaveform (VITS/MMS TTS)
+# key: hf_automodel_text_to_spectrogram
+# group: huggingface.transformers.auto
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+import soundfile as sf
+from transformers import AutoModelForTextToWaveform, AutoTokenizer
+
+${1:model_id} = "${2:facebook/mms-tts-eng}"
+tokenizer = AutoTokenizer.from_pretrained($1)
+model = AutoModelForTextToWaveform.from_pretrained($1)
+inputs = tokenizer("${3:Hello from transformers}", return_tensors="pt")
+with torch.no_grad():
+    waveform = model(**inputs).waveform
+sf.write("${4:out.wav}", waveform.squeeze().numpy(), model.config.sampling_rate)
+$0

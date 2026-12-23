@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_evaluate_measurement — measurements: toxicity / word_length / text_duplicates
+# key: hf_evaluate_measurement
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import evaluate
+
+${1:measure} = evaluate.load("${2:$$(yas-choose-value '("toxicity" "word_length" "text_duplicates" "word_count" "regard" "honest"))}", module_type="measurement")
+$1.compute(${3:data=texts})
+$0

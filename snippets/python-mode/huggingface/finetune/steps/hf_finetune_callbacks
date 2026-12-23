@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_callbacks — Custom TrainerCallback + EarlyStopping + logging callback
+# key: hf_finetune_callbacks
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import TrainerCallback, EarlyStoppingCallback
+
+class ${1:PrintMetricsCallback}(TrainerCallback):
+    """Hook into the training loop (on_log, on_evaluate, on_save, on_epoch_end, ...)."""
+
+    def on_log(self, args, state, control, logs=None, **kwargs):
+        if state.is_world_process_zero and logs:
+            print(f"step={state.global_step} {logs}")
+
+    def on_evaluate(self, args, state, control, metrics=None, **kwargs):
+        if metrics and metrics.get("eval_loss", 0) > ${2:10}:
+            control.should_training_stop = True  # abort divergent runs
+
+    def on_epoch_end(self, args, state, control, **kwargs):
+        control.should_save = True
+
+callbacks = [
+    $1(),
+    EarlyStoppingCallback(early_stopping_patience=${3:3}, early_stopping_threshold=0.0),
+]
+# Trainer(..., callbacks=callbacks)  or  trainer.add_callback($1())
+$0

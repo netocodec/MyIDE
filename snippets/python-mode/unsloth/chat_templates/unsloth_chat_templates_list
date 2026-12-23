@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: unsloth_chat_templates_list — list available Unsloth chat templates
+# key: unsloth_chat_templates_list
+# group: unsloth.chat_templates
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from unsloth.chat_templates import CHAT_TEMPLATES
+
+print(sorted(CHAT_TEMPLATES.keys()))
+$0

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: input.url - URL
+# key: input.url
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<label for="${1:website}">${2:Website}</label>
+<input type="url" id="$1" name="$1" placeholder="https://" />

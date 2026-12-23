@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: device.gamepad - read gamepads
+# key: device.gamepad
+# group: device
+# expand-env: ((yas-indent-line 'fixed))
+# --
+window.addEventListener("gamepadconnected", () => {
+  requestAnimationFrame(function poll() {
+    for (const pad of navigator.getGamepads()) {
+      if (pad) ${1:onInput}(pad.buttons, pad.axes);
+    }
+    requestAnimationFrame(poll);
+  });
+});

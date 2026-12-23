@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: counter.set - counter-set
+# key: counter.set
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+counter-set: ${1:section 1};

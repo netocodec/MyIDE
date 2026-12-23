@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_generation_config — GenerationConfig create / save / use
+# key: hf_generation_config
+# group: huggingface.transformers.generation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import GenerationConfig
+
+${1:generation_config} = GenerationConfig(
+    max_new_tokens=${2:512},
+    do_sample=${3:True},
+    temperature=${4:0.7},
+    top_p=${5:0.9},
+    repetition_penalty=${6:1.05},
+    eos_token_id=${7:tokenizer.eos_token_id},
+    pad_token_id=${8:tokenizer.pad_token_id},
+)
+$1.save_pretrained("${9:./my-model}")
+# out = model.generate(**inputs, generation_config=$1)
+$0

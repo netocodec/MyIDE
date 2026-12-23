@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: util.print - print stylesheet
+# key: util.print
+# group: utilities
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@media print {
+  nav,
+  footer,
+  .no-print {
+    display: none;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+  }
+}

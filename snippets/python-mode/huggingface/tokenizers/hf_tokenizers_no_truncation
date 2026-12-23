@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_no_truncation — disable padding/truncation
+# key: hf_tokenizers_no_truncation
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:tokenizer}.no_padding()
+$1.no_truncation()
+$0

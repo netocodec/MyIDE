@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: prom.resolvers - Promise.withResolvers
+# key: prom.resolvers
+# group: promises and timers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const { promise, resolve, reject } = Promise.withResolvers();

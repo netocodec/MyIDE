@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_evaluate_bertscore — BERTScore
+# key: hf_evaluate_bertscore
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import evaluate
+
+bertscore = evaluate.load("bertscore")
+${1:scores} = bertscore.compute(predictions=${2:preds}, references=${3:refs}, lang="${4:en}"${5:, model_type="${6:microsoft/deberta-xlarge-mnli}"})
+sum($1["f1"]) / len($1["f1"])
+$0

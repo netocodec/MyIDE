@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: dom.popover - toggle a popover
+# key: dom.popover
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+document.querySelector("${1:#menu}").togglePopover();

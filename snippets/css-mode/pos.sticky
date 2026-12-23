@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: pos.sticky - position: sticky
+# key: pos.sticky
+# group: position values
+# expand-env: ((yas-indent-line 'fixed))
+# --
+position: sticky;
+top: ${1:0};

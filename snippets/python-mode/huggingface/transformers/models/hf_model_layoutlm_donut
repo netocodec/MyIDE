@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_model_layoutlm_donut — Donut document understanding (OCR-free)
+# key: hf_model_layoutlm_donut
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import re
+import torch
+from PIL import Image
+from transformers import DonutProcessor, VisionEncoderDecoderModel
+
+processor = DonutProcessor.from_pretrained("${1:naver-clova-ix/donut-base-finetuned-docvqa}")
+model = VisionEncoderDecoderModel.from_pretrained("$1")
+image = Image.open("${2:document.png}").convert("RGB")
+task_prompt = "<s_docvqa><s_question>${3:What is the total?}</s_question><s_answer>"
+decoder_input_ids = processor.tokenizer(task_prompt, add_special_tokens=False, return_tensors="pt").input_ids
+pixel_values = processor(image, return_tensors="pt").pixel_values
+out = model.generate(pixel_values, decoder_input_ids=decoder_input_ids, max_length=model.decoder.config.max_position_embeddings)
+seq = processor.batch_decode(out)[0].replace(processor.tokenizer.eos_token, "").replace(processor.tokenizer.pad_token, "")
+print(processor.token2json(re.sub(r"<.*?>", "", seq, count=1).strip()))
+$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.tabindex - tabindex attribute
+# key: attr.tabindex
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+tabindex="${1:0}"

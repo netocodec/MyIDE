@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: disp.inline-block - display: inline-block
+# key: disp.inline-block
+# group: display values
+# expand-env: ((yas-indent-line 'fixed))
+# --
+display: inline-block;

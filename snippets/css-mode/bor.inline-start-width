@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bor.inline-start-width - border-inline-start-width
+# key: bor.inline-start-width
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+border-inline-start-width: ${1:1px};

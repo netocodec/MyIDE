@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: user.select - user-select [new]
+# key: user.select
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+user-select: ${1:$$(yas-choose-value '("auto" "text" "none" "all"))};

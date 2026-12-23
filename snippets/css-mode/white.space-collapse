@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: white.space-collapse - white-space-collapse
+# key: white.space-collapse
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+white-space-collapse: ${1:$$(yas-choose-value '("collapse" "preserve" "preserve-breaks" "break-spaces"))};

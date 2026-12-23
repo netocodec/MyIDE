@@ -1,0 +1,23 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_fsdp_args — FSDP sharding options for TrainingArguments / SFTConfig
+# key: hf_finetune_fsdp_args
+# group: huggingface.finetune.distributed
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# Launch: accelerate launch --num_processes 8 --use_fsdp train.py  (or an accelerate FSDP yaml)
+fsdp_kwargs = dict(
+    fsdp="${1:full_shard auto_wrap}",          # "shard_grad_op auto_wrap" = ZeRO-2-like; add "offload" for CPU offload
+    fsdp_config={
+        "fsdp_version": ${2:2},                 # FSDP2 (torch >= 2.4)
+        "auto_wrap_policy": "TRANSFORMER_BASED_WRAP",
+        "transformer_layer_cls_to_wrap": ["${3:LlamaDecoderLayer}"],
+        "state_dict_type": "SHARDED_STATE_DICT",  # FULL_STATE_DICT for a single-file final save
+        "cpu_ram_efficient_loading": True,
+        "activation_checkpointing": True,       # use this instead of gradient_checkpointing=True
+        "reshard_after_forward": True,
+    },
+)
+# training_args = TrainingArguments(output_dir="out", bf16=True, **fsdp_kwargs)
+# QLoRA + FSDP: BitsAndBytesConfig(bnb_4bit_quant_storage=torch.bfloat16) so params can be flattened
+# Before saving a full model: trainer.accelerator.state.fsdp_plugin.set_state_dict_type("FULL_STATE_DICT")
+$0

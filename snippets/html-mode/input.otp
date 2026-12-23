@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: input.otp - one-time code
+# key: input.otp
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<label for="${1:code}">${2:Code}</label>
+<input type="text" id="$1" name="$1" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{${3:6}}" maxlength="$3" required />

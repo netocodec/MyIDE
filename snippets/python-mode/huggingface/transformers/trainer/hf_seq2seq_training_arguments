@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: hf_seq2seq_training_arguments — Seq2SeqTrainingArguments
+# key: hf_seq2seq_training_arguments
+# group: huggingface.transformers.trainer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import Seq2SeqTrainingArguments
+
+${1:training_args} = Seq2SeqTrainingArguments(
+    output_dir="${2:./seq2seq-results}",
+    eval_strategy="${3:epoch}",
+    learning_rate=${4:5e-5},
+    per_device_train_batch_size=${5:16},
+    per_device_eval_batch_size=${6:16},
+    weight_decay=${7:0.01},
+    save_total_limit=${8:3},
+    num_train_epochs=${9:3},
+    predict_with_generate=True,
+    generation_max_length=${10:128},
+    generation_num_beams=${11:4},
+    bf16=${12:True},
+    report_to="${13:none}",
+)
+$0

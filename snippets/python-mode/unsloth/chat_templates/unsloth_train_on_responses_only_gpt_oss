@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: unsloth_train_on_responses_only_gpt_oss — train_on_responses_only preset for gpt_oss
+# key: unsloth_train_on_responses_only_gpt_oss
+# group: unsloth.chat_templates
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from unsloth.chat_templates import train_on_responses_only
+
+trainer = train_on_responses_only(
+    ${1:trainer},
+    instruction_part="<|start|>user<|message|>",
+    response_part="<|start|>assistant<|channel|>final<|message|>",
+)
+$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: min.block-size - min-block-size
+# key: min.block-size
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+min-block-size: ${1:100dvh};

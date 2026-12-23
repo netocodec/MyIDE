@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_st_custom_modules — build model from modules (Transformer + Pooling)
+# key: hf_st_custom_modules
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers import SentenceTransformer, models
+
+word = models.Transformer("${1:microsoft/mpnet-base}", max_seq_length=${2:384})
+pool = models.Pooling(word.get_word_embedding_dimension(), pooling_mode="${3:$$(yas-choose-value '("mean" "cls" "max" "lasttoken" "weightedmean"))}")
+norm = models.Normalize()
+${4:model} = SentenceTransformer(modules=[word, pool, norm])$0

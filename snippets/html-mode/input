@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: input - text input with label
+# key: input
+# group: elements
+# condition: (not (looking-back "<[^<>]*" (max (point-min) (- (point) 300))))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<label for="${1:name}">${2:Name}</label>
+<input type="text" id="$1" name="$1" />

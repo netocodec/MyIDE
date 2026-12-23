@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_generate_watermark — Watermarked generation
+# key: hf_generate_watermark
+# group: huggingface.transformers.generation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import WatermarkingConfig
+
+watermarking_config = WatermarkingConfig(bias=${1:2.5}, seeding_scheme="${2:selfhash}")
+${3:out} = ${4:model}.generate(**${5:inputs}, watermarking_config=watermarking_config, do_sample=True, max_new_tokens=${6:128})
+$0

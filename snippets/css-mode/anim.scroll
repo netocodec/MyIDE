@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: anim.scroll - reveal on scroll without JS [new]
+# key: anim.scroll
+# group: animation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+animation: reveal linear both;
+animation-timeline: view();
+animation-range: entry 0% entry ${1:80%};
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+}

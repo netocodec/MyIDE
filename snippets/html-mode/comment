@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: comment - comment
+# key: comment
+# group: document
+# condition: (not (looking-back "<[^<>]*" (max (point-min) (- (point) 300))))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<!-- ${1:Comment} -->

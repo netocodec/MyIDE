@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: file.preview - preview an image file
+# key: file.preview
+# group: files
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const url = URL.createObjectURL(${1:file});
+${2:image}.src = url;
+$2.addEventListener("load", () => URL.revokeObjectURL(url), { once: true });

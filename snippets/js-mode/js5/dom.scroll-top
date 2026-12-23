@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: dom.scroll-top - scroll to top
+# key: dom.scroll-top
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+window.scrollTo({ top: 0, behavior: "smooth" });

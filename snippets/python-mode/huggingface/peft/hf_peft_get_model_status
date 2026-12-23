@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_peft_get_model_status — inspect adapter status / layer status
+# key: hf_peft_get_model_status
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import get_model_status, get_layer_status
+
+print(get_model_status(${1:model}))
+for layer in get_layer_status($1)[:${2:5}]:
+    print(layer)$0

@@ -1,0 +1,25 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_compute_metrics_classification — compute_metrics for classification (accuracy, precision, recall, F1)
+# key: hf_finetune_compute_metrics_classification
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import numpy as np
+import evaluate
+
+accuracy = evaluate.load("accuracy")
+f1 = evaluate.load("f1")
+precision = evaluate.load("precision")
+recall = evaluate.load("recall")
+
+def compute_metrics(eval_pred):
+    logits, labels = eval_pred
+    preds = np.argmax(logits, axis=-1)
+    avg = "${1:$$(yas-choose-value '("weighted" "macro" "micro" "binary"))}"
+    return {
+        **accuracy.compute(predictions=preds, references=labels),
+        **f1.compute(predictions=preds, references=labels, average=avg),
+        **precision.compute(predictions=preds, references=labels, average=avg),
+        **recall.compute(predictions=preds, references=labels, average=avg),
+    }
+$0

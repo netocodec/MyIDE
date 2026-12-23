@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_text2text — Text2text generation pipeline (T5/FLAN)
+# key: hf_pipeline_text2text
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "text2text-generation",
+    model="${2:google/flan-t5-base}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+${4:out} = $1("${5:Translate English to German: How old are you?}", max_new_tokens=${6:64})
+print($4[0]["generated_text"])
+$0

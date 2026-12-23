@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: at.supports-not - @supports not
+# key: at.supports-not
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@supports not (${1:display: grid}) {
+  $0
+}

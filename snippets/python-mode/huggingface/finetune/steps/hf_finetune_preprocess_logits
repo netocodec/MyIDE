@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_preprocess_logits — preprocess_logits_for_metrics to save memory in eval (argmax early)
+# key: hf_finetune_preprocess_logits
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+
+def preprocess_logits_for_metrics(logits, labels):
+    # Avoid storing full vocab logits for the whole eval set
+    if isinstance(logits, tuple):
+        logits = logits[0]
+    return logits.argmax(dim=-1)
+
+# Trainer(..., preprocess_logits_for_metrics=preprocess_logits_for_metrics)
+# NOTE: compute_metrics then receives predictions (ids), not logits; shift for causal LMs:
+# preds[:, :-1] vs labels[:, 1:]
+$0

@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_autoprocessor — AutoProcessor.from_pretrained
+# key: hf_autoprocessor
+# group: huggingface.transformers.auto
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoProcessor
+
+${1:processor} = AutoProcessor.from_pretrained("${2:model-id}"${3:, trust_remote_code=False})
+$0

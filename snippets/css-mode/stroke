@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: stroke - stroke
+# key: stroke
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*stroke" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+stroke: ${1:currentColor};

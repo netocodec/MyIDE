@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: input.checkbox - checkbox
+# key: input.checkbox
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<label>
+  <input type="checkbox" name="${1:terms}" value="${2:yes}" />
+  ${3:I agree}
+</label>

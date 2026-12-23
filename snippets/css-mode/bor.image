@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bor.image - border-image
+# key: bor.image
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+border-image: ${1:linear-gradient(red, blue) 1};

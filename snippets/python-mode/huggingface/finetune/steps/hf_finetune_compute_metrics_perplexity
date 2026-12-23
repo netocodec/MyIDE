@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_compute_metrics_perplexity — Compute perplexity from eval loss
+# key: hf_finetune_compute_metrics_perplexity
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import math
+
+eval_metrics = trainer.evaluate()
+try:
+    perplexity = math.exp(eval_metrics["eval_loss"])
+except OverflowError:
+    perplexity = float("inf")
+eval_metrics["perplexity"] = perplexity
+trainer.log_metrics("eval", eval_metrics)
+trainer.save_metrics("eval", eval_metrics)
+print(f"Perplexity: {perplexity:.2f}")
+$0

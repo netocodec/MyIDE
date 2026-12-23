@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: webkit.text-fill-color - -webkit-text-fill-color
+# key: webkit.text-fill-color
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+-webkit-text-fill-color: ${1:currentColor};

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.var - var()
+# key: fn.var
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+var(--${1:name}, ${2:fallback})

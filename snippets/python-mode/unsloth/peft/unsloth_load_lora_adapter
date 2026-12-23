@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: unsloth_load_lora_adapter — load a saved LoRA adapter for inference
+# key: unsloth_load_lora_adapter
+# group: unsloth.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from unsloth import FastLanguageModel
+
+model, tokenizer = FastLanguageModel.from_pretrained(
+    model_name="${1:lora_model}",   # local folder or hub repo that contains adapter_config.json
+    max_seq_length=${2:2048},
+    dtype=None,
+    load_in_4bit=${3:True},
+)
+FastLanguageModel.for_inference(model)
+$0

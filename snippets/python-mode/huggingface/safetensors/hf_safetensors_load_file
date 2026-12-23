@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_safetensors_load_file — load .safetensors into a dict of torch tensors
+# key: hf_safetensors_load_file
+# group: huggingface.safetensors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from safetensors.torch import load_file
+
+${1:state_dict} = load_file("${2:model.safetensors}", device="${3:cpu}")
+$0

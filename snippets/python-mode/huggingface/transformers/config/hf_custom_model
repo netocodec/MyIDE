@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hf_custom_model — Custom PreTrainedModel with config + save/push support
+# key: hf_custom_model
+# group: huggingface.transformers.config
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from torch import nn
+from transformers import PreTrainedModel
+from transformers.modeling_outputs import SequenceClassifierOutput
+
+
+class ${1:MyModel}(PreTrainedModel):
+    config_class = ${2:MyConfig}
+    base_model_prefix = "${3:my_model}"
+
+    def __init__(self, config):
+        super().__init__(config)
+        self.encoder = nn.Linear(config.hidden_size, config.hidden_size)
+        self.classifier = nn.Linear(config.hidden_size, ${4:config.num_labels})
+        self.post_init()
+
+    def forward(self, inputs_embeds, labels=None, **kwargs):
+        hidden = torch.relu(self.encoder(inputs_embeds)).mean(dim=1)
+        logits = self.classifier(hidden)
+        loss = nn.functional.cross_entropy(logits, labels) if labels is not None else None
+        return SequenceClassifierOutput(loss=loss, logits=logits)
+$0

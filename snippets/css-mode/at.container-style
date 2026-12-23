@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: at.container-style - @container style query
+# key: at.container-style
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@container style(--${1:theme}: ${2:dark}) {
+  $0
+}

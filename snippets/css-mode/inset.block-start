@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: inset.block-start - inset-block-start
+# key: inset.block-start
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+inset-block-start: ${1:0};

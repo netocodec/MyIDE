@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: font.kerning - font-kerning
+# key: font.kerning
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+font-kerning: ${1:$$(yas-choose-value '("auto" "normal" "none"))};

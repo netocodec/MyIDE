@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_trainer_neftune — TrainingArguments with NEFTune noise
+# key: hf_trainer_neftune
+# group: huggingface.transformers.trainer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import TrainingArguments
+
+${1:training_args} = TrainingArguments(output_dir="${2:./results}", neftune_noise_alpha=${3:5})
+$0

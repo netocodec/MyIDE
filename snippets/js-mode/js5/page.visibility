@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: page.visibility - tab hidden / visible
+# key: page.visibility
+# group: device
+# expand-env: ((yas-indent-line 'fixed))
+# --
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    $1
+  } else {
+    $0
+  }
+});

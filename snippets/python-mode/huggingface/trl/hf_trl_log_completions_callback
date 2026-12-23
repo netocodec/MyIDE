@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_trl_log_completions_callback — LogCompletionsCallback / WinRateCallback
+# key: hf_trl_log_completions_callback
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import GenerationConfig
+from trl import LogCompletionsCallback
+
+${1:callback} = LogCompletionsCallback(
+    trainer=${2:trainer},
+    generation_config=GenerationConfig(max_new_tokens=${3:128}, do_sample=True),
+    num_prompts=${4:8},
+    freq=${5:100},
+)
+$2.add_callback($1)$0

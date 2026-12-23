@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: unsloth_fastlanguagemodel_long_context — long-context load with RoPE scaling
+# key: unsloth_fastlanguagemodel_long_context
+# group: unsloth.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# Unsloth auto-applies RoPE scaling when max_seq_length > the model's native context.
+# You can also force a specific scaling:
+model, tokenizer = FastLanguageModel.from_pretrained(
+    model_name="${1:unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit}",
+    max_seq_length=${2:32768},
+    load_in_4bit=True,
+    rope_scaling={"type": "${3:$$(yas-choose-value '("linear" "dynamic" "yarn"))}", "factor": ${4:4.0}},
+)
+# Tip: use_gradient_checkpointing="unsloth" in get_peft_model for very long contexts.
+$0

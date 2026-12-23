@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bor.image-slice - border-image-slice
+# key: bor.image-slice
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+border-image-slice: ${1:1};

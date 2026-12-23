@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: at.media-dark - @media dark color scheme
+# key: at.media-dark
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@media (prefers-color-scheme: dark) {
+  $0
+}

@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_hub_run_job — run a compute Job on HF infrastructure
+# key: hf_hub_run_job
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import run_job
+
+job = run_job(
+    image="${1:python:3.12}",
+    command=[${2:"python", "-c", "print('hello')"}],
+    flavor="${3:$$(yas-choose-value '("cpu-basic" "t4-small" "a10g-small" "a100-large"))}",
+)
+print(job.id, job.url)
+$0

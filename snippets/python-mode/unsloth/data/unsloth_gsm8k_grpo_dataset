@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: unsloth_gsm8k_grpo_dataset — GSM8K prompts + answers for GRPO
+# key: unsloth_gsm8k_grpo_dataset
+# group: unsloth.data
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import load_dataset
+
+SYSTEM_PROMPT = """Respond in the following format:
+<reasoning>
+...
+</reasoning>
+<answer>
+...
+</answer>"""
+
+
+def extract_hash_answer(text):
+    return text.split("####")[1].strip() if "####" in text else None
+
+
+dataset = load_dataset("${1:openai/gsm8k}", "main", split="train")
+dataset = dataset.map(lambda x: {
+    "prompt": [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": x["question"]},
+    ],
+    "answer": extract_hash_answer(x["answer"]),
+})
+$0

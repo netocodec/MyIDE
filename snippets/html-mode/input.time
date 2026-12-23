@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: input.time - time
+# key: input.time
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<label for="${1:time}">${2:Time}</label>
+<input type="time" id="$1" name="$1" />

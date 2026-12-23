@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: a.tel - phone link
+# key: a.tel
+# group: links, images and media
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<a href="tel:${1:+15551234567}">${2:Call us}</a>

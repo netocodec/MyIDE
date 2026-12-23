@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: script.defer - deferred script
+# key: script.defer
+# group: scripts
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<script defer src="${1:app.js}"></script>

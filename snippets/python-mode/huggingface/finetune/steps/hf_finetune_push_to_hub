@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_push_to_hub — Push model/adapter + tokenizer to the Hugging Face Hub
+# key: hf_finetune_push_to_hub
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import login
+
+# login()  # or set HF_TOKEN
+HUB_ID = "${1:username/my-finetuned-model}"
+
+# Through the trainer (uses args.hub_model_id or output_dir name)
+trainer.push_to_hub(commit_message="${2:End of training}")
+
+# Or directly
+model.push_to_hub(HUB_ID, private=${3:True})
+tokenizer.push_to_hub(HUB_ID, private=$3)
+$0

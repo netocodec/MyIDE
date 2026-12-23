@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: lay.center-block - centered container
+# key: lay.center-block
+# group: layout
+# expand-env: ((yas-indent-line 'fixed))
+# --
+width: min(100% - ${1:2rem}, ${2:70rem});
+margin-inline: auto;

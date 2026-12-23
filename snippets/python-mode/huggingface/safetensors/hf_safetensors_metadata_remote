@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_safetensors_metadata_remote — read safetensors metadata from a Hub repo without download
+# key: hf_safetensors_metadata_remote
+# group: huggingface.safetensors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import get_safetensors_metadata
+
+meta = get_safetensors_metadata("${1:meta-llama/Llama-3.1-8B}")
+print(meta.parameter_count)
+$0

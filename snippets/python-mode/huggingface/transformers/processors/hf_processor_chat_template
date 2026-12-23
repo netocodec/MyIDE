@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_processor_chat_template — processor.apply_chat_template with images/video/audio
+# key: hf_processor_chat_template
+# group: huggingface.transformers.processors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+messages = [
+    {"role": "user", "content": [
+        {"type": "${1:$$(yas-choose-value '("image" "video" "audio"))}", "${2:$$(yas-choose-value '("url" "path"))}": "${3:file-or-url}"},
+        {"type": "text", "text": "${4:What is happening here?}"},
+    ]},
+]
+${5:inputs} = ${6:processor}.apply_chat_template(
+    messages,
+    add_generation_prompt=True,
+    tokenize=True,
+    return_dict=True,
+    return_tensors="pt",
+    ${7:num_frames=8,}
+).to(${8:model}.device)
+$0

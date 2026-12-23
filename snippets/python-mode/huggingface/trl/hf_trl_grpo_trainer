@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_trl_grpo_trainer — GRPOTrainer with reward functions
+# key: hf_trl_grpo_trainer
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import load_dataset
+from trl import GRPOConfig, GRPOTrainer
+
+${1:dataset} = load_dataset("${2:trl-lib/DeepMath-103K}", split="train")  # needs a "prompt" column
+
+${3:trainer} = GRPOTrainer(
+    model="${4:Qwen/Qwen2.5-0.5B-Instruct}",
+    reward_funcs=[${5:accuracy_reward, format_reward}],
+    args=GRPOConfig(output_dir="${6:outputs/grpo}", num_generations=${7:8}),
+    train_dataset=$1,
+    peft_config=${8:None},
+)
+$3.train()$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: transition.property - transition-property
+# key: transition.property
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+transition-property: ${1:opacity, translate};

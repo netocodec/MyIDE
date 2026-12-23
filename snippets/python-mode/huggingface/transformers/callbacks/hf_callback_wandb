@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_callback_wandb — Weights & Biases integration setup
+# key: hf_callback_wandb
+# group: huggingface.transformers.callbacks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import os
+import wandb
+
+os.environ["WANDB_PROJECT"] = "${1:my-project}"
+os.environ["WANDB_LOG_MODEL"] = "${2:$$(yas-choose-value '("false" "checkpoint" "end"))}"
+os.environ["WANDB_WATCH"] = "${3:false}"
+wandb.login()
+# TrainingArguments(..., report_to="wandb", run_name="${4:run-name}", logging_steps=10)
+$0

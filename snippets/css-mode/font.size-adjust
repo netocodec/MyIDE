@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: font.size-adjust - font-size-adjust [new]
+# key: font.size-adjust
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+font-size-adjust: ${1:0.5};

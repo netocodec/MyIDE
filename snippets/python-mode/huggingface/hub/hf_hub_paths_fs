@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_hub_paths_fs — HfFileSystem: read/write repo files like a filesystem
+# key: hf_hub_paths_fs
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import HfFileSystem
+
+fs = HfFileSystem()
+print(fs.ls("${1:datasets/username/dataset_name}", detail=False))
+with fs.open("$1/${2:data.csv}", "r") as f:
+    content = f.read()
+${3:import pandas as pd
+df = pd.read_csv("hf://$1/$2")}
+$0

@@ -1,0 +1,23 @@
+# -*- mode: snippet -*-
+# name: hf_trl_kto — KTOConfig + KTOTrainer (unpaired prefs)
+# key: hf_trl_kto
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import KTOConfig, KTOTrainer
+
+# columns: prompt, completion, label (bool: desirable / undesirable)
+${1:trainer} = KTOTrainer(
+    model=${2:model},
+    ref_model=${3:None},
+    args=KTOConfig(
+        output_dir="${4:outputs/kto}",
+        beta=${5:0.1},
+        desirable_weight=${6:1.0},
+        undesirable_weight=${7:1.0},
+        learning_rate=${8:5e-7},
+    ),
+    train_dataset=${9:dataset},
+    processing_class=${10:tokenizer},
+)
+$1.train()$0

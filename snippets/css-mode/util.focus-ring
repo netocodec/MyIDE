@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: util.focus-ring - keyboard focus ring
+# key: util.focus-ring
+# group: utilities
+# expand-env: ((yas-indent-line 'fixed))
+# --
+:focus-visible {
+  outline: ${1:3px} solid ${2:var(--color-accent)};
+  outline-offset: ${3:2px};
+}

@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: img.srcset - responsive image
+# key: img.srcset
+# group: links, images and media
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<img
+  src="${1:image}-800.jpg"
+  srcset="$1-400.jpg 400w, $1-800.jpg 800w, $1-1600.jpg 1600w"
+  sizes="${2:(min-width: 768px) 50vw, 100vw}"
+  alt="${3:Description}"
+  width="${4:800}"
+  height="${5:600}"
+/>

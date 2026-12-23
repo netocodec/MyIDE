@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: form.upload - upload files
+# key: form.upload
+# group: forms
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const body = new FormData();
+for (const file of ${1:input}.files) body.append("${2:files}", file);
+const response = await fetch("${3:/upload}", { method: "POST", body });
+if (!response.ok) throw new Error(\`HTTP \${response.status}\`);

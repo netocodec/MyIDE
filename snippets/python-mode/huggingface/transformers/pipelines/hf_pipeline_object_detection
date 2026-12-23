@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_object_detection — Object detection pipeline
+# key: hf_pipeline_object_detection
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "object-detection",
+    model="${2:facebook/detr-resnet-50}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+${4:detections} = $1("${5:image.jpg}", threshold=${6:0.9})
+for d in $4:
+    print(d["label"], round(d["score"], 3), d["box"])
+$0

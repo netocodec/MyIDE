@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_export — export to csv/json/parquet/sql
+# key: hf_dataset_export
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:dataset}.to_${2:$$(yas-choose-value '("csv" "json" "parquet"))}("${3:output_file}")
+$0

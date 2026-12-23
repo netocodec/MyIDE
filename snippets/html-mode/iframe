@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: iframe - iframe
+# key: iframe
+# group: elements
+# condition: (not (looking-back "<[^<>]*" (max (point-min) (- (point) 300))))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<iframe src="${1:https://example.com}" title="${2:Title}" width="${3:640}" height="${4:360}" loading="lazy"></iframe>

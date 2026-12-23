@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: webkit.text-stroke-width - -webkit-text-stroke-width
+# key: webkit.text-stroke-width
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+-webkit-text-stroke-width: ${1:1px};

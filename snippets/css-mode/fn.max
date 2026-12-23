@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.max - max()
+# key: fn.max
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+max(${1:1rem}, ${2:2vw})

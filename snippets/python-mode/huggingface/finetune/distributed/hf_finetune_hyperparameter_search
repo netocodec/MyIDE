@@ -1,0 +1,43 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_hyperparameter_search — Hyperparameter search with Trainer.hyperparameter_search + Optuna
+# key: hf_finetune_hyperparameter_search
+# group: huggingface.finetune.distributed
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Trainer-based HPO. Needs model_init (fresh model per trial) instead of model. pip install optuna"""
+from transformers import AutoModelForSequenceClassification, Trainer, TrainingArguments
+
+def model_init(trial=None):
+    return AutoModelForSequenceClassification.from_pretrained("${1:distilbert/distilbert-base-uncased}", num_labels=${2:2})
+
+def optuna_hp_space(trial):
+    return {
+        "learning_rate": trial.suggest_float("learning_rate", 1e-6, 1e-4, log=True),
+        "per_device_train_batch_size": trial.suggest_categorical("per_device_train_batch_size", [8, 16, 32]),
+        "num_train_epochs": trial.suggest_int("num_train_epochs", 1, 5),
+        "weight_decay": trial.suggest_float("weight_decay", 0.0, 0.3),
+        "warmup_ratio": trial.suggest_float("warmup_ratio", 0.0, 0.2),
+    }
+
+trainer = Trainer(
+    model_init=model_init,
+    args=TrainingArguments(output_dir="${3:outputs/hpo}", eval_strategy="epoch", save_strategy="no",
+                           bf16=True, report_to="none"),
+    train_dataset=${4:tokenized["train"]},
+    eval_dataset=${5:tokenized["validation"]},
+    processing_class=tokenizer,
+    data_collator=data_collator,
+    compute_metrics=compute_metrics,
+)
+best_run = trainer.hyperparameter_search(
+    direction="${6:$$(yas-choose-value '("maximize" "minimize"))}",
+    backend="optuna",
+    hp_space=optuna_hp_space,
+    n_trials=${7:20},
+    compute_objective=lambda metrics: metrics["${8:eval_f1}"],
+)
+print(best_run)
+for k, v in best_run.hyperparameters.items():
+    setattr(trainer.args, k, v)
+trainer.train()   # retrain with the best hyperparameters
+$0

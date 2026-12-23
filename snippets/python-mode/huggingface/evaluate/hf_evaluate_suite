@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_evaluate_suite — save evaluation results to json
+# key: hf_evaluate_suite
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import evaluate
+
+evaluate.save("${1:./results/}", experiment="${2:run1}", **${3:results}, **dict(${4:model="my-model"}))
+$0

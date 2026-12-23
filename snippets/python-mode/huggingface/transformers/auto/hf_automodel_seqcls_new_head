@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_automodel_seqcls_new_head — AutoModelForSequenceClassification with new head (labels mapping)
+# key: hf_automodel_seqcls_new_head
+# group: huggingface.transformers.auto
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoModelForSequenceClassification
+
+${1:labels} = [${2:"negative", "positive"}]
+id2label = {i: l for i, l in enumerate($1)}
+label2id = {l: i for i, l in enumerate($1)}
+
+${3:model} = AutoModelForSequenceClassification.from_pretrained(
+    "${4:answerdotai/ModernBERT-base}",
+    num_labels=len($1),
+    id2label=id2label,
+    label2id=label2id,
+    problem_type="${5:$$(yas-choose-value '("single_label_classification" "multi_label_classification" "regression"))}",
+    ignore_mismatched_sizes=${6:True},
+)
+$0

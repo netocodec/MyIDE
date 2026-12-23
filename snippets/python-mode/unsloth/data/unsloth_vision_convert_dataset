@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: unsloth_vision_convert_dataset — convert image dataset to VLM conversation format
+# key: unsloth_vision_convert_dataset
+# group: unsloth.data
+# expand-env: ((yas-indent-line 'fixed))
+# --
+instruction = "${1:Write the LaTeX representation for this image.}"
+
+
+def convert_to_conversation(sample):
+    conversation = [
+        {"role": "user", "content": [
+            {"type": "text", "text": instruction},
+            {"type": "image", "image": sample["${2:image}"]},
+        ]},
+        {"role": "assistant", "content": [
+            {"type": "text", "text": sample["${3:text}"]},
+        ]},
+    ]
+    return {"messages": conversation}
+
+
+converted_dataset = [convert_to_conversation(sample) for sample in dataset]
+$0

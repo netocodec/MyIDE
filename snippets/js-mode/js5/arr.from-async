@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.from-async - Array.fromAsync
+# key: arr.from-async
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:items} = await Array.fromAsync(${2:asyncIterable});

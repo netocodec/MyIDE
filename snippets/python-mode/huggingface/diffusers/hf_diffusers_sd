@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_sd — StableDiffusionPipeline full call
+# key: hf_diffusers_sd
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from diffusers import StableDiffusionPipeline
+
+${1:pipe} = StableDiffusionPipeline.from_pretrained("${2:stable-diffusion-v1-5/stable-diffusion-v1-5}", torch_dtype=torch.float16).to("cuda")
+generator = torch.Generator("cuda").manual_seed(${3:0})
+${4:images} = $1(
+    prompt="${5:a photo of a cat}",
+    negative_prompt="${6:blurry, low quality}",
+    num_inference_steps=${7:30},
+    guidance_scale=${8:7.5},
+    height=${9:512},
+    width=${10:512},
+    num_images_per_prompt=${11:1},
+    generator=generator,
+).images$0

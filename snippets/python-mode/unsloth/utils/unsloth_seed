@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: unsloth_seed — set random seeds for reproducibility
+# key: unsloth_seed
+# group: unsloth.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import set_seed
+
+SEED = ${1:3407}
+set_seed(SEED)
+$0

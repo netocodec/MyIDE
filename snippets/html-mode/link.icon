@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: link.icon - favicons
+# key: link.icon
+# group: meta and link
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<link rel="icon" href="${1:/favicon.ico}" sizes="32x32" />
+<link rel="icon" href="${2:/icon.svg}" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="${3:/apple-touch-icon.png}" />

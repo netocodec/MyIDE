@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_inference_text_generation — raw text generation via InferenceClient
+# key: hf_inference_text_generation
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import InferenceClient
+
+client = InferenceClient(model="${1:HuggingFaceH4/zephyr-7b-beta}")
+${2:output} = client.text_generation(
+    "${3:The future of AI is}",
+    max_new_tokens=${4:200},
+    temperature=${5:0.7},
+    top_p=${6:0.95},
+    repetition_penalty=${7:1.1},
+    ${8:stream=False,}
+    ${9:details=False,}
+)
+print($2)
+$0

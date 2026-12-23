@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_evaluate_glue — GLUE task metric
+# key: hf_evaluate_glue
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import evaluate
+
+glue_metric = evaluate.load("glue", "${1:$$(yas-choose-value '("sst2" "mrpc" "qqp" "mnli" "qnli" "rte" "cola" "stsb" "wnli"))}")
+glue_metric.compute(predictions=${2:preds}, references=${3:labels})
+$0

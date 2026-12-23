@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: max.block-size - max-block-size
+# key: max.block-size
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+max-block-size: ${1:80dvh};

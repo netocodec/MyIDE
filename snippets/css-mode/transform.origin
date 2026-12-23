@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: transform.origin - transform-origin
+# key: transform.origin
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+transform-origin: ${1:center};

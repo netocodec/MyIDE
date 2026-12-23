@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_model_dinov2 — DINOv2 / DINOv3 image embeddings
+# key: hf_model_dinov2
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from PIL import Image
+from transformers import AutoImageProcessor, AutoModel
+
+processor = AutoImageProcessor.from_pretrained("${1:facebook/dinov2-base}")
+${2:model} = AutoModel.from_pretrained("$1")
+inputs = processor(images=Image.open("${3:image.jpg}"), return_tensors="pt")
+with torch.no_grad():
+    out = $2(**inputs)
+cls_embedding = out.pooler_output  # or out.last_hidden_state[:, 0]
+$0

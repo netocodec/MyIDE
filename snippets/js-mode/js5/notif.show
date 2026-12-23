@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: notif.show - show a notification (desktop, page open)
+# key: notif.show
+# group: permissions and notifications
+# expand-env: ((yas-indent-line 'fixed))
+# --
+// Chrome on Android throws here: use the notif.sw snippet for mobile
+if (Notification.permission === "granted") {
+  const notification = new Notification("${1:Title}", {
+    body: "${2:Message}",
+    icon: "${3:/icon.png}",
+    tag: "${4:message}",
+  });
+  notification.addEventListener("click", () => {
+    window.focus();
+    notification.close();
+  });
+}

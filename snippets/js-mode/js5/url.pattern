@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: url.pattern - match a route (URLPattern) [new]
+# key: url.pattern
+# group: URL and navigation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const pattern = new URLPattern({ pathname: "${1:/users/:id}" });
+const match = pattern.exec(location.href);
+if (match) {
+  const { ${2:id} } = match.pathname.groups;
+  $0
+}

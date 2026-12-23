@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: overflow.wrap - overflow-wrap
+# key: overflow.wrap
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+overflow-wrap: ${1:$$(yas-choose-value '("normal" "break-word" "anywhere"))};

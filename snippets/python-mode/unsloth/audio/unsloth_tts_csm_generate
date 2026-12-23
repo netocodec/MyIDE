@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: unsloth_tts_csm_generate — generate speech with Sesame CSM
+# key: unsloth_tts_csm_generate
+# group: unsloth.audio
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import soundfile as sf
+
+FastModel.for_inference(model)
+text = "${1:We just finished fine tuning a text to speech model.}"
+speaker_id = ${2:0}
+inputs = processor(f"[{speaker_id}]{text}", add_special_tokens=True, return_tensors="pt").to("cuda")
+audio_values = model.generate(**inputs, max_new_tokens=${3:125}, output_audio=True)
+audio = audio_values[0].to(torch.float32).cpu().numpy()
+sf.write("${4:example.wav}", audio, 24000)
+$0

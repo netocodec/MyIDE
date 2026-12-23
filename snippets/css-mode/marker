@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: marker - marker
+# key: marker
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*marker" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+marker: ${1:url(#arrow)};

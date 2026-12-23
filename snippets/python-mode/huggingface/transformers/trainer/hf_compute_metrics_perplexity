@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_compute_metrics_perplexity — Perplexity from eval_loss
+# key: hf_compute_metrics_perplexity
+# group: huggingface.transformers.trainer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import math
+
+eval_results = ${1:trainer}.evaluate()
+print(f"Perplexity: {math.exp(eval_results['eval_loss']):.2f}")
+$0

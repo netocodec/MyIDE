@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.linear - linear() easing
+# key: fn.linear
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+linear(${1:0, 0.6 40%, 1.1 70%, 1})

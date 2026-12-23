@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: comp.tooltip - tooltip from data-tooltip (add an accessible name too)
+# key: comp.tooltip
+# group: components
+# expand-env: ((yas-indent-line 'fixed))
+# --
+[data-tooltip] {
+  position: relative;
+
+  &::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    inset-block-end: calc(100% + 0.5rem);
+    inset-inline-start: 50%;
+    translate: -50%;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    background: ${1:#111};
+    color: ${2:#fff};
+    font-size: 0.8rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms;
+  }
+
+  &:is(:hover, :focus-visible)::after {
+    opacity: 1;
+  }
+}

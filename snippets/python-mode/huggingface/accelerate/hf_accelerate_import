@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_import — common accelerate imports
+# key: hf_accelerate_import
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from accelerate import Accelerator, notebook_launcher, init_empty_weights, load_checkpoint_and_dispatch
+from accelerate.utils import set_seed, ProjectConfiguration, GradientAccumulationPlugin$0

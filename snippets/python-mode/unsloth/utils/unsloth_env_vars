@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: unsloth_env_vars — UNSLOTH_* / HF environment flags (set before importing unsloth)
+# key: unsloth_env_vars
+# group: unsloth.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import os
+
+# Must be set BEFORE "import unsloth"
+os.environ["UNSLOTH_RETURN_LOGITS"] = "${1:0}"          # 1 = return logits (needed for custom compute_metrics)
+os.environ["UNSLOTH_COMPILE_DISABLE"] = "${2:0}"        # 1 = disable torch.compile of patched modules (debugging)
+os.environ["UNSLOTH_DISABLE_FAST_GENERATION"] = "${3:0}" # 1 = use plain HF generate
+os.environ["UNSLOTH_VLLM_STANDBY"] = "${4:0}"           # 1 = vLLM sleep mode for memory-efficient GRPO
+os.environ["UNSLOTH_USE_MODELSCOPE"] = "${5:0}"         # 1 = download models from ModelScope
+os.environ["HF_HUB_ENABLE_HF_TRANSFER"] = "1"           # faster downloads (pip install hf_transfer)
+os.environ["CUDA_VISIBLE_DEVICES"] = "${6:0}"           # pin a GPU
+os.environ["TOKENIZERS_PARALLELISM"] = "false"
+$0

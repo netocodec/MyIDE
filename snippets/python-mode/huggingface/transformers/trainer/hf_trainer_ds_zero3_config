@@ -1,0 +1,23 @@
+# -*- mode: snippet -*-
+# name: hf_trainer_ds_zero3_config — DeepSpeed ZeRO-3 config dict (auto values)
+# key: hf_trainer_ds_zero3_config
+# group: huggingface.transformers.trainer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:ds_config} = {
+    "bf16": {"enabled": "auto"},
+    "zero_optimization": {
+        "stage": ${2:3},
+        "offload_optimizer": {"device": "${3:none}"},
+        "offload_param": {"device": "${4:none}"},
+        "overlap_comm": True,
+        "contiguous_gradients": True,
+        "stage3_gather_16bit_weights_on_model_save": True,
+    },
+    "gradient_accumulation_steps": "auto",
+    "gradient_clipping": "auto",
+    "train_batch_size": "auto",
+    "train_micro_batch_size_per_gpu": "auto",
+}
+# TrainingArguments(..., deepspeed=$1)
+$0

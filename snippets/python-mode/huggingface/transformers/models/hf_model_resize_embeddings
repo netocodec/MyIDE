@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_model_resize_embeddings — Resize token embeddings with mean init
+# key: hf_model_resize_embeddings
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model}.resize_token_embeddings(len(${2:tokenizer}), mean_resizing=${3:True}, pad_to_multiple_of=${4:64})
+$0

@@ -1,0 +1,25 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_tokenize_function — Tokenize text column with truncation (batched map)
+# key: hf_finetune_tokenize_function
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+MAX_LENGTH = ${1:1024}
+
+def tokenize(batch):
+    return tokenizer(
+        batch["${2:text}"],
+        truncation=True,
+        max_length=MAX_LENGTH,
+        padding=${3:False},         # dynamic padding later in the collator is more efficient
+        # return_special_tokens_mask=True,  # useful for MLM
+    )
+
+tokenized = dataset.map(
+    tokenize,
+    batched=True,
+    num_proc=${4:4},
+    remove_columns=dataset["train"].column_names if hasattr(dataset, "keys") else dataset.column_names,
+    desc="Tokenizing",
+)
+$0

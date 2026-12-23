@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: pos.absolute - position: absolute
+# key: pos.absolute
+# group: position values
+# expand-env: ((yas-indent-line 'fixed))
+# --
+position: absolute;
+inset: ${1:0};

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: text.decoration-color - text-decoration-color
+# key: text.decoration-color
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+text-decoration-color: ${1:currentColor};

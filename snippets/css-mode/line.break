@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: line.break - line-break
+# key: line.break
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+line-break: ${1:$$(yas-choose-value '("auto" "loose" "normal" "strict" "anywhere"))};

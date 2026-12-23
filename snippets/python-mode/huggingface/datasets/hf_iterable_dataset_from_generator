@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_iterable_dataset_from_generator — create an IterableDataset from a generator
+# key: hf_iterable_dataset_from_generator
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import IterableDataset
+
+
+def ${1:gen}(shards):
+    for shard in shards:
+        with open(shard) as f:
+            for line in f:
+                yield dict(text=line.strip())
+
+
+${2:dataset} = IterableDataset.from_generator($1, gen_kwargs=dict(shards=${3:["a.txt", "b.txt"]}))
+$0

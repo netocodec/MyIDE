@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.unique - unique values
+# key: arr.unique
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:unique} = [...new Set(${2:items})];

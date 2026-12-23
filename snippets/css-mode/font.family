@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: font.family - font-family
+# key: font.family
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+font-family: ${1:system-ui, sans-serif};

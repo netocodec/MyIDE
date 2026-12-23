@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: column.rule-color - column-rule-color
+# key: column.rule-color
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+column-rule-color: ${1:currentColor};

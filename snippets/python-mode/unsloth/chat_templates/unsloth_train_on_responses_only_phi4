@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: unsloth_train_on_responses_only_phi4 — train_on_responses_only preset for phi4
+# key: unsloth_train_on_responses_only_phi4
+# group: unsloth.chat_templates
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from unsloth.chat_templates import train_on_responses_only
+
+trainer = train_on_responses_only(
+    ${1:trainer},
+    instruction_part="<|im_start|>user<|im_sep|>",
+    response_part="<|im_start|>assistant<|im_sep|>",
+)
+$0

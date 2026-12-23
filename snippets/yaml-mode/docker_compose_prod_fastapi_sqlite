@@ -1,0 +1,60 @@
+# -*- mode: snippet -*-
+# name: docker_compose_prod_fastapi_sqlite - FastAPI + SQLite (production)
+# key: docker_compose_prod_fastapi_sqlite
+# group: docker compose/production
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# compose.prod.yaml - FastAPI + SQLite (production, standalone: do not merge with the dev file)
+# Deploy:   docker compose --env-file .env.prod -f compose.prod.yaml up -d --build --wait
+# Registry: build and push IMAGE:TAG in CI, then \`up -d --no-build --pull always\` on the server
+# .env.prod:     optional IMAGE, TAG, SQLITE_DB (the file itself must exist, even if empty). Never commit it.
+# .env.prod.app: optional, extra settings passed to the app container only
+# FastAPI serves Swagger UI at /docs: use FastAPI(docs_url=None, redoc_url=None, openapi_url=None) to hide it
+# Ref:  https://docs.docker.com/compose/how-tos/production/
+name: ${1:myapp}-prod   # own project name, so it never shares volumes with the dev stack
+
+x-logging: &logging
+  driver: local   # rotates by default, unlike json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
+services:
+  web:
+    image: \${IMAGE:-$1}:\${TAG:-latest}
+    build:
+      context: .
+      target: runtime
+    init: true
+    env_file:
+      - path: .env.prod.app
+        required: false
+    environment:
+      APP_ENV: production
+      # Four slashes = absolute path inside the container
+      DATABASE_URL: sqlite:////app/data/\${SQLITE_DB:-app.db}
+    ports:
+      # Loopback only: put a TLS reverse proxy in front. Published ports bypass host firewall rules.
+      - "\${APP_BIND:-127.0.0.1}:\${APP_PORT:-8000}:8000"
+    volumes:
+      - db_data:/app/data   # the only writable path besides /tmp
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      replicas: 1   # SQLite is a single local file: do not scale out
+      resources:
+        limits:
+          cpus: "${2:1.0}"
+          memory: ${3:512M}
+          pids: 200
+    stop_grace_period: 30s
+    logging: *logging
+    restart: unless-stopped
+
+volumes:
+  db_data:
+$0

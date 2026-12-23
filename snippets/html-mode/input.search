@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: input.search - search
+# key: input.search
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<label for="${1:q}">${2:Search}</label>
+<input type="search" id="$1" name="$1" />

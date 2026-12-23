@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_single_file — load single-file checkpoint (.safetensors)
+# key: hf_diffusers_single_file
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from diffusers import ${1:StableDiffusionXLPipeline}
+
+${2:pipe} = $1.from_single_file("${3:path/or/url/model.safetensors}", torch_dtype=torch.float16).to("cuda")$0

@@ -1,0 +1,25 @@
+# -*- mode: snippet -*-
+# name: hf_callback_print_samples — Callback generating samples at each evaluation
+# key: hf_callback_print_samples
+# group: huggingface.transformers.callbacks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import TrainerCallback
+
+
+class ${1:SampleGenerationCallback}(TrainerCallback):
+    def __init__(self, tokenizer, prompts, max_new_tokens=${2:64}):
+        self.tokenizer, self.prompts, self.max_new_tokens = tokenizer, prompts, max_new_tokens
+
+    def on_evaluate(self, args, state, control, model=None, **kwargs):
+        model.eval()
+        for prompt in self.prompts:
+            inputs = self.tokenizer(prompt, return_tensors="pt").to(model.device)
+            with torch.no_grad():
+                out = model.generate(**inputs, max_new_tokens=self.max_new_tokens)
+            print(f"[step {state.global_step}]", self.tokenizer.decode(out[0], skip_special_tokens=True))
+        model.train()
+
+# trainer.add_callback($1(tokenizer, [${3:"Hello"}]))
+$0

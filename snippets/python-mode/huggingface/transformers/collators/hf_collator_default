@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_collator_default — default_data_collator (pre-padded inputs)
+# key: hf_collator_default
+# group: huggingface.transformers.collators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import default_data_collator
+
+${1:data_collator} = default_data_collator
+$0

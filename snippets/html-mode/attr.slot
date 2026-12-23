@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.slot - slot attribute
+# key: attr.slot
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+slot="${1:title}"

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: obj.clone - deep clone
+# key: obj.clone
+# group: objects, maps and sets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:copy} = structuredClone(${2:original});

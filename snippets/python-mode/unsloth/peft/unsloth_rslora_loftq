@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: unsloth_rslora_loftq — LoRA with rsLoRA and LoftQ init
+# key: unsloth_rslora_loftq
+# group: unsloth.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import LoftQConfig
+
+model = FastLanguageModel.get_peft_model(
+    model,
+    r=${1:64},
+    lora_alpha=${2:64},
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    lora_dropout=0,
+    bias="none",
+    use_gradient_checkpointing="unsloth",
+    use_rslora=True,                                 # scales by alpha/sqrt(r)
+    loftq_config=LoftQConfig(loftq_bits=${3:4}),     # load the base model with load_in_4bit=False for LoftQ
+    random_state=3407,
+)
+$0

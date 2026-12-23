@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: color.interpolation - color-interpolation
+# key: color.interpolation
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+color-interpolation: ${1:sRGB};

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: device.vibrate - vibrate (ignored on Safari and Firefox)
+# key: device.vibrate
+# group: device
+# expand-env: ((yas-indent-line 'fixed))
+# --
+navigator.vibrate?.(${1:[100, 50, 100]});

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: scroll.snap-type - scroll-snap-type
+# key: scroll.snap-type
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+scroll-snap-type: ${1:x mandatory};

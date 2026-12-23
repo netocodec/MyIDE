@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.enterkeyhint - enterkeyhint attribute
+# key: attr.enterkeyhint
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+enterkeyhint="${1:send}"

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_fuse_lora — fuse / unfuse / unload LoRA
+# key: hf_diffusers_fuse_lora
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:pipe}.fuse_lora(lora_scale=${2:1.0}, adapter_names=${3:None})
+$1.unload_lora_weights()  # keep fused weights, drop LoRA modules
+# $1.unfuse_lora()$0

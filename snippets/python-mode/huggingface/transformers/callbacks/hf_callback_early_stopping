@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_callback_early_stopping — EarlyStoppingCallback
+# key: hf_callback_early_stopping
+# group: huggingface.transformers.callbacks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import EarlyStoppingCallback
+
+# Requires load_best_model_at_end=True and metric_for_best_model in TrainingArguments
+${1:early_stopping} = EarlyStoppingCallback(early_stopping_patience=${2:3}, early_stopping_threshold=${3:0.0})
+# Trainer(..., callbacks=[$1])
+$0

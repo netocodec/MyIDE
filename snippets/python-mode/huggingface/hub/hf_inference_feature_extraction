@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_inference_feature_extraction — embeddings via feature_extraction / sentence_similarity
+# key: hf_inference_feature_extraction
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import InferenceClient
+
+client = InferenceClient(provider="${1:hf-inference}")
+${2:embedding} = client.feature_extraction("${3:Some text}", model="${4:sentence-transformers/all-MiniLM-L6-v2}")
+scores = client.sentence_similarity("${5:query}", other_sentences=[${6:"a", "b"}], model="$4")
+$0

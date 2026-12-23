@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: grid.auto-columns - grid-auto-columns
+# key: grid.auto-columns
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+grid-auto-columns: ${1:1fr};

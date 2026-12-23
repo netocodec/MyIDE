@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: dialog - modal dialog
+# key: dialog
+# group: elements
+# condition: (not (looking-back "<[^<>]*" (max (point-min) (- (point) 300))))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<dialog id="${1:dialog}" aria-labelledby="$1-title">
+  <h2 id="$1-title">${2:Title}</h2>
+  $0
+  <form method="dialog">
+    <button value="cancel">Cancel</button>
+    <button value="confirm">OK</button>
+  </form>
+</dialog>

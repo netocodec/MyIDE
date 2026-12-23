@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_trackers — experiment tracking init/log/end
+# key: hf_accelerate_trackers
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:accelerator} = Accelerator(log_with="${2:$$(yas-choose-value '("wandb" "tensorboard" "mlflow" "comet_ml" "aim" "clearml" "all"))}", project_dir="${3:outputs}")
+$1.init_trackers("${4:my-project}", config=${5:hparams}, init_kwargs=${6:None})
+$1.log(${7:dict(train_loss=loss.item())}, step=${8:step})
+$1.end_training()$0

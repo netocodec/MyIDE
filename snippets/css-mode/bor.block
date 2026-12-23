@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bor.block - border-block
+# key: bor.block
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+border-block: ${1:1px solid currentColor};

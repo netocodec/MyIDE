@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_find_executable_batch_size — auto-reduce batch size on OOM
+# key: hf_accelerate_find_executable_batch_size
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from accelerate.utils import find_executable_batch_size
+
+@find_executable_batch_size(starting_batch_size=${1:128})
+def ${2:inner_training_loop}(batch_size):
+    ${3:accelerator}.free_memory()
+    ${4:pass}
+
+$2()$0

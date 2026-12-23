@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizer_pair — Tokenize sentence pairs (NLI/QA)
+# key: hf_tokenizer_pair
+# group: huggingface.transformers.tokenization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:encoded} = ${2:tokenizer}(
+    ${3:first_texts},
+    ${4:second_texts},
+    truncation="${5:$$(yas-choose-value '("only_second" "longest_first" "only_first"))}",
+    max_length=${6:384},
+    padding="max_length",
+    return_tensors="pt",
+)
+$0

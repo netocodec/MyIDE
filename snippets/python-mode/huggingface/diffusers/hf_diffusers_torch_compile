@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_torch_compile — torch.compile pipeline
+# key: hf_diffusers_torch_compile
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+
+${1:pipe}.${2:unet}.to(memory_format=torch.channels_last)
+$1.$2 = torch.compile($1.$2, mode="${3:max-autotune}", fullgraph=True)
+# for DiT models: $1.transformer.compile_repeated_blocks(fullgraph=True)$0

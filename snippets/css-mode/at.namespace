@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: at.namespace - @namespace
+# key: at.namespace
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@namespace ${1:svg} url("${2:http://www.w3.org/2000/svg}");

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: outline - outline
+# key: outline
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*outline" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+outline: ${1:2px solid currentColor};

@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: unsloth_push_to_hub_gguf — export several GGUF quants and push to the Hub
+# key: unsloth_push_to_hub_gguf
+# group: unsloth.saving
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import os
+
+model.push_to_hub_gguf(
+    "${1:your_name}/${2:model-GGUF}",
+    tokenizer,
+    quantization_method=${3:["q4_k_m", "q5_k_m", "q8_0"]},
+    token=os.environ.get("HF_TOKEN"),
+)
+$0

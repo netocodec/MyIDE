@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_dequantize — Dequantize a bnb model back to full precision
+# key: hf_dequantize
+# group: huggingface.transformers.quantization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model} = $1.dequantize()
+$1.save_pretrained("${2:./model-dequantized}")
+$0

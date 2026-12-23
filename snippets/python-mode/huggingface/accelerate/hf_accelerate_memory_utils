@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_memory_utils — free memory / release_memory
+# key: hf_accelerate_memory_utils
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from accelerate.utils import release_memory
+
+${1:model}, ${2:optimizer} = release_memory($1, $2)
+${3:accelerator}.free_memory()$0

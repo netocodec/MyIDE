@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: obs.infinite-scroll - load more near the end of a list
+# key: obs.infinite-scroll
+# group: observers and performance
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const observer = new IntersectionObserver(
+  ([entry]) => {
+    if (entry.isIntersecting) ${1:loadMore()};
+  },
+  { rootMargin: "400px" },
+);
+observer.observe(document.querySelector("${2:#sentinel}"));

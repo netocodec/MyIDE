@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: color.interpolation-filters - color-interpolation-filters
+# key: color.interpolation-filters
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+color-interpolation-filters: ${1:$$(yas-choose-value '("auto" "sRGB" "linearRGB"))};

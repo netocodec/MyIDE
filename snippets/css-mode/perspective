@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: perspective - perspective
+# key: perspective
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*perspective" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+perspective: ${1:800px};

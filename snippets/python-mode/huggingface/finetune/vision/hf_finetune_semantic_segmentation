@@ -1,0 +1,65 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_semantic_segmentation — Complete script: semantic segmentation with SegFormer + mean IoU
+# key: hf_finetune_semantic_segmentation
+# group: huggingface.finetune.vision
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Semantic segmentation fine-tuning (SegFormer / Mask2Former-style heads)."""
+import json
+import numpy as np
+import torch
+from torch import nn
+import evaluate
+from datasets import load_dataset
+from huggingface_hub import hf_hub_download
+from transformers import AutoImageProcessor, AutoModelForSemanticSegmentation, Trainer, TrainingArguments
+
+MODEL_ID = "${1:nvidia/mit-b0}"
+DATASET_ID = "${2:scene_parse_150}"
+IMAGE_COL, MASK_COL = "${3:image}", "${4:annotation}"
+OUTPUT_DIR = "${5:outputs/segformer}"
+
+dataset = load_dataset(DATASET_ID, split="train[:2000]").train_test_split(test_size=0.2, seed=42)
+id2label = json.load(open(hf_hub_download("huggingface/label-files", "ade20k-id2label.json", repo_type="dataset")))
+id2label = {int(k): v for k, v in id2label.items()}
+label2id = {v: k for k, v in id2label.items()}
+
+processor = AutoImageProcessor.from_pretrained(MODEL_ID, do_reduce_labels=True)  # 0 = background -> 255 ignored
+
+def transform(batch):
+    images = [x.convert("RGB") for x in batch[IMAGE_COL]]
+    masks = [x for x in batch[MASK_COL]]
+    return processor(images, masks)
+
+dataset["train"].set_transform(transform)
+dataset["test"].set_transform(transform)
+
+model = AutoModelForSemanticSegmentation.from_pretrained(MODEL_ID, id2label=id2label, label2id=label2id)
+metric = evaluate.load("mean_iou")
+
+def compute_metrics(eval_pred):
+    with torch.no_grad():
+        logits, labels = eval_pred
+        logits = torch.from_numpy(logits)
+        logits = nn.functional.interpolate(logits, size=labels.shape[-2:], mode="bilinear", align_corners=False)
+        preds = logits.argmax(dim=1).numpy()
+        m = metric.compute(predictions=preds, references=labels, num_labels=len(id2label),
+                           ignore_index=255, reduce_labels=False)
+        return {"mean_iou": m["mean_iou"], "mean_accuracy": m["mean_accuracy"],
+                "overall_accuracy": m["overall_accuracy"]}
+
+trainer = Trainer(
+    model=model,
+    args=TrainingArguments(
+        output_dir=OUTPUT_DIR, num_train_epochs=${6:50}, learning_rate=${7:6e-5},
+        per_device_train_batch_size=8, per_device_eval_batch_size=8,
+        eval_strategy="steps", eval_steps=200, save_steps=200, save_total_limit=2,
+        eval_accumulation_steps=5, logging_steps=20, remove_unused_columns=False, report_to="none",
+    ),
+    train_dataset=dataset["train"],
+    eval_dataset=dataset["test"],
+    compute_metrics=compute_metrics,
+)
+trainer.train()
+trainer.save_model(OUTPUT_DIR)
+$0

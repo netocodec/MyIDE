@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_is_available_checks — Feature availability checks (flash-attn, bnb, etc.)
+# key: hf_is_available_checks
+# group: huggingface.transformers.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers.utils import is_flash_attn_2_available, is_bitsandbytes_available, is_torch_bf16_gpu_available, is_accelerate_available
+
+print("flash_attn_2:", is_flash_attn_2_available())
+print("bitsandbytes:", is_bitsandbytes_available())
+print("bf16 gpu:", is_torch_bf16_gpu_available())
+print("accelerate:", is_accelerate_available())
+$0

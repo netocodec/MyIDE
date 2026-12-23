@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: hf_collator_audio_ctc — Collator for CTC speech fine-tuning
+# key: hf_collator_audio_ctc
+# group: huggingface.transformers.collators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from dataclasses import dataclass
+from typing import Any
+import torch
+
+
+@dataclass
+class ${1:DataCollatorCTCWithPadding}:
+    processor: Any
+    padding: bool | str = True
+
+    def __call__(self, features):
+        input_features = [{"input_values": f["input_values"]} for f in features]
+        label_features = [{"input_ids": f["labels"]} for f in features]
+        batch = self.processor.pad(input_features, padding=self.padding, return_tensors="pt")
+        labels_batch = self.processor.pad(labels=label_features, padding=self.padding, return_tensors="pt")
+        batch["labels"] = labels_batch["input_ids"].masked_fill(labels_batch.attention_mask.ne(1), -100)
+        return batch
+$0

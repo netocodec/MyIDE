@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.url - url()
+# key: fn.url
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+url("${1:image.png}")

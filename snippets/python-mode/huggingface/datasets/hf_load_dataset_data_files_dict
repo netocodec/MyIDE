@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_load_dataset_data_files_dict — load local files with a split->files mapping
+# key: hf_load_dataset_data_files_dict
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import load_dataset
+
+data_files = dict(
+    train=${1:["data/train.jsonl"]},
+    validation=${2:["data/valid.jsonl"]},
+    test=${3:["data/test.jsonl"]},
+)
+${4:dataset} = load_dataset("${5:$$(yas-choose-value '("json" "csv" "parquet" "text"))}", data_files=data_files)
+$0

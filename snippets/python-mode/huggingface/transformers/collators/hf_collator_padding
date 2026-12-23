@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_collator_padding — DataCollatorWithPadding
+# key: hf_collator_padding
+# group: huggingface.transformers.collators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import DataCollatorWithPadding
+
+${1:data_collator} = DataCollatorWithPadding(tokenizer=${2:tokenizer}, padding="longest", pad_to_multiple_of=${3:8})
+$0

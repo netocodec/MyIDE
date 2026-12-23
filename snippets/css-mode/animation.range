@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: animation.range - animation-range [new]
+# key: animation.range
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+animation-range: ${1:entry 0% cover 40%};

@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_gpu_memory_stats — Print GPU memory usage before/after training
+# key: hf_finetune_gpu_memory_stats
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+
+def gpu_stats(tag=""):
+    if not torch.cuda.is_available():
+        print("No CUDA device"); return
+    props = torch.cuda.get_device_properties(0)
+    reserved = torch.cuda.max_memory_reserved() / 1024**3
+    allocated = torch.cuda.max_memory_allocated() / 1024**3
+    total = props.total_memory / 1024**3
+    print(f"[{tag}] GPU={props.name} total={total:.2f}GB "
+          f"max_reserved={reserved:.2f}GB max_allocated={allocated:.2f}GB ({reserved / total:.1%})")
+
+gpu_stats("${1:before training}")
+# ... trainer.train() ...
+# gpu_stats("after training"); print(train_result.metrics["train_runtime"], "seconds")
+$0

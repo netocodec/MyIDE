@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: net.online - online / offline status
+# key: net.online
+# group: network
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const updateStatus = () => ${1:setOnline}(navigator.onLine);
+window.addEventListener("online", updateStatus);
+window.addEventListener("offline", updateStatus);
+updateStatus();

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.arrow-short - arrow function, implicit return
+# key: fn.arrow-short
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:name} = (${2:value}) => ${3:value};

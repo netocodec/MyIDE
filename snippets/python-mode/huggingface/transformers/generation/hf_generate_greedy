@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_generate_greedy — Greedy decoding
+# key: hf_generate_greedy
+# group: huggingface.transformers.generation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:out} = ${2:model}.generate(**${3:inputs}, max_new_tokens=${4:128}, do_sample=False)
+$0

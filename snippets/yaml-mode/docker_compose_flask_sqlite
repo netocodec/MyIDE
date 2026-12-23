@@ -1,34 +1,60 @@
 # -*- mode: snippet -*-
-# name: docker_compose_flask_sqlite
+# name: docker_compose_flask_sqlite - Flask + SQLite
 # key: docker_compose_flask_sqlite
 # group: docker compose
 # expand-env: ((yas-indent-line 'fixed))
 # --
-# docker-compose.yml - Flask + SQLite (file database, no DB server)
-# Usage: docker compose up -d --build   (requires Dockerfile and .env)
+# compose.yaml - Flask + SQLite
+# Dev:  docker compose up --build --watch   (needs a .env file and the matching dockerfile_* snippet)
+# Prod: use the docker_compose_prod_flask_sqlite snippet (compose.prod.yaml)
+# Docs: docker compose --profile docs up   (Swagger UI, reads ./docs/${9:openapi.yaml})
+# Ref:  https://docs.docker.com/reference/compose-file/
 name: ${1:myapp}
 
 services:
   web:
     build:
       context: .
-      dockerfile: Dockerfile
-    command: gunicorn --bind 0.0.0.0:5000 --workers 2 --reload \${APP_MODULE:-app:app}
+      target: \${BUILD_TARGET:-dev}
     env_file:
-      - .env
+      - path: .env
+        required: false
     environment:
-      FLASK_DEBUG: \${FLASK_DEBUG:-true}
+      FLASK_DEBUG: \${FLASK_DEBUG:-1}
       # Four slashes = absolute path inside the container
-      DATABASE_URL: sqlite:////data/\${SQLITE_DB:-app.db}
+      DATABASE_URL: sqlite:////app/data/\${SQLITE_DB:-app.db}
     ports:
       - "127.0.0.1:\${APP_PORT:-5000}:5000"
     volumes:
-      - ./:/app
-      - app_data:/app/data
-      - db_data:/data
+      - db_data:/app/data
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+          ignore:
+            - .venv/
+            - data/
+            - .git/
+        - action: rebuild
+          path: ${2:requirements.txt}
+    restart: unless-stopped
+
+  swagger:
+    # Swagger UI for the API spec. Start it with: docker compose --profile docs up
+    image: docker.swagger.io/swaggerapi/swagger-ui
+    profiles: [docs]
+    environment:
+      SWAGGER_JSON: /spec/$9
+      # Or load a live spec served by the app instead of the file:
+      # SWAGGER_JSON_URL: http://localhost:\${APP_PORT:-5000}/openapi.json
+      # BASE_URL: /docs
+    volumes:
+      - ./docs:/spec:ro
+    ports:
+      - "127.0.0.1:\${SWAGGER_PORT:-8081}:8080"
     restart: unless-stopped
 
 volumes:
-  app_data:
   db_data:
 $0

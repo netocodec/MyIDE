@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_hub_env — huggingface_hub environment variables
+# key: hf_hub_env
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import os
+
+os.environ["HF_TOKEN"] = "${1:hf_xxx}"
+os.environ["HF_HOME"] = "${2:~/.cache/huggingface}"
+os.environ["HF_HUB_CACHE"] = "${3:~/.cache/huggingface/hub}"
+os.environ["HF_HUB_OFFLINE"] = "${4:0}"
+os.environ["HF_HUB_ENABLE_HF_TRANSFER"] = "${5:1}"
+os.environ["HF_HUB_DISABLE_TELEMETRY"] = "${6:1}"
+os.environ["HF_ENDPOINT"] = "${7:https://huggingface.co}"
+$0

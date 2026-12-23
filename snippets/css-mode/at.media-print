@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: at.media-print - @media print
+# key: at.media-print
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@media print {
+  $0
+}

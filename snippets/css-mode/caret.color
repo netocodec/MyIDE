@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: caret.color - caret-color
+# key: caret.color
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+caret-color: ${1:currentColor};

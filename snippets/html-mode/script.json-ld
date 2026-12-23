@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: script.json-ld - structured data
+# key: script.json-ld
+# group: scripts
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "${1:Organization}",
+    "name": "${2:Name}",
+    "url": "${3:https://example.com}"
+  }
+</script>

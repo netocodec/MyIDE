@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: rule.comment - comment
+# key: rule.comment
+# group: variables and rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+/* ${1:Comment} */

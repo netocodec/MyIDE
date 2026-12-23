@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hyphens - hyphens
+# key: hyphens
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*hyphens" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+hyphens: ${1:$$(yas-choose-value '("none" "manual" "auto"))};

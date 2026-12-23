@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_from_generator — create a Dataset from a generator
+# key: hf_dataset_from_generator
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import Dataset
+
+
+def ${1:gen}(${2:}):
+    for ${3:item} in ${4:items}:
+        yield dict(${5:text}=$3)
+
+
+${6:dataset} = Dataset.from_generator($1)
+$0

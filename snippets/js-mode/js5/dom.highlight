@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: dom.highlight - highlight text ranges (style with ::highlight(name)) [new]
+# key: dom.highlight
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const range = new Range();
+range.setStart(${1:textNode}, ${2:0});
+range.setEnd($1, ${3:5});
+CSS.highlights.set("${4:search}", new Highlight(range));

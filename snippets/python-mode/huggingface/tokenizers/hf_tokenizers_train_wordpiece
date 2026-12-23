@@ -1,0 +1,27 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_train_wordpiece — train a BERT-style WordPiece tokenizer
+# key: hf_tokenizers_train_wordpiece
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from tokenizers import Tokenizer, normalizers, pre_tokenizers, decoders, processors
+from tokenizers.models import WordPiece
+from tokenizers.trainers import WordPieceTrainer
+
+tokenizer = Tokenizer(WordPiece(unk_token="[UNK]"))
+tokenizer.normalizer = normalizers.BertNormalizer(lowercase=${1:True})
+tokenizer.pre_tokenizer = pre_tokenizers.BertPreTokenizer()
+trainer = WordPieceTrainer(
+    vocab_size=${2:30522},
+    special_tokens=["[UNK]", "[CLS]", "[SEP]", "[PAD]", "[MASK]"],
+)
+tokenizer.train(files=${3:["data.txt"]}, trainer=trainer)
+cls_id, sep_id = tokenizer.token_to_id("[CLS]"), tokenizer.token_to_id("[SEP]")
+tokenizer.post_processor = processors.TemplateProcessing(
+    single="[CLS]:0 \$A:0 [SEP]:0",
+    pair="[CLS]:0 \$A:0 [SEP]:0 \$B:1 [SEP]:1",
+    special_tokens=[("[CLS]", cls_id), ("[SEP]", sep_id)],
+)
+tokenizer.decoder = decoders.WordPiece(prefix="##")
+tokenizer.save("${4:tokenizer.json}")
+$0

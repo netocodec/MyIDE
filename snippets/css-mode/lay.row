@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: lay.row - flex row that wraps
+# key: lay.row
+# group: layout
+# expand-env: ((yas-indent-line 'fixed))
+# --
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: ${1:1rem};

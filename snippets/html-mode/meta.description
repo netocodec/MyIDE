@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: meta.description - description
+# key: meta.description
+# group: meta and link
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<meta name="description" content="${1:Description}" />

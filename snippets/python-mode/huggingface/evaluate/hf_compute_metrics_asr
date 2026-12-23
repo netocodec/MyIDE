@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_compute_metrics_asr — compute_metrics for speech recognition (WER)
+# key: hf_compute_metrics_asr
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import evaluate
+
+wer_metric = evaluate.load("wer")
+
+
+def compute_metrics(pred):
+    pred_ids = pred.predictions
+    label_ids = pred.label_ids
+    label_ids[label_ids == -100] = ${1:processor}.tokenizer.pad_token_id
+    pred_str = $1.batch_decode(pred_ids, skip_special_tokens=True)
+    label_str = $1.batch_decode(label_ids, skip_special_tokens=True)
+    return dict(wer=100 * wer_metric.compute(predictions=pred_str, references=label_str))
+$0

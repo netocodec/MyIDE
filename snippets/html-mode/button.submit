@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: button.submit - submit button
+# key: button.submit
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<button type="submit">${1:Send}</button>

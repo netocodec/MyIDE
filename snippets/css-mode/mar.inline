@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: mar.inline - margin-inline
+# key: mar.inline
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+margin-inline: ${1:1rem};

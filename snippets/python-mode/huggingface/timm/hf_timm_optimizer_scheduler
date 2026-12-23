@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_timm_optimizer_scheduler — timm create_optimizer_v2 + scheduler
+# key: hf_timm_optimizer_scheduler
+# group: huggingface.timm
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from timm.optim import create_optimizer_v2
+from timm.scheduler import create_scheduler_v2
+
+${1:optimizer} = create_optimizer_v2(${2:model}, opt="${3:adamw}", lr=${4:1e-3}, weight_decay=${5:0.05})
+${6:scheduler}, num_epochs = create_scheduler_v2($1, sched="${7:cosine}", num_epochs=${8:50}, warmup_epochs=${9:5})$0

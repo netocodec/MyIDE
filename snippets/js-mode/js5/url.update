@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: url.update - change query string without reload
+# key: url.update
+# group: URL and navigation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const url = new URL(location.href);
+url.searchParams.set("${1:page}", ${2:page});
+history.replaceState(history.state, "", url);

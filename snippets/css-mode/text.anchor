@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: text.anchor - text-anchor
+# key: text.anchor
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+text-anchor: ${1:$$(yas-choose-value '("start" "middle" "end"))};

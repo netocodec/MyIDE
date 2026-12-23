@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_load_dataset_csv — load local/remote CSV files
+# key: hf_load_dataset_csv
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import load_dataset
+
+${1:dataset} = load_dataset(
+    "csv",
+    data_files=${2:"${3:data.csv}"},
+    delimiter="${4:,}",
+    ${5:column_names=None,}
+)
+$0

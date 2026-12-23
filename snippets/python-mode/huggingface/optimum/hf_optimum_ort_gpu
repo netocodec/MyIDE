@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_optimum_ort_gpu — ORT on GPU (CUDA / TensorRT provider)
+# key: hf_optimum_ort_gpu
+# group: huggingface.optimum
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from optimum.onnxruntime import ${1:ORTModelForSequenceClassification}
+
+${2:model} = $1.from_pretrained("${3:onnx-model}", provider="${4:$$(yas-choose-value '("CUDAExecutionProvider" "TensorrtExecutionProvider"))}")$0

@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: comp.skeleton - loading skeleton
+# key: comp.skeleton
+# group: components
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:.skeleton} {
+  border-radius: 0.25rem;
+  background: linear-gradient(90deg, ${2:#e5e7eb} 25%, ${3:#f3f4f6} 50%, $2 75%) 0 0 / 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}

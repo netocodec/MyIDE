@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_generation_config_load — Load / edit a model's GenerationConfig
+# key: hf_generation_config_load
+# group: huggingface.transformers.generation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import GenerationConfig
+
+${1:generation_config} = GenerationConfig.from_pretrained("${2:model-id}")
+$1.max_new_tokens = ${3:256}
+${4:model}.generation_config = $1
+$0

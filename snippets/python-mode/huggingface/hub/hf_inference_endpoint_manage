@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_inference_endpoint_manage — list / pause / resume / delete endpoints
+# key: hf_inference_endpoint_manage
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import get_inference_endpoint, list_inference_endpoints
+
+for ep in list_inference_endpoints():
+    print(ep.name, ep.status)
+endpoint = get_inference_endpoint("${1:my-endpoint}")
+endpoint.${2:$$(yas-choose-value '("pause" "resume" "scale_to_zero" "delete" "fetch"))}()
+$0

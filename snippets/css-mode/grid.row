@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: grid.row - grid-row
+# key: grid.row
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+grid-row: ${1:span 2};

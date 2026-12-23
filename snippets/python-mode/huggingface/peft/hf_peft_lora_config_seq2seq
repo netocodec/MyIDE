@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_peft_lora_config_seq2seq — LoraConfig for seq2seq (T5/BART)
+# key: hf_peft_lora_config_seq2seq
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import LoraConfig, TaskType
+
+${1:lora_config} = LoraConfig(
+    task_type=TaskType.SEQ_2_SEQ_LM,
+    r=${2:16},
+    lora_alpha=${3:32},
+    lora_dropout=${4:0.05},
+    target_modules=${5:["q", "v"]},
+)$0

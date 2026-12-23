@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: dom.id - getElementById
+# key: dom.id
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:element} = document.getElementById("${2:id}");

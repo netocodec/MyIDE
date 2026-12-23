@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_to_iterable — convert Dataset to IterableDataset
+# key: hf_dataset_to_iterable
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:stream} = ${2:dataset}.to_iterable_dataset(num_shards=${3:64})
+$0

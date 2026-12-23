@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: hf_trl_grpo_config — GRPOConfig
+# key: hf_trl_grpo_config
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import GRPOConfig
+
+${1:training_args} = GRPOConfig(
+    output_dir="${2:outputs/grpo}",
+    learning_rate=${3:1e-6},
+    per_device_train_batch_size=${4:8},
+    gradient_accumulation_steps=${5:4},
+    num_generations=${6:8},  # group size (batch must be divisible by it)
+    max_prompt_length=${7:512},
+    max_completion_length=${8:256},
+    temperature=${9:1.0},
+    beta=${10:0.0},  # KL coef (0.0 = no ref model)
+    epsilon=${11:0.2},
+    loss_type="${12:$$(yas-choose-value '("dapo" "grpo" "dr_grpo" "bnpo"))}",
+    scale_rewards=${13:True},
+    reward_weights=${14:None},
+    use_vllm=${15:False},
+    vllm_mode="${16:$$(yas-choose-value '("colocate" "server"))}",
+    bf16=True,
+    gradient_checkpointing=True,
+    logging_steps=${17:1},
+    log_completions=${18:True},
+    report_to="${19:none}",
+)$0

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: fill - fill
+# key: fill
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*fill" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+fill: ${1:currentColor};

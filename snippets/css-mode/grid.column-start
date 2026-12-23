@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: grid.column-start - grid-column-start
+# key: grid.column-start
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+grid-column-start: ${1:1};

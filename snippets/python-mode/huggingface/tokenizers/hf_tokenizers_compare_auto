@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_compare_auto — compare slow vs fast transformers tokenizers
+# key: hf_tokenizers_compare_auto
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoTokenizer
+
+fast = AutoTokenizer.from_pretrained("${1:bert-base-uncased}", use_fast=True)
+slow = AutoTokenizer.from_pretrained("$1", use_fast=False)
+text = "${2:Tokenizers are fast!}"
+print(fast.tokenize(text), slow.tokenize(text))
+print(fast.is_fast, fast.backend_tokenizer)
+$0

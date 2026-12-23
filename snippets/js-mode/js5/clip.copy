@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: clip.copy - copy text (HTTPS, from a click)
+# key: clip.copy
+# group: device
+# expand-env: ((yas-indent-line 'fixed))
+# --
+await navigator.clipboard.writeText(${1:text});

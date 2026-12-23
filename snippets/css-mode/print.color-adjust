@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: print.color-adjust - print-color-adjust [new]
+# key: print.color-adjust
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+print-color-adjust: ${1:$$(yas-choose-value '("economy" "exact"))};

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fill.opacity - fill-opacity
+# key: fill.opacity
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+fill-opacity: ${1:1};

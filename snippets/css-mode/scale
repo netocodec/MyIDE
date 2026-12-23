@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: scale - scale
+# key: scale
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*scale" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+scale: ${1:1.05};

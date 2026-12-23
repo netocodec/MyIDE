@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: unsloth_install — install commands (pip / uv / colab / conda)
+# key: unsloth_install
+# group: unsloth.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# ============================================================
+# Unsloth installation (run in a shell, or prefix with ! in a notebook)
+# ============================================================
+# --- pip (Linux / WSL, CUDA GPU) ---------------------------
+# pip install --upgrade unsloth unsloth_zoo
+# --- uv ------------------------------------------------------
+# uv pip install --upgrade unsloth unsloth_zoo
+# --- latest from GitHub ------------------------------------
+# pip install --upgrade --force-reinstall --no-cache-dir --no-deps git+https://github.com/unslothai/unsloth.git git+https://github.com/unslothai/unsloth-zoo.git
+# --- Google Colab / Kaggle ---------------------------------
+# %%capture
+# !pip install --no-deps bitsandbytes accelerate xformers peft trl triton cut_cross_entropy unsloth_zoo
+# !pip install sentencepiece protobuf "datasets>=3.4.1" huggingface_hub hf_transfer
+# !pip install --no-deps unsloth
+# --- with vLLM (GRPO / fast_inference) ---------------------
+# pip install --upgrade unsloth vllm
+# --- conda ---------------------------------------------------
+# conda create --name unsloth_env python=${1:3.11} pytorch-cuda=${2:12.1} pytorch cudatoolkit xformers -c pytorch -c nvidia -c xformers -y
+# conda activate unsloth_env && pip install unsloth
+# --- Docker ---------------------------------------------------
+# docker run -d -e JUPYTER_PASSWORD="mypassword" -p 8888:8888 -v \$(pwd)/work:/workspace/work --gpus all unsloth/unsloth
+$0

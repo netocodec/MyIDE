@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: offset.rotate - offset-rotate
+# key: offset.rotate
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+offset-rotate: ${1:auto};

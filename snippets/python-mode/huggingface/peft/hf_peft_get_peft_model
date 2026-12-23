@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_peft_get_peft_model — wrap model with PEFT adapter
+# key: hf_peft_get_peft_model
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import get_peft_model
+
+${1:model} = get_peft_model(${2:model}, ${3:lora_config})
+$1.print_trainable_parameters()$0

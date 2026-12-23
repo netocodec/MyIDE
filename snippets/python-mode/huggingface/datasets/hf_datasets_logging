@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_datasets_logging — set datasets verbosity / progress bars
+# key: hf_datasets_logging
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import datasets
+
+datasets.logging.set_verbosity_${1:$$(yas-choose-value '("error" "warning" "info" "debug"))}()
+datasets.disable_progress_bars()
+$0

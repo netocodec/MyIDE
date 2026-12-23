@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: mask.mode - mask-mode
+# key: mask.mode
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+mask-mode: ${1:$$(yas-choose-value '("alpha" "luminance" "match-source"))};

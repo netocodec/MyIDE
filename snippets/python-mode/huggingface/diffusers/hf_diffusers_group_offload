@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_group_offload — group offloading
+# key: hf_diffusers_group_offload
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:pipe}.transformer.enable_group_offload(
+    onload_device=torch.device("cuda"),
+    offload_device=torch.device("cpu"),
+    offload_type="${2:$$(yas-choose-value '("leaf_level" "block_level"))}",
+    use_stream=True,
+)$0

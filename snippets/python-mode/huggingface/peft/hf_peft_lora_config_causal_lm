@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_peft_lora_config_causal_lm — LoraConfig for causal LM (llama/mistral/qwen modules)
+# key: hf_peft_lora_config_causal_lm
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import LoraConfig
+
+${1:lora_config} = LoraConfig(
+    r=${2:16},
+    lora_alpha=${3:32},
+    lora_dropout=${4:0.05},
+    bias="none",
+    task_type="CAUSAL_LM",
+    target_modules=[${5:"q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"}],
+)$0

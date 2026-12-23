@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: anim.frame - animation loop
+# key: anim.frame
+# group: canvas and animation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+let previous = performance.now();
+let frame = requestAnimationFrame(function loop(now) {
+  const delta = (now - previous) / 1000;
+  previous = now;
+  ${1:update}(delta);
+  frame = requestAnimationFrame(loop);
+});
+// cancelAnimationFrame(frame);

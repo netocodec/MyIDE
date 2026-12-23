@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: log.group - console.group
+# key: log.group
+# group: debug
+# expand-env: ((yas-indent-line 'fixed))
+# --
+console.groupCollapsed("${1:label}");
+$0
+console.groupEnd();

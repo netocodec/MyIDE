@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_bnb_override_optim_bits — keep some params in 32-bit optim states
+# key: hf_bnb_override_optim_bits
+# group: huggingface.bitsandbytes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import bitsandbytes as bnb
+
+mng = bnb.optim.GlobalOptimManager.get_instance()
+mng.register_parameters(${1:model}.parameters())
+${2:optimizer} = bnb.optim.Adam(${1:model}.parameters(), lr=${3:1e-3}, optim_bits=8)
+mng.override_config(${4:model.embed.weight}, "optim_bits", 32)$0

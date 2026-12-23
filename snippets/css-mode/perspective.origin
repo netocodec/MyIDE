@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: perspective.origin - perspective-origin
+# key: perspective.origin
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+perspective-origin: ${1:center};

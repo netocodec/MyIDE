@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: transition - transition
+# key: transition
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*transition" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+transition: ${1:opacity 200ms ease-out};

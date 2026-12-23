@@ -1,0 +1,23 @@
+# -*- mode: snippet -*-
+# name: hf_async_inference_client — AsyncInferenceClient usage
+# key: hf_async_inference_client
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import asyncio
+from huggingface_hub import AsyncInferenceClient
+
+
+async def main():
+    client = AsyncInferenceClient(provider="${1:auto}")
+    stream = await client.chat_completion(
+        model="${2:meta-llama/Llama-3.1-8B-Instruct}",
+        messages=[dict(role="user", content="${3:Hello}")],
+        stream=True,
+    )
+    async for chunk in stream:
+        print(chunk.choices[0].delta.content or "", end="")
+
+
+asyncio.run(main())
+$0

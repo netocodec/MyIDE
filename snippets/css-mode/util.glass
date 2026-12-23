@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: util.glass - glass effect
+# key: util.glass
+# group: utilities
+# expand-env: ((yas-indent-line 'fixed))
+# --
+background: ${1:rgb(255 255 255 / 15%)};
+-webkit-backdrop-filter: blur(${2:12px});
+backdrop-filter: blur($2);
+border: 1px solid rgb(255 255 255 / 25%);

@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_generate_bad_words_force — Generate with bad_words_ids / sequence_bias
+# key: hf_generate_bad_words_force
+# group: huggingface.transformers.generation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+bad_words_ids = ${1:tokenizer}([${2:"badword"}], add_special_tokens=False).input_ids
+${3:out} = ${4:model}.generate(
+    **${5:inputs},
+    bad_words_ids=bad_words_ids,
+    sequence_bias={tuple($1("${6:Paris}", add_special_tokens=False).input_ids): ${7:5.0}},
+    max_new_tokens=${8:64},
+)
+$0

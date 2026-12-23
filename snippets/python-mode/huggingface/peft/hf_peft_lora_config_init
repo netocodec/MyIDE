@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_peft_lora_config_init — LoraConfig with PiSSA/OLoRA/EVA/gaussian init
+# key: hf_peft_lora_config_init
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import LoraConfig
+
+${1:lora_config} = LoraConfig(
+    r=${2:16},
+    lora_alpha=${3:16},
+    target_modules=${4:"all-linear"},
+    init_lora_weights="${5:$$(yas-choose-value '("pissa" "pissa_niter_16" "olora" "gaussian" "eva" "corda"))}",
+    task_type="${6:CAUSAL_LM}",
+)$0

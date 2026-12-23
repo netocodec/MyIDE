@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: min.inline-size - min-inline-size
+# key: min.inline-size
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+min-inline-size: ${1:0};

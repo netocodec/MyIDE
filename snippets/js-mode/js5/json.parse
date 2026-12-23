@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: json.parse - safe JSON.parse
+# key: json.parse
+# group: objects, maps and sets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+function parseJson(text, fallback = null) {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return fallback;
+  }
+}

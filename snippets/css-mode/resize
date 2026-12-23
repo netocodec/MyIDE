@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: resize - resize
+# key: resize
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*resize" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+resize: ${1:$$(yas-choose-value '("none" "both" "horizontal" "vertical" "block" "inline"))};

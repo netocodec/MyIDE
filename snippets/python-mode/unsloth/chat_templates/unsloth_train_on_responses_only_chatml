@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: unsloth_train_on_responses_only_chatml — train_on_responses_only preset for chatml
+# key: unsloth_train_on_responses_only_chatml
+# group: unsloth.chat_templates
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from unsloth.chat_templates import train_on_responses_only
+
+trainer = train_on_responses_only(
+    ${1:trainer},
+    instruction_part="<|im_start|>user\n",
+    response_part="<|im_start|>assistant\n",
+)
+$0

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: time.microtask - queueMicrotask
+# key: time.microtask
+# group: promises and timers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+queueMicrotask(() => {
+  $0
+});

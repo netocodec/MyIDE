@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: form.search - search form
+# key: form.search
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<search>
+  <form action="${1:/search}">
+    <label for="q">${2:Search}</label>
+    <input type="search" id="q" name="q" />
+    <button type="submit">$2</button>
+  </form>
+</search>

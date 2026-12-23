@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: mod.export - named export
+# key: mod.export
+# group: classes and modules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+export { ${1:name} };

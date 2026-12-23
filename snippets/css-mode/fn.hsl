@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.hsl - hsl()
+# key: fn.hsl
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+hsl(${1:220deg} ${2:90%} ${3:56%})

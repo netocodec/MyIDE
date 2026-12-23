@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: touch.action - touch-action
+# key: touch.action
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+touch-action: ${1:manipulation};

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: position.area - position-area [new]
+# key: position.area
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+position-area: ${1:block-end};

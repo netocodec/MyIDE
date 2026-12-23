@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: position.try-order - position-try-order [new]
+# key: position.try-order
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+position-try-order: ${1:$$(yas-choose-value '("normal" "most-width" "most-height" "most-block-size" "most-inline-size"))};

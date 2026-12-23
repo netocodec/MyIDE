@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: anim.pulse - pulse
+# key: anim.pulse
+# group: animation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+animation: pulse ${1:2s} ease-in-out infinite;
+
+@keyframes pulse {
+  50% {
+    opacity: ${2:0.5};
+  }
+}

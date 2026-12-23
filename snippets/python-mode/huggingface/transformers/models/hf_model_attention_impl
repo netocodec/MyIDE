@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_model_attention_impl — Select attention implementation (sdpa / flash-attn / flex / kernels)
+# key: hf_model_attention_impl
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model} = ${2:AutoModelForCausalLM}.from_pretrained(
+    "${3:model-id}",
+    torch_dtype=torch.bfloat16,
+    attn_implementation="${4:$$(yas-choose-value '("sdpa" "flash_attention_2" "flash_attention_3" "flex_attention" "eager" "kernels-community/flash-attn"))}",
+)
+# switch at runtime (recent versions): $1.set_attn_implementation("sdpa")
+$0

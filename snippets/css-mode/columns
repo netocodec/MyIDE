@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: columns - columns
+# key: columns
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*columns" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+columns: ${1:2 16rem};

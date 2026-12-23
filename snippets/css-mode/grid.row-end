@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: grid.row-end - grid-row-end
+# key: grid.row-end
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+grid-row-end: ${1:-1};

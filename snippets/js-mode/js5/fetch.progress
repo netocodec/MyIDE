@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: fetch.progress - download with progress
+# key: fetch.progress
+# group: network
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const response = await fetch("${1:/file.zip}");
+const total = Number(response.headers.get("Content-Length"));
+const chunks = [];
+let received = 0;
+const reader = response.body.getReader();
+while (true) {
+  const { done, value } = await reader.read();
+  if (done) break;
+  chunks.push(value);
+  received += value.length;
+  if (total) ${2:onProgress}(received / total);
+}
+const blob = new Blob(chunks);

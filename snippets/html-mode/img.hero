@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: img.hero - main image, high priority
+# key: img.hero
+# group: links, images and media
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<img src="${1:hero.jpg}" alt="${2:Description}" width="${3:1600}" height="${4:900}" fetchpriority="high" />

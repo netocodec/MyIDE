@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_optimum_ort_pipeline — transformers pipeline with ORT model
+# key: hf_optimum_ort_pipeline
+# group: huggingface.optimum
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline("${2:text-classification}", model=${3:ort_model}, tokenizer=${4:tokenizer})
+print($1("${5:I love this!}"))$0

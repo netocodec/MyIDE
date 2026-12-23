@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: unsloth_alpaca_prompt — Alpaca prompt + formatting_prompts_func with EOS
+# key: unsloth_alpaca_prompt
+# group: unsloth.data
+# expand-env: ((yas-indent-line 'fixed))
+# --
+alpaca_prompt = """Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.
+
+### Instruction:
+{}
+
+### Input:
+{}
+
+### Response:
+{}"""
+
+EOS_TOKEN = tokenizer.eos_token  # must add EOS or generation never stops
+
+
+def formatting_prompts_func(examples):
+    instructions = examples["${1:instruction}"]
+    inputs = examples["${2:input}"]
+    outputs = examples["${3:output}"]
+    texts = []
+    for instruction, input_, output in zip(instructions, inputs, outputs):
+        texts.append(alpaca_prompt.format(instruction, input_, output) + EOS_TOKEN)
+    return {"text": texts}
+
+
+dataset = dataset.map(formatting_prompts_func, batched=True)
+$0

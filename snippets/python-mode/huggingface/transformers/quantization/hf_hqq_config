@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_hqq_config — HqqConfig: on-the-fly HQQ quantization
+# key: hf_hqq_config
+# group: huggingface.transformers.quantization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import AutoModelForCausalLM, HqqConfig
+
+quant_config = HqqConfig(nbits=${1:4}, group_size=${2:64})
+${3:model} = AutoModelForCausalLM.from_pretrained(
+    "${4:model-id}",
+    torch_dtype=torch.float16,
+    device_map="cuda",
+    quantization_config=quant_config,
+)
+$0

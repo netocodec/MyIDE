@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bor.top-right-radius - border-top-right-radius
+# key: bor.top-right-radius
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+border-top-right-radius: ${1:0.5rem};

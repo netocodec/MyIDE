@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: docker_compose_healthcheck - healthcheck block
+# key: docker_compose_healthcheck
+# group: docker compose/blocks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+healthcheck:
+  test: ["CMD-SHELL", "${1:wget -qO- http://127.0.0.1:8080/health || exit 1}"]
+  interval: ${2:30s}
+  timeout: 5s
+  retries: 3
+  start_period: ${3:20s}
+  start_interval: 2s
+$0

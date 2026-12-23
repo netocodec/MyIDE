@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_safetensors_convert_bin — convert pytorch_model.bin to safetensors
+# key: hf_safetensors_convert_bin
+# group: huggingface.safetensors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from safetensors.torch import save_file
+
+state_dict = torch.load("${1:pytorch_model.bin}", map_location="cpu", weights_only=True)
+state_dict = {k: v.contiguous() for k, v in state_dict.items()}
+save_file(state_dict, "${2:model.safetensors}", metadata=dict(format="pt"))
+$0

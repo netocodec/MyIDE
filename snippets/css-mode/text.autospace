@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: text.autospace - text-autospace [new]
+# key: text.autospace
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+text-autospace: ${1:normal};

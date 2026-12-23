@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.fit-content - fit-content()
+# key: fn.fit-content
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+fit-content(${1:20rem})

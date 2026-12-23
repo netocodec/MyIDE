@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: container.type - container-type
+# key: container.type
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+container-type: ${1:$$(yas-choose-value '("normal" "size" "inline-size"))};

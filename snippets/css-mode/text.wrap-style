@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: text.wrap-style - text-wrap-style [new]
+# key: text.wrap-style
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+text-wrap-style: ${1:$$(yas-choose-value '("auto" "balance" "stable"))};

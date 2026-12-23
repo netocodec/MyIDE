@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: font.stretch - font-stretch
+# key: font.stretch
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+font-stretch: ${1:condensed};

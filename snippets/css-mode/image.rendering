@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: image.rendering - image-rendering
+# key: image.rendering
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+image-rendering: ${1:$$(yas-choose-value '("auto" "crisp-edges" "pixelated"))};

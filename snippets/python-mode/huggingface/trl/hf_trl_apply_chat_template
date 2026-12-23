@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_trl_apply_chat_template — apply/maybe_apply_chat_template on dataset
+# key: hf_trl_apply_chat_template
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import ${1:$$(yas-choose-value '("maybe_apply_chat_template" "apply_chat_template"))}
+
+${2:dataset} = $2.map($1, fn_kwargs=dict(tokenizer=${3:tokenizer}))$0

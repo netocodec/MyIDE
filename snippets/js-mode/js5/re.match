@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: re.match - regex with named groups
+# key: re.match
+# group: strings, numbers, dates and Intl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const match = ${1:text}.match(/(?<year>\\d{4})-(?<month>\\d{2})/);
+if (match) {
+  const { year, month } = match.groups;
+  $0
+}

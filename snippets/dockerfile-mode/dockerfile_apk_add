@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: dockerfile_apk_add - apk add with BuildKit cache mount (Alpine)
+# key: dockerfile_apk_add
+# group: dockerfile/blocks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+RUN --mount=type=cache,target=/var/cache/apk \\
+    apk add ${1:ca-certificates}
+$0

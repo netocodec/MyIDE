@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: html5 - full HTML5 page
+# key: html5
+# group: document
+# condition: (not (looking-back "<[^<>]*" (max (point-min) (- (point) 300))))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<!doctype html>
+<html lang="${1:en}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>${2:Title}</title>
+    <meta name="description" content="${3:Description}" />
+    <link rel="icon" href="${4:/favicon.svg}" type="image/svg+xml" />
+    <link rel="stylesheet" href="${5:style.css}" />
+    <script type="module" src="${6:app.js}"></script>
+  </head>
+  <body>
+    $0
+  </body>
+</html>

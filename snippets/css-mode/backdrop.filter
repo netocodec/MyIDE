@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: backdrop.filter - backdrop-filter [new]
+# key: backdrop.filter
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+backdrop-filter: ${1:blur(8px)};

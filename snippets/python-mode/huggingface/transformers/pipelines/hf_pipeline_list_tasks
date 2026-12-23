@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_list_tasks — List supported pipeline tasks
+# key: hf_pipeline_list_tasks
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers.pipelines import SUPPORTED_TASKS
+
+for task_name in sorted(SUPPORTED_TASKS):
+    print(task_name)
+$0

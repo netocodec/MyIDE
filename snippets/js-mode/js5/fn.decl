@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: fn.decl - function declaration
+# key: fn.decl
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+function ${1:name}(${2:params}) {
+  $0
+}

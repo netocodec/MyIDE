@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: unsloth_train_test_split — split dataset into train/eval
+# key: unsloth_train_test_split
+# group: unsloth.data
+# expand-env: ((yas-indent-line 'fixed))
+# --
+split = dataset.train_test_split(test_size=${1:0.05}, seed=${2:3407})
+train_dataset, eval_dataset = split["train"], split["test"]
+$0

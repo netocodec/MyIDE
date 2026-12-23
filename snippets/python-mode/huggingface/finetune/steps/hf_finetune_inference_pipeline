@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_inference_pipeline — Inference with transformers pipeline on a saved fine-tuned model
+# key: hf_finetune_inference_pipeline
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+pipe = pipeline(
+    "${1:$$(yas-choose-value '("text-generation" "text-classification" "token-classification" "question-answering" "summarization" "translation" "image-classification" "automatic-speech-recognition"))}",
+    model="${2:outputs/final-model}",
+    device_map="auto",
+)
+print(pipe(${3:"Hello, world!"}))
+$0

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: unsloth_trainer_train — train (optionally resume) and keep stats
+# key: unsloth_trainer_train
+# group: unsloth.training
+# expand-env: ((yas-indent-line 'fixed))
+# --
+trainer_stats = trainer.train(${1:resume_from_checkpoint=${2:False}})
+$0

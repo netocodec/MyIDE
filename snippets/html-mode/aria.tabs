@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: aria.tabs - tabs markup (needs JavaScript for keyboard support)
+# key: aria.tabs
+# group: components without JavaScript
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<div role="tablist" aria-label="${1:Sections}">
+  <button type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">${2:First}</button>
+  <button type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">${3:Second}</button>
+</div>
+<div role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">$4</div>
+<div role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>$0</div>

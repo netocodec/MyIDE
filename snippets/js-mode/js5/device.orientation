@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: device.orientation - gyroscope angles (iOS asks permission, from a click)
+# key: device.orientation
+# group: device
+# expand-env: ((yas-indent-line 'fixed))
+# --
+async function listenOrientation(onChange) {
+  if (typeof DeviceOrientationEvent.requestPermission === "function") {
+    if ((await DeviceOrientationEvent.requestPermission()) !== "granted") return;
+  }
+  window.addEventListener("deviceorientation", ({ alpha, beta, gamma }) => onChange({ alpha, beta, gamma }));
+}

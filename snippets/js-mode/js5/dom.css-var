@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: dom.css-var - read and write a CSS variable
+# key: dom.css-var
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const root = document.documentElement;
+root.style.setProperty("--${1:accent}", "${2:rebeccapurple}");
+const value = getComputedStyle(root).getPropertyValue("--$1").trim();

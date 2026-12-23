@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: grid.row-start - grid-row-start
+# key: grid.row-start
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+grid-row-start: ${1:1};

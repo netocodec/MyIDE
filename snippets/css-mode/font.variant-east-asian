@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: font.variant-east-asian - font-variant-east-asian
+# key: font.variant-east-asian
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+font-variant-east-asian: ${1:ruby};

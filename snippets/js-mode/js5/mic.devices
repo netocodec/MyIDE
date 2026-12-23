@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: mic.devices - list microphones (labels need permission first)
+# key: mic.devices
+# group: microphone, camera and screen
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const devices = await navigator.mediaDevices.enumerateDevices();
+const ${1:mics} = devices.filter((device) => device.kind === "${2:audioinput}");
+navigator.mediaDevices.addEventListener("devicechange", ${3:refreshDevices});

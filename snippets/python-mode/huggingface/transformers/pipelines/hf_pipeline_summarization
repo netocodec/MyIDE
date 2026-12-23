@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_summarization — Summarization pipeline
+# key: hf_pipeline_summarization
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "summarization",
+    model="${2:facebook/bart-large-cnn}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+${4:summary} = $1(
+    ${5:text},
+    max_length=${6:130},
+    min_length=${7:30},
+    do_sample=False,
+    truncation=True,
+)
+print($4[0]["summary_text"])
+$0

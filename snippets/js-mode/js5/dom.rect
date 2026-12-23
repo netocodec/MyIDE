@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: dom.rect - element size and position
+# key: dom.rect
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const { top, left, width, height } = ${1:element}.getBoundingClientRect();

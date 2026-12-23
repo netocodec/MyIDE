@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: scrollbar.gutter - scrollbar-gutter [new]
+# key: scrollbar.gutter
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+scrollbar-gutter: ${1:$$(yas-choose-value '("auto" "stable"))};

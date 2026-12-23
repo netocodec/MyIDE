@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_normalizers — configure normalizers
+# key: hf_tokenizers_normalizers
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from tokenizers import normalizers, Regex
+
+${1:tokenizer}.normalizer = normalizers.Sequence(
+    [
+        normalizers.${2:$$(yas-choose-value '("NFD" "NFC" "NFKD" "NFKC"))}(),
+        normalizers.Lowercase(),
+        normalizers.StripAccents(),
+        normalizers.Replace(Regex(r"${3:\s+}"), " "),
+        normalizers.Strip(),
+    ]
+)
+print($1.normalizer.normalize_str("${4:Héllò  World}"))
+$0

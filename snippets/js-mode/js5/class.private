@@ -1,0 +1,27 @@
+# -*- mode: snippet -*-
+# name: class.private - private fields, getter, setter, static
+# key: class.private
+# group: classes and modules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Account} {
+  static #count = 0;
+  #${2:balance} = 0;
+
+  constructor() {
+    $1.#count++;
+  }
+
+  static get count() {
+    return $1.#count;
+  }
+
+  get $2() {
+    return this.#$2;
+  }
+
+  set $2(value) {
+    if (value < 0) throw new RangeError("$2 must be >= 0");
+    this.#$2 = value;
+  }
+}

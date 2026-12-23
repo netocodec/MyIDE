@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: loop.object - loop over object entries
+# key: loop.object
+# group: control flow
+# expand-env: ((yas-indent-line 'fixed))
+# --
+for (const [${1:key}, ${2:value}] of Object.entries(${3:object})) {
+  $0
+}

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_trl_unpair_preference — convert paired preference to unpaired (KTO)
+# key: hf_trl_unpair_preference
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import unpair_preference_dataset
+
+${1:kto_dataset} = unpair_preference_dataset(${2:dataset})$0

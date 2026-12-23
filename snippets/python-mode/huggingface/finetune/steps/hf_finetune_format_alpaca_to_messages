@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_format_alpaca_to_messages — Convert Alpaca instruction/input/output into chat 'messages'
+# key: hf_finetune_format_alpaca_to_messages
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def alpaca_to_messages(example):
+    user = example["${1:instruction}"]
+    if example.get("${2:input}"):
+        user += "\n\n" + example["$2"]
+    messages = [
+        {"role": "system", "content": "${3:You are a helpful assistant.}"},
+        {"role": "user", "content": user},
+        {"role": "assistant", "content": example["${4:output}"]},
+    ]
+    return {"messages": messages}
+
+dataset = dataset.map(alpaca_to_messages, remove_columns=dataset.column_names)
+$0

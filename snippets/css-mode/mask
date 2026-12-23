@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: mask - mask
+# key: mask
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*mask" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+mask: ${1:url("mask.svg") center / contain no-repeat};

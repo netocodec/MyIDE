@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: animation.delay - animation-delay
+# key: animation.delay
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+animation-delay: ${1:100ms};

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: cond.else - if / else
+# key: cond.else
+# group: control flow
+# expand-env: ((yas-indent-line 'fixed))
+# --
+if (${1:condition}) {
+  $2
+} else {
+  $0
+}

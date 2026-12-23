@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_list_datasets — search datasets with filters
+# key: hf_list_datasets
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import HfApi
+
+${1:datasets} = HfApi().list_datasets(
+    ${2:search="${3:instruct}",}
+    ${4:author="${5:HuggingFaceH4}",}
+    ${6:language="${7:en}",}
+    ${8:task_categories="${9:text-generation}",}
+    sort="downloads",
+    limit=${10:20},
+)
+for d in $1:
+    print(d.id, d.downloads)
+$0

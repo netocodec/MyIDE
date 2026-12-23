@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: util.gradient-text - gradient text
+# key: util.gradient-text
+# group: utilities
+# expand-env: ((yas-indent-line 'fixed))
+# --
+background: linear-gradient(${1:to right}, ${2:#4f46e5}, ${3:#ec4899});
+background-clip: text;
+color: transparent;

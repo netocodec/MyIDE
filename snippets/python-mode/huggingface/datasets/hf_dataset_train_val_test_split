@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_train_val_test_split — three-way train/validation/test split as DatasetDict
+# key: hf_dataset_train_val_test_split
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import DatasetDict
+
+_tmp = ${1:dataset}.train_test_split(test_size=${2:0.2}, seed=${3:42})
+_val_test = _tmp["test"].train_test_split(test_size=${4:0.5}, seed=$3)
+${5:splits} = DatasetDict(train=_tmp["train"], validation=_val_test["train"], test=_val_test["test"])
+$0

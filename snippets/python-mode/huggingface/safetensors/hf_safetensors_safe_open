@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_safetensors_safe_open — lazy / partial loading with safe_open
+# key: hf_safetensors_safe_open
+# group: huggingface.safetensors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from safetensors import safe_open
+
+${1:tensors} = dict()
+with safe_open("${2:model.safetensors}", framework="${3:$$(yas-choose-value '("pt" "np" "tf" "flax"))}", device="${4:cpu}") as f:
+    print(f.metadata())
+    for key in f.keys():
+        $1[key] = f.get_tensor(key)
+        ${5:# partial: f.get_slice(key)[:, :10]}
+$0

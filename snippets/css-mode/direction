@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: direction - direction
+# key: direction
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*direction" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+direction: ${1:$$(yas-choose-value '("ltr" "rtl"))};

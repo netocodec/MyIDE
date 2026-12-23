@@ -1,0 +1,23 @@
+# -*- mode: snippet -*-
+# name: unsloth_sequence_classification_model — FastModel with a sequence-classification head
+# key: unsloth_sequence_classification_model
+# group: unsloth.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from unsloth import FastModel
+from transformers import AutoModelForSequenceClassification
+
+labels = ${1:["negative", "positive"]}
+id2label = dict(enumerate(labels))
+label2id = {v: k for k, v in id2label.items()}
+
+model, tokenizer = FastModel.from_pretrained(
+    model_name="${2:unsloth/Qwen3-4B-Base}",
+    auto_model=AutoModelForSequenceClassification,
+    num_labels=len(labels),
+    id2label=id2label,
+    label2id=label2id,
+    max_seq_length=${3:2048},
+    load_in_4bit=${4:False},
+)
+$0

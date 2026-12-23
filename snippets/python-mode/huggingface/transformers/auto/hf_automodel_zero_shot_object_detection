@@ -1,0 +1,23 @@
+# -*- mode: snippet -*-
+# name: hf_automodel_zero_shot_object_detection — AutoModelForZeroShotObjectDetection (Grounding DINO)
+# key: hf_automodel_zero_shot_object_detection
+# group: huggingface.transformers.auto
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from PIL import Image
+from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor
+
+${1:model_id} = "${2:IDEA-Research/grounding-dino-tiny}"
+processor = AutoProcessor.from_pretrained($1)
+${3:model} = AutoModelForZeroShotObjectDetection.from_pretrained($1${4:, device_map="auto"})
+image = Image.open("${5:image.jpg}").convert("RGB")
+text_labels = [[${6:"a cat", "a remote control"}]]
+inputs = processor(images=image, text=text_labels, return_tensors="pt").to($3.device)
+with torch.no_grad():
+    outputs = $3(**inputs)
+results = processor.post_process_grounded_object_detection(
+    outputs, inputs.input_ids, threshold=${7:0.4}, text_threshold=${8:0.3}, target_sizes=[image.size[::-1]]
+)[0]
+print(results)
+$0

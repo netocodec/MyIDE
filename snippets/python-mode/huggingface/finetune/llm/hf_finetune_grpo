@@ -1,0 +1,76 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_grpo — Complete script: GRPO reasoning RL with custom reward functions (optional vLLM)
+# key: hf_finetune_grpo
+# group: huggingface.finetune.llm
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""GRPO (Group Relative Policy Optimization): samples N completions per prompt, scores them with
+reward functions and optimizes relative advantages. Ideal for verifiable tasks (math, code, format)."""
+import re
+from datasets import load_dataset
+from peft import LoraConfig
+from trl import GRPOConfig, GRPOTrainer
+
+MODEL_ID = "${1:Qwen/Qwen2.5-1.5B-Instruct}"
+DATASET_ID, DATASET_CONFIG = "${2:openai/gsm8k}", "${3:main}"
+OUTPUT_DIR = "${4:outputs/grpo}"
+SYSTEM_PROMPT = (
+    "Respond in the following format:\n<think>\n...\n</think>\n<answer>\n...\n</answer>"
+)
+
+# ---------------- Data: needs a "prompt" column (+ any columns used by rewards) ----------------
+def make_prompt(example):
+    return {
+        "prompt": [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": example["question"]},
+        ],
+        "answer": example["answer"].split("####")[-1].strip(),
+    }
+
+dataset = load_dataset(DATASET_ID, DATASET_CONFIG, split="train").map(make_prompt)
+
+# ---------------- Rewards ----------------
+def format_reward(completions, **kwargs):
+    pattern = r"<think>.*?</think>\s*<answer>.*?</answer>"
+    return [1.0 if re.search(pattern, c[0]["content"], re.DOTALL) else 0.0 for c in completions]
+
+def correctness_reward(completions, answer, **kwargs):
+    out = []
+    for c, gt in zip(completions, answer):
+        m = re.search(r"<answer>(.*?)</answer>", c[0]["content"], re.DOTALL)
+        out.append(2.0 if m and m.group(1).strip() == gt else 0.0)
+    return out
+
+# ---------------- Train ----------------
+args = GRPOConfig(
+    output_dir=OUTPUT_DIR,
+    learning_rate=${5:1e-5},
+    num_generations=${6:8},              # group size G (per prompt)
+    per_device_train_batch_size=${7:8},  # must be divisible by num_generations (global batch)
+    gradient_accumulation_steps=4,
+    max_prompt_length=${8:256},
+    max_completion_length=${9:512},
+    temperature=0.9,
+    beta=${10:0.0},                      # KL coefficient (0.0 = no reference model, recent default)
+    loss_type="${11:$$(yas-choose-value '("dapo" "grpo" "dr_grpo" "bnpo"))}",
+    num_train_epochs=1,
+    bf16=True,
+    gradient_checkpointing=True,
+    use_vllm=${12:False},                # True -> fast generation (pip install vllm)
+    # vllm_mode="colocate",
+    logging_steps=5,
+    log_completions=True,
+    report_to="none",
+)
+trainer = GRPOTrainer(
+    model=MODEL_ID,
+    reward_funcs=[format_reward, correctness_reward],
+    reward_weights=[0.5, 1.0],           # optional per-function weights
+    args=args,
+    train_dataset=dataset,
+    peft_config=LoraConfig(r=16, lora_alpha=32, target_modules="all-linear", task_type="CAUSAL_LM"),
+)
+trainer.train()
+trainer.save_model(OUTPUT_DIR)
+$0

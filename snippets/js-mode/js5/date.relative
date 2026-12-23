@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: date.relative - relative time ("3 days ago")
+# key: date.relative
+# group: strings, numbers, dates and Intl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const relative = new Intl.RelativeTimeFormat(${1:undefined}, { numeric: "auto" });
+relative.format(${2:-3}, "${3:day}");

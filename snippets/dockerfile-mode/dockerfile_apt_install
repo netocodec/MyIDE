@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: dockerfile_apt_install - apt-get install with BuildKit cache mounts
+# key: dockerfile_apt_install
+# group: dockerfile/blocks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \\
+    --mount=type=cache,target=/var/lib/apt,sharing=locked \\
+    rm -f /etc/apt/apt.conf.d/docker-clean \\
+ && apt-get update \\
+ && apt-get install -y --no-install-recommends ${1:ca-certificates curl}
+$0

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_colab_token — read HF token from Colab secrets
+# key: hf_colab_token
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from google.colab import userdata
+from huggingface_hub import login
+
+login(token=userdata.get("${1:HF_TOKEN}"))
+$0

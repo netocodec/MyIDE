@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_vllm_eval_generation — Batch-generate with vLLM from a merged fine-tuned model for evaluation
+# key: hf_finetune_vllm_eval_generation
+# group: huggingface.finetune.llm
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from vllm import LLM, SamplingParams
+
+llm = LLM(model="${1:outputs/merged-model}", dtype="bfloat16", max_model_len=${2:4096})
+sampling = SamplingParams(temperature=${3:0.0}, max_tokens=${4:512})
+conversations = [[{"role": "user", "content": q}] for q in ${5:questions}]
+outputs = llm.chat(conversations, sampling)
+answers = [o.outputs[0].text for o in outputs]
+$0

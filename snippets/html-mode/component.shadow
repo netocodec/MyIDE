@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: component.shadow - declarative shadow DOM
+# key: component.shadow
+# group: components without JavaScript
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<${1:user-card}>
+  <template shadowrootmode="open">
+    <style>
+      :host { display: block; }
+    </style>
+    <slot></slot>
+  </template>
+  $0
+</$1>

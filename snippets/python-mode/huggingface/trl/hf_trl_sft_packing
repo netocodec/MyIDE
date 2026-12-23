@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_trl_sft_packing — SFTConfig with packing
+# key: hf_trl_sft_packing
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import SFTConfig
+
+${1:training_args} = SFTConfig(
+    output_dir="${2:outputs/sft-packed}",
+    packing=True,
+    packing_strategy="${3:$$(yas-choose-value '("bfd" "wrapped"))}",
+    padding_free=${4:True},
+    max_length=${5:4096},
+    model_init_kwargs=dict(attn_implementation="${6:flash_attention_2}", torch_dtype="bfloat16"),
+)$0

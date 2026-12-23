@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_dpo_dataset_format — Format a dataset into TRL preference format (prompt/chosen/rejected)
+# key: hf_finetune_dpo_dataset_format
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# TRL DPO/ORPO/CPO expect: {"prompt", "chosen", "rejected"} (plain text or conversational lists)
+def to_preference(example):
+    return {
+        "prompt": [{"role": "user", "content": example["${1:question}"]}],
+        "chosen": [{"role": "assistant", "content": example["${2:chosen_answer}"]}],
+        "rejected": [{"role": "assistant", "content": example["${3:rejected_answer}"]}],
+    }
+
+dataset = dataset.map(to_preference, remove_columns=dataset.column_names)
+# KTO instead expects unpaired: {"prompt", "completion", "label": True/False}
+# Reward modeling uses the same chosen/rejected format.
+$0

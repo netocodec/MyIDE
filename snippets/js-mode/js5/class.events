@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: class.events - class that emits events (EventTarget)
+# key: class.events
+# group: classes and modules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Store} extends EventTarget {
+  #state = {};
+
+  update(patch) {
+    this.#state = { ...this.#state, ...patch };
+    this.dispatchEvent(new CustomEvent("${2:change}", { detail: this.#state }));
+  }
+}

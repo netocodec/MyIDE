@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: stroke.opacity - stroke-opacity
+# key: stroke.opacity
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+stroke-opacity: ${1:1};

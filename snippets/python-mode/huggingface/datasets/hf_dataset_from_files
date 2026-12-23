@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_from_files — Dataset.from_csv / from_json / from_parquet / from_text
+# key: hf_dataset_from_files
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import Dataset
+
+${1:dataset} = Dataset.from_${2:$$(yas-choose-value '("csv" "json" "parquet" "text"))}("${3:path/to/file}")
+$0

@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_notebook_launcher — launch training from notebook
+# key: hf_accelerate_notebook_launcher
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from accelerate import notebook_launcher
+
+def ${1:training_function}(${2:args}):
+    ${3:pass}
+
+notebook_launcher($1, (${4:args},), num_processes=${5:2}, mixed_precision="${6:bf16}")$0

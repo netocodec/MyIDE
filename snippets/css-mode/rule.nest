@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: rule.nest - nested rule
+# key: rule.nest
+# group: variables and rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+&${1::hover} {
+  $0
+}

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: log.log - console.log with label
+# key: log.log
+# group: debug
+# expand-env: ((yas-indent-line 'fixed))
+# --
+console.log("${1:value}:", $1);

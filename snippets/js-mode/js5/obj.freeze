@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: obj.freeze - frozen constant (enum style)
+# key: obj.freeze
+# group: objects, maps and sets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:Status} = Object.freeze({
+  ${2:ACTIVE}: "${3:active}",
+  ${4:INACTIVE}: "${5:inactive}",
+});

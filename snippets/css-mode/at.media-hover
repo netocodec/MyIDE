@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: at.media-hover - @media devices with a mouse
+# key: at.media-hover
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@media (hover: hover) and (pointer: fine) {
+  $0
+}

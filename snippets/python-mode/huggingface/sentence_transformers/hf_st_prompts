@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_st_prompts — model with prompts (instruction embeddings)
+# key: hf_st_prompts
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers import SentenceTransformer
+
+${1:model} = SentenceTransformer(
+    "${2:intfloat/multilingual-e5-large}",
+    prompts=dict(query="${3:query: }", document="${4:passage: }"),
+    default_prompt_name=${5:None},
+)
+${6:emb} = $1.encode(${7:texts}, prompt_name="${8:query}")$0

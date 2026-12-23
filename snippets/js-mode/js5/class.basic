@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: class.basic - class
+# key: class.basic
+# group: classes and modules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Name} {
+  constructor(${2:value}) {
+    this.$2 = $2;
+  }
+
+  ${3:method}() {
+    $0
+  }
+}

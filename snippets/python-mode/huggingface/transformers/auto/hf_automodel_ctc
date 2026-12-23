@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_automodel_ctc — AutoModelForCTC (Wav2Vec2) transcription
+# key: hf_automodel_ctc
+# group: huggingface.transformers.auto
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import AutoModelForCTC, AutoProcessor
+
+${1:model_id} = "${2:facebook/wav2vec2-base-960h}"
+processor = AutoProcessor.from_pretrained($1)
+model = AutoModelForCTC.from_pretrained($1)
+inputs = processor(${3:audio_array}, sampling_rate=16000, return_tensors="pt", padding=True)
+with torch.no_grad():
+    logits = model(**inputs).logits
+pred_ids = logits.argmax(-1)
+print(processor.batch_decode(pred_ids))
+$0

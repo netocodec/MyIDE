@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_set_transform — on-the-fly transform (e.g. image augmentation)
+# key: hf_dataset_set_transform
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def ${1:transforms}(batch):
+    batch["${2:pixel_values}"] = [${3:transform}(img.convert("RGB")) for img in batch["${4:image}"]]
+    return batch
+
+
+${5:dataset}.set_transform($1)  # or: $5 = $5.with_transform($1)
+$0

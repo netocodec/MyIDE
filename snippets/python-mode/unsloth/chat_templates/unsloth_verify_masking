@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: unsloth_verify_masking — verify train_on_responses_only masking
+# key: unsloth_verify_masking
+# group: unsloth.chat_templates
+# expand-env: ((yas-indent-line 'fixed))
+# --
+idx = ${1:0}
+print(tokenizer.decode(trainer.train_dataset[idx]["input_ids"]))
+space = tokenizer(" ", add_special_tokens=False).input_ids[0]
+print(tokenizer.decode([space if x == -100 else x for x in trainer.train_dataset[idx]["labels"]]))
+$0

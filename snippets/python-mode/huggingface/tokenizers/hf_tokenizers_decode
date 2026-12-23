@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_decode — decode ids
+# key: hf_tokenizers_decode
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:text} = ${2:tokenizer}.decode(${3:ids}, skip_special_tokens=${4:True})
+${5:texts} = $2.decode_batch(${6:batch_ids})
+$0

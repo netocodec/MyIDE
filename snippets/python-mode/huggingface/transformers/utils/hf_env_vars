@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_env_vars — Common Hugging Face environment variables
+# key: hf_env_vars
+# group: huggingface.transformers.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import os
+
+os.environ["HF_HOME"] = "${1:~/.cache/huggingface}"
+os.environ["HF_TOKEN"] = "${2:hf_xxx}"
+os.environ["HF_HUB_OFFLINE"] = "${3:0}"
+os.environ["HF_HUB_ENABLE_HF_TRANSFER"] = "${4:1}"
+os.environ["TOKENIZERS_PARALLELISM"] = "${5:false}"
+os.environ["CUDA_VISIBLE_DEVICES"] = "${6:0}"
+os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "${7:expandable_segments:True}"
+$0

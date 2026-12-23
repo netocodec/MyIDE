@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: unsloth_fast_generate_vllm — vLLM fast_generate with SamplingParams (+ LoRA)
+# key: unsloth_fast_generate_vllm
+# group: unsloth.inference
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from vllm import SamplingParams
+
+text = tokenizer.apply_chat_template(
+    [{"role": "user", "content": "${1:How many r's are in strawberry?}"}],
+    tokenize=False,
+    add_generation_prompt=True,
+)
+sampling_params = SamplingParams(temperature=${2:0.8}, top_p=${3:0.95}, max_tokens=${4:1024})
+output = model.fast_generate(
+    [text],
+    sampling_params=sampling_params,
+    lora_request=${5:model.load_lora("grpo_saved_lora")},   # None = base model
+)[0].outputs[0].text
+print(output)
+$0

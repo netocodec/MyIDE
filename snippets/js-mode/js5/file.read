@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: file.read - read a file
+# key: file.read
+# group: files
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const text = await ${1:file}.text(); // also: arrayBuffer(), stream()

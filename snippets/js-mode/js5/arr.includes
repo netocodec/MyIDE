@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: arr.includes - includes
+# key: arr.includes
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+if (${1:items}.includes(${2:value})) {
+  $0
+}

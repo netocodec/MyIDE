@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.cubic-bezier - cubic-bezier()
+# key: fn.cubic-bezier
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+cubic-bezier(${1:0.22, 1, 0.36, 1})

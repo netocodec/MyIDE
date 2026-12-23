@@ -1,0 +1,59 @@
+# -*- mode: snippet -*-
+# name: docker_compose_rust_sqlite - Rust + SQLite
+# key: docker_compose_rust_sqlite
+# group: docker compose
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# compose.yaml - Rust + SQLite
+# Dev:  docker compose up --build --watch   (needs a .env file and the matching dockerfile_* snippet)
+# Prod: use the docker_compose_prod_rust_sqlite snippet (compose.prod.yaml)
+# Docs: docker compose --profile docs up   (Swagger UI, reads ./docs/${9:openapi.yaml})
+# Ref:  https://docs.docker.com/reference/compose-file/
+name: ${1:myapp}
+
+services:
+  web:
+    build:
+      context: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      RUST_LOG: \${RUST_LOG:-info}
+      PORT: 8080
+      SQLITE_PATH: /app/data/\${SQLITE_DB:-app.db}
+      # sqlx: mode=rwc creates the file if it does not exist
+      DATABASE_URL: sqlite:///app/data/\${SQLITE_DB:-app.db}?mode=rwc
+    ports:
+      - "127.0.0.1:\${APP_PORT:-8080}:8080"
+    volumes:
+      - db_data:/app/data
+    develop:
+      watch:
+        # Compiled language: rebuild the image on source changes (cargo cache is mounted)
+        - action: rebuild
+          path: .
+          ignore:
+            - target/
+            - data/
+            - .git/
+    restart: unless-stopped
+
+  swagger:
+    # Swagger UI for the API spec. Start it with: docker compose --profile docs up
+    image: docker.swagger.io/swaggerapi/swagger-ui
+    profiles: [docs]
+    environment:
+      SWAGGER_JSON: /spec/$9
+      # Or load a live spec served by the app instead of the file:
+      # SWAGGER_JSON_URL: http://localhost:\${APP_PORT:-8080}/openapi.json
+      # BASE_URL: /docs
+    volumes:
+      - ./docs:/spec:ro
+    ports:
+      - "127.0.0.1:\${SWAGGER_PORT:-8081}:8080"
+    restart: unless-stopped
+
+volumes:
+  db_data:
+$0

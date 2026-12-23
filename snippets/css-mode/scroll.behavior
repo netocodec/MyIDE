@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: scroll.behavior - scroll-behavior
+# key: scroll.behavior
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+scroll-behavior: ${1:$$(yas-choose-value '("auto" "smooth"))};

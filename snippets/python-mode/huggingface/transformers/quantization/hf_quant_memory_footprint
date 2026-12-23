@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_quant_memory_footprint — Check model memory footprint after quantization
+# key: hf_quant_memory_footprint
+# group: huggingface.transformers.quantization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+print(f"Memory footprint: {${1:model}.get_memory_footprint() / 1024**3:.2f} GB")
+print($1.config.quantization_config if hasattr($1.config, "quantization_config") else "not quantized")
+$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: dom.selection - selected text
+# key: dom.selection
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:text} = window.getSelection()?.toString() ?? "";

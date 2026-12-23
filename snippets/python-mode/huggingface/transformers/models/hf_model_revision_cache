@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_model_revision_cache — from_pretrained with revision / cache_dir / token / local_files_only
+# key: hf_model_revision_cache
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model} = ${2:AutoModel}.from_pretrained(
+    "${3:model-id}",
+    revision="${4:main}",
+    cache_dir="${5:~/.cache/huggingface/hub}",
+    token=${6:None},  # or os.environ["HF_TOKEN"]
+    local_files_only=${7:False},
+    subfolder="${8}",
+)
+$0

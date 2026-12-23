@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.slice - slice
+# key: arr.slice
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:part} = ${2:items}.slice(${3:0}, ${4:10});

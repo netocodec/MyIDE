@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_model_bark_tts — Bark text-to-speech
+# key: hf_model_bark_tts
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import scipy
+from transformers import AutoProcessor, BarkModel
+
+processor = AutoProcessor.from_pretrained("${1:suno/bark-small}")
+${2:model} = BarkModel.from_pretrained("$1")
+inputs = processor("${3:Hello, my name is Suno.}", voice_preset="${4:v2/en_speaker_6}")
+audio = $2.generate(**inputs).cpu().numpy().squeeze()
+scipy.io.wavfile.write("${5:bark_out.wav}", rate=$2.generation_config.sample_rate, data=audio)
+$0

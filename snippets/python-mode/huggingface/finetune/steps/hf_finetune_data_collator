@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_data_collator — Choose a data collator (CLM, MLM, seq2seq, padding, completion-only)
+# key: hf_finetune_data_collator
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import (
+    DataCollatorForLanguageModeling,
+    DataCollatorForSeq2Seq,
+    DataCollatorWithPadding,
+    DataCollatorForTokenClassification,
+)
+
+# Causal LM: labels = input_ids (shifted inside the model), padding -> -100
+data_collator = DataCollatorForLanguageModeling(tokenizer=tokenizer, mlm=False, pad_to_multiple_of=8)
+
+# Masked LM (BERT-style)
+# data_collator = DataCollatorForLanguageModeling(tokenizer=tokenizer, mlm=True, mlm_probability=0.15)
+
+# Seq2seq or pre-built "labels" (pads labels with -100)
+# data_collator = DataCollatorForSeq2Seq(tokenizer=tokenizer, model=model, padding=True, label_pad_token_id=-100)
+
+# Sequence classification (dynamic padding)
+# data_collator = DataCollatorWithPadding(tokenizer=tokenizer)
+
+# Token classification (pads label lists with -100)
+# data_collator = DataCollatorForTokenClassification(tokenizer=tokenizer)
+$0

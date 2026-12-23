@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_optimum_ort_optimizer — graph optimization with ORTOptimizer
+# key: hf_optimum_ort_optimizer
+# group: huggingface.optimum
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from optimum.onnxruntime import ORTOptimizer
+from optimum.onnxruntime.configuration import AutoOptimizationConfig
+
+optimizer = ORTOptimizer.from_pretrained(${1:ort_model})
+optimization_config = AutoOptimizationConfig.${2:$$(yas-choose-value '("O2" "O1" "O3" "O4"))}()
+optimizer.optimize(save_dir="${3:onnx-optimized}", optimization_config=optimization_config)$0

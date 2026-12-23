@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bor.image-width - border-image-width
+# key: bor.image-width
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+border-image-width: ${1:1};

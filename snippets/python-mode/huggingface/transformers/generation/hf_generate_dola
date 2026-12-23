@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_generate_dola — DoLa decoding (contrastive layers)
+# key: hf_generate_dola
+# group: huggingface.transformers.generation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:out} = ${2:model}.generate(
+    **${3:inputs},
+    max_new_tokens=${4:128},
+    do_sample=False,
+    dola_layers="${5:$$(yas-choose-value '("high" "low"))}",
+    repetition_penalty=${6:1.2},
+)
+$0

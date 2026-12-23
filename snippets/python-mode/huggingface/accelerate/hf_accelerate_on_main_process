@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_on_main_process — decorator to run only on main process
+# key: hf_accelerate_on_main_process
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@${1:accelerator}.on_main_process
+def ${2:log_results}(${3:results}):
+    ${4:print($3)}
+$0

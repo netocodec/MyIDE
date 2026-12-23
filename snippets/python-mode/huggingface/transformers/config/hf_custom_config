@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_custom_config — Custom PretrainedConfig subclass
+# key: hf_custom_config
+# group: huggingface.transformers.config
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import PretrainedConfig
+
+
+class ${1:MyConfig}(PretrainedConfig):
+    model_type = "${2:my_model}"
+
+    def __init__(self, ${3:hidden_size=768, num_layers=12, dropout=0.1,} **kwargs):
+        ${4:self.hidden_size = hidden_size
+        self.num_layers = num_layers
+        self.dropout = dropout}
+        super().__init__(**kwargs)
+$0

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: quotes - quotes
+# key: quotes
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*quotes" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+quotes: ${1:"“" "”"};

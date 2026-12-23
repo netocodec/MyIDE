@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: hf_trl_orpo — ORPOConfig + ORPOTrainer
+# key: hf_trl_orpo
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import ORPOConfig, ORPOTrainer  # newer TRL: from trl.experimental.orpo import ...
+
+${1:trainer} = ORPOTrainer(
+    model=${2:model},
+    args=ORPOConfig(
+        output_dir="${3:outputs/orpo}",
+        beta=${4:0.1},  # lambda in the paper
+        learning_rate=${5:8e-6},
+        max_length=${6:1024},
+        per_device_train_batch_size=${7:2},
+    ),
+    train_dataset=${8:dataset},
+    processing_class=${9:tokenizer},
+    peft_config=${10:None},
+)
+$1.train()$0

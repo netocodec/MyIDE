@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_inference_text_to_image — text-to-image via InferenceClient
+# key: hf_inference_text_to_image
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import InferenceClient
+
+client = InferenceClient(provider="${1:auto}")
+${2:image} = client.text_to_image(
+    "${3:An astronaut riding a horse}",
+    model="${4:black-forest-labs/FLUX.1-schnell}",
+    ${5:negative_prompt="${6:blurry}",}
+    ${7:width=1024, height=1024,}
+)
+$2.save("${8:output.png}")
+$0

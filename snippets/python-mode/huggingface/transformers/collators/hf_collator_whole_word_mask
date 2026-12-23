@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_collator_whole_word_mask — DataCollatorForWholeWordMask
+# key: hf_collator_whole_word_mask
+# group: huggingface.transformers.collators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import DataCollatorForWholeWordMask
+
+${1:data_collator} = DataCollatorForWholeWordMask(tokenizer=${2:tokenizer}, mlm_probability=${3:0.15})
+$0

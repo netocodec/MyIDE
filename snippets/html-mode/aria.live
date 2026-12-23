@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: aria.live - live region for status messages
+# key: aria.live
+# group: components without JavaScript
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<div role="status" aria-live="polite">$0</div>

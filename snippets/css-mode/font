@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: font - font
+# key: font
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*font" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+font: ${1:1rem/1.5 system-ui};

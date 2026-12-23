@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: hf_model_embeddings_mean_pool — Sentence embeddings with mean pooling (AutoModel)
+# key: hf_model_embeddings_mean_pool
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+import torch.nn.functional as F
+from transformers import AutoModel, AutoTokenizer
+
+tokenizer = AutoTokenizer.from_pretrained("${1:sentence-transformers/all-MiniLM-L6-v2}")
+model = AutoModel.from_pretrained("$1")
+
+
+def mean_pooling(last_hidden_state, attention_mask):
+    mask = attention_mask.unsqueeze(-1).expand(last_hidden_state.size()).float()
+    return (last_hidden_state * mask).sum(1) / mask.sum(1).clamp(min=1e-9)
+
+
+batch = tokenizer(${2:sentences}, padding=True, truncation=True, return_tensors="pt")
+with torch.no_grad():
+    out = model(**batch)
+${3:embeddings} = F.normalize(mean_pooling(out.last_hidden_state, batch["attention_mask"]), p=2, dim=1)
+$0

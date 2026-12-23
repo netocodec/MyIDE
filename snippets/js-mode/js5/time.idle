@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: time.idle - run when idle (falls back to setTimeout in Safari)
+# key: time.idle
+# group: promises and timers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const whenIdle = window.requestIdleCallback ?? ((callback) => setTimeout(callback, 1));
+whenIdle(() => {
+  $0
+});

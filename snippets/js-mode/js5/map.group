@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: map.group - Map.groupBy
+# key: map.group
+# group: objects, maps and sets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:groups} = Map.groupBy(${2:items}, (item) => ${3:item.owner});

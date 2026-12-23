@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_attention_backend — set attention backend
+# key: hf_diffusers_attention_backend
+# group: huggingface.diffusers
+# --
+${1:pipe}.transformer.set_attention_backend("${2:$$(yas-choose-value '("flash" "_flash_3" "sage" "native" "_native_cudnn" "xformers"))}")$0

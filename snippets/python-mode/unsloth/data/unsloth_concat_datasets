@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: unsloth_concat_datasets — mix/merge multiple datasets with ratio
+# key: unsloth_concat_datasets
+# group: unsloth.data
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import pandas as pd
+from datasets import Dataset, concatenate_datasets
+
+chat_percentage = ${1:0.25}   # fraction of dataset_b relative to dataset_a
+b_sample = ${3:dataset_b}.to_pandas().sample(
+    n=int(len(${2:dataset_a}) * chat_percentage / (1 - chat_percentage)), random_state=${4:2407}
+)
+combined = pd.concat([$2.to_pandas()[["text"]], b_sample[["text"]]])
+dataset = Dataset.from_pandas(combined).shuffle(seed=3407)
+# or simply: dataset = concatenate_datasets([$2, $3]).shuffle(seed=3407)
+$0

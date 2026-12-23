@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: at.position-try - @position-try [new]
+# key: at.position-try
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@position-try --${1:below} {
+  position-area: ${2:block-end};
+  margin-block-start: ${3:0.5rem};
+}

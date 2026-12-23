@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_trl_grpo_reward_accuracy — GRPO reward: compare to ground-truth column
+# key: hf_trl_grpo_reward_accuracy
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import re
+
+def ${1:accuracy_reward}(completions, ${2:solution}, **kwargs):
+    """Extra dataset columns (e.g. '$2') are passed as kwargs lists."""
+    rewards = []
+    for completion, truth in zip(completions, $2):
+        text = completion[0]["content"] if isinstance(completion, list) else completion
+        match = re.search(r"<answer>(.*?)</answer>", text, re.DOTALL)
+        pred = match.group(1).strip() if match else ""
+        rewards.append(1.0 if pred == str(truth).strip() else 0.0)
+    return rewards
+$0

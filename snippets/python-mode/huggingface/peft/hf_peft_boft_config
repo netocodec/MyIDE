@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_peft_boft_config — BOFTConfig (butterfly OFT)
+# key: hf_peft_boft_config
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import BOFTConfig
+
+${1:peft_config} = BOFTConfig(
+    boft_block_size=${2:4},
+    boft_n_butterfly_factor=${3:2},
+    target_modules=${4:["q_proj", "v_proj"]},
+    boft_dropout=${5:0.1},
+    bias="boft_only",
+)$0

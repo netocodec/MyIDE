@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_st_eval_similarity — EmbeddingSimilarityEvaluator
+# key: hf_st_eval_similarity
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers.evaluation import EmbeddingSimilarityEvaluator, SimilarityFunction
+
+${1:evaluator} = EmbeddingSimilarityEvaluator(
+    sentences1=${2:eval_ds["sentence1"]},
+    sentences2=${3:eval_ds["sentence2"]},
+    scores=${4:eval_ds["score"]},
+    main_similarity=SimilarityFunction.COSINE,
+    name="${5:sts-dev}",
+)
+print($1(${6:model}))$0

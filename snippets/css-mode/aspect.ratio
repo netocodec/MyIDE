@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: aspect.ratio - aspect-ratio
+# key: aspect.ratio
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+aspect-ratio: ${1:16 / 9};

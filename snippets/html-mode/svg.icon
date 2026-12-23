@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: svg.icon - inline SVG icon
+# key: svg.icon
+# group: links, images and media
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${1:24}" height="$1" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+  <path d="${2:M5 12h14}" />
+</svg>

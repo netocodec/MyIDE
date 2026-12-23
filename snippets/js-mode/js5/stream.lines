@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: stream.lines - read a text response line by line [new]
+# key: stream.lines
+# group: files
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const response = await fetch("${1:/data.ndjson}");
+let rest = "";
+for await (const chunk of response.body.pipeThrough(new TextDecoderStream())) {
+  const lines = (rest + chunk).split("\\n");
+  rest = lines.pop();
+  for (const line of lines) ${2:onLine}(line);
+}
+if (rest) $2(rest);

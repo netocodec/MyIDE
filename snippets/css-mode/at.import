@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: at.import - @import
+# key: at.import
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@import url("${1:theme.css}");

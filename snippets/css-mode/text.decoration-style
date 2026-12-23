@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: text.decoration-style - text-decoration-style
+# key: text.decoration-style
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+text-decoration-style: ${1:$$(yas-choose-value '("solid" "double" "dotted" "dashed" "wavy"))};

@@ -1,0 +1,40 @@
+# -*- mode: snippet -*-
+# name: hf_qa_preprocess_train — Extractive QA preprocessing (start/end positions)
+# key: hf_qa_preprocess_train
+# group: huggingface.transformers.processors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def prepare_train_features(examples, max_length=${1:384}, stride=${2:128}):
+    tokenizer = ${3:tokenizer}
+    questions = [q.strip() for q in examples["question"]]
+    inputs = tokenizer(
+        questions, examples["context"], max_length=max_length, truncation="only_second",
+        stride=stride, return_overflowing_tokens=True, return_offsets_mapping=True, padding="max_length",
+    )
+    offset_mapping = inputs.pop("offset_mapping")
+    sample_map = inputs.pop("overflow_to_sample_mapping")
+    start_positions, end_positions = [], []
+    for i, offsets in enumerate(offset_mapping):
+        answer = examples["answers"][sample_map[i]]
+        start_char = answer["answer_start"][0]
+        end_char = start_char + len(answer["text"][0])
+        seq_ids = inputs.sequence_ids(i)
+        ctx_start = seq_ids.index(1)
+        ctx_end = len(seq_ids) - 1 - seq_ids[::-1].index(1)
+        if offsets[ctx_start][0] > start_char or offsets[ctx_end][1] < end_char:
+            start_positions.append(0); end_positions.append(0)
+            continue
+        idx = ctx_start
+        while idx <= ctx_end and offsets[idx][0] <= start_char:
+            idx += 1
+        start_positions.append(idx - 1)
+        idx = ctx_end
+        while idx >= ctx_start and offsets[idx][1] >= end_char:
+            idx -= 1
+        end_positions.append(idx + 1)
+    inputs["start_positions"] = start_positions
+    inputs["end_positions"] = end_positions
+    return inputs
+
+${4:train_ds} = ${5:raw_ds["train"]}.map(prepare_train_features, batched=True, remove_columns=$5.column_names)
+$0

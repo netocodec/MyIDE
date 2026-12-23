@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: log.time - console.time
+# key: log.time
+# group: debug
+# expand-env: ((yas-indent-line 'fixed))
+# --
+console.time("${1:task}");
+$0
+console.timeEnd("$1");

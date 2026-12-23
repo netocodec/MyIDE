@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_trl_grpo_reward_model — GRPO with a reward model as reward func
+# key: hf_trl_grpo_reward_model
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import GRPOTrainer
+
+${1:trainer} = GRPOTrainer(
+    model="${2:Qwen/Qwen2.5-0.5B-Instruct}",
+    reward_funcs="${3:trl-lib/Qwen2-0.5B-Reward}",  # seq-classification model id
+    args=${4:training_args},
+    train_dataset=${5:dataset},
+)$0

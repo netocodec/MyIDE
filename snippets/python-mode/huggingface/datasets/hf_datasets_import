@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: hf_datasets_import — import common datasets objects
+# key: hf_datasets_import
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import (
+    load_dataset,
+    load_from_disk,
+    Dataset,
+    DatasetDict,
+    IterableDataset,
+    concatenate_datasets,
+    interleave_datasets,
+    Features,
+    Value,
+    ClassLabel,
+    Sequence,
+    Image,
+    Audio,
+)
+$0

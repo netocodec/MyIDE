@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_set_format — set output format (torch/numpy/pandas)
+# key: hf_dataset_set_format
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:dataset}.set_format(type="${2:$$(yas-choose-value '("torch" "numpy" "pandas" "tensorflow" "jax" "arrow"))}", columns=[${3:"input_ids", "attention_mask", "label"}])
+$0

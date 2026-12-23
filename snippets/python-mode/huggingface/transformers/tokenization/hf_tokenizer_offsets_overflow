@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizer_offsets_overflow — Tokenize long contexts with stride, overflow and offsets (QA preprocessing)
+# key: hf_tokenizer_offsets_overflow
+# group: huggingface.transformers.tokenization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:encoded} = ${2:tokenizer}(
+    ${3:questions},
+    ${4:contexts},
+    truncation="only_second",
+    max_length=${5:384},
+    stride=${6:128},
+    return_overflowing_tokens=True,
+    return_offsets_mapping=True,
+    padding="max_length",
+)
+sample_map = $1.pop("overflow_to_sample_mapping")
+offset_mapping = $1["offset_mapping"]
+$0

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_with_format — return a formatted copy
+# key: hf_dataset_with_format
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:torch_ds} = ${2:dataset}.with_format("${3:torch}"${4:, device="${5:cuda}"})
+$0

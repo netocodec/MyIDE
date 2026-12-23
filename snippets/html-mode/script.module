@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: script.module - module script
+# key: script.module
+# group: scripts
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<script type="module" src="${1:app.js}"></script>

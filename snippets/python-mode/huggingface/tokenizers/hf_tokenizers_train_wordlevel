@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_train_wordlevel — train a WordLevel tokenizer
+# key: hf_tokenizers_train_wordlevel
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from tokenizers import Tokenizer, pre_tokenizers
+from tokenizers.models import WordLevel
+from tokenizers.trainers import WordLevelTrainer
+
+tokenizer = Tokenizer(WordLevel(unk_token="${1:[UNK]}"))
+tokenizer.pre_tokenizer = pre_tokenizers.Whitespace()
+trainer = WordLevelTrainer(vocab_size=${2:20000}, special_tokens=["$1", "[PAD]"])
+tokenizer.train(files=${3:["data.txt"]}, trainer=trainer)
+$0

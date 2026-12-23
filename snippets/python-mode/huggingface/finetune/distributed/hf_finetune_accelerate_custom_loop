@@ -1,0 +1,82 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_accelerate_custom_loop — Complete script: custom PyTorch training loop with Accelerate (DDP/FSDP/DeepSpeed ready)
+# key: hf_finetune_accelerate_custom_loop
+# group: huggingface.finetune.distributed
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Custom training loop that runs unchanged on CPU, 1 GPU, multi-GPU, TPU, FSDP or DeepSpeed.
+  accelerate config            # interactive setup (writes ~/.cache/huggingface/accelerate/default_config.yaml)
+  accelerate launch --num_processes 4 --mixed_precision bf16 train.py
+"""
+import math
+import torch
+from accelerate import Accelerator
+from accelerate.utils import set_seed
+from datasets import load_dataset
+from torch.utils.data import DataLoader
+from tqdm.auto import tqdm
+from transformers import AutoModelForCausalLM, AutoTokenizer, DataCollatorForLanguageModeling, get_scheduler
+
+MODEL_ID = "${1:Qwen/Qwen2.5-0.5B}"
+DATASET_ID = "${2:roneneldan/TinyStories}"
+OUTPUT_DIR = "${3:outputs/accelerate}"
+EPOCHS, LR, BATCH, GRAD_ACCUM, MAX_LEN = ${4:1}, ${5:5e-5}, ${6:8}, ${7:4}, ${8:512}
+
+accelerator = Accelerator(
+    gradient_accumulation_steps=GRAD_ACCUM,
+    mixed_precision="${9:$$(yas-choose-value '("bf16" "fp16" "no"))}",
+    log_with="${10:tensorboard}",
+    project_dir=OUTPUT_DIR,
+)
+set_seed(42)
+accelerator.init_trackers("${11:my-run}")
+
+tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+if tokenizer.pad_token is None:
+    tokenizer.pad_token = tokenizer.eos_token
+model = AutoModelForCausalLM.from_pretrained(MODEL_ID)
+
+raw = load_dataset(DATASET_ID, split="train[:1%]")
+with accelerator.main_process_first():          # tokenize once, other ranks reuse the cache
+    ds = raw.map(lambda b: tokenizer(b["text"], truncation=True, max_length=MAX_LEN),
+                 batched=True, remove_columns=raw.column_names)
+collator = DataCollatorForLanguageModeling(tokenizer, mlm=False)
+train_dl = DataLoader(ds, batch_size=BATCH, shuffle=True, collate_fn=collator)
+
+optimizer = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=0.01)
+steps_per_epoch = math.ceil(len(train_dl) / GRAD_ACCUM)
+total_steps = EPOCHS * steps_per_epoch
+lr_scheduler = get_scheduler("cosine", optimizer, num_warmup_steps=int(0.03 * total_steps),
+                             num_training_steps=total_steps)
+
+model, optimizer, train_dl, lr_scheduler = accelerator.prepare(model, optimizer, train_dl, lr_scheduler)
+
+progress = tqdm(range(total_steps), disable=not accelerator.is_local_main_process)
+global_step = 0
+for epoch in range(EPOCHS):
+    model.train()
+    for batch in train_dl:
+        with accelerator.accumulate(model):
+            loss = model(**batch).loss
+            accelerator.backward(loss)
+            if accelerator.sync_gradients:
+                accelerator.clip_grad_norm_(model.parameters(), 1.0)
+            optimizer.step()
+            lr_scheduler.step()
+            optimizer.zero_grad()
+        if accelerator.sync_gradients:
+            global_step += 1
+            progress.update(1)
+            if global_step % 10 == 0:
+                avg = accelerator.gather(loss.detach()).mean().item()
+                accelerator.log({"train_loss": avg, "lr": lr_scheduler.get_last_lr()[0]}, step=global_step)
+    accelerator.save_state(f"{OUTPUT_DIR}/epoch_{epoch}")   # resumable: accelerator.load_state(path)
+
+accelerator.wait_for_everyone()
+unwrapped = accelerator.unwrap_model(model)
+unwrapped.save_pretrained(OUTPUT_DIR, is_main_process=accelerator.is_main_process,
+                          save_function=accelerator.save, state_dict=accelerator.get_state_dict(model))
+if accelerator.is_main_process:
+    tokenizer.save_pretrained(OUTPUT_DIR)
+accelerator.end_training()
+$0

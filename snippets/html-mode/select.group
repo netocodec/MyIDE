@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: select.group - select with groups
+# key: select.group
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<select id="${1:id}" name="$1">
+  <optgroup label="${2:Group}">
+    <option value="${3:value}">${4:Label}</option>
+  </optgroup>
+</select>

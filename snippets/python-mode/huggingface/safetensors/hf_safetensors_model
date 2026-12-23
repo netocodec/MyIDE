@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_safetensors_model — save_model/load_model for nn.Module (handles shared tensors)
+# key: hf_safetensors_model
+# group: huggingface.safetensors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from safetensors.torch import save_model, load_model
+
+save_model(${1:model}, "${2:model.safetensors}")
+missing, unexpected = load_model($1, "$2", strict=${3:True})
+$0

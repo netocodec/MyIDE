@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: column.rule-style - column-rule-style
+# key: column.rule-style
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+column-rule-style: ${1:$$(yas-choose-value '("none" "hidden" "dotted" "dashed" "solid" "double" "groove" "ridge" "inset" "outset"))};

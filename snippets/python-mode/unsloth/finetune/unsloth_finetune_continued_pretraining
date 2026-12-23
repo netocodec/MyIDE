@@ -1,0 +1,88 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_continued_pretraining — end-to-end: continued pretraining (new language/domain) + instruction stage
+# key: unsloth_finetune_continued_pretraining
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Unsloth continued pretraining: train embed_tokens + lm_head with a smaller embedding LR,
+then optionally run an instruction-tuning stage on the same adapters."""
+from unsloth import FastLanguageModel, UnslothTrainer, UnslothTrainingArguments, is_bfloat16_supported
+from datasets import load_dataset
+
+MAX_SEQ_LENGTH = ${1:2048}
+model, tokenizer = FastLanguageModel.from_pretrained(
+    model_name="${2:$$(yas-choose-value '("unsloth/Meta-Llama-3.1-8B-bnb-4bit" "unsloth/Llama-3.2-3B-bnb-4bit" "unsloth/Qwen3-8B-Base-unsloth-bnb-4bit" "unsloth/Qwen2.5-7B-bnb-4bit" "unsloth/mistral-7b-v0.3-bnb-4bit" "unsloth/gemma-3-4b-pt"))}",   # base (non-instruct) models work best
+    max_seq_length=MAX_SEQ_LENGTH,
+    dtype=None,
+    load_in_4bit=True,
+)
+model = FastLanguageModel.get_peft_model(
+    model,
+    r=${3:128},                         # high rank to absorb new knowledge
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj",
+                    "embed_tokens", "lm_head"],   # embeddings + head: required for new languages
+    lora_alpha=${4:32},
+    lora_dropout=0,
+    bias="none",
+    use_gradient_checkpointing="unsloth",
+    random_state=3407,
+    use_rslora=True,
+)
+
+# ---- Stage 1: raw domain text ----
+EOS_TOKEN = tokenizer.eos_token
+dataset = load_dataset("${5:wikimedia/wikipedia}", "${6:20231101.pt}", split="train[:${7:1%}]")
+dataset = dataset.map(lambda ex: {"text": [f"# {t}\n\n{x}" + EOS_TOKEN for t, x in zip(ex["title"], ex["text"])]}, batched=True)
+
+trainer = UnslothTrainer(
+    model=model,
+    tokenizer=tokenizer,
+    train_dataset=dataset,
+    dataset_text_field="text",
+    max_seq_length=MAX_SEQ_LENGTH,
+    dataset_num_proc=2,
+    args=UnslothTrainingArguments(
+        per_device_train_batch_size=2,
+        gradient_accumulation_steps=8,
+        warmup_ratio=0.1,
+        num_train_epochs=${8:1},
+        learning_rate=${9:5e-5},
+        embedding_learning_rate=${10:5e-6},   # 2-10x smaller than learning_rate
+        logging_steps=1,
+        optim="adamw_8bit",
+        weight_decay=0.0,
+        lr_scheduler_type="cosine",
+        seed=3407,
+        fp16=not is_bfloat16_supported(),
+        bf16=is_bfloat16_supported(),
+        output_dir="outputs_cpt",
+        report_to="none",
+    ),
+)
+trainer.train()
+
+# ---- Stage 2 (optional): instruction tuning in the new domain/language ----
+alpaca_prompt = """### Instruction:
+{}
+
+### Response:
+{}"""
+instr = load_dataset("${11:yahma/alpaca-cleaned}", split="train")
+instr = instr.map(lambda ex: {"text": [alpaca_prompt.format(i, o) + EOS_TOKEN for i, o in zip(ex["instruction"], ex["output"])]}, batched=True)
+trainer = UnslothTrainer(
+    model=model,
+    tokenizer=tokenizer,
+    train_dataset=instr,
+    dataset_text_field="text",
+    max_seq_length=MAX_SEQ_LENGTH,
+    args=UnslothTrainingArguments(
+        per_device_train_batch_size=2, gradient_accumulation_steps=8, warmup_steps=10, max_steps=${12:120},
+        learning_rate=5e-5, embedding_learning_rate=1e-5, logging_steps=1, optim="adamw_8bit",
+        weight_decay=0.0, lr_scheduler_type="linear", seed=3407, output_dir="outputs_it", report_to="none",
+        fp16=not is_bfloat16_supported(), bf16=is_bfloat16_supported(),
+    ),
+)
+trainer.train()
+model.save_pretrained("${13:cpt_lora}")
+tokenizer.save_pretrained("$13")
+$0

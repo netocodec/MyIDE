@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: at.media - @media min width
+# key: at.media
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@media (width >= ${1:768px}) {
+  $0
+}

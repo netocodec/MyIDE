@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_model_vision_encoder_decoder — VisionEncoderDecoderModel (TrOCR / image captioning)
+# key: hf_model_vision_encoder_decoder
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from PIL import Image
+from transformers import TrOCRProcessor, VisionEncoderDecoderModel
+
+processor = TrOCRProcessor.from_pretrained("${1:microsoft/trocr-base-handwritten}")
+${2:model} = VisionEncoderDecoderModel.from_pretrained("$1")
+pixel_values = processor(images=Image.open("${3:line.png}").convert("RGB"), return_tensors="pt").pixel_values
+ids = $2.generate(pixel_values, max_new_tokens=${4:64})
+print(processor.batch_decode(ids, skip_special_tokens=True)[0])
+$0

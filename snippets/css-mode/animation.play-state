@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: animation.play-state - animation-play-state
+# key: animation.play-state
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+animation-play-state: ${1:$$(yas-choose-value '("running" "paused"))};

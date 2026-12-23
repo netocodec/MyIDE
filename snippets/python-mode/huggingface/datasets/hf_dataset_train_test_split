@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_train_test_split — split a dataset into train/test
+# key: hf_dataset_train_test_split
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:split} = ${2:dataset}.train_test_split(test_size=${3:0.1}, seed=${4:42}${5:, stratify_by_column="${6:label}"})
+train_ds, test_ds = $1["train"], $1["test"]
+$0

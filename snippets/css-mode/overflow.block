@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: overflow.block - overflow-block [new]
+# key: overflow.block
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+overflow-block: ${1:$$(yas-choose-value '("visible" "hidden" "clip" "scroll" "auto"))};

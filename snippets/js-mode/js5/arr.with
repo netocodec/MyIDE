@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.with - copy with one index replaced
+# key: arr.with
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:updated} = ${2:items}.with(${3:0}, ${4:value});

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: ev.outside - click outside
+# key: ev.outside
+# group: events
+# expand-env: ((yas-indent-line 'fixed))
+# --
+document.addEventListener("click", (event) => {
+  if (!${1:menu}.contains(event.target)) ${2:close()};
+});

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.color-mix - color-mix()
+# key: fn.color-mix
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+color-mix(in ${1:oklab}, ${2:currentColor} ${3:20%}, ${4:transparent})

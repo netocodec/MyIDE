@@ -1,0 +1,88 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_tts_speecht5 — Complete script: TTS fine-tuning of SpeechT5 with speaker embeddings
+# key: hf_finetune_tts_speecht5
+# group: huggingface.finetune.audio
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Text-to-speech fine-tuning of SpeechT5 on a single-language dataset.
+Speaker embeddings come from speechbrain's x-vector model (pip install speechbrain)."""
+from dataclasses import dataclass
+from typing import Any
+
+import torch
+from datasets import Audio, load_dataset
+from speechbrain.inference.speaker import EncoderClassifier
+from transformers import (
+    Seq2SeqTrainer, Seq2SeqTrainingArguments, SpeechT5ForTextToSpeech, SpeechT5Processor,
+)
+
+MODEL_ID = "${1:microsoft/speecht5_tts}"
+DATASET_ID, DATASET_CONFIG = "${2:facebook/voxpopuli}", "${3:nl}"
+TEXT_COL, AUDIO_COL = "${4:normalized_text}", "${5:audio}"
+OUTPUT_DIR = "${6:outputs/speecht5}"
+
+processor = SpeechT5Processor.from_pretrained(MODEL_ID)
+dataset = load_dataset(DATASET_ID, DATASET_CONFIG, split="train")
+dataset = dataset.cast_column(AUDIO_COL, Audio(sampling_rate=16_000))
+
+device = "cuda" if torch.cuda.is_available() else "cpu"
+spk_model = EncoderClassifier.from_hparams(
+    source="speechbrain/spkrec-xvect-voxceleb", run_opts={"device": device},
+)
+
+def speaker_embedding(waveform):
+    with torch.no_grad():
+        emb = spk_model.encode_batch(torch.tensor(waveform))
+        emb = torch.nn.functional.normalize(emb, dim=2)
+    return emb.squeeze().cpu().numpy()
+
+def prepare(example):
+    audio = example[AUDIO_COL]
+    out = processor(text=example[TEXT_COL], audio_target=audio["array"],
+                    sampling_rate=audio["sampling_rate"], return_attention_mask=False)
+    out["labels"] = out["labels"][0]          # strip batch dim
+    out["speaker_embeddings"] = speaker_embedding(audio["array"])
+    return out
+
+dataset = dataset.map(prepare, remove_columns=dataset.column_names)
+dataset = dataset.filter(lambda x: len(x["input_ids"]) < 200)
+dataset = dataset.train_test_split(test_size=0.1, seed=42)
+
+model = SpeechT5ForTextToSpeech.from_pretrained(MODEL_ID)
+model.config.use_cache = False
+
+@dataclass
+class TTSDataCollatorWithPadding:
+    processor: Any
+
+    def __call__(self, features):
+        input_ids = [{"input_ids": f["input_ids"]} for f in features]
+        label_features = [{"input_values": f["labels"]} for f in features]
+        speaker_features = [f["speaker_embeddings"] for f in features]
+        batch = self.processor.pad(input_ids=input_ids, labels=label_features, return_tensors="pt")
+        batch["labels"] = batch["labels"].masked_fill(batch.decoder_attention_mask.unsqueeze(-1).ne(1), -100)
+        del batch["decoder_attention_mask"]
+        rf = model.config.reduction_factor
+        if rf > 1:                             # make target lengths a multiple of the reduction factor
+            target_lengths = torch.tensor([len(f["input_values"]) for f in label_features])
+            target_lengths = target_lengths.new([l - l % rf for l in target_lengths])
+            batch["labels"] = batch["labels"][:, : max(target_lengths)]
+        batch["speaker_embeddings"] = torch.tensor(speaker_features)
+        return batch
+
+trainer = Seq2SeqTrainer(
+    model=model,
+    args=Seq2SeqTrainingArguments(
+        output_dir=OUTPUT_DIR, per_device_train_batch_size=4, gradient_accumulation_steps=8,
+        learning_rate=${7:1e-5}, warmup_steps=500, max_steps=${8:4000}, gradient_checkpointing=True,
+        fp16=True, eval_strategy="steps", per_device_eval_batch_size=2, save_steps=1000,
+        eval_steps=1000, logging_steps=25, label_names=["labels"], report_to="none",
+    ),
+    train_dataset=dataset["train"],
+    eval_dataset=dataset["test"],
+    data_collator=TTSDataCollatorWithPadding(processor),
+    processing_class=processor,
+)
+trainer.train()
+trainer.save_model(OUTPUT_DIR)
+$0

@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_list_repo_files — list files of a repo
+# key: hf_list_repo_files
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import list_repo_files
+
+${1:files} = list_repo_files("${2:username/repo_name}", repo_type="${3:model}")
+$0

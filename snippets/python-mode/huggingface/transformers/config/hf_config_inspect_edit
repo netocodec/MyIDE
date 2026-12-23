@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_config_inspect_edit — Inspect and edit a model config
+# key: hf_config_inspect_edit
+# group: huggingface.transformers.config
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoConfig
+
+${1:config} = AutoConfig.from_pretrained("${2:model-id}")
+print($1)
+print($1.to_dict().keys())
+$1.${3:rope_scaling} = ${4:dict(rope_type="dynamic", factor=2.0)}
+$1.save_pretrained("${5:./my-config}")
+$0

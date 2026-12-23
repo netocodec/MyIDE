@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: log.table - console.table
+# key: log.table
+# group: debug
+# expand-env: ((yas-indent-line 'fixed))
+# --
+console.table(${1:rows});

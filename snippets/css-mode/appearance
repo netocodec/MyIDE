@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: appearance - appearance
+# key: appearance
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*appearance" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+appearance: ${1:$$(yas-choose-value '("none" "auto" "searchfield" "textarea" "checkbox" "radio" "menulist" "listbox" "meter" "progress-bar" "button" "textfield" "menulist-button"))};

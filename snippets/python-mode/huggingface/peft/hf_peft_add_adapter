@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_peft_add_adapter — load extra adapter and switch
+# key: hf_peft_add_adapter
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model}.load_adapter("${2:adapter-path}", adapter_name="${3:adapter_b}")
+$1.set_adapter("$3")
+print($1.active_adapters)$0

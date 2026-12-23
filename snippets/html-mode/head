@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: head - <head>
+# key: head
+# group: elements
+# condition: (not (looking-back "<[^<>]*" (max (point-min) (- (point) 300))))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<head>
+  $0
+</head>

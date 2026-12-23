@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_format_prompt_completion — Convert to TRL prompt/completion format (loss only on completion)
+# key: hf_finetune_format_prompt_completion
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# TRL SFTTrainer accepts {"prompt": ..., "completion": ...} (plain or conversational).
+# By default loss is computed only on the completion (SFTConfig(completion_only_loss=True)).
+def to_prompt_completion(example):
+    return {
+        "prompt": [{"role": "user", "content": example["${1:question}"]}],
+        "completion": [{"role": "assistant", "content": example["${2:answer}"]}],
+    }
+    # plain text variant: {"prompt": example["$1"], "completion": " " + example["$2"]}
+
+dataset = dataset.map(to_prompt_completion, remove_columns=dataset.column_names)
+$0

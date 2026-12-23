@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: docker_compose_service_swagger_editor - Swagger Editor service block
+# key: docker_compose_service_swagger_editor
+# group: docker compose/services
+# expand-env: ((yas-indent-line 'fixed))
+# --
+swagger-editor:
+  # Browser editor for OpenAPI specs. Edits stay in the browser: use File > Save to keep them.
+  image: docker.swagger.io/swaggerapi/swagger-editor
+  profiles: [docs]
+  environment:
+    SWAGGER_FILE: /spec/${1:openapi.yaml}
+  volumes:
+    - ./docs:/spec:ro
+  ports:
+    - "127.0.0.1:\${SWAGGER_EDITOR_PORT:-8082}:8080"
+  restart: unless-stopped
+$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: column.count - column-count
+# key: column.count
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+column-count: ${1:2};

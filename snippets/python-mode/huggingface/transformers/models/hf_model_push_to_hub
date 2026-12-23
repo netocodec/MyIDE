@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_model_push_to_hub — model/tokenizer push_to_hub
+# key: hf_model_push_to_hub
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model}.push_to_hub("${2:username/my-model}", private=${3:True}, commit_message="${4:Upload model}")
+${5:tokenizer}.push_to_hub("$2")
+$0

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_load_lora — load LoRA weights into pipeline
+# key: hf_diffusers_load_lora
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:pipe}.load_lora_weights("${2:repo-or-path}", weight_name="${3:pytorch_lora_weights.safetensors}", adapter_name="${4:style}")
+${5:image} = $1("${6:prompt}", cross_attention_kwargs=dict(scale=${7:0.8})).images[0]$0

@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_text_to_audio — Text-to-speech / text-to-audio pipeline
+# key: hf_pipeline_text_to_audio
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "text-to-audio",
+    model="${2:suno/bark-small}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+import soundfile as sf
+
+${4:speech} = $1("${5:Hello, this is a test of text to speech.}")
+sf.write("${6:speech.wav}", $4["audio"].squeeze(), samplerate=$4["sampling_rate"])
+$0

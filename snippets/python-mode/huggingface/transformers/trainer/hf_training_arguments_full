@@ -1,0 +1,69 @@
+# -*- mode: snippet -*-
+# name: hf_training_arguments_full — TrainingArguments fully annotated
+# key: hf_training_arguments_full
+# group: huggingface.transformers.trainer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import TrainingArguments
+
+${1:training_args} = TrainingArguments(
+    # --- output / logging ---
+    output_dir="${2:./results}",
+    overwrite_output_dir=True,
+    run_name="${3:my-run}",
+    logging_dir="$2/logs",
+    logging_strategy="steps",
+    logging_steps=${4:10},
+    logging_first_step=True,
+    report_to=[${5:"tensorboard"}],
+    # --- schedule ---
+    num_train_epochs=${6:3},
+    max_steps=${7:-1},  # > 0 overrides num_train_epochs
+    per_device_train_batch_size=${8:8},
+    per_device_eval_batch_size=${9:16},
+    gradient_accumulation_steps=${10:4},
+    # --- optimizer / scheduler ---
+    learning_rate=${11:2e-5},
+    weight_decay=${12:0.01},
+    adam_beta1=0.9,
+    adam_beta2=0.999,
+    adam_epsilon=1e-8,
+    max_grad_norm=${13:1.0},
+    optim="${14:$$(yas-choose-value '("adamw_torch_fused" "adamw_torch" "adamw_8bit" "paged_adamw_8bit" "paged_adamw_32bit" "adafactor" "lion_8bit" "galore_adamw" "schedule_free_adamw" "apollo_adamw" "muon"))}",
+    lr_scheduler_type="${15:$$(yas-choose-value '("linear" "cosine" "cosine_with_restarts" "polynomial" "constant" "constant_with_warmup" "inverse_sqrt" "reduce_lr_on_plateau" "cosine_with_min_lr" "warmup_stable_decay"))}",
+    warmup_ratio=${16:0.03},  # or warmup_steps=
+    # --- precision / memory ---
+    bf16=${17:True},
+    fp16=${18:False},
+    tf32=${19:True},
+    gradient_checkpointing=${20:True},
+    gradient_checkpointing_kwargs=dict(use_reentrant=False),
+    torch_compile=${21:False},
+    # --- evaluation / saving ---
+    eval_strategy="${22:steps}",  # evaluation_strategy in < 4.41
+    eval_steps=${23:500},
+    save_strategy="$22",
+    save_steps=$23,
+    save_total_limit=${24:2},
+    save_safetensors=True,
+    load_best_model_at_end=${25:True},
+    metric_for_best_model="${26:eval_loss}",
+    greater_is_better=${27:False},
+    # --- data ---
+    dataloader_num_workers=${28:4},
+    dataloader_pin_memory=True,
+    remove_unused_columns=${29:True},
+    group_by_length=${30:False},
+    label_names=None,
+    # --- hub ---
+    push_to_hub=${31:False},
+    hub_model_id="${32:username/my-model}",
+    hub_strategy="every_save",
+    hub_private_repo=True,
+    # --- misc ---
+    seed=${33:42},
+    data_seed=$33,
+    resume_from_checkpoint=None,
+    ddp_find_unused_parameters=False,
+)
+$0

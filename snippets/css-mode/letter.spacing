@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: letter.spacing - letter-spacing
+# key: letter.spacing
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+letter-spacing: ${1:0.02em};

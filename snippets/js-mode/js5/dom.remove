@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: dom.remove - remove element
+# key: dom.remove
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:element}?.remove();

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: speech.speak - text to speech
+# key: speech.speak
+# group: audio, video and speech
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const utterance = new SpeechSynthesisUtterance("${1:Hello}");
+utterance.lang = "${2:en-US}";
+utterance.rate = ${3:1};
+speechSynthesis.cancel();
+speechSynthesis.speak(utterance);

@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: perm.query - check a permission without prompting
+# key: perm.query
+# group: permissions and notifications
+# expand-env: ((yas-indent-line 'fixed))
+# --
+async function permissionState(name) {
+  try {
+    return (await navigator.permissions.query({ name })).state; // granted | denied | prompt
+  } catch {
+    return "unknown"; // this browser does not know that permission name
+  }
+}
+await permissionState("${1:geolocation}");

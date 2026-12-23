@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: tab.lock - run in only one tab at a time (Web Locks)
+# key: tab.lock
+# group: workers and tabs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+await navigator.locks.request("${1:sync}", async () => {
+  $0
+});

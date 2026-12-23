@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_trl_setup_chat_format — setup_chat_format (ChatML, deprecated)
+# key: hf_trl_setup_chat_format
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import setup_chat_format  # deprecated: prefer clone_chat_template
+
+${1:model}, ${2:tokenizer} = setup_chat_format($1, $2, format="chatml", resize_to_multiple_of=${3:64})$0

@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_model_card_load — load / edit an existing ModelCard
+# key: hf_model_card_load
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import ModelCard
+
+card = ModelCard.load("${1:username/repo_name}")
+card.data.tags = (card.data.tags or []) + ["${2:new-tag}"]
+card.text += "\n${3:## Extra section}\n"
+card.push_to_hub("$1")
+$0

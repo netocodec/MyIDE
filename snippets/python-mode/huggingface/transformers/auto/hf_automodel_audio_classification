@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_automodel_audio_classification — AutoModelForAudioClassification + feature extractor
+# key: hf_automodel_audio_classification
+# group: huggingface.transformers.auto
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import AutoModelForAudioClassification, AutoFeatureExtractor
+
+${1:model_id} = "${2:MIT/ast-finetuned-audioset-10-10-0.4593}"
+feature_extractor = AutoFeatureExtractor.from_pretrained($1)
+model = AutoModelForAudioClassification.from_pretrained($1)
+inputs = feature_extractor(${3:audio_array}, sampling_rate=feature_extractor.sampling_rate, return_tensors="pt")
+with torch.no_grad():
+    logits = model(**inputs).logits
+print(model.config.id2label[logits.argmax(-1).item()])
+$0

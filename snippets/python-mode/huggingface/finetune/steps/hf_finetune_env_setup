@@ -1,0 +1,36 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_env_setup — Seed, device, HF login, Weights & Biases / env vars
+# key: hf_finetune_env_setup
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import os
+import torch
+from transformers import set_seed
+from huggingface_hub import login
+
+# ---- Reproducibility -------------------------------------------------------
+SEED = ${1:42}
+set_seed(SEED)  # seeds python, numpy and torch (+ cuda)
+
+# ---- Device ----------------------------------------------------------------
+if torch.cuda.is_available():
+    DEVICE = "cuda"
+elif torch.backends.mps.is_available():
+    DEVICE = "mps"
+else:
+    DEVICE = "cpu"
+BF16 = torch.cuda.is_available() and torch.cuda.is_bf16_supported()
+FP16 = torch.cuda.is_available() and not BF16
+print(f"device={DEVICE} bf16={BF16} fp16={FP16}")
+
+# ---- Hugging Face Hub auth (reads HF_TOKEN from the environment) -----------
+if os.environ.get("HF_TOKEN"):
+    login(token=os.environ["HF_TOKEN"])
+
+# ---- Experiment tracking ---------------------------------------------------
+os.environ["WANDB_PROJECT"] = "${2:my-finetune}"   # used by report_to="wandb"
+os.environ["WANDB_LOG_MODEL"] = "${3:false}"       # "checkpoint" | "end" | "false"
+# os.environ["WANDB_DISABLED"] = "true"           # disable W&B entirely
+os.environ["TOKENIZERS_PARALLELISM"] = "false"     # avoid fork warnings with dataloader workers
+$0

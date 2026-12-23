@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: canvas - canvas
+# key: canvas
+# group: elements
+# condition: (not (looking-back "<[^<>]*" (max (point-min) (- (point) 300))))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<canvas id="${1:canvas}" width="${2:640}" height="${3:360}">${4:Fallback text}</canvas>

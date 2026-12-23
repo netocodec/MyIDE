@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: container - container
+# key: container
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*container" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+container: ${1:card / inline-size};

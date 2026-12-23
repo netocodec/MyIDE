@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizer_inspect — Inspect tokens, ids and special tokens
+# key: hf_tokenizer_inspect
+# group: huggingface.transformers.tokenization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+tokens = ${1:tokenizer}.tokenize("${2:Hello world!}")
+ids = $1.convert_tokens_to_ids(tokens)
+print(tokens, ids)
+print("vocab size:", len($1))
+print("special tokens:", $1.special_tokens_map)
+print("bos/eos/pad:", $1.bos_token_id, $1.eos_token_id, $1.pad_token_id)
+print("model_max_length:", $1.model_max_length)
+$0

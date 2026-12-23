@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: text.underline-offset - text-underline-offset
+# key: text.underline-offset
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+text-underline-offset: ${1:0.2em};

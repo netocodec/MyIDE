@@ -1,0 +1,93 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_diffusers_lora — Complete script: minimal text-to-image LoRA training loop for Stable Diffusion (diffusers + peft)
+# key: hf_finetune_diffusers_lora
+# group: huggingface.finetune.diffusion
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Minimal SD LoRA fine-tune. For production use the official scripts:
+  accelerate launch diffusers/examples/text_to_image/train_text_to_image_lora.py \
+    --pretrained_model_name_or_path=stable-diffusion-v1-5/stable-diffusion-v1-5 \
+    --dataset_name=lambdalabs/naruto-blip-captions --resolution=512 --train_batch_size=1 \
+    --max_train_steps=15000 --learning_rate=1e-4 --rank=4 --output_dir=out
+  (SDXL: train_dreambooth_lora_sdxl.py, Flux: train_dreambooth_lora_flux.py)
+"""
+import torch
+import torch.nn.functional as F
+from datasets import load_dataset
+from diffusers import AutoencoderKL, DDPMScheduler, StableDiffusionPipeline, UNet2DConditionModel
+from diffusers.utils import convert_state_dict_to_diffusers
+from peft import LoraConfig
+from peft.utils import get_peft_model_state_dict
+from torchvision import transforms
+from transformers import CLIPTextModel, CLIPTokenizer
+
+MODEL_ID = "${1:stable-diffusion-v1-5/stable-diffusion-v1-5}"
+DATASET_ID = "${2:lambdalabs/naruto-blip-captions}"
+IMAGE_COL, CAPTION_COL = "${3:image}", "${4:text}"
+OUTPUT_DIR = "${5:outputs/sd-lora}"
+RESOLUTION, RANK, LR, STEPS, BATCH = ${6:512}, ${7:8}, ${8:1e-4}, ${9:2000}, ${10:4}
+device, dtype = "cuda", torch.float16
+
+tokenizer = CLIPTokenizer.from_pretrained(MODEL_ID, subfolder="tokenizer")
+text_encoder = CLIPTextModel.from_pretrained(MODEL_ID, subfolder="text_encoder").to(device, dtype)
+vae = AutoencoderKL.from_pretrained(MODEL_ID, subfolder="vae").to(device, dtype)
+unet = UNet2DConditionModel.from_pretrained(MODEL_ID, subfolder="unet").to(device, dtype)
+noise_scheduler = DDPMScheduler.from_pretrained(MODEL_ID, subfolder="scheduler")
+for m in (text_encoder, vae, unet):
+    m.requires_grad_(False)
+
+unet.add_adapter(LoraConfig(r=RANK, lora_alpha=RANK, init_lora_weights="gaussian",
+                            target_modules=["to_k", "to_q", "to_v", "to_out.0"]))
+lora_params = [p for p in unet.parameters() if p.requires_grad]
+for p in lora_params:
+    p.data = p.data.float()          # train LoRA weights in fp32
+optimizer = torch.optim.AdamW(lora_params, lr=LR, weight_decay=1e-2)
+
+tf = transforms.Compose([
+    transforms.Resize(RESOLUTION), transforms.CenterCrop(RESOLUTION), transforms.RandomHorizontalFlip(),
+    transforms.ToTensor(), transforms.Normalize([0.5], [0.5]),
+])
+dataset = load_dataset(DATASET_ID, split="train")
+def preprocess(batch):
+    batch["pixel_values"] = [tf(img.convert("RGB")) for img in batch[IMAGE_COL]]
+    batch["input_ids"] = tokenizer(batch[CAPTION_COL], padding="max_length", truncation=True,
+                                   max_length=tokenizer.model_max_length, return_tensors="pt").input_ids
+    return batch
+dataset.set_transform(preprocess)
+loader = torch.utils.data.DataLoader(
+    dataset, batch_size=BATCH, shuffle=True,
+    collate_fn=lambda ex: {"pixel_values": torch.stack([e["pixel_values"] for e in ex]),
+                           "input_ids": torch.stack([e["input_ids"] for e in ex])},
+)
+
+step = 0
+unet.train()
+while step < STEPS:
+    for batch in loader:
+        with torch.autocast("cuda", dtype=dtype):
+            latents = vae.encode(batch["pixel_values"].to(device, dtype)).latent_dist.sample()
+            latents = latents * vae.config.scaling_factor
+            noise = torch.randn_like(latents)
+            t = torch.randint(0, noise_scheduler.config.num_train_timesteps, (latents.shape[0],), device=device)
+            noisy = noise_scheduler.add_noise(latents, noise, t)
+            enc = text_encoder(batch["input_ids"].to(device))[0]
+            target = noise if noise_scheduler.config.prediction_type == "epsilon" else noise_scheduler.get_velocity(latents, noise, t)
+            pred = unet(noisy, t, enc).sample
+            loss = F.mse_loss(pred.float(), target.float())
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(lora_params, 1.0)
+        optimizer.step(); optimizer.zero_grad()
+        step += 1
+        if step % 50 == 0:
+            print(f"step {step} loss {loss.item():.4f}")
+        if step >= STEPS:
+            break
+
+lora_state = convert_state_dict_to_diffusers(get_peft_model_state_dict(unet))
+StableDiffusionPipeline.save_lora_weights(OUTPUT_DIR, unet_lora_layers=lora_state, safe_serialization=True)
+
+# Inference
+pipe = StableDiffusionPipeline.from_pretrained(MODEL_ID, torch_dtype=dtype).to(device)
+pipe.load_lora_weights(OUTPUT_DIR)
+pipe("${11:a portrait of a cat in the dataset style}", num_inference_steps=30).images[0].save("sample.png")
+$0

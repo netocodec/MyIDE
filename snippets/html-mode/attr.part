@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.part - part attribute
+# key: attr.part
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+part="${1:label}"

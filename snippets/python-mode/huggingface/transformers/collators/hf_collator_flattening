@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_collator_flattening — DataCollatorWithFlattening (padding-free packing w/ flash-attn)
+# key: hf_collator_flattening
+# group: huggingface.transformers.collators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import DataCollatorWithFlattening
+
+# Concatenates examples and emits position_ids; use with attn_implementation="flash_attention_2"
+${1:data_collator} = DataCollatorWithFlattening(return_position_ids=True)
+$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: mask.image - mask-image
+# key: mask.image
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+mask-image: ${1:linear-gradient(black, transparent)};

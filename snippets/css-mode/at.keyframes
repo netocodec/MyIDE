@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: at.keyframes - @keyframes from / to
+# key: at.keyframes
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@keyframes ${1:name} {
+  from {
+    ${2:opacity: 0;}
+  }
+  to {
+    ${0:opacity: 1;}
+  }
+}

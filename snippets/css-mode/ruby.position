@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: ruby.position - ruby-position [new]
+# key: ruby.position
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+ruby-position: ${1:$$(yas-choose-value '("over" "under"))};

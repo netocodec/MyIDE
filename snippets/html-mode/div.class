@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: div.class - div with class
+# key: div.class
+# group: elements
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<div class="${1:name}">
+  $0
+</div>

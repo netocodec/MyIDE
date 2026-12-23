@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_prepare — accelerator.prepare objects
+# key: hf_accelerate_prepare
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model}, ${2:optimizer}, ${3:train_dataloader}, ${4:lr_scheduler} = ${5:accelerator}.prepare(
+    $1, $2, $3, $4
+)$0

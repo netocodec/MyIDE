@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_trl_sft_conversational — SFT on messages dataset (chat template applied)
+# key: hf_trl_sft_conversational
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import load_dataset
+from trl import SFTConfig, SFTTrainer
+
+# rows look like: [{"role": "user", "content": "..."}, {"role": "assistant", "content": "..."}]
+${1:dataset} = load_dataset("${2:HuggingFaceH4/ultrachat_200k}", split="${3:train_sft}")
+${4:trainer} = SFTTrainer(
+    model="${5:Qwen/Qwen2.5-0.5B-Instruct}",
+    train_dataset=$1,
+    args=SFTConfig(
+        output_dir="${6:outputs/sft-chat}",
+        assistant_only_loss=${7:True},
+        max_length=${8:2048},
+    ),
+)
+$4.train()$0

@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_peft_transformers_integration — transformers-native adapter API
+# key: hf_peft_transformers_integration
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoModelForCausalLM
+from peft import LoraConfig
+
+${1:model} = AutoModelForCausalLM.from_pretrained("${2:model-id}")
+$1.load_adapter("${3:adapter-id}", adapter_name="${4:default}")  # or add_adapter(LoraConfig(...))
+$1.enable_adapters()
+# $1.disable_adapters(); $1.set_adapter("other")$0

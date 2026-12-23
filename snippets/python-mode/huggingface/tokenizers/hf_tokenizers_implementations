@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_implementations — use prebuilt tokenizer implementations
+# key: hf_tokenizers_implementations
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from tokenizers import ${1:$$(yas-choose-value '("ByteLevelBPETokenizer" "CharBPETokenizer" "SentencePieceBPETokenizer" "SentencePieceUnigramTokenizer" "BertWordPieceTokenizer"))}
+
+tokenizer = $1()
+tokenizer.train(files=${2:["data.txt"]}, vocab_size=${3:30000}, min_frequency=${4:2}, special_tokens=[${5:"<s>", "<pad>", "</s>", "<unk>", "<mask>"}])
+tokenizer.save_model("${6:out_dir}")
+$0

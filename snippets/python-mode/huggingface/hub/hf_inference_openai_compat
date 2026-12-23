@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_inference_openai_compat — OpenAI-compatible syntax via client.chat.completions
+# key: hf_inference_openai_compat
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import InferenceClient
+
+client = InferenceClient(${1:base_url="${2:https://router.huggingface.co/v1}"})
+${3:completion} = client.chat.completions.create(
+    model="${4:meta-llama/Llama-3.1-8B-Instruct}",
+    messages=[dict(role="user", content="${5:Hi}")],
+)
+print($3.choices[0].message.content)
+$0

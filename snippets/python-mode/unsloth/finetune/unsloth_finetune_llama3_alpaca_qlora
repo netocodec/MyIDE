@@ -1,0 +1,108 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_llama3_alpaca_qlora — end-to-end: Llama 3.x QLoRA SFT on Alpaca-style data
+# key: unsloth_finetune_llama3_alpaca_qlora
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Unsloth: QLoRA SFT on an Alpaca-style (instruction / input / output) dataset."""
+# ============================== 1. Imports ==============================
+from unsloth import FastLanguageModel, is_bfloat16_supported  # import first!
+import torch
+from datasets import load_dataset
+from trl import SFTTrainer, SFTConfig
+from transformers import TextStreamer
+
+# ============================== 2. Config ===============================
+MODEL_NAME = "${1:$$(yas-choose-value '("unsloth/Meta-Llama-3.1-8B-bnb-4bit" "unsloth/Llama-3.2-3B-Instruct-bnb-4bit" "unsloth/Llama-3.2-1B-bnb-4bit" "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit" "unsloth/Llama-3.3-70B-Instruct-bnb-4bit"))}"
+DATASET = "${2:yahma/alpaca-cleaned}"
+MAX_SEQ_LENGTH = ${3:2048}
+OUTPUT_DIR = "${4:outputs}"
+
+# ============================== 3. Model ================================
+model, tokenizer = FastLanguageModel.from_pretrained(
+    model_name=MODEL_NAME,
+    max_seq_length=MAX_SEQ_LENGTH,
+    dtype=None,
+    load_in_4bit=True,
+)
+model = FastLanguageModel.get_peft_model(
+    model,
+    r=${5:16},
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    lora_alpha=${6:16},
+    lora_dropout=0,
+    bias="none",
+    use_gradient_checkpointing="unsloth",
+    random_state=3407,
+)
+
+# ============================== 4. Data =================================
+alpaca_prompt = """Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.
+
+### Instruction:
+{}
+
+### Input:
+{}
+
+### Response:
+{}"""
+EOS_TOKEN = tokenizer.eos_token
+
+
+def formatting_prompts_func(examples):
+    texts = [
+        alpaca_prompt.format(ins, inp, out) + EOS_TOKEN
+        for ins, inp, out in zip(examples["instruction"], examples["input"], examples["output"])
+    ]
+    return {"text": texts}
+
+
+dataset = load_dataset(DATASET, split="train")
+dataset = dataset.map(formatting_prompts_func, batched=True)
+
+# ============================== 5. Trainer ==============================
+trainer = SFTTrainer(
+    model=model,
+    processing_class=tokenizer,
+    train_dataset=dataset,
+    args=SFTConfig(
+        dataset_text_field="text",
+        max_length=MAX_SEQ_LENGTH,
+        dataset_num_proc=2,
+        packing=False,
+        per_device_train_batch_size=${7:2},
+        gradient_accumulation_steps=${8:4},
+        warmup_steps=5,
+        max_steps=${9:60},              # or num_train_epochs=1
+        learning_rate=${10:2e-4},
+        logging_steps=1,
+        optim="adamw_8bit",
+        weight_decay=0.01,
+        lr_scheduler_type="linear",
+        seed=3407,
+        fp16=not is_bfloat16_supported(),
+        bf16=is_bfloat16_supported(),
+        output_dir=OUTPUT_DIR,
+        report_to="none",
+    ),
+)
+
+# ============================== 6. Train ================================
+gpu_stats = torch.cuda.get_device_properties(0)
+start_gpu_memory = round(torch.cuda.max_memory_reserved() / 1024**3, 3)
+print(f"GPU = {gpu_stats.name}. Max memory = {round(gpu_stats.total_memory / 1024**3, 3)} GB.")
+trainer_stats = trainer.train()
+print(f"Train runtime: {trainer_stats.metrics['train_runtime']:.0f}s")
+
+# ============================== 7. Inference ============================
+FastLanguageModel.for_inference(model)
+inputs = tokenizer([alpaca_prompt.format("Continue the fibonnaci sequence.", "1, 1, 2, 3, 5, 8", "")], return_tensors="pt").to("cuda")
+_ = model.generate(**inputs, streamer=TextStreamer(tokenizer), max_new_tokens=128)
+
+# ============================== 8. Save =================================
+model.save_pretrained("${11:lora_model}")
+tokenizer.save_pretrained("$11")
+# model.save_pretrained_merged("model_merged", tokenizer, save_method="merged_16bit")
+# model.save_pretrained_gguf("model_gguf", tokenizer, quantization_method="q4_k_m")
+$0

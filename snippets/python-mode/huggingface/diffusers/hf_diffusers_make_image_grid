@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_make_image_grid — make_image_grid
+# key: hf_diffusers_make_image_grid
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from diffusers.utils import make_image_grid
+
+${1:grid} = make_image_grid(${2:images}, rows=${3:2}, cols=${4:2}, resize=${5:None})$0

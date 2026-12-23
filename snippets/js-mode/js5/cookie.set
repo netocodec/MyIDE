@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: cookie.set - set cookie
+# key: cookie.set
+# group: storage
+# expand-env: ((yas-indent-line 'fixed))
+# --
+document.cookie = \`${1:theme}=\${encodeURIComponent(${2:value})}; Max-Age=${3:31536000}; Path=/; SameSite=Lax; Secure\`;

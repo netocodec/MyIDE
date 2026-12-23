@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: fetch.get - GET JSON
+# key: fetch.get
+# group: network
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const response = await fetch("${1:/api/items}");
+if (!response.ok) throw new Error(\`HTTP \${response.status}\`);
+const ${2:data} = await response.json();

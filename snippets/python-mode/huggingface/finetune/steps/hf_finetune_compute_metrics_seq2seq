@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_compute_metrics_seq2seq — compute_metrics for generation tasks (ROUGE / sacreBLEU) with Seq2SeqTrainer
+# key: hf_finetune_compute_metrics_seq2seq
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import numpy as np
+import evaluate
+
+metric = evaluate.load("${1:$$(yas-choose-value '("rouge" "sacrebleu" "bleu" "meteor"))}")
+
+def compute_metrics(eval_pred):
+    preds, labels = eval_pred
+    if isinstance(preds, tuple):
+        preds = preds[0]
+    preds = np.where(preds != -100, preds, tokenizer.pad_token_id)
+    labels = np.where(labels != -100, labels, tokenizer.pad_token_id)
+    decoded_preds = [p.strip() for p in tokenizer.batch_decode(preds, skip_special_tokens=True)]
+    decoded_labels = [l.strip() for l in tokenizer.batch_decode(labels, skip_special_tokens=True)]
+    if metric.name == "sacrebleu":
+        result = metric.compute(predictions=decoded_preds, references=[[l] for l in decoded_labels])
+        result = {"bleu": result["score"]}
+    else:
+        result = metric.compute(predictions=decoded_preds, references=decoded_labels)
+    result["gen_len"] = float(np.mean([np.count_nonzero(p != tokenizer.pad_token_id) for p in preds]))
+    return {k: round(float(v), 4) for k, v in result.items()}
+# Requires Seq2SeqTrainingArguments(predict_with_generate=True)
+$0

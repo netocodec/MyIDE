@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_bnb_linear4bit — Linear4bit (NF4/FP4)
+# key: hf_bnb_linear4bit
+# group: huggingface.bitsandbytes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+import bitsandbytes as bnb
+
+${1:layer} = bnb.nn.Linear4bit(
+    ${2:1024}, ${3:1024},
+    bias=${4:True},
+    compute_dtype=torch.${5:bfloat16},
+    quant_type="${6:$$(yas-choose-value '("nf4" "fp4"))}",
+    compress_statistics=${7:True},
+).to("cuda")$0

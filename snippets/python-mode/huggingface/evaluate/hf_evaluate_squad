@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_evaluate_squad — SQuAD (v1/v2) metric
+# key: hf_evaluate_squad
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import evaluate
+
+squad = evaluate.load("${1:$$(yas-choose-value '("squad" "squad_v2"))}")
+predictions = [dict(id="${2:id1}", prediction_text="${3:answer}"${4:, no_answer_probability=0.0})]
+references = [dict(id="$2", answers=dict(text=["$3"], answer_start=[${5:0}]))]
+squad.compute(predictions=predictions, references=references)
+$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: math.style - math-style
+# key: math.style
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+math-style: ${1:$$(yas-choose-value '("normal" "compact"))};

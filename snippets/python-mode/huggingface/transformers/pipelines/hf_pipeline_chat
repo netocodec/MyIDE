@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_chat — Chat (messages) text-generation pipeline
+# key: hf_pipeline_chat
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "text-generation",
+    model="${2:meta-llama/Llama-3.2-1B-Instruct}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+    torch_dtype="auto",
+)
+messages = [
+    {"role": "system", "content": "${4:You are a helpful assistant.}"},
+    {"role": "user", "content": "${5:Explain LoRA in one paragraph.}"},
+]
+${6:outputs} = $1(messages, max_new_tokens=${7:256})
+print($6[0]["generated_text"][-1]["content"])
+$0

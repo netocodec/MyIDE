@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.range - range of numbers
+# key: arr.range
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:range} = Array.from({ length: ${2:10} }, (_, i) => i${3: + 1});

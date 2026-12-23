@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: overflow.anchor - overflow-anchor [new]
+# key: overflow.anchor
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+overflow-anchor: ${1:$$(yas-choose-value '("auto" "none"))};

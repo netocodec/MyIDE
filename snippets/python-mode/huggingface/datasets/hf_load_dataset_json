@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_load_dataset_json — load JSON / JSONL files
+# key: hf_load_dataset_json
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import load_dataset
+
+${1:dataset} = load_dataset("json", data_files="${2:data.jsonl}"${3:, field="${4:data}"})
+$0

@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_gradio_interface — Gradio Interface around a pipeline
+# key: hf_gradio_interface
+# group: huggingface.spaces
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import gradio as gr
+from transformers import pipeline
+
+${1:pipe} = pipeline("${2:text-classification}", model="${3:distilbert-base-uncased-finetuned-sst-2-english}")
+
+def ${4:predict}(text):
+    return {r["label"]: r["score"] for r in $1(text, top_k=None)}
+
+demo = gr.Interface(fn=$4, inputs=gr.Textbox(label="${5:Input}"), outputs=gr.Label(), title="${6:Demo}")
+demo.launch(${7:share=False})$0

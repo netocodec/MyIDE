@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: unsloth_vision_data_collator — UnslothVisionDataCollator
+# key: unsloth_vision_data_collator
+# group: unsloth.vision
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from unsloth.trainer import UnslothVisionDataCollator
+
+data_collator = UnslothVisionDataCollator(model, tokenizer)$0

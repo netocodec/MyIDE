@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: max.inline-size - max-inline-size
+# key: max.inline-size
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+max-inline-size: ${1:60rem};

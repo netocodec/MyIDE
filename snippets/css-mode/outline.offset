@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: outline.offset - outline-offset
+# key: outline.offset
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+outline-offset: ${1:2px};

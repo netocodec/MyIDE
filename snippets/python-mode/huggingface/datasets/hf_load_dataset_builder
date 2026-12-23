@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_load_dataset_builder — inspect a dataset without downloading
+# key: hf_load_dataset_builder
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import load_dataset_builder, get_dataset_config_names, get_dataset_split_names
+
+builder = load_dataset_builder("${1:imdb}")
+print(builder.info.description)
+print(builder.info.features)
+print(get_dataset_config_names("$1"))
+print(get_dataset_split_names("$1"))
+$0

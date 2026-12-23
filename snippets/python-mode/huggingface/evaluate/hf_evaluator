@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_evaluator — evaluator API: evaluate a model on a dataset in one call
+# key: hf_evaluator
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import load_dataset
+from evaluate import evaluator
+
+task_evaluator = evaluator("${1:$$(yas-choose-value '("text-classification" "token-classification" "question-answering" "summarization" "translation" "image-classification" "automatic-speech-recognition" "text2text-generation"))}")
+data = load_dataset("${2:imdb}", split="${3:test[:1000]}")
+results = task_evaluator.compute(
+    model_or_pipeline="${4:lvwerra/distilbert-imdb}",
+    data=data,
+    metric="${5:accuracy}",
+    ${6:label_mapping=dict(NEGATIVE=0, POSITIVE=1),}
+    ${7:strategy="bootstrap", n_resamples=200,}
+)
+print(results)
+$0

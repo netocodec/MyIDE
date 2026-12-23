@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: isolation - isolation
+# key: isolation
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*isolation" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+isolation: ${1:$$(yas-choose-value '("auto" "isolate"))};

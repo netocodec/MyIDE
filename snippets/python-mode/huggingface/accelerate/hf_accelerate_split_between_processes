@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_split_between_processes — split inputs across processes (distributed inference)
+# key: hf_accelerate_split_between_processes
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from accelerate import PartialState
+
+state = PartialState()
+${1:model}.to(state.device)
+with state.split_between_processes(${2:prompts}, apply_padding=${3:False}) as ${4:subset}:
+    ${5:results} = [${6:pipe(p)} for p in $4]$0

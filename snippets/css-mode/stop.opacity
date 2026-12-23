@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: stop.opacity - stop-opacity
+# key: stop.opacity
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+stop-opacity: ${1:1};

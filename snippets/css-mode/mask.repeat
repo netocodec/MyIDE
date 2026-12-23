@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: mask.repeat - mask-repeat
+# key: mask.repeat
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+mask-repeat: ${1:$$(yas-choose-value '("repeat-x" "repeat-y" "repeat" "space" "round" "no-repeat"))};

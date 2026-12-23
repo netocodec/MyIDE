@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_st_eval_triplet — TripletEvaluator
+# key: hf_st_eval_triplet
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers.evaluation import TripletEvaluator
+
+${1:evaluator} = TripletEvaluator(
+    anchors=${2:ds["anchor"]},
+    positives=${3:ds["positive"]},
+    negatives=${4:ds["negative"]},
+    name="${5:triplet-dev}",
+)
+print($1(${6:model}))$0

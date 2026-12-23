@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_optimum_quanto — optimum-quanto quantize/freeze
+# key: hf_optimum_quanto
+# group: huggingface.optimum
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from optimum.quanto import quantize, freeze, qint8, qint4, qfloat8
+
+quantize(${1:model}, weights=${2:$$(yas-choose-value '("qint8" "qint4" "qfloat8"))}, activations=${3:None})
+freeze($1)$0

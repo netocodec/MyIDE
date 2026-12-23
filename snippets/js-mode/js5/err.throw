@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: err.throw - throw error with cause
+# key: err.throw
+# group: control flow
+# expand-env: ((yas-indent-line 'fixed))
+# --
+throw new ${1:Error}("${2:Message}", { cause: ${3:error} });

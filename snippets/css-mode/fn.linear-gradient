@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.linear-gradient - linear-gradient()
+# key: fn.linear-gradient
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+linear-gradient(${1:to right}, ${2:#4f46e5}, ${3:#ec4899})

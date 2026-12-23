@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.circle - circle()
+# key: fn.circle
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+circle(${1:50%} at ${2:center})

@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: hf_model_card — create and push a ModelCard
+# key: hf_model_card
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import ModelCard, ModelCardData
+
+card_data = ModelCardData(
+    language="${1:en}",
+    license="${2:apache-2.0}",
+    library_name="${3:transformers}",
+    base_model="${4:meta-llama/Llama-3.1-8B}",
+    tags=[${5:"text-generation", "fine-tuned"}],
+    datasets=[${6:"username/dataset_name"}],
+)
+card = ModelCard.from_template(
+    card_data,
+    model_id="${7:my-model}",
+    model_description="${8:A fine-tuned model.}",
+    developers="${9:username}",
+)
+card.push_to_hub("${10:username/my-model}")
+$0

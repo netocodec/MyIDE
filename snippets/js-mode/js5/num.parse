@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: num.parse - parse and validate number
+# key: num.parse
+# group: strings, numbers, dates and Intl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:amount} = Number(${2:input.value});
+if (!Number.isFinite($1)) throw new TypeError("Not a number");

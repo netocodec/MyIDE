@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: all - all
+# key: all
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*all" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+all: ${1:unset};

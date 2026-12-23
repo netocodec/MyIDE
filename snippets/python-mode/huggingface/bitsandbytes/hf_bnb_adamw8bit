@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_bnb_adamw8bit — 8-bit AdamW optimizer
+# key: hf_bnb_adamw8bit
+# group: huggingface.bitsandbytes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import bitsandbytes as bnb
+
+${1:optimizer} = bnb.optim.${2:$$(yas-choose-value '("AdamW8bit" "PagedAdamW8bit" "PagedAdamW32bit" "Adam8bit" "Lion8bit" "PagedLion8bit" "AdEMAMix8bit"))}(
+    ${3:model}.parameters(), lr=${4:2e-4}, betas=(0.9, 0.999), weight_decay=${5:0.01}
+)$0

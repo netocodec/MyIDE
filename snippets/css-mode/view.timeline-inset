@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: view.timeline-inset - view-timeline-inset [new]
+# key: view.timeline-inset
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+view-timeline-inset: ${1:auto};

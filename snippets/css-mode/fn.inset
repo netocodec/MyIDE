@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.inset - inset()
+# key: fn.inset
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+inset(${1:0} round ${2:1rem})

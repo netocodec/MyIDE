@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: meta.robots - robots
+# key: meta.robots
+# group: meta and link
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<meta name="robots" content="${1:noindex, nofollow}" />

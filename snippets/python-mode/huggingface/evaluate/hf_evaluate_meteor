@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_evaluate_meteor — METEOR metric
+# key: hf_evaluate_meteor
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import evaluate
+
+meteor = evaluate.load("meteor")
+meteor.compute(predictions=${1:preds}, references=${2:refs})
+$0

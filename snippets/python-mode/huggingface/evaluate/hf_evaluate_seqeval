@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_evaluate_seqeval — seqeval for NER
+# key: hf_evaluate_seqeval
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import evaluate
+
+seqeval = evaluate.load("seqeval")
+${1:results} = seqeval.compute(predictions=${2:[["O", "B-PER", "I-PER"]]}, references=${3:[["O", "B-PER", "I-PER"]]})
+print($1["overall_f1"])
+$0

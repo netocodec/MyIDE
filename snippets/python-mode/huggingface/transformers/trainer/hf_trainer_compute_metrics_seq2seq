@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: hf_trainer_compute_metrics_seq2seq — compute_metrics for seq2seq (ROUGE/BLEU)
+# key: hf_trainer_compute_metrics_seq2seq
+# group: huggingface.transformers.trainer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import numpy as np
+import evaluate
+
+rouge = evaluate.load("${1:$$(yas-choose-value '("rouge" "sacrebleu" "bleu" "meteor"))}")
+
+
+def compute_metrics(eval_pred):
+    preds, labels = eval_pred
+    if isinstance(preds, tuple):
+        preds = preds[0]
+    preds = np.where(preds != -100, preds, ${2:tokenizer}.pad_token_id)
+    labels = np.where(labels != -100, labels, $2.pad_token_id)
+    decoded_preds = $2.batch_decode(preds, skip_special_tokens=True)
+    decoded_labels = $2.batch_decode(labels, skip_special_tokens=True)
+    result = rouge.compute(predictions=decoded_preds, references=decoded_labels)
+    result["gen_len"] = np.mean([np.count_nonzero(p != $2.pad_token_id) for p in preds])
+    return {k: round(float(v), 4) for k, v in result.items() if not isinstance(v, (list, dict))}
+$0

@@ -1,0 +1,25 @@
+# -*- mode: snippet -*-
+# name: hf_logits_processor — Custom LogitsProcessor
+# key: hf_logits_processor
+# group: huggingface.transformers.generation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import LogitsProcessor, LogitsProcessorList
+
+
+class ${1:BanTokensProcessor}(LogitsProcessor):
+    def __init__(self, banned_ids):
+        self.banned_ids = banned_ids
+
+    def __call__(self, input_ids: torch.LongTensor, scores: torch.FloatTensor) -> torch.FloatTensor:
+        scores[:, self.banned_ids] = -float("inf")
+        return scores
+
+
+${2:out} = ${3:model}.generate(
+    **${4:inputs},
+    logits_processor=LogitsProcessorList([$1(${5:[tokenizer.unk_token_id]})]),
+    max_new_tokens=${6:128},
+)
+$0

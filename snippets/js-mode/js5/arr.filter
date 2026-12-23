@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.filter - filter
+# key: arr.filter
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:result} = ${2:items}.filter((${3:item}) => ${4:item.active});

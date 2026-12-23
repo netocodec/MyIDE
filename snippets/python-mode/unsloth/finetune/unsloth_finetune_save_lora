@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_save_lora — step 12: save LoRA adapters
+# key: unsloth_finetune_save_lora
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# ---- Step 12: save LoRA adapters (small, ~100MB) ----
+model.save_pretrained("${1:lora_model}")
+tokenizer.save_pretrained("$1")
+$0

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_safetensors_bytes — serialize to/from bytes
+# key: hf_safetensors_bytes
+# group: huggingface.safetensors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from safetensors.torch import save, load
+
+${1:data} = save(${2:tensors})
+${3:restored} = load($1)
+$0

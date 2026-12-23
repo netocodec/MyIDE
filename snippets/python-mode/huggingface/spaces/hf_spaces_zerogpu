@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_spaces_zerogpu — ZeroGPU decorator for Spaces
+# key: hf_spaces_zerogpu
+# group: huggingface.spaces
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import spaces
+
+@spaces.GPU(duration=${1:60})
+def ${2:generate}(${3:prompt}):
+    ${4:return pipe($3).images[0]}
+$0

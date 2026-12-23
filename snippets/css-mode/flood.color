@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: flood.color - flood-color
+# key: flood.color
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+flood-color: ${1:currentColor};

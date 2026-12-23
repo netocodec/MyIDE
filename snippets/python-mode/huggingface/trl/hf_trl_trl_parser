@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_trl_trl_parser — TrlParser with ScriptArguments/ModelConfig
+# key: hf_trl_trl_parser
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import ModelConfig, ScriptArguments, SFTConfig, TrlParser, get_peft_config, get_quantization_config, get_kbit_device_map
+
+parser = TrlParser((ScriptArguments, ${1:SFTConfig}, ModelConfig))
+script_args, training_args, model_args = parser.parse_args_and_config()  # supports --config cfg.yaml
+
+quantization_config = get_quantization_config(model_args)
+model_kwargs = dict(
+    revision=model_args.model_revision,
+    attn_implementation=model_args.attn_implementation,
+    torch_dtype=model_args.torch_dtype,
+    device_map=get_kbit_device_map() if quantization_config is not None else None,
+    quantization_config=quantization_config,
+)
+training_args.model_init_kwargs = model_kwargs
+peft_config = get_peft_config(model_args)$0

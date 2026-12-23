@@ -1,0 +1,23 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_accelerate_launch_notes — Launch commands cheat sheet: accelerate, torchrun, deepspeed, multi-node
+# key: hf_finetune_accelerate_launch_notes
+# group: huggingface.finetune.distributed
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# ---- Single node, multi-GPU (DDP) ----
+#   accelerate launch --multi_gpu --num_processes ${1:4} --mixed_precision bf16 ${2:train.py}
+#   torchrun --nproc_per_node $1 $2
+# ---- With a saved accelerate config (FSDP / DeepSpeed) ----
+#   accelerate launch --config_file ${3:configs/fsdp.yaml} $2
+# ---- DeepSpeed launcher ----
+#   deepspeed --num_gpus $1 $2 --deepspeed ds_config.json
+# ---- Multi-node (run on every node) ----
+#   accelerate launch --num_machines 2 --machine_rank <RANK> --main_process_ip <IP> \
+#       --main_process_port 29500 --num_processes 16 $2
+# ---- Select GPUs ----
+#   CUDA_VISIBLE_DEVICES=0,1 accelerate launch --num_processes 2 $2
+from accelerate import PartialState
+
+state = PartialState()
+print(f"rank={state.process_index} local_rank={state.local_process_index} world={state.num_processes}")
+$0

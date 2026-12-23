@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bg.clip - background-clip
+# key: bg.clip
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+background-clip: ${1:$$(yas-choose-value '("text" "content-box" "padding-box" "border-box"))};

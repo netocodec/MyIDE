@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: script.async - async script
+# key: script.async
+# group: scripts
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<script async src="${1:https://example.com/script.js}"></script>

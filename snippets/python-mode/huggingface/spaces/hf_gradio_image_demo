@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_gradio_image_demo — Gradio image-classification demo
+# key: hf_gradio_image_demo
+# group: huggingface.spaces
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import gradio as gr
+from transformers import pipeline
+
+${1:pipe} = pipeline("image-classification", model="${2:google/vit-base-patch16-224}")
+
+def ${3:classify}(image):
+    return {r["label"]: r["score"] for r in $1(image)}
+
+gr.Interface($3, gr.Image(type="pil"), gr.Label(num_top_classes=${4:5})).launch()$0

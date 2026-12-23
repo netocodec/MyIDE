@@ -1,88 +1,110 @@
 # -*- mode: snippet -*-
-# name: docker_compose_flask_mysql_redis
+# name: docker_compose_flask_mysql_redis - Flask + MySQL + Redis
 # key: docker_compose_flask_mysql_redis
 # group: docker compose
 # expand-env: ((yas-indent-line 'fixed))
 # --
-# docker-compose.yml - Flask + MySQL + Redis
-# Usage: docker compose up -d --build   (requires Dockerfile and .env)
+# compose.yaml - Flask + MySQL + Redis
+# Dev:  docker compose up --build --watch   (needs a .env file and the matching dockerfile_* snippet)
+# Prod: BUILD_TARGET=runtime docker compose up -d --build
+# Docs: docker compose --profile docs up   (Swagger UI, reads ./docs/${9:openapi.yaml})
+# Ref:  https://docs.docker.com/reference/compose-file/
 name: ${1:myapp}
 
 services:
   web:
     build:
       context: .
-      dockerfile: Dockerfile
-    command: gunicorn --bind 0.0.0.0:5000 --workers 2 --reload \${APP_MODULE:-app:app}
+      target: \${BUILD_TARGET:-dev}
     env_file:
-      - .env
+      - path: .env
+        required: false
     environment:
-      FLASK_DEBUG: \${FLASK_DEBUG:-true}
+      FLASK_DEBUG: \${FLASK_DEBUG:-1}
       DATABASE_URL: mysql+pymysql://\${MYSQL_USER}:\${MYSQL_PASSWORD}@db:3306/\${MYSQL_DATABASE}?charset=utf8mb4
       REDIS_URL: redis://:\${REDIS_PASSWORD}@cache:6379/0
     ports:
       - "127.0.0.1:\${APP_PORT:-5000}:5000"
-    volumes:
-      - ./:/app
-      - app_data:/app/data
     depends_on:
       db:
         condition: service_healthy
+        restart: true
       cache:
         condition: service_healthy
+        restart: true
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+          ignore:
+            - .venv/
+            - data/
+            - .git/
+        - action: rebuild
+          path: ${2:requirements.txt}
     restart: unless-stopped
-    networks:
-      - appnet
 
   db:
-    image: mysql:8.4
-    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
-    env_file:
-      - .env
+    # 9.7 is the current LTS. Use mysql:8.4 if a client still needs mysql_native_password.
+    # utf8mb4 / utf8mb4_0900_ai_ci are already the defaults.
+    image: mysql:9.7
     environment:
-      MYSQL_DATABASE: \${MYSQL_DATABASE}
-      MYSQL_USER: \${MYSQL_USER}
-      MYSQL_PASSWORD: \${MYSQL_PASSWORD}
-      MYSQL_ROOT_PASSWORD: \${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: \${MYSQL_DATABASE:?set MYSQL_DATABASE in .env}
+      MYSQL_USER: \${MYSQL_USER:?set MYSQL_USER in .env}
+      MYSQL_PASSWORD: \${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: \${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
     ports:
       - "127.0.0.1:\${MYSQL_PORT:-3306}:3306"
     volumes:
       - db_data:/var/lib/mysql
       # - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ['CMD-SHELL', 'mysqladmin ping -h 127.0.0.1 -u root -p"\$\$MYSQL_ROOT_PASSWORD" --silent']
+      # TCP on 127.0.0.1 only answers once init is done (the init server skips networking)
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root --password=\\"\$\$MYSQL_ROOT_PASSWORD\\" --silent"]
       interval: 10s
       timeout: 5s
-      retries: 10
-      start_period: 30s
+      retries: 5
+      start_period: 60s
+      start_interval: 2s
     restart: unless-stopped
-    networks:
-      - appnet
 
   cache:
-    image: redis:7-alpine
-    command: ["redis-server", "--appendonly", "yes", "--requirepass", "\${REDIS_PASSWORD}"]
-    env_file:
-      - .env
+    image: redis:8-alpine
+    # Password comes from the environment, so it is not stored in the container's command
+    command: ["sh", "-c", "exec redis-server --appendonly yes --requirepass \\"\$\$REDIS_PASSWORD\\""]
+    environment:
+      REDIS_PASSWORD: \${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}
+      REDISCLI_AUTH: \${REDIS_PASSWORD}
     ports:
       - "127.0.0.1:\${REDIS_PORT:-6379}:6379"
     volumes:
       - cache_data:/data
     healthcheck:
-      test: ['CMD-SHELL', 'redis-cli -a "\$\$REDIS_PASSWORD" ping | grep -q PONG']
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
       interval: 10s
-      timeout: 5s
+      timeout: 3s
       retries: 5
+      start_period: 10s
+      start_interval: 1s
     restart: unless-stopped
-    networks:
-      - appnet
+
+  swagger:
+    # Swagger UI for the API spec. Start it with: docker compose --profile docs up
+    image: docker.swagger.io/swaggerapi/swagger-ui
+    profiles: [docs]
+    environment:
+      SWAGGER_JSON: /spec/$9
+      # Or load a live spec served by the app instead of the file:
+      # SWAGGER_JSON_URL: http://localhost:\${APP_PORT:-5000}/openapi.json
+      # BASE_URL: /docs
+    volumes:
+      - ./docs:/spec:ro
+    ports:
+      - "127.0.0.1:\${SWAGGER_PORT:-8081}:8080"
+    restart: unless-stopped
 
 volumes:
   db_data:
-  app_data:
   cache_data:
-
-networks:
-  appnet:
-    driver: bridge
 $0

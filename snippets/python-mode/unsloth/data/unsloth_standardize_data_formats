@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: unsloth_standardize_data_formats — auto-standardize many chat formats to role/content
+# key: unsloth_standardize_data_formats
+# group: unsloth.data
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from unsloth.chat_templates import standardize_data_formats
+
+dataset = standardize_data_formats(dataset)
+$0

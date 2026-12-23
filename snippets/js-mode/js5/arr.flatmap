@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.flatmap - flatMap
+# key: arr.flatmap
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:tags} = ${2:posts}.flatMap((${3:post}) => ${4:post.tags});

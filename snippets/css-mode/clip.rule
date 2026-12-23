@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: clip.rule - clip-rule
+# key: clip.rule
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+clip-rule: ${1:$$(yas-choose-value '("nonzero" "evenodd"))};

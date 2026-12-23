@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_timm_push_to_hub — push timm model to Hub
+# key: hf_timm_push_to_hub
+# group: huggingface.timm
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import timm
+
+timm.models.push_to_hub(${1:model}, "${2:username/my-timm-model}", model_config=dict(label_names=${3:labels}))$0

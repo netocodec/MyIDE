@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: dom.parse - parse an HTML string (inert document)
+# key: dom.parse
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const doc = new DOMParser().parseFromString(${1:html}, "text/html");
+const ${2:title} = doc.querySelector("${3:title}")?.textContent;

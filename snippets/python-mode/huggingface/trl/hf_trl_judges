@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_trl_judges — TRL judges (pairwise/rank)
+# key: hf_trl_judges
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import ${1:$$(yas-choose-value '("PairRMJudge" "HfPairwiseJudge" "OpenAIPairwiseJudge" "AllTrueJudge"))}
+# newer TRL: from trl.experimental.judges import ...
+
+${2:judge} = $1()
+${3:best_idx} = $2.judge(
+    prompts=[${4:"What is the capital of France?"}],
+    completions=[[${5:"Paris", "Lyon"}]],
+)$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.translate - translate attribute
+# key: attr.translate
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+translate="${1:no}"

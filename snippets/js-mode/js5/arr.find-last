@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.find-last - findLast
+# key: arr.find-last
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:found} = ${2:items}.findLast((${3:item}) => ${4:item.done});

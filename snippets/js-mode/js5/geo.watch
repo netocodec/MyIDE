@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: geo.watch - follow the position
+# key: geo.watch
+# group: device
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const watchId = navigator.geolocation.watchPosition(
+  ({ coords }) => {
+    $0
+  },
+  (error) => console.warn(error.message),
+  { enableHighAccuracy: true },
+);
+// navigator.geolocation.clearWatch(watchId);

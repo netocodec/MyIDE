@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: fn.recursive - recursive function
+# key: fn.recursive
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+function ${1:factorial}(n) {
+  if (n <= 1) return 1;
+  return n * $1(n - 1);
+}

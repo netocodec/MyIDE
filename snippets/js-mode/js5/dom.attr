@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: dom.attr - set or toggle attribute
+# key: dom.attr
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:element}.setAttribute("${2:aria-expanded}", ${3:"true"});

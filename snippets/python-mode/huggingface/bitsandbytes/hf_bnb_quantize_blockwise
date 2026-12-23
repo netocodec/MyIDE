@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_bnb_quantize_blockwise — functional quantize/dequantize 4bit
+# key: hf_bnb_quantize_blockwise
+# group: huggingface.bitsandbytes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import bitsandbytes.functional as F
+
+${1:q}, ${2:state} = F.quantize_4bit(${3:tensor}, quant_type="${4:nf4}")
+${5:restored} = F.dequantize_4bit($1, $2)$0

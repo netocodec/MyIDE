@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: date.diff-days - difference in days
+# key: date.diff-days
+# group: strings, numbers, dates and Intl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const diffDays = (from, to) => Math.round((to - from) / 86_400_000);

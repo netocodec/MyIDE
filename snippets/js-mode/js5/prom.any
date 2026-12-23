@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: prom.any - first success
+# key: prom.any
+# group: promises and timers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:fastest} = await Promise.any(${2:promises});

@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_image_classification — Image classification pipeline
+# key: hf_pipeline_image_classification
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "image-classification",
+    model="${2:google/vit-base-patch16-224}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+${4:preds} = $1("${5:https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/pipeline-cat-chonk.jpeg}", top_k=${6:5})
+print($4)
+$0

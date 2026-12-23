@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: math.depth - math-depth [new]
+# key: math.depth
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+math-depth: ${1:auto-add};

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: at.scope - @scope [new]
+# key: at.scope
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@scope (${1:.card}) to (${2:.card-content}) {
+  :scope {
+    $0
+  }
+}

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_evaluate_bleu — BLEU / sacreBLEU
+# key: hf_evaluate_bleu
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import evaluate
+
+${1:bleu} = evaluate.load("${2:$$(yas-choose-value '("sacrebleu" "bleu" "google_bleu"))}")
+$1.compute(predictions=${3:["hello there general kenobi"]}, references=${4:[["hello there general kenobi"]]})
+$0

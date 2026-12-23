@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: unsloth_wandb — Weights & Biases logging setup
+# key: unsloth_wandb
+# group: unsloth.training
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import os
+import wandb
+
+os.environ["WANDB_PROJECT"] = "${1:unsloth-finetune}"
+os.environ["WANDB_LOG_MODEL"] = "${2:false}"
+wandb.login(key=os.environ.get("WANDB_API_KEY"))
+# then set report_to="wandb", run_name="${3:run-1}" in SFTConfig
+$0

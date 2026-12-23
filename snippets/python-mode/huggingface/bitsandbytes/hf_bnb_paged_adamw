@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_bnb_paged_adamw — paged AdamW (32-bit states, paged to CPU)
+# key: hf_bnb_paged_adamw
+# group: huggingface.bitsandbytes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import bitsandbytes as bnb
+
+${1:optimizer} = bnb.optim.PagedAdamW(${2:model}.parameters(), lr=${3:2e-4}, optim_bits=${4:32})$0

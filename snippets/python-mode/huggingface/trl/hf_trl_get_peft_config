@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_trl_get_peft_config — get_peft_config from ModelConfig
+# key: hf_trl_get_peft_config
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import ModelConfig, get_peft_config
+
+${1:model_args} = ModelConfig(
+    model_name_or_path="${2:model-id}",
+    use_peft=True,
+    lora_r=${3:16},
+    lora_alpha=${4:32},
+    lora_target_modules=${5:"all-linear"},
+    load_in_4bit=${6:False},
+)
+${7:peft_config} = get_peft_config($1)$0

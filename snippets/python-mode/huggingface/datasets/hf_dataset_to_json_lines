@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_to_json_lines — export to JSON lines
+# key: hf_dataset_to_json_lines
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:dataset}.to_json("${2:data.jsonl}", orient="records", lines=True${3:, force_ascii=False})
+$0

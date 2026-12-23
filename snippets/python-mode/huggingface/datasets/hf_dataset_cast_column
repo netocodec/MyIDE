@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_cast_column — cast one column to another feature type
+# key: hf_dataset_cast_column
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import ${1:Value}
+
+${2:dataset} = $2.cast_column("${3:label}", $1("${4:int64}"))
+$0

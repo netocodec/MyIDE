@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: anim.slide-up - slide up
+# key: anim.slide-up
+# group: animation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+animation: slide-up ${1:400ms} cubic-bezier(0.22, 1, 0.36, 1) both;
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    translate: 0 ${2:1.5rem};
+  }
+}

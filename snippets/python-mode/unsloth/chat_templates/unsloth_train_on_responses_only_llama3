@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: unsloth_train_on_responses_only_llama3 — train_on_responses_only preset for llama3
+# key: unsloth_train_on_responses_only_llama3
+# group: unsloth.chat_templates
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from unsloth.chat_templates import train_on_responses_only
+
+trainer = train_on_responses_only(
+    ${1:trainer},
+    instruction_part="<|start_header_id|>user<|end_header_id|>\n\n",
+    response_part="<|start_header_id|>assistant<|end_header_id|>\n\n",
+)
+$0

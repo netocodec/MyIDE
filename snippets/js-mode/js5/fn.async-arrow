@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: fn.async-arrow - async arrow function
+# key: fn.async-arrow
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:name} = async (${2:params}) => {
+  $0
+};

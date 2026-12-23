@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: vertical.align - vertical-align
+# key: vertical.align
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+vertical-align: ${1:middle};

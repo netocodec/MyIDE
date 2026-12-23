@@ -1,0 +1,80 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_image_classification — Complete script: image classification (ViT/ConvNeXt) with torchvision augmentations
+# key: hf_finetune_image_classification
+# group: huggingface.finetune.vision
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Image classification fine-tuning with AutoModelForImageClassification."""
+import numpy as np
+import torch
+import evaluate
+from datasets import load_dataset
+from torchvision.transforms import (
+    CenterCrop, Compose, Normalize, RandomHorizontalFlip, RandomResizedCrop, Resize, ToTensor,
+)
+from transformers import AutoImageProcessor, AutoModelForImageClassification, Trainer, TrainingArguments
+
+MODEL_ID = "${1:google/vit-base-patch16-224-in21k}"
+DATASET_ID = "${2:food101}"                 # or load_dataset("imagefolder", data_dir="path/")
+IMAGE_COL, LABEL_COL = "${3:image}", "${4:label}"
+OUTPUT_DIR = "${5:outputs/image-cls}"
+
+dataset = load_dataset(DATASET_ID)
+if "validation" not in dataset:
+    split = dataset["train"].train_test_split(test_size=0.1, seed=42, stratify_by_column=LABEL_COL)
+    dataset["train"], dataset["validation"] = split["train"], split["test"]
+labels = dataset["train"].features[LABEL_COL].names
+id2label, label2id = dict(enumerate(labels)), {l: i for i, l in enumerate(labels)}
+
+processor = AutoImageProcessor.from_pretrained(MODEL_ID)
+size = processor.size.get("shortest_edge") or (processor.size["height"], processor.size["width"])
+normalize = Normalize(mean=processor.image_mean, std=processor.image_std)
+train_tf = Compose([RandomResizedCrop(size), RandomHorizontalFlip(), ToTensor(), normalize])
+eval_tf = Compose([Resize(size), CenterCrop(size), ToTensor(), normalize])
+
+def apply_train(batch):
+    batch["pixel_values"] = [train_tf(img.convert("RGB")) for img in batch[IMAGE_COL]]
+    return batch
+
+def apply_eval(batch):
+    batch["pixel_values"] = [eval_tf(img.convert("RGB")) for img in batch[IMAGE_COL]]
+    return batch
+
+dataset["train"].set_transform(apply_train)       # on-the-fly transforms
+dataset["validation"].set_transform(apply_eval)
+
+def collate_fn(examples):
+    return {
+        "pixel_values": torch.stack([e["pixel_values"] for e in examples]),
+        "labels": torch.tensor([e[LABEL_COL] for e in examples]),
+    }
+
+model = AutoModelForImageClassification.from_pretrained(
+    MODEL_ID, num_labels=len(labels), id2label=id2label, label2id=label2id,
+    ignore_mismatched_sizes=True,                 # replace a pretrained classifier head
+)
+
+accuracy = evaluate.load("accuracy")
+def compute_metrics(p):
+    return accuracy.compute(predictions=np.argmax(p.predictions, axis=1), references=p.label_ids)
+
+trainer = Trainer(
+    model=model,
+    args=TrainingArguments(
+        output_dir=OUTPUT_DIR, num_train_epochs=${6:5}, learning_rate=${7:5e-5},
+        per_device_train_batch_size=${8:32}, per_device_eval_batch_size=64,
+        gradient_accumulation_steps=2, warmup_ratio=0.1, bf16=True,
+        eval_strategy="epoch", save_strategy="epoch", load_best_model_at_end=True,
+        metric_for_best_model="accuracy", logging_steps=20,
+        remove_unused_columns=False,              # keep the image column for set_transform
+        dataloader_num_workers=4, report_to="none",
+    ),
+    train_dataset=dataset["train"],
+    eval_dataset=dataset["validation"],
+    processing_class=processor,
+    data_collator=collate_fn,
+    compute_metrics=compute_metrics,
+)
+trainer.train()
+trainer.save_model(OUTPUT_DIR)
+$0

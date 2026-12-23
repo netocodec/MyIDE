@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: comp.input - text field
+# key: comp.input
+# group: components
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:.input} {
+  inline-size: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid ${2:#8a8f98};
+  border-radius: 0.5rem;
+  background: Field;
+  color: FieldText;
+  font: inherit;
+
+  &:focus-visible {
+    outline: 2px solid ${3:#4f46e5};
+    outline-offset: 1px;
+  }
+
+  &:user-invalid {
+    border-color: ${4:#dc2626};
+  }
+}

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: view.transition-class - view-transition-class [new]
+# key: view.transition-class
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+view-transition-class: ${1:card};

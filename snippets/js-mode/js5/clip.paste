@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: clip.paste - read text (the browser may ask)
+# key: clip.paste
+# group: device
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:text} = await navigator.clipboard.readText();

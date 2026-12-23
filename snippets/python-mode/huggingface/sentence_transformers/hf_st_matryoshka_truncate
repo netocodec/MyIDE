@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_st_matryoshka_truncate — Matryoshka: truncate embedding dims
+# key: hf_st_matryoshka_truncate
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers import SentenceTransformer
+
+${1:model} = SentenceTransformer("${2:nomic-ai/nomic-embed-text-v1.5}", trust_remote_code=True, truncate_dim=${3:256})
+${4:emb} = $1.encode(${5:texts}, normalize_embeddings=True)
+# or temporarily: with $1.truncate_sentence_embeddings(128): ...$0

@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_peft_prompt_tuning_config — PromptTuningConfig
+# key: hf_peft_prompt_tuning_config
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import PromptTuningConfig, PromptTuningInit, TaskType, get_peft_model
+
+${1:peft_config} = PromptTuningConfig(
+    task_type=TaskType.CAUSAL_LM,
+    prompt_tuning_init=PromptTuningInit.${2:$$(yas-choose-value '("TEXT" "RANDOM"))},
+    num_virtual_tokens=${3:8},
+    prompt_tuning_init_text="${4:Classify if the tweet is a complaint or not:}",
+    tokenizer_name_or_path="${5:model-id}",
+)
+${6:model} = get_peft_model(${7:model}, $1)$0

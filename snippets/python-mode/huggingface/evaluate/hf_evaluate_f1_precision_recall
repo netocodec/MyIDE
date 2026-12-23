@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_evaluate_f1_precision_recall — f1/precision/recall with averaging
+# key: hf_evaluate_f1_precision_recall
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import evaluate
+
+f1 = evaluate.load("f1")
+precision = evaluate.load("precision")
+recall = evaluate.load("recall")
+avg = "${1:$$(yas-choose-value '("macro" "micro" "weighted" "binary"))}"
+results = dict(
+    **f1.compute(predictions=${2:preds}, references=${3:labels}, average=avg),
+    **precision.compute(predictions=$2, references=$3, average=avg),
+    **recall.compute(predictions=$2, references=$3, average=avg),
+)
+$0

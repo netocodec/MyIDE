@@ -1,0 +1,52 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_distillation_gkd — Complete script: knowledge distillation teacher -> student with TRL GKDTrainer
+# key: hf_finetune_distillation_gkd
+# group: huggingface.finetune.llm
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Generalized Knowledge Distillation (on-policy). Teacher and student must share a tokenizer."""
+from datasets import load_dataset
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+try:
+    from trl import GKDConfig, GKDTrainer
+except ImportError:  # newer TRL moved GKD to experimental
+    from trl.experimental.gkd import GKDConfig, GKDTrainer
+
+STUDENT_ID = "${1:Qwen/Qwen2.5-0.5B-Instruct}"
+TEACHER_ID = "${2:Qwen/Qwen2.5-7B-Instruct}"
+DATASET_ID = "${3:trl-lib/chatbot_arena_completions}"   # "messages" column
+OUTPUT_DIR = "${4:outputs/gkd}"
+
+tokenizer = AutoTokenizer.from_pretrained(STUDENT_ID)
+if tokenizer.pad_token is None:
+    tokenizer.pad_token = tokenizer.eos_token
+student = AutoModelForCausalLM.from_pretrained(STUDENT_ID, dtype="bfloat16")
+teacher = AutoModelForCausalLM.from_pretrained(TEACHER_ID, dtype="bfloat16", device_map="auto")
+dataset = load_dataset(DATASET_ID)
+
+args = GKDConfig(
+    output_dir=OUTPUT_DIR,
+    lmbda=${5:0.5},          # fraction of on-policy (student-generated) batches
+    beta=${6:0.5},           # 0 = forward KL, 1 = reverse KL, between = generalized JSD
+    temperature=0.9,
+    max_new_tokens=256,
+    per_device_train_batch_size=4,
+    gradient_accumulation_steps=4,
+    learning_rate=${7:5e-6},
+    num_train_epochs=1,
+    bf16=True,
+    logging_steps=10,
+    report_to="none",
+)
+trainer = GKDTrainer(
+    model=student,
+    teacher_model=teacher,
+    args=args,
+    train_dataset=dataset["train"],
+    eval_dataset=dataset.get("test"),
+    processing_class=tokenizer,
+)
+trainer.train()
+trainer.save_model(OUTPUT_DIR)
+$0

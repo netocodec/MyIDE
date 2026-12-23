@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_generator_seed — reproducible generator(s)
+# key: hf_diffusers_generator_seed
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+
+${1:generator} = torch.Generator(device="${2:cuda}").manual_seed(${3:0})
+# batch of seeds: [torch.Generator("cuda").manual_seed(i) for i in range(4)]$0

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: util.truncate - one line with ellipsis
+# key: util.truncate
+# group: utilities
+# expand-env: ((yas-indent-line 'fixed))
+# --
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;

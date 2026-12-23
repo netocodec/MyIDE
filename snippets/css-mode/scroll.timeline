@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: scroll.timeline - scroll-timeline [new]
+# key: scroll.timeline
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+scroll-timeline: ${1:--scroller block};

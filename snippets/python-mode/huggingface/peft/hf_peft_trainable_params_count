@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_peft_trainable_params_count — count trainable params manually
+# key: hf_peft_trainable_params_count
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+trainable = sum(p.numel() for p in ${1:model}.parameters() if p.requires_grad)
+total = sum(p.numel() for p in $1.parameters())
+print(f"trainable: {trainable:,} / total: {total:,} ({100 * trainable / total:.4f}%)")$0

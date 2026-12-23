@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: font.palette - font-palette
+# key: font.palette
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+font-palette: ${1:dark};

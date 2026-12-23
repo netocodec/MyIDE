@@ -1,0 +1,68 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_multilabel_classification — Complete script: multi-label text classification (BCE, sigmoid)
+# key: hf_finetune_multilabel_classification
+# group: huggingface.finetune.nlp
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Multi-label classification: each example can have several labels (problem_type=multi_label_classification)."""
+import numpy as np
+from datasets import load_dataset
+from sklearn.metrics import f1_score
+from transformers import (
+    AutoModelForSequenceClassification, AutoTokenizer, DataCollatorWithPadding,
+    Trainer, TrainingArguments,
+)
+
+MODEL_ID = "${1:FacebookAI/roberta-base}"
+DATASET_ID, DATASET_CONFIG = "${2:google-research-datasets/go_emotions}", "${3:simplified}"
+TEXT_COL, LABELS_COL = "${4:text}", "${5:labels}"   # LABELS_COL: list of label ids per example
+OUTPUT_DIR = "${6:outputs/multilabel}"
+
+dataset = load_dataset(DATASET_ID, DATASET_CONFIG)
+label_names = dataset["train"].features[LABELS_COL].feature.names
+num_labels = len(label_names)
+
+tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+def preprocess(batch):
+    enc = tokenizer(batch[TEXT_COL], truncation=True, max_length=${7:128})
+    multi_hot = np.zeros((len(batch[TEXT_COL]), num_labels), dtype=np.float32)
+    for i, ids in enumerate(batch[LABELS_COL]):
+        multi_hot[i, ids] = 1.0
+    enc["labels"] = multi_hot.tolist()    # float labels -> BCEWithLogitsLoss
+    return enc
+
+tokenized = dataset.map(preprocess, batched=True, remove_columns=dataset["train"].column_names)
+
+model = AutoModelForSequenceClassification.from_pretrained(
+    MODEL_ID,
+    num_labels=num_labels,
+    problem_type="multi_label_classification",
+    id2label=dict(enumerate(label_names)),
+    label2id={l: i for i, l in enumerate(label_names)},
+)
+
+def compute_metrics(p):
+    probs = 1 / (1 + np.exp(-p.predictions))
+    preds = (probs >= ${8:0.5}).astype(int)
+    return {
+        "f1_micro": f1_score(p.label_ids, preds, average="micro", zero_division=0),
+        "f1_macro": f1_score(p.label_ids, preds, average="macro", zero_division=0),
+    }
+
+trainer = Trainer(
+    model=model,
+    args=TrainingArguments(
+        output_dir=OUTPUT_DIR, num_train_epochs=${9:3}, learning_rate=2e-5,
+        per_device_train_batch_size=32, per_device_eval_batch_size=64, bf16=True,
+        eval_strategy="epoch", save_strategy="epoch", load_best_model_at_end=True,
+        metric_for_best_model="f1_micro", logging_steps=50, report_to="none",
+    ),
+    train_dataset=tokenized["train"],
+    eval_dataset=tokenized["validation"],
+    processing_class=tokenizer,
+    data_collator=DataCollatorWithPadding(tokenizer),
+    compute_metrics=compute_metrics,
+)
+trainer.train()
+trainer.save_model(OUTPUT_DIR)
+$0

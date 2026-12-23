@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: mod.import-json - JSON import [new]
+# key: mod.import-json
+# group: classes and modules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import ${1:data} from "${2:./data.json}" with { type: "json" };

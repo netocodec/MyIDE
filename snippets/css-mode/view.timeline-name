@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: view.timeline-name - view-timeline-name [new]
+# key: view.timeline-name
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+view-timeline-name: ${1:--card};

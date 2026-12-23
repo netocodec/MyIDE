@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: form.upload - file upload form
+# key: form.upload
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<form action="${1:/upload}" method="post" enctype="multipart/form-data">
+  <label for="files">${2:Files}</label>
+  <input type="file" id="files" name="files" multiple required />
+  <button type="submit">${3:Upload}</button>
+</form>

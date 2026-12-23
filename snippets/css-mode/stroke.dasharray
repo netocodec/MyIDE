@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: stroke.dasharray - stroke-dasharray
+# key: stroke.dasharray
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+stroke-dasharray: ${1:4 2};

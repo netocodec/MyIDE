@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_trl_extract_prompt — extract shared prompt from chosen/rejected
+# key: hf_trl_extract_prompt
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import extract_prompt
+
+${1:dataset} = $1.map(extract_prompt)$0

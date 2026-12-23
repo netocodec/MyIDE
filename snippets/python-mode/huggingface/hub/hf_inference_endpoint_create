@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: hf_inference_endpoint_create — create and use a dedicated Inference Endpoint
+# key: hf_inference_endpoint_create
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import create_inference_endpoint
+
+endpoint = create_inference_endpoint(
+    "${1:my-endpoint}",
+    repository="${2:username/my-model}",
+    framework="pytorch",
+    task="${3:text-generation}",
+    accelerator="${4:gpu}",
+    vendor="${5:aws}",
+    region="${6:us-east-1}",
+    type="${7:protected}",
+    instance_size="${8:x1}",
+    instance_type="${9:nvidia-a10g}",
+    ${10:min_replica=0, max_replica=1,}
+)
+endpoint.wait()
+print(endpoint.client.text_generation("${11:Hello}"))
+$0

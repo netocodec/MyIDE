@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: contain.intrinsic-block-size - contain-intrinsic-block-size
+# key: contain.intrinsic-block-size
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+contain-intrinsic-block-size: ${1:auto 300px};

@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hist.push - pushState and popstate
+# key: hist.push
+# group: URL and navigation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+history.pushState({ ${1:view} }, "", "${2:/path}");
+window.addEventListener("popstate", (event) => {
+  ${0:render(event.state);}
+});

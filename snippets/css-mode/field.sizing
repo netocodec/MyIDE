@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: field.sizing - field-sizing [new]
+# key: field.sizing
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+field-sizing: ${1:$$(yas-choose-value '("content" "fixed"))};

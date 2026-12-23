@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.spliced - copy with items removed or inserted
+# key: arr.spliced
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:updated} = ${2:items}.toSpliced(${3:start}, ${4:1});

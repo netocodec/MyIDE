@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_main_process_first — run dataset processing on main process first
+# key: hf_accelerate_main_process_first
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with ${1:accelerator}.main_process_first():
+    ${2:dataset} = $2.map(${3:tokenize_fn}, batched=True, remove_columns=$2.column_names)$0

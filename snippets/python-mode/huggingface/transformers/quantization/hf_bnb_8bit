@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_bnb_8bit — BitsAndBytesConfig 8-bit (LLM.int8) + load
+# key: hf_bnb_8bit
+# group: huggingface.transformers.quantization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoModelForCausalLM, BitsAndBytesConfig
+
+${1:bnb_config} = BitsAndBytesConfig(
+    load_in_8bit=True,
+    llm_int8_threshold=${2:6.0},
+    llm_int8_skip_modules=${3:None},
+    llm_int8_enable_fp32_cpu_offload=${4:False},
+)
+${5:model} = AutoModelForCausalLM.from_pretrained("${6:model-id}", quantization_config=$1, device_map="auto")
+$0

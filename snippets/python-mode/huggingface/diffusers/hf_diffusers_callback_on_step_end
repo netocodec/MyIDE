@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_callback_on_step_end — callback_on_step_end (inspect/modify latents)
+# key: hf_diffusers_callback_on_step_end
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def ${1:on_step_end}(pipe, step_index, timestep, callback_kwargs):
+    latents = callback_kwargs["latents"]
+    ${2:print(step_index, timestep, latents.shape)}
+    return callback_kwargs
+
+${3:image} = ${4:pipe}("${5:prompt}", callback_on_step_end=$1, callback_on_step_end_tensor_inputs=["latents"]).images[0]$0

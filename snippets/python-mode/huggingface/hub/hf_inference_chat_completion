@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_inference_chat_completion — chat completion via InferenceClient
+# key: hf_inference_chat_completion
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import InferenceClient
+
+client = InferenceClient(provider="${1:auto}")
+${2:response} = client.chat_completion(
+    model="${3:meta-llama/Llama-3.1-8B-Instruct}",
+    messages=[
+        dict(role="system", content="${4:You are a helpful assistant.}"),
+        dict(role="user", content="${5:Hello!}"),
+    ],
+    max_tokens=${6:512},
+    temperature=${7:0.7},
+)
+print($2.choices[0].message.content)
+$0

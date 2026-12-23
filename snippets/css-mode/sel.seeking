@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sel.seeking - video:seeking [new]
+# key: sel.seeking
+# group: css selectors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:video}:seeking {
+  $0
+}

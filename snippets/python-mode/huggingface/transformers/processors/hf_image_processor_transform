@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_image_processor_transform — Image processor as on-the-fly dataset transform
+# key: hf_image_processor_transform
+# group: huggingface.transformers.processors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def ${1:transforms}(examples):
+    inputs = ${2:image_processor}([img.convert("RGB") for img in examples["${3:image}"]], return_tensors="pt")
+    inputs["labels"] = examples["${4:label}"]
+    return inputs
+
+${5:dataset} = $5.with_transform($1)
+$0

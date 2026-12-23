@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_write_basic_config — write default config programmatically
+# key: hf_accelerate_write_basic_config
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from accelerate.utils import write_basic_config
+
+write_basic_config(mixed_precision="${1:bf16}")$0

@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_cast_image — cast a path column to Image feature
+# key: hf_dataset_cast_image
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import Image
+
+${1:dataset} = $1.cast_column("${2:image}", Image(${3:decode=True}))
+$0

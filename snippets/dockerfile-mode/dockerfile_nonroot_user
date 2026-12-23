@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: dockerfile_nonroot_user - create and switch to a non-root user
+# key: dockerfile_nonroot_user
+# group: dockerfile/blocks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+ARG UID=${1:10001}
+RUN useradd --uid \${UID} --no-create-home --shell /usr/sbin/nologin ${2:app}
+USER $2
+$0

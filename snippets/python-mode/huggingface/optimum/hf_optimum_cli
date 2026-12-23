@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_optimum_cli — optimum-cli commands (comment)
+# key: hf_optimum_cli
+# group: huggingface.optimum
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# optimum-cli export onnx --model ${1:model-id} ${2:onnx_out}/
+# optimum-cli export onnx --model $1 --task text-generation-with-past --optimize O3 $2/
+# optimum-cli onnxruntime quantize --onnx_model $2 --avx512 -o ${3:quantized}/
+# optimum-cli onnxruntime optimize --onnx_model $2 -O2 -o ${4:optimized}/
+# optimum-cli export openvino --model $1 --weight-format int4 ${5:ov_model}/
+# optimum-cli export tflite --model $1 --sequence_length 128 ${6:tflite_out}/$0

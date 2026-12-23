@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_autotokenizer — AutoTokenizer.from_pretrained
+# key: hf_autotokenizer
+# group: huggingface.transformers.auto
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoTokenizer
+
+${1:tokenizer} = AutoTokenizer.from_pretrained(
+    "${2:model-id}",
+    use_fast=${3:True},
+    padding_side="${4:$$(yas-choose-value '("right" "left"))}",
+    trust_remote_code=${5:False},
+)
+if $1.pad_token is None:
+    $1.pad_token = $1.eos_token
+$0

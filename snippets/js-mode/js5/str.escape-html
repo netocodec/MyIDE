@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: str.escape-html - escape text for HTML
+# key: str.escape-html
+# group: strings, numbers, dates and Intl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const escapeHtml = (text) =>
+  text.replace(
+    /[&<>"']/g,
+    (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char],
+  );

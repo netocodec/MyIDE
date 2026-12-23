@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: at.media-landscape - @media orientation
+# key: at.media-landscape
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@media (orientation: ${1:landscape}) {
+  $0
+}

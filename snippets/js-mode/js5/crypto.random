@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: crypto.random - random token
+# key: crypto.random
+# group: security
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const bytes = crypto.getRandomValues(new Uint8Array(${1:32}));
+const token = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");

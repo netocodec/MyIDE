@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: flex.shrink - flex-shrink
+# key: flex.shrink
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+flex-shrink: ${1:0};

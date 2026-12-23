@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_inference_tasks — other InferenceClient tasks
+# key: hf_inference_tasks
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import InferenceClient
+
+client = InferenceClient(provider="${1:hf-inference}")
+client.text_classification("${2:I love this!}", model="${3:distilbert/distilbert-base-uncased-finetuned-sst-2-english}")
+client.token_classification("${4:My name is Sarah}", model="${5:dslim/bert-base-NER}")
+client.summarization("${6:long text}", model="${7:facebook/bart-large-cnn}")
+client.translation("${8:Hello}", model="${9:Helsinki-NLP/opus-mt-en-fr}")
+client.question_answering(question="${10:Who?}", context="${11:...}")
+client.zero_shot_classification("${12:text}", candidate_labels=[${13:"a", "b"}])
+client.automatic_speech_recognition("${14:audio.flac}", model="${15:openai/whisper-large-v3}")
+client.image_classification("${16:cat.jpg}")
+client.image_to_text("${17:cat.jpg}")
+client.object_detection("${18:street.jpg}")
+$0

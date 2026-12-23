@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: a.download - download link
+# key: a.download
+# group: links, images and media
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<a href="${1:/file.pdf}" download="${2:file.pdf}">${3:Download}</a>

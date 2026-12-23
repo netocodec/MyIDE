@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.light-dark - light-dark() (needs color-scheme: light dark)
+# key: fn.light-dark
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+light-dark(${1:#fff}, ${2:#111})

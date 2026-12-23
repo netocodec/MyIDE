@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: notif.request - ask for notification permission (call it from a click)
+# key: notif.request
+# group: permissions and notifications
+# expand-env: ((yas-indent-line 'fixed))
+# --
+async function requestNotifications() {
+  // iOS and iPadOS only support this in web apps added to the Home Screen
+  if (!("Notification" in window)) return false;
+  if (Notification.permission === "default") await Notification.requestPermission();
+  return Notification.permission === "granted";
+}

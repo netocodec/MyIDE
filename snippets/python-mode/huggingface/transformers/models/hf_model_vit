@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_model_vit — ViT image classification (with new labels)
+# key: hf_model_vit
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import ViTImageProcessor, ViTForImageClassification
+
+processor = ViTImageProcessor.from_pretrained("${1:google/vit-base-patch16-224-in21k}")
+${2:model} = ViTForImageClassification.from_pretrained(
+    "$1",
+    num_labels=len(${3:labels}),
+    id2label={i: l for i, l in enumerate($3)},
+    label2id={l: i for i, l in enumerate($3)},
+    ignore_mismatched_sizes=True,
+)
+$0

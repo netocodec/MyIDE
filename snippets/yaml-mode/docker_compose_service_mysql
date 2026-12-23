@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: docker_compose_service_mysql - MySQL service block
+# key: docker_compose_service_mysql
+# group: docker compose/services
+# expand-env: ((yas-indent-line 'fixed))
+# --
+db:
+  # 9.7 is the current LTS. Use mysql:8.4 if a client still needs mysql_native_password.
+  # utf8mb4 / utf8mb4_0900_ai_ci are already the defaults.
+  image: mysql:9.7
+  environment:
+    MYSQL_DATABASE: \${MYSQL_DATABASE:?set MYSQL_DATABASE in .env}
+    MYSQL_USER: \${MYSQL_USER:?set MYSQL_USER in .env}
+    MYSQL_PASSWORD: \${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+    MYSQL_ROOT_PASSWORD: \${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+  ports:
+    - "127.0.0.1:\${MYSQL_PORT:-3306}:3306"
+  volumes:
+    - db_data:/var/lib/mysql
+    # - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+  healthcheck:
+    # TCP on 127.0.0.1 only answers once init is done (the init server skips networking)
+    test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root --password=\\"\$\$MYSQL_ROOT_PASSWORD\\" --silent"]
+    interval: 10s
+    timeout: 5s
+    retries: 5
+    start_period: 60s
+    start_interval: 2s
+  restart: unless-stopped
+$0

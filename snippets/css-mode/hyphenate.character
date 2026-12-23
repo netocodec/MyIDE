@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: hyphenate.character - hyphenate-character
+# key: hyphenate.character
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+hyphenate-character: ${1:"-"};

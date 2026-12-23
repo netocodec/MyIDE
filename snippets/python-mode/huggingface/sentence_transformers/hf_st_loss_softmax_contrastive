@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_st_loss_softmax_contrastive — SoftmaxLoss / ContrastiveLoss / OnlineContrastiveLoss
+# key: hf_st_loss_softmax_contrastive
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers import losses
+
+${1:loss} = losses.${2:$$(yas-choose-value '("ContrastiveLoss" "OnlineContrastiveLoss" "SoftmaxLoss" "MSELoss" "MarginMSELoss" "AdaptiveLayerLoss" "Matryoshka2dLoss"))}(${3:model})
+# SoftmaxLoss needs: sentence_embedding_dimension=model.get_sentence_embedding_dimension(), num_labels=3$0

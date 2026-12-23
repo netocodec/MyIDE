@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: util.font-system - system font stack
+# key: util.font-system
+# group: utilities
+# expand-env: ((yas-indent-line 'fixed))
+# --
+font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

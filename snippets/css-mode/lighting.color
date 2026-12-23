@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: lighting.color - lighting-color
+# key: lighting.color
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+lighting-color: ${1:currentColor};

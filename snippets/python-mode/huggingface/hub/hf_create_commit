@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_create_commit — atomic commit with multiple add/delete/copy operations
+# key: hf_create_commit
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import HfApi, CommitOperationAdd, CommitOperationDelete, CommitOperationCopy
+
+operations = [
+    CommitOperationAdd(path_in_repo="${1:weights.safetensors}", path_or_fileobj="${2:./weights.safetensors}"),
+    CommitOperationDelete(path_in_repo="${3:old_file.bin}"),
+    ${4:CommitOperationCopy(src_path_in_repo="${5:a.json}", path_in_repo="${6:b.json}"),}
+]
+HfApi().create_commit(
+    repo_id="${7:username/repo_name}",
+    operations=operations,
+    commit_message="${8:Update files}",
+    ${9:create_pr=False,}
+)
+$0

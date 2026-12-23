@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: loop.await - for await...of
+# key: loop.await
+# group: control flow
+# expand-env: ((yas-indent-line 'fixed))
+# --
+for await (const ${1:chunk} of ${2:stream}) {
+  $0
+}

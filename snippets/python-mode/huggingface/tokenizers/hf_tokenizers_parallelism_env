@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_parallelism_env — silence the tokenizers fork warning
+# key: hf_tokenizers_parallelism_env
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import os
+
+os.environ["TOKENIZERS_PARALLELISM"] = "${1:false}"
+$0

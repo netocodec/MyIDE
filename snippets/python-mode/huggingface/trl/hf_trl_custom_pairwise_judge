@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_trl_custom_pairwise_judge — custom BasePairwiseJudge
+# key: hf_trl_custom_pairwise_judge
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import BasePairwiseJudge
+
+class ${1:LengthJudge}(BasePairwiseJudge):
+    def judge(self, prompts, completions, shuffle_order=True):
+        return [${2:0 if len(a) < len(b) else 1} for a, b in completions]
+$0

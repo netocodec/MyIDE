@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bor.left-color - border-left-color
+# key: bor.left-color
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+border-left-color: ${1:currentColor};

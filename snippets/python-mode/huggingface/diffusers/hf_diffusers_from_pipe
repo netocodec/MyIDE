@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_from_pipe — reuse components across pipelines (from_pipe)
+# key: hf_diffusers_from_pipe
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from diffusers import AutoPipelineForImage2Image
+
+${1:pipe_img2img} = AutoPipelineForImage2Image.from_pipe(${2:pipe_text2img})$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: container.name - container-name
+# key: container.name
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+container-name: ${1:card};

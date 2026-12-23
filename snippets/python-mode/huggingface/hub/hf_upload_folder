@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_upload_folder — upload a folder
+# key: hf_upload_folder
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import upload_folder
+
+upload_folder(
+    folder_path="${1:./output}",
+    repo_id="${2:username/repo_name}",
+    repo_type="${3:model}",
+    path_in_repo="${4:}",
+    allow_patterns=${5:None},          # e.g. ["*.safetensors", "*.json"]
+    ignore_patterns=${6:["checkpoint-*", "*.pt"]},
+    delete_patterns=${7:None},
+    commit_message="${8:Upload folder}",
+    ${9:create_pr=False,}
+)
+$0

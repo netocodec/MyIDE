@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_model_clip — CLIP: image-text similarity / embeddings
+# key: hf_model_clip
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from PIL import Image
+from transformers import CLIPModel, CLIPProcessor
+
+${1:model} = CLIPModel.from_pretrained("${2:openai/clip-vit-base-patch32}")
+processor = CLIPProcessor.from_pretrained("$2")
+image = Image.open("${3:image.jpg}")
+texts = [${4:"a photo of a cat", "a photo of a dog"}]
+inputs = processor(text=texts, images=image, return_tensors="pt", padding=True)
+with torch.no_grad():
+    outputs = $1(**inputs)
+probs = outputs.logits_per_image.softmax(dim=1)
+print(dict(zip(texts, probs[0].tolist())))
+# Embeddings: $1.get_image_features(pixel_values=...), $1.get_text_features(input_ids=...)
+$0

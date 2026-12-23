@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_model_bert — BERT: BertTokenizer + BertModel / heads
+# key: hf_model_bert
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import BertTokenizerFast, ${1:$$(yas-choose-value '("BertModel" "BertForSequenceClassification" "BertForTokenClassification" "BertForQuestionAnswering" "BertForMaskedLM"))}
+
+tokenizer = BertTokenizerFast.from_pretrained("${2:google-bert/bert-base-uncased}")
+${3:model} = $1.from_pretrained("$2")
+inputs = tokenizer("${4:Hello, my dog is cute}", return_tensors="pt")
+with torch.no_grad():
+    outputs = $3(**inputs)
+$0

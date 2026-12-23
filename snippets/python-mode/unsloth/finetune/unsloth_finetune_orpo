@@ -1,0 +1,66 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_orpo — end-to-end: ORPO (single-stage SFT + preference)
+# key: unsloth_finetune_orpo
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Unsloth ORPO: odds-ratio preference optimization, no reference model / SFT stage needed."""
+from unsloth import FastLanguageModel, is_bfloat16_supported
+from datasets import load_dataset
+from trl import ORPOConfig, ORPOTrainer
+
+model, tokenizer = FastLanguageModel.from_pretrained(model_name="${1:unsloth/Meta-Llama-3.1-8B-bnb-4bit}", max_seq_length=${2:2048}, load_in_4bit=True)
+model = FastLanguageModel.get_peft_model(
+    model, r=16, lora_alpha=16, lora_dropout=0, bias="none",
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    use_gradient_checkpointing="unsloth", random_state=3407,
+)
+
+alpaca_prompt = """Below is an instruction that describes a task. Write a response that appropriately completes the request.
+
+### Instruction:
+{}
+
+### Response:
+"""
+EOS_TOKEN = tokenizer.eos_token
+dataset = load_dataset("${3:mlabonne/orpo-dpo-mix-40k}", split="train")
+
+
+def format_prompt(sample):
+    # message-list datasets: take the last user turn as prompt and the last assistant turn as answers
+    return {
+        "prompt": alpaca_prompt.format(sample["chosen"][-2]["content"]),
+        "chosen": sample["chosen"][-1]["content"] + EOS_TOKEN,
+        "rejected": sample["rejected"][-1]["content"] + EOS_TOKEN,
+    }
+
+
+dataset = dataset.map(format_prompt, remove_columns=dataset.column_names)
+
+orpo_trainer = ORPOTrainer(
+    model=model,
+    processing_class=tokenizer,
+    train_dataset=dataset,
+    args=ORPOConfig(
+        beta=${4:0.1},
+        max_length=1024,
+        max_prompt_length=512,
+        max_completion_length=512,
+        per_device_train_batch_size=2,
+        gradient_accumulation_steps=4,
+        optim="adamw_8bit",
+        lr_scheduler_type="linear",
+        max_steps=${5:30},              # or num_train_epochs=1
+        learning_rate=${6:8e-6},
+        logging_steps=1,
+        fp16=not is_bfloat16_supported(),
+        bf16=is_bfloat16_supported(),
+        output_dir="outputs_orpo",
+        report_to="none",
+    ),
+)
+orpo_trainer.train()
+model.save_pretrained("${7:orpo_lora}")
+tokenizer.save_pretrained("$7")
+$0

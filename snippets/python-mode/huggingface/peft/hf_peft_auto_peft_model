@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_peft_auto_peft_model — AutoPeftModelFor* load adapter (auto base)
+# key: hf_peft_auto_peft_model
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import ${1:$$(yas-choose-value '("AutoPeftModelForCausalLM" "AutoPeftModelForSequenceClassification" "AutoPeftModelForSeq2SeqLM" "AutoPeftModelForTokenClassification" "AutoPeftModelForQuestionAnswering" "AutoPeftModelForFeatureExtraction"))}
+
+${2:model} = $1.from_pretrained("${3:adapter-path-or-hub-id}", torch_dtype="auto", device_map="auto")$0

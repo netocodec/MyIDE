@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_peft_model_from_pretrained — load base model + adapter with PeftModel
+# key: hf_peft_model_from_pretrained
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from peft import PeftModel
+
+base_model = AutoModelForCausalLM.from_pretrained("${1:base-model-id}", torch_dtype="auto", device_map="auto")
+tokenizer = AutoTokenizer.from_pretrained("$1")
+${2:model} = PeftModel.from_pretrained(base_model, "${3:path-or-hub-id-of-adapter}", is_trainable=${4:False})$0

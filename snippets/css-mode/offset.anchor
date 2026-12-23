@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: offset.anchor - offset-anchor
+# key: offset.anchor
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+offset-anchor: ${1:center};

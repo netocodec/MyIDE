@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_peft_merge_and_unload — merge LoRA into base and save
+# key: hf_peft_merge_and_unload
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from peft import PeftModel
+import torch
+
+base = AutoModelForCausalLM.from_pretrained("${1:base-model-id}", torch_dtype=torch.${2:bfloat16}, device_map="${3:cpu}")
+${4:model} = PeftModel.from_pretrained(base, "${5:adapter-path}")
+$4 = $4.merge_and_unload(safe_merge=${6:True})
+$4.save_pretrained("${7:merged-model}", safe_serialization=True)
+AutoTokenizer.from_pretrained("$1").save_pretrained("$7")$0

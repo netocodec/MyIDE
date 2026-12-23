@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: animation.composition - animation-composition
+# key: animation.composition
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+animation-composition: ${1:$$(yas-choose-value '("replace" "add" "accumulate"))};

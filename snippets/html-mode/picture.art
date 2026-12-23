@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: picture.art - different image per screen size
+# key: picture.art
+# group: links, images and media
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<picture>
+  <source media="(min-width: ${1:768px})" srcset="${2:wide.jpg}" />
+  <img src="${3:narrow.jpg}" alt="${4:Description}" width="${5:600}" height="${6:800}" />
+</picture>

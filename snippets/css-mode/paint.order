@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: paint.order - paint-order
+# key: paint.order
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+paint-order: ${1:stroke fill};

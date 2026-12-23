@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: unsloth_grpo_config — trl GRPOConfig for Unsloth (+vLLM)
+# key: unsloth_grpo_config
+# group: unsloth.rl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import GRPOConfig
+
+max_prompt_length = ${1:256}
+training_args = GRPOConfig(
+    learning_rate=${2:5e-6},
+    adam_beta1=0.9,
+    adam_beta2=0.99,
+    weight_decay=0.1,
+    warmup_ratio=0.1,
+    lr_scheduler_type="cosine",
+    optim="adamw_8bit",
+    logging_steps=1,
+    per_device_train_batch_size=${3:1},
+    gradient_accumulation_steps=${4:1},      # increase to 4 for smoother training
+    num_generations=${5:6},                  # decrease if out of memory
+    max_prompt_length=max_prompt_length,
+    max_completion_length=${6:max_seq_length - max_prompt_length},
+    temperature=${7:1.0},
+    # num_train_epochs=1,
+    max_steps=${8:250},
+    save_steps=${9:250},
+    max_grad_norm=0.1,
+    report_to="none",
+    output_dir="${10:outputs}",
+    # loss_type="dr_grpo",  # "grpo", "bnpo", "dr_grpo", "dapo", "gspo" variants
+)
+$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: grid.column - grid-column
+# key: grid.column
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+grid-column: ${1:1 / -1};

@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_trl_import — common TRL imports
+# key: hf_trl_import
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import (
+    SFTConfig, SFTTrainer,
+    DPOConfig, DPOTrainer,
+    GRPOConfig, GRPOTrainer,
+    RewardConfig, RewardTrainer,
+    KTOConfig, KTOTrainer,
+)$0

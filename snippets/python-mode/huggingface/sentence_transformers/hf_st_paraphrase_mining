@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_st_paraphrase_mining — paraphrase mining / community detection
+# key: hf_st_paraphrase_mining
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers import util
+
+${1:pairs} = util.paraphrase_mining(${2:model}, ${3:sentences}, top_k=${4:10})
+# clusters = util.community_detection(embeddings, threshold=0.75, min_community_size=10)$0

@@ -1,0 +1,23 @@
+# -*- mode: snippet -*-
+# name: unsloth_generate — chat generation with model.generate
+# key: unsloth_generate
+# group: unsloth.inference
+# expand-env: ((yas-indent-line 'fixed))
+# --
+FastLanguageModel.for_inference(model)
+
+messages = [{"role": "user", "content": "${1:Describe a tall tower in the capital of France.}"}]
+inputs = tokenizer.apply_chat_template(
+    messages, tokenize=True, add_generation_prompt=True, return_tensors="pt", return_dict=True
+).to("cuda")
+outputs = model.generate(
+    **inputs,
+    max_new_tokens=${2:256},
+    temperature=${3:0.7},
+    top_p=${4:0.8},
+    top_k=${5:20},
+    do_sample=True,
+    use_cache=True,
+)
+print(tokenizer.batch_decode(outputs[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)[0])
+$0

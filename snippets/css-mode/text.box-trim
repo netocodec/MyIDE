@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: text.box-trim - text-box-trim [new]
+# key: text.box-trim
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+text-box-trim: ${1:$$(yas-choose-value '("none" "trim-start" "trim-end" "trim-both"))};

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_peft_add_new_adapter — add new trainable adapter from config
+# key: hf_peft_add_new_adapter
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model}.add_adapter("${2:new_adapter}", ${3:lora_config})
+$1.set_adapter("$2")$0

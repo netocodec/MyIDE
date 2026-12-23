@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_snapshot_download — download a whole repo snapshot
+# key: hf_snapshot_download
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import snapshot_download
+
+${1:local_dir} = snapshot_download(
+    repo_id="${2:username/repo_name}",
+    repo_type="${3:model}",
+    revision="${4:main}",
+    allow_patterns=${5:["*.json", "*.safetensors", "tokenizer*"]},
+    ignore_patterns=${6:["*.bin", "*.pt", "*.h5"]},
+    local_dir="${7:./model}",
+    max_workers=${8:8},
+)
+$0

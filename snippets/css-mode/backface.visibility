@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: backface.visibility - backface-visibility
+# key: backface.visibility
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+backface-visibility: ${1:$$(yas-choose-value '("visible" "hidden"))};

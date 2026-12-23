@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_load_dataset — load a dataset from the Hub
+# key: hf_load_dataset
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import load_dataset
+
+${1:dataset} = load_dataset("${2:imdb}")
+print($1)
+$0

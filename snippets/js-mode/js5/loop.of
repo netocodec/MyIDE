@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: loop.of - for...of
+# key: loop.of
+# group: control flow
+# expand-env: ((yas-indent-line 'fixed))
+# --
+for (const ${1:item} of ${2:items}) {
+  $0
+}

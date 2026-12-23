@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: mask.composite - mask-composite
+# key: mask.composite
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+mask-composite: ${1:$$(yas-choose-value '("add" "subtract" "intersect" "exclude"))};

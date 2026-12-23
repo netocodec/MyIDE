@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: prom.all - run in parallel, fail on first error
+# key: prom.all
+# group: promises and timers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const [${1:users}, ${2:posts}] = await Promise.all([${3:getUsers()}, ${4:getPosts()}]);

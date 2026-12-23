@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: script.importmap - import map
+# key: script.importmap
+# group: scripts
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<script type="importmap">
+  {
+    "imports": {
+      "${1:lib}": "${2:/vendor/lib.js}"
+    }
+  }
+</script>

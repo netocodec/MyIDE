@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_generate_return_scores — Generate with scores / logits returned
+# key: hf_generate_return_scores
+# group: huggingface.transformers.generation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:out} = ${2:model}.generate(
+    **${3:inputs},
+    max_new_tokens=${4:64},
+    return_dict_in_generate=True,
+    output_scores=True,
+    output_logits=${5:False},
+)
+transition_scores = $2.compute_transition_scores($1.sequences, $1.scores, normalize_logits=True)
+$0

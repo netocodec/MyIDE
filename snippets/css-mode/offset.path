@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: offset.path - offset-path
+# key: offset.path
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+offset-path: ${1:path("M0 0L100 100")};

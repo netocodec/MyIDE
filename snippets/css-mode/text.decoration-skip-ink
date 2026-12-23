@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: text.decoration-skip-ink - text-decoration-skip-ink
+# key: text.decoration-skip-ink
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+text-decoration-skip-ink: ${1:$$(yas-choose-value '("auto" "all" "none"))};

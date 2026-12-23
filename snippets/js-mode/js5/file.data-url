@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: file.data-url - file to data URL (base64)
+# key: file.data-url
+# group: files
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const toDataUrl = (file) =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });

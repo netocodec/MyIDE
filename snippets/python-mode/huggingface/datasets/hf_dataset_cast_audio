@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_cast_audio — decode/resample audio column
+# key: hf_dataset_cast_audio
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import Audio
+
+${1:dataset} = $1.cast_column("${2:audio}", Audio(sampling_rate=${3:16000}))
+$0

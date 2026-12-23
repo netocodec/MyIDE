@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_peft_lora_config_vision — LoraConfig for ViT image classification
+# key: hf_peft_lora_config_vision
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import LoraConfig
+
+${1:lora_config} = LoraConfig(
+    r=${2:16},
+    lora_alpha=${3:16},
+    target_modules=${4:["query", "value"]},
+    lora_dropout=${5:0.1},
+    bias="none",
+    modules_to_save=${6:["classifier"]},
+)$0

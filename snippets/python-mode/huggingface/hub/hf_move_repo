@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_move_repo — rename/move a repo
+# key: hf_move_repo
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import move_repo
+
+move_repo(from_id="${1:username/old_name}", to_id="${2:username/new_name}", repo_type="${3:model}")
+$0

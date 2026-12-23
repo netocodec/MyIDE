@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_wrap_fast — wrap a tokenizers Tokenizer in PreTrainedTokenizerFast
+# key: hf_tokenizers_wrap_fast
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import PreTrainedTokenizerFast
+
+${1:hf_tokenizer} = PreTrainedTokenizerFast(
+    tokenizer_object=${2:tokenizer},  # or tokenizer_file="tokenizer.json"
+    unk_token="${3:[UNK]}",
+    pad_token="${4:[PAD]}",
+    cls_token="${5:[CLS]}",
+    sep_token="${6:[SEP]}",
+    mask_token="${7:[MASK]}",
+    ${8:model_max_length=${9:512},}
+)
+$1.save_pretrained("${10:my_tokenizer}")
+$0

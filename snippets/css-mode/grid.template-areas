@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: grid.template-areas - grid-template-areas
+# key: grid.template-areas
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+grid-template-areas: ${1:"header header" "sidebar main"};

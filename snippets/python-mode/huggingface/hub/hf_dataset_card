@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_card — create and push a DatasetCard
+# key: hf_dataset_card
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import DatasetCard, DatasetCardData
+
+card_data = DatasetCardData(
+    language="${1:en}",
+    license="${2:mit}",
+    task_categories=[${3:"text-generation"}],
+    pretty_name="${4:My Dataset}",
+    size_categories="${5:10K<n<100K}",
+)
+card = DatasetCard.from_template(card_data, dataset_summary="${6:Summary of the dataset.}")
+card.push_to_hub("${7:username/dataset_name}")
+$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: min.width - min-width
+# key: min.width
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+min-width: ${1:0};

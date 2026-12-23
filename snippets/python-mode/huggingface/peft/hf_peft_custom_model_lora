@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_peft_custom_model_lora — LoRA on custom nn.Module
+# key: hf_peft_custom_model_lora
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch.nn as nn
+from peft import LoraConfig, get_peft_model
+
+class ${1:MLP}(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.seq = nn.Sequential(nn.Linear(${2:20}, 200), nn.ReLU(), nn.Linear(200, ${3:2}))
+
+    def forward(self, x):
+        return self.seq(x)
+
+${4:config} = LoraConfig(target_modules=["seq.0", "seq.2"], modules_to_save=${5:None}, r=${6:8})
+${7:model} = get_peft_model($1(), $4)
+$7.print_trainable_parameters()$0

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: pointer.lock - lock the pointer (needs a user gesture)
+# key: pointer.lock
+# group: events
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:canvas}.addEventListener("click", () => $1.requestPointerLock());
+document.addEventListener("mousemove", (event) => {
+  if (document.pointerLockElement !== $1) return;
+  ${2:look}(event.movementX, event.movementY);
+});

@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_dataset_split — Train/validation/test split (stratified optional)
+# key: hf_finetune_dataset_split
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# Split into train / validation / test
+split = dataset.train_test_split(test_size=${1:0.2}, seed=${2:42})
+# For classification you can stratify: dataset.train_test_split(..., stratify_by_column="label")
+# (requires the column to be a ClassLabel: dataset = dataset.class_encode_column("label"))
+val_test = split["test"].train_test_split(test_size=0.5, seed=$2)
+
+from datasets import DatasetDict
+dataset = DatasetDict(
+    train=split["train"],
+    validation=val_test["train"],
+    test=val_test["test"],
+)
+print(dataset)
+$0

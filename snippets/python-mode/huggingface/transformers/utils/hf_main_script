@@ -1,0 +1,23 @@
+# -*- mode: snippet -*-
+# name: hf_main_script — Training script skeleton with main()
+# key: hf_main_script
+# group: huggingface.transformers.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import logging
+import sys
+
+from transformers import set_seed
+
+logger = logging.getLogger(__name__)
+
+
+def main():
+    logging.basicConfig(format="%(asctime)s - %(levelname)s - %(name)s - %(message)s", handlers=[logging.StreamHandler(sys.stdout)], level=logging.INFO)
+    set_seed(${1:42})
+    ${2:# load data, tokenizer, model, trainer}
+    $0
+
+
+if __name__ == "__main__":
+    main()

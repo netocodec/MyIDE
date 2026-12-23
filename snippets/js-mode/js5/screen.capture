@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: screen.capture - share the screen (desktop browsers, from a click)
+# key: screen.capture
+# group: microphone, camera and screen
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: ${1:false} });
+${2:video}.srcObject = stream;
+stream.getVideoTracks()[0].addEventListener("ended", () => {
+  $0
+});

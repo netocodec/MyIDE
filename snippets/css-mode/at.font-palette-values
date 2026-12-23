@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: at.font-palette-values - @font-palette-values
+# key: at.font-palette-values
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@font-palette-values --${1:brand} {
+  font-family: "${2:Bixa}";
+  base-palette: 0;
+  override-colors: 0 ${3:#ff0066};
+}

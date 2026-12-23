@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: tab.size - tab-size
+# key: tab.size
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+tab-size: ${1:2};

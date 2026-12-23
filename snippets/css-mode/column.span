@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: column.span - column-span
+# key: column.span
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+column-span: ${1:$$(yas-choose-value '("none" "all"))};

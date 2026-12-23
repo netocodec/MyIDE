@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_select — select rows by indices
+# key: hf_dataset_select
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:subset} = ${2:dataset}.select(range(${3:1000}))
+$0

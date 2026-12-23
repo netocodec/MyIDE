@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: animation.duration - animation-duration
+# key: animation.duration
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+animation-duration: ${1:300ms};

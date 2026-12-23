@@ -1,0 +1,45 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_sft_packing — Complete script: SFT with sequence packing (padding-free, BFD) for throughput
+# key: hf_finetune_sft_packing
+# group: huggingface.finetune.llm
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Packing concatenates many short samples into full-length sequences -> far fewer pad tokens.
+TRL >= 0.20 uses "bfd" (best-fit decreasing) packing with position_ids, so samples don't
+attend to each other when using flash attention (padding_free)."""
+import torch
+from datasets import load_dataset
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from trl import SFTConfig, SFTTrainer
+
+MODEL_ID = "${1:Qwen/Qwen2.5-0.5B}"
+DATASET_ID = "${2:trl-lib/Capybara}"
+OUTPUT_DIR = "${3:outputs/sft-packed}"
+
+tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+model = AutoModelForCausalLM.from_pretrained(
+    MODEL_ID,
+    dtype=torch.bfloat16,
+    attn_implementation="${4:flash_attention_2}",  # required to avoid cross-sample attention
+)
+dataset = load_dataset(DATASET_ID, split="train")
+
+args = SFTConfig(
+    output_dir=OUTPUT_DIR,
+    packing=True,
+    packing_strategy="${5:$$(yas-choose-value '("bfd" "wrapped"))}",
+    padding_free=True,                 # implied by bfd packing
+    max_length=${6:4096},
+    per_device_train_batch_size=${7:2},
+    gradient_accumulation_steps=8,
+    learning_rate=${8:2e-5},
+    num_train_epochs=1,
+    bf16=True,
+    gradient_checkpointing=True,
+    logging_steps=10,
+    report_to="none",
+)
+trainer = SFTTrainer(model=model, args=args, train_dataset=dataset, processing_class=tokenizer)
+trainer.train()
+trainer.save_model(OUTPUT_DIR)
+$0

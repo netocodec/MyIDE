@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: img.lazy - lazy image
+# key: img.lazy
+# group: links, images and media
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<img src="${1:image.jpg}" alt="${2:Description}" width="${3:800}" height="${4:600}" loading="lazy" decoding="async" />

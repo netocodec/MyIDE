@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizer_map_fn — Tokenization function for dataset.map
+# key: hf_tokenizer_map_fn
+# group: huggingface.transformers.tokenization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def ${1:tokenize_fn}(batch):
+    return ${2:tokenizer}(
+        batch["${3:text}"],
+        truncation=True,
+        max_length=${4:512},
+        ${5:padding=False,}
+    )
+
+${6:tokenized_ds} = ${7:dataset}.map($1, batched=True, remove_columns=$7${8:["train"]}.column_names, num_proc=${9:4})
+$0

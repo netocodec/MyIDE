@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: str.capitalize - capitalize
+# key: str.capitalize
+# group: strings, numbers, dates and Intl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1);

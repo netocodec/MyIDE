@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_add_lora — step 3: attach LoRA adapters
+# key: unsloth_finetune_add_lora
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# ---- Step 3: add LoRA adapters (only ~1-10% of weights are trained) ----
+model = FastLanguageModel.get_peft_model(
+    model,
+    r=${1:16},
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    lora_alpha=${2:16},
+    lora_dropout=0,
+    bias="none",
+    use_gradient_checkpointing="unsloth",
+    random_state=3407,
+    use_rslora=False,
+    loftq_config=None,
+)
+$0

@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_trl_sft_trainer — SFTTrainer (minimal)
+# key: hf_trl_sft_trainer
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import SFTConfig, SFTTrainer
+from datasets import load_dataset
+
+${1:dataset} = load_dataset("${2:trl-lib/Capybara}", split="train")
+${3:trainer} = SFTTrainer(
+    model="${4:Qwen/Qwen2.5-0.5B}",
+    train_dataset=$1,
+    args=SFTConfig(output_dir="${5:outputs/sft}"),
+)
+$3.train()$0

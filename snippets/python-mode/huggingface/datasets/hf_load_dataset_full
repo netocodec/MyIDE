@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: hf_load_dataset_full — load_dataset with all common options
+# key: hf_load_dataset_full
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import load_dataset
+
+${1:dataset} = load_dataset(
+    path="${2:username/dataset_name}",
+    name=${3:None},                     # config / subset
+    split=${4:None},                    # "train", "train[:1000]", "train+test"
+    data_dir=${5:None},
+    data_files=${6:None},
+    revision="${7:main}",               # branch, tag or commit sha
+    cache_dir=${8:None},
+    streaming=${9:False},
+    num_proc=${10:None},
+    token=${11:None},                   # or True to use stored HF token
+    trust_remote_code=${12:False},
+)
+$0

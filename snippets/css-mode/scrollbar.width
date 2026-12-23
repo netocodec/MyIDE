@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: scrollbar.width - scrollbar-width [new]
+# key: scrollbar.width
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+scrollbar-width: ${1:$$(yas-choose-value '("auto" "thin" "none"))};

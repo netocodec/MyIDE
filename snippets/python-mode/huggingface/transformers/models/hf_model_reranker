@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_model_reranker — Cross-encoder reranker (sequence classification)
+# key: hf_model_reranker
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+
+tokenizer = AutoTokenizer.from_pretrained("${1:BAAI/bge-reranker-v2-m3}")
+model = AutoModelForSequenceClassification.from_pretrained("$1").eval()
+pairs = [[${2:query}, doc] for doc in ${3:documents}]
+with torch.no_grad():
+    inputs = tokenizer(pairs, padding=True, truncation=True, max_length=512, return_tensors="pt")
+    scores = model(**inputs).logits.view(-1).float()
+ranked = sorted(zip($3, scores.tolist()), key=lambda x: x[1], reverse=True)
+$0

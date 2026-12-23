@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_create_tag — create a tag
+# key: hf_create_tag
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import HfApi
+
+HfApi().create_tag("${1:username/repo_name}", tag="${2:v1.0}", revision="${3:main}", tag_message="${4:Release v1.0}")
+$0

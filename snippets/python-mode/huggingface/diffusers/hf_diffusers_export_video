@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_export_video — export frames to mp4 / gif
+# key: hf_diffusers_export_video
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from diffusers.utils import ${1:$$(yas-choose-value '("export_to_video" "export_to_gif"))}
+
+$1(${2:frames}, "${3:output.mp4}"${4:, fps=8})$0

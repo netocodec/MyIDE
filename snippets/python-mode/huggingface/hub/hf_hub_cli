@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_hub_cli — huggingface-cli / hf CLI cheat sheet (comments)
+# key: hf_hub_cli
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# hf auth login                                   # (older: huggingface-cli login)
+# hf auth whoami
+# hf download ${1:username/repo} ${2:--include "*.safetensors"} --local-dir ${3:./model}
+# hf download $1 --repo-type dataset
+# hf upload ${4:username/repo} ${5:./local_folder} ${6:.} --repo-type ${7:model}
+# hf repo create ${8:my-repo} --repo-type ${9:model} --private
+# hf cache scan
+# hf cache delete
+# hf env
+$0

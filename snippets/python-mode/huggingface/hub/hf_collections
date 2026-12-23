@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_collections — create a collection and add items
+# key: hf_collections
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import HfApi
+
+api = HfApi()
+${1:collection} = api.create_collection(title="${2:My collection}", description="${3:...}", private=${4:False})
+api.add_collection_item($1.slug, item_id="${5:username/repo_name}", item_type="${6:$$(yas-choose-value '("model" "dataset" "space" "paper"))}", note="${7:}")
+$0

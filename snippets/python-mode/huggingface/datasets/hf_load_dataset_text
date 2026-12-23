@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_load_dataset_text — load plain text files (one example per line or per file)
+# key: hf_load_dataset_text
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import load_dataset
+
+${1:dataset} = load_dataset("text", data_files="${2:corpus/*.txt}", sample_by="${3:$$(yas-choose-value '("line" "paragraph" "document"))}")
+$0

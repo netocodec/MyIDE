@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.at - last item
+# key: arr.at
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:last} = ${2:items}.at(-1);

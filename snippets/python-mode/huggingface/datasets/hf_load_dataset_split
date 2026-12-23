@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_load_dataset_split — load a dataset with config name and split
+# key: hf_load_dataset_split
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import load_dataset
+
+${1:dataset} = load_dataset(
+    "${2:glue}",
+    "${3:mrpc}",
+    split="${4:train}",
+)
+$0

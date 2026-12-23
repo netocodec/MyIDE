@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: unsloth_train_on_responses_only — mask user turns; train only on assistant responses
+# key: unsloth_train_on_responses_only
+# group: unsloth.chat_templates
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from unsloth.chat_templates import train_on_responses_only
+
+# Presets (instruction_part / response_part):
+#   llama-3 : "<|start_header_id|>user<|end_header_id|>\n\n" / "<|start_header_id|>assistant<|end_header_id|>\n\n"
+#   chatml  : "<|im_start|>user\n" / "<|im_start|>assistant\n"   (Qwen 2.5 / Qwen3)
+#   gemma   : "<start_of_turn>user\n" / "<start_of_turn>model\n"
+#   mistral : "[INST]" / "[/INST]"
+#   gpt-oss : "<|start|>user<|message|>" / "<|start|>assistant<|channel|>final<|message|>"
+trainer = train_on_responses_only(
+    ${1:trainer},
+    instruction_part="${2:<|start_header_id|>user<|end_header_id|>\n\n}",
+    response_part="${3:<|start_header_id|>assistant<|end_header_id|>\n\n}",
+)
+$0

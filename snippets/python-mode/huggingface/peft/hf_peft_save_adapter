@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: hf_peft_save_adapter — save adapter weights only
+# key: hf_peft_save_adapter
+# group: huggingface.peft
+# --
+${1:model}.save_pretrained("${2:lora-adapter}")$0

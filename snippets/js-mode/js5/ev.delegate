@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: ev.delegate - event delegation
+# key: ev.delegate
+# group: events
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:list}.addEventListener("${2:click}", (event) => {
+  const target = event.target.closest("${3:[data-action]}");
+  if (!target) return;
+  $0
+});

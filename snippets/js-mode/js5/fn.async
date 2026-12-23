@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: fn.async - async function with try/catch
+# key: fn.async
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+async function ${1:name}(${2:params}) {
+  try {
+    $0
+  } catch (error) {
+    console.error("$1 failed:", error);
+    throw error;
+  }
+}

@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: err.try - try / catch / finally
+# key: err.try
+# group: control flow
+# expand-env: ((yas-indent-line 'fixed))
+# --
+try {
+  $1
+} catch (error) {
+  console.error(error);
+} finally {
+  $0
+}

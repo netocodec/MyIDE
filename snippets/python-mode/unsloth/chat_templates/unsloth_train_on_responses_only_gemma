@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: unsloth_train_on_responses_only_gemma — train_on_responses_only preset for gemma
+# key: unsloth_train_on_responses_only_gemma
+# group: unsloth.chat_templates
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from unsloth.chat_templates import train_on_responses_only
+
+trainer = train_on_responses_only(
+    ${1:trainer},
+    instruction_part="<start_of_turn>user\n",
+    response_part="<start_of_turn>model\n",
+)
+$0

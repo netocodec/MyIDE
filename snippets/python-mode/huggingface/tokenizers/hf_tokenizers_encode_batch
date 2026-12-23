@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_encode_batch — encode a batch of strings
+# key: hf_tokenizers_encode_batch
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:encodings} = ${2:tokenizer}.encode_batch(${3:["Hello", "How are you?"]})
+for enc in $1:
+    print(enc.tokens)
+$0

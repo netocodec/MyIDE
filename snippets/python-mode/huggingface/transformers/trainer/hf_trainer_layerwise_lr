@@ -1,0 +1,23 @@
+# -*- mode: snippet -*-
+# name: hf_trainer_layerwise_lr — Differential learning rates (param groups) via create_optimizer
+# key: hf_trainer_layerwise_lr
+# group: huggingface.transformers.trainer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import Trainer
+
+
+class ${1:LayerwiseLRTrainer}(Trainer):
+    def create_optimizer(self):
+        head_params = [p for n, p in self.model.named_parameters() if "${2:classifier}" in n]
+        body_params = [p for n, p in self.model.named_parameters() if "$2" not in n]
+        self.optimizer = torch.optim.AdamW(
+            [
+                {"params": body_params, "lr": self.args.learning_rate},
+                {"params": head_params, "lr": self.args.learning_rate * ${3:10}},
+            ],
+            weight_decay=self.args.weight_decay,
+        )
+        return self.optimizer
+$0

@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_model_tp_plan — Tensor parallelism with tp_plan=auto (torchrun)
+# key: hf_model_tp_plan
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+# run with: torchrun --nproc-per-node ${1:4} script.py
+${2:model_id} = "${3:meta-llama/Llama-3.1-8B-Instruct}"
+model = AutoModelForCausalLM.from_pretrained($2, torch_dtype=torch.bfloat16, tp_plan="auto")
+tokenizer = AutoTokenizer.from_pretrained($2)
+inputs = tokenizer("${4:Can I help}", return_tensors="pt").input_ids.to(model.device)
+outputs = model(inputs)
+$0

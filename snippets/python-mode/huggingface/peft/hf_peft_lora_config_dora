@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_peft_lora_config_dora — LoraConfig with DoRA (weight-decomposed LoRA)
+# key: hf_peft_lora_config_dora
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import LoraConfig
+
+${1:lora_config} = LoraConfig(
+    r=${2:16},
+    lora_alpha=${3:32},
+    target_modules=${4:"all-linear"},
+    use_dora=True,
+    lora_dropout=${5:0.05},
+    task_type="${6:CAUSAL_LM}",
+)$0

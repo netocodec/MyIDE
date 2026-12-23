@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.title - title attribute
+# key: attr.title
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+title="${1:Tooltip}"

@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hf_st_trainer — SentenceTransformerTrainer (component)
+# key: hf_st_trainer
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers import SentenceTransformerTrainer, SentenceTransformerTrainingArguments
+from sentence_transformers.training_args import BatchSamplers
+
+${1:args} = SentenceTransformerTrainingArguments(
+    output_dir="${2:outputs/st}",
+    num_train_epochs=${3:1},
+    per_device_train_batch_size=${4:64},
+    learning_rate=${5:2e-5},
+    warmup_ratio=0.1,
+    bf16=True,
+    batch_sampler=BatchSamplers.${6:NO_DUPLICATES},
+    eval_strategy="steps", eval_steps=${7:100},
+    save_steps=$7, logging_steps=${8:25},
+)
+${9:trainer} = SentenceTransformerTrainer(
+    model=${10:model},
+    args=$1,
+    train_dataset=${11:train_dataset},
+    eval_dataset=${12:eval_dataset},
+    loss=${13:loss},
+    evaluator=${14:None},
+)
+$9.train()$0

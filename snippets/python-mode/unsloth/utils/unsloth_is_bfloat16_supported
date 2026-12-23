@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: unsloth_is_bfloat16_supported — pick bf16/fp16 flags for TrainingArguments
+# key: unsloth_is_bfloat16_supported
+# group: unsloth.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from unsloth import is_bfloat16_supported
+
+fp16 = not is_bfloat16_supported()
+bf16 = is_bfloat16_supported()
+$0

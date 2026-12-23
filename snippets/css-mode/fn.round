@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.round - round()
+# key: fn.round
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+round(${1:nearest}, ${2:1.3rem}, ${3:0.25rem})

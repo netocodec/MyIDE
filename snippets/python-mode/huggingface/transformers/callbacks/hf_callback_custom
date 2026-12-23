@@ -1,0 +1,37 @@
+# -*- mode: snippet -*-
+# name: hf_callback_custom — Custom TrainerCallback (all hooks)
+# key: hf_callback_custom
+# group: huggingface.transformers.callbacks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import TrainerCallback, TrainerControl, TrainerState, TrainingArguments
+
+
+class ${1:MyCallback}(TrainerCallback):
+    def on_train_begin(self, args: TrainingArguments, state: TrainerState, control: TrainerControl, **kwargs):
+        print("Starting training")
+
+    def on_log(self, args, state, control, logs=None, **kwargs):
+        if state.is_local_process_zero and logs:
+            print(state.global_step, logs)
+
+    def on_evaluate(self, args, state, control, metrics=None, **kwargs):
+        ${2:pass}
+
+    def on_save(self, args, state, control, **kwargs):
+        pass
+
+    def on_step_end(self, args, state, control, **kwargs):
+        if state.global_step >= ${3:10_000}:
+            control.should_training_stop = True
+        return control
+
+    def on_epoch_end(self, args, state, control, **kwargs):
+        pass
+
+    def on_train_end(self, args, state, control, **kwargs):
+        print("Done. Best checkpoint:", state.best_model_checkpoint)
+
+
+# trainer.add_callback($1())
+$0

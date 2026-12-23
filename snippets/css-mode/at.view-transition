@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: at.view-transition - @view-transition between pages [new]
+# key: at.view-transition
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@view-transition {
+  navigation: auto;
+}

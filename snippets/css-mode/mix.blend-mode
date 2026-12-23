@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: mix.blend-mode - mix-blend-mode
+# key: mix.blend-mode
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+mix-blend-mode: ${1:$$(yas-choose-value '("plus-lighter" "normal" "multiply" "screen" "overlay" "darken" "lighten" "color-dodge" "color-burn" "hard-light" "soft-light" "difference" "exclusion" "hue" "saturation" "color" "luminosity"))};

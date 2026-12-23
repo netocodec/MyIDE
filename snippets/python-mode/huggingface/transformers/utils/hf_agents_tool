@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: hf_agents_tool — Define a tool for agents (smolagents @tool)
+# key: hf_agents_tool
+# group: huggingface.transformers.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from smolagents import CodeAgent, InferenceClientModel, tool
+
+
+@tool
+def ${1:get_weather}(city: str) -> str:
+    """Get the weather for a city.
+
+    Args:
+        city: Name of the city.
+    """
+    return f"Sunny in {city}"
+
+
+agent = CodeAgent(tools=[$1], model=InferenceClientModel(model_id="${2:Qwen/Qwen2.5-Coder-32B-Instruct}"))
+print(agent.run("${3:What's the weather in Paris?}"))
+$0

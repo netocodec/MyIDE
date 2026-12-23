@@ -1,0 +1,33 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_deepspeed_config — DeepSpeed ZeRO-2/3 config dict for TrainingArguments/SFTConfig
+# key: hf_finetune_deepspeed_config
+# group: huggingface.finetune.distributed
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# Launch: accelerate launch --num_processes 8 train.py   (or: deepspeed --num_gpus 8 train.py)
+# "auto" values are filled from TrainingArguments.
+ZERO_STAGE = ${1:3}
+ds_config = {
+    "bf16": {"enabled": "auto"},
+    "fp16": {"enabled": "auto"},
+    "zero_optimization": {
+        "stage": ZERO_STAGE,
+        "overlap_comm": True,
+        "contiguous_gradients": True,
+        "reduce_bucket_size": "auto",
+        # ZeRO-3 only:
+        "stage3_prefetch_bucket_size": "auto",
+        "stage3_param_persistence_threshold": "auto",
+        "stage3_gather_16bit_weights_on_model_save": True,  # save a usable full checkpoint
+        # CPU offload (slower, saves VRAM):
+        # "offload_optimizer": {"device": "cpu", "pin_memory": True},
+        # "offload_param": {"device": "cpu", "pin_memory": True},
+    },
+    "gradient_accumulation_steps": "auto",
+    "gradient_clipping": "auto",
+    "train_batch_size": "auto",
+    "train_micro_batch_size_per_gpu": "auto",
+}
+# TrainingArguments(..., deepspeed=ds_config)   # also accepts a path to ds_config.json
+# NOTE: don't pass device_map="auto" when loading the model with DeepSpeed/FSDP
+$0

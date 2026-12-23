@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: text.combine-upright - text-combine-upright
+# key: text.combine-upright
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+text-combine-upright: ${1:all};

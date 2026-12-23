@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: pointer.drag - drag with pointer events (mouse, touch, pen)
+# key: pointer.drag
+# group: events
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:element}.addEventListener("pointerdown", (event) => {
+  $1.setPointerCapture(event.pointerId);
+  const start = { x: event.clientX, y: event.clientY };
+  const onMove = (move) => {
+    const dx = move.clientX - start.x;
+    const dy = move.clientY - start.y;
+    $1.style.translate = \`\${dx}px \${dy}px\`;
+  };
+  $1.addEventListener("pointermove", onMove);
+  $1.addEventListener("lostpointercapture", () => $1.removeEventListener("pointermove", onMove), {
+    once: true,
+  });
+});

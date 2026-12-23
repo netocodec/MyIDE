@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: fn.jsdoc - documented function (JSDoc types)
+# key: fn.jsdoc
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+/**
+ * ${1:Description}.
+ * @param {${2:string}} ${3:value}
+ * @returns {${4:string}}
+ */
+function ${5:name}($3) {
+  $0
+}

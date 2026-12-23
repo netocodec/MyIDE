@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.counter - counter()
+# key: fn.counter
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+counter(${1:section})

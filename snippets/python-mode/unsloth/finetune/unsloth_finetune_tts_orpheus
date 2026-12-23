@@ -1,0 +1,92 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_tts_orpheus — end-to-end: Orpheus TTS fine-tune (SNAC audio tokens)
+# key: unsloth_finetune_tts_orpheus
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Unsloth TTS: fine-tune Orpheus-3B on (audio, text) pairs. pip install snac"""
+from unsloth import FastLanguageModel, is_bfloat16_supported
+import torch
+import torchaudio.transforms as T
+from datasets import load_dataset
+from snac import SNAC
+from transformers import Trainer, TrainingArguments
+
+model, tokenizer = FastLanguageModel.from_pretrained(
+    model_name="${1:unsloth/orpheus-3b-0.1-ft}", max_seq_length=${2:2048}, dtype=None, load_in_4bit=False,
+)
+model = FastLanguageModel.get_peft_model(
+    model, r=${3:64}, lora_alpha=${4:64}, lora_dropout=0, bias="none",
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    use_gradient_checkpointing="unsloth", random_state=3407,
+)
+
+# dataset with columns: audio (array + sampling_rate), text, optional "source" (speaker name)
+dataset = load_dataset("${5:MrDragonFox/Elise}", split="train")
+
+# ---- special tokens used by Orpheus ----
+TOKENISER_LENGTH = 128256
+START_OF_TEXT, END_OF_TEXT = 128000, 128009
+START_OF_SPEECH, END_OF_SPEECH = TOKENISER_LENGTH + 1, TOKENISER_LENGTH + 2
+START_OF_HUMAN, END_OF_HUMAN = TOKENISER_LENGTH + 3, TOKENISER_LENGTH + 4
+START_OF_AI, END_OF_AI = TOKENISER_LENGTH + 5, TOKENISER_LENGTH + 6
+AUDIO_TOKENS_START = TOKENISER_LENGTH + 10
+
+snac_model = SNAC.from_pretrained("hubertsiuzdak/snac_24khz").to("cuda")
+
+
+def tokenise_audio(waveform, sr):
+    waveform = torch.from_numpy(waveform).unsqueeze(0).to(dtype=torch.float32)
+    waveform = T.Resample(orig_freq=sr, new_freq=24000)(waveform).unsqueeze(0).to("cuda")
+    with torch.inference_mode():
+        codes = snac_model.encode(waveform)
+    all_codes = []
+    for i in range(codes[0].shape[1]):   # 7 tokens per frame across 3 SNAC codebooks
+        all_codes += [
+            codes[0][0][i].item() + AUDIO_TOKENS_START,
+            codes[1][0][2 * i].item() + AUDIO_TOKENS_START + 4096,
+            codes[2][0][4 * i].item() + AUDIO_TOKENS_START + 2 * 4096,
+            codes[2][0][4 * i + 1].item() + AUDIO_TOKENS_START + 3 * 4096,
+            codes[1][0][2 * i + 1].item() + AUDIO_TOKENS_START + 4 * 4096,
+            codes[2][0][4 * i + 2].item() + AUDIO_TOKENS_START + 5 * 4096,
+            codes[2][0][4 * i + 3].item() + AUDIO_TOKENS_START + 6 * 4096,
+        ]
+    return all_codes
+
+
+def build_example(ex):
+    codes = tokenise_audio(ex["audio"]["array"], ex["audio"]["sampling_rate"])
+    text = f"{ex['source']}: {ex['text']}" if "source" in ex and ex["source"] else ex["text"]
+    text_ids = tokenizer.encode(text, add_special_tokens=True) + [END_OF_TEXT]
+    input_ids = [START_OF_HUMAN] + text_ids + [END_OF_HUMAN, START_OF_AI, START_OF_SPEECH] + codes + [END_OF_SPEECH, END_OF_AI]
+    return {"input_ids": input_ids, "labels": input_ids, "attention_mask": [1] * len(input_ids)}
+
+
+dataset = dataset.map(build_example, remove_columns=dataset.column_names)
+dataset = dataset.filter(lambda ex: len(ex["input_ids"]) <= $2)
+
+trainer = Trainer(
+    model=model,
+    train_dataset=dataset,
+    args=TrainingArguments(
+        per_device_train_batch_size=1,
+        gradient_accumulation_steps=4,
+        warmup_steps=5,
+        max_steps=${6:60},              # or num_train_epochs=1
+        learning_rate=2e-4,
+        logging_steps=1,
+        optim="adamw_8bit",
+        weight_decay=0.01,
+        lr_scheduler_type="linear",
+        seed=3407,
+        fp16=not is_bfloat16_supported(),
+        bf16=is_bfloat16_supported(),
+        output_dir="outputs_tts",
+        report_to="none",
+    ),
+)
+trainer.train()
+model.save_pretrained("${7:orpheus_lora}")
+tokenizer.save_pretrained("$7")
+# Decode generated audio tokens back to waveform with snac_model.decode(...) (see Unsloth TTS docs).
+$0

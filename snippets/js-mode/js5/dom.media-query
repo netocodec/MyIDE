@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: dom.media-query - react to a media query
+# key: dom.media-query
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const query = window.matchMedia("${1:(prefers-color-scheme: dark)}");
+const apply = () => document.documentElement.classList.toggle("${2:dark}", query.matches);
+query.addEventListener("change", apply);
+apply();

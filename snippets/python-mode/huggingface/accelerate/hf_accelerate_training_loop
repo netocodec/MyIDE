@@ -1,0 +1,37 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_training_loop — full training loop with Accelerator
+# key: hf_accelerate_training_loop
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from accelerate import Accelerator
+from accelerate.utils import set_seed
+from transformers import get_scheduler
+
+set_seed(${1:42})
+accelerator = Accelerator(mixed_precision="${2:bf16}", gradient_accumulation_steps=${3:4})
+
+optimizer = torch.optim.AdamW(${4:model}.parameters(), lr=${5:2e-5})
+lr_scheduler = get_scheduler("${6:cosine}", optimizer=optimizer, num_warmup_steps=${7:100},
+                             num_training_steps=${8:num_training_steps})
+$4, optimizer, ${9:train_dataloader}, ${10:eval_dataloader}, lr_scheduler = accelerator.prepare(
+    $4, optimizer, $9, $10, lr_scheduler
+)
+
+for epoch in range(${11:3}):
+    $4.train()
+    for batch in $9:
+        with accelerator.accumulate($4):
+            outputs = $4(**batch)
+            loss = outputs.loss
+            accelerator.backward(loss)
+            if accelerator.sync_gradients:
+                accelerator.clip_grad_norm_($4.parameters(), ${12:1.0})
+            optimizer.step()
+            lr_scheduler.step()
+            optimizer.zero_grad()
+    accelerator.print(f"epoch {epoch}: loss {loss.item():.4f}")
+
+accelerator.wait_for_everyone()
+accelerator.save_model($4, "${13:outputs/final}")$0

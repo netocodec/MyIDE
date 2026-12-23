@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: object.position - object-position
+# key: object.position
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+object-position: ${1:center};

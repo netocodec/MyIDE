@@ -1,0 +1,79 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_token_classification_ner — Complete script: NER / token classification with label alignment
+# key: hf_finetune_token_classification_ner
+# group: huggingface.finetune.nlp
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Token classification (NER/POS) with word -> sub-token label alignment."""
+import numpy as np
+import evaluate
+from datasets import load_dataset
+from transformers import (
+    AutoModelForTokenClassification, AutoTokenizer, DataCollatorForTokenClassification,
+    Trainer, TrainingArguments,
+)
+
+MODEL_ID = "${1:google-bert/bert-base-cased}"
+DATASET_ID = "${2:eriktks/conll2003}"
+TOKENS_COL, TAGS_COL = "${3:tokens}", "${4:ner_tags}"
+OUTPUT_DIR = "${5:outputs/ner}"
+LABEL_ALL_TOKENS = ${6:False}   # True: label every sub-token, False: only the first
+
+dataset = load_dataset(DATASET_ID)
+label_list = dataset["train"].features[TAGS_COL].feature.names
+id2label = dict(enumerate(label_list))
+label2id = {v: k for k, v in id2label.items()}
+
+tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)  # must be a fast tokenizer (word_ids)
+
+def tokenize_and_align(batch):
+    enc = tokenizer(batch[TOKENS_COL], truncation=True, is_split_into_words=True)
+    all_labels = []
+    for i, tags in enumerate(batch[TAGS_COL]):
+        word_ids = enc.word_ids(batch_index=i)
+        prev, labels = None, []
+        for wid in word_ids:
+            if wid is None:
+                labels.append(-100)                       # special tokens
+            elif wid != prev:
+                labels.append(tags[wid])                  # first sub-token of a word
+            else:
+                labels.append(tags[wid] if LABEL_ALL_TOKENS else -100)
+            prev = wid
+        all_labels.append(labels)
+    enc["labels"] = all_labels
+    return enc
+
+tokenized = dataset.map(tokenize_and_align, batched=True, remove_columns=dataset["train"].column_names)
+
+model = AutoModelForTokenClassification.from_pretrained(
+    MODEL_ID, num_labels=len(label_list), id2label=id2label, label2id=label2id,
+)
+
+seqeval = evaluate.load("seqeval")
+def compute_metrics(p):
+    preds = np.argmax(p.predictions, axis=-1)
+    true_p = [[label_list[x] for x, l in zip(pr, la) if l != -100] for pr, la in zip(preds, p.label_ids)]
+    true_l = [[label_list[l] for x, l in zip(pr, la) if l != -100] for pr, la in zip(preds, p.label_ids)]
+    r = seqeval.compute(predictions=true_p, references=true_l)
+    return {"precision": r["overall_precision"], "recall": r["overall_recall"],
+            "f1": r["overall_f1"], "accuracy": r["overall_accuracy"]}
+
+trainer = Trainer(
+    model=model,
+    args=TrainingArguments(
+        output_dir=OUTPUT_DIR, num_train_epochs=${7:3}, learning_rate=${8:2e-5},
+        per_device_train_batch_size=16, per_device_eval_batch_size=32, weight_decay=0.01,
+        eval_strategy="epoch", save_strategy="epoch", load_best_model_at_end=True,
+        metric_for_best_model="f1", bf16=True, logging_steps=50, report_to="none",
+    ),
+    train_dataset=tokenized["train"],
+    eval_dataset=tokenized["validation"],
+    processing_class=tokenizer,
+    data_collator=DataCollatorForTokenClassification(tokenizer),
+    compute_metrics=compute_metrics,
+)
+trainer.train()
+print(trainer.evaluate(tokenized["test"], metric_key_prefix="test"))
+trainer.save_model(OUTPUT_DIR)
+$0

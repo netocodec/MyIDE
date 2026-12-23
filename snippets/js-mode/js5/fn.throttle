@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: fn.throttle - throttle (run at most once per interval)
+# key: fn.throttle
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+function throttle(fn, interval = ${1:200}) {
+  let last = -Infinity;
+  return function (...args) {
+    const now = performance.now();
+    if (now - last < interval) return;
+    last = now;
+    fn.apply(this, args);
+  };
+}

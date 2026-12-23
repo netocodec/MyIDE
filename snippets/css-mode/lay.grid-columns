@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: lay.grid-columns - grid with N columns
+# key: lay.grid-columns
+# group: layout
+# expand-env: ((yas-indent-line 'fixed))
+# --
+display: grid;
+grid-template-columns: repeat(${1:3}, minmax(0, 1fr));
+gap: ${2:1rem};

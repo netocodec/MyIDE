@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.group - group by (Object.groupBy)
+# key: arr.group
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:groups} = Object.groupBy(${2:items}, (${3:item}) => ${4:item.category});

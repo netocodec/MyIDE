@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: card - card
+# key: card
+# group: components without JavaScript
+# condition: (not (looking-back "<[^<>]*" (max (point-min) (- (point) 300))))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<article class="card">
+  <img src="${1:image.jpg}" alt="${2:}" width="${3:400}" height="${4:225}" loading="lazy" />
+  <h3><a href="${5:#}">${6:Title}</a></h3>
+  <p>$0</p>
+</article>

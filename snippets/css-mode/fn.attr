@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.attr - attr() in generated content
+# key: fn.attr
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+attr(${1:data-label})

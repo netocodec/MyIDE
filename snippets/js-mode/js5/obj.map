@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: obj.map - transform object values
+# key: obj.map
+# group: objects, maps and sets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:result} = Object.fromEntries(
+  Object.entries(${2:object}).map(([key, value]) => [key, ${3:value}]),
+);

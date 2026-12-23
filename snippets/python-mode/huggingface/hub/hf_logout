@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_logout — log out and remove stored token
+# key: hf_logout
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import logout
+
+logout()
+$0

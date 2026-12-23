@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_offsets_mapping — inspect offset mapping and word ids with a transformers fast tokenizer
+# key: hf_tokenizers_offsets_mapping
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+enc = ${1:tokenizer}("${2:Hugging Face is in NYC}", return_offsets_mapping=True)
+for tok, (start, end), wid in zip(enc.tokens(), enc["offset_mapping"], enc.word_ids()):
+    print(tok, start, end, wid)
+$0

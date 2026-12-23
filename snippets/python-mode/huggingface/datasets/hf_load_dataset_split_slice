@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_load_dataset_split_slice — load a slice/percent of a split
+# key: hf_load_dataset_split_slice
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import load_dataset
+
+${1:dataset} = load_dataset("${2:imdb}", split="${3:train[:10%]}")
+$0

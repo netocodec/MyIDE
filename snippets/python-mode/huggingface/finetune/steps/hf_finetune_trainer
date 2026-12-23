@@ -1,0 +1,25 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_trainer — transformers Trainer setup, train and save
+# key: hf_finetune_trainer
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import Trainer, EarlyStoppingCallback
+
+trainer = Trainer(
+    model=${1:model},
+    args=${2:training_args},
+    train_dataset=${3:tokenized["train"]},
+    eval_dataset=${4:tokenized["test"]},
+    processing_class=tokenizer,               # "tokenizer=" in transformers < 4.46
+    data_collator=${5:data_collator},
+    compute_metrics=${6:compute_metrics},     # None for LM loss only
+    callbacks=[EarlyStoppingCallback(early_stopping_patience=${7:3})],
+)
+
+train_result = trainer.train()
+trainer.save_model()                          # saves to args.output_dir
+trainer.log_metrics("train", train_result.metrics)
+trainer.save_metrics("train", train_result.metrics)
+trainer.save_state()
+$0

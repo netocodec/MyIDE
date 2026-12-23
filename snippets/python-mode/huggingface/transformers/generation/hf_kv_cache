@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_kv_cache — KV cache classes (Dynamic/Static/Offloaded/Quantized)
+# key: hf_kv_cache
+# group: huggingface.transformers.generation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import ${1:$$(yas-choose-value '("DynamicCache" "StaticCache" "OffloadedCache" "QuantizedCache" "SlidingWindowCache" "HybridCache"))}
+
+${2:out} = ${3:model}.generate(
+    **${4:inputs},
+    max_new_tokens=${5:256},
+    cache_implementation="${6:$$(yas-choose-value '("dynamic" "static" "offloaded" "offloaded_static" "quantized" "sliding_window" "hybrid"))}",
+    ${7:# cache_config=dict(backend="quanto", nbits=4),}
+)
+$0

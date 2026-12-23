@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_logging — transformers logging verbosity / progress bars
+# key: hf_logging
+# group: huggingface.transformers.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers.utils import logging
+
+logging.set_verbosity_${1:$$(yas-choose-value '("info" "warning" "error" "debug"))}()
+${2:logger} = logging.get_logger("${3:transformers}")
+${4:# logging.disable_progress_bar()}
+$0

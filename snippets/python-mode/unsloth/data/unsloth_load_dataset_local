@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: unsloth_load_dataset_local — load local json/jsonl/csv/parquet/text data
+# key: unsloth_load_dataset_local
+# group: unsloth.data
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import load_dataset
+
+dataset = load_dataset(
+    "${1:$$(yas-choose-value '("json" "csv" "parquet" "text"))}",
+    data_files={"train": "${2:data/train.jsonl}", "test": "${3:data/test.jsonl}"},
+)
+$0

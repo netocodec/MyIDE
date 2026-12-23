@@ -1,0 +1,42 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_rloo — Complete script: RLOO online RL with a reward model (TRL GRPO-style API)
+# key: hf_finetune_rloo
+# group: huggingface.finetune.llm
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""RLOO (REINFORCE Leave-One-Out). Recent TRL exposes RLOOTrainer with the same interface as
+GRPOTrainer: reward_funcs may be python functions or a reward-model hub id (sequence classifier).
+For classic PPO see trl.experimental.ppo (PPOTrainer with policy/ref/reward/value models)."""
+from datasets import load_dataset
+from peft import LoraConfig
+from trl import RLOOConfig, RLOOTrainer
+
+MODEL_ID = "${1:Qwen/Qwen2.5-0.5B-Instruct}"
+REWARD_MODEL_ID = "${2:Skywork/Skywork-Reward-V2-Qwen3-0.6B}"
+DATASET_ID = "${3:trl-lib/ultrafeedback-prompt}"   # needs a "prompt" column
+OUTPUT_DIR = "${4:outputs/rloo}"
+
+dataset = load_dataset(DATASET_ID, split="train")
+
+args = RLOOConfig(
+    output_dir=OUTPUT_DIR,
+    num_generations=${5:4},
+    per_device_train_batch_size=8,
+    gradient_accumulation_steps=4,
+    max_completion_length=${6:256},
+    learning_rate=${7:1e-6},
+    beta=0.05,
+    bf16=True,
+    logging_steps=10,
+    report_to="none",
+)
+trainer = RLOOTrainer(
+    model=MODEL_ID,
+    reward_funcs=REWARD_MODEL_ID,
+    args=args,
+    train_dataset=dataset,
+    peft_config=LoraConfig(r=16, lora_alpha=32, target_modules="all-linear", task_type="CAUSAL_LM"),
+)
+trainer.train()
+trainer.save_model(OUTPUT_DIR)
+$0

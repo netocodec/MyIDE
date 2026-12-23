@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: prom.retry - retry with exponential backoff
+# key: prom.retry
+# group: promises and timers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+async function retry(task, { attempts = ${1:3}, delay = ${2:500} } = {}) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await task();
+    } catch (error) {
+      if (attempt >= attempts) throw error;
+      await new Promise((resolve) => setTimeout(resolve, delay * 2 ** (attempt - 1)));
+    }
+  }
+}

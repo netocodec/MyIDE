@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bor.start-start-radius - border-start-start-radius
+# key: bor.start-start-radius
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+border-start-start-radius: ${1:0.5rem};

@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: anim.fade-in - fade in
+# key: anim.fade-in
+# group: animation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+animation: fade-in ${1:300ms} ease-out both;
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

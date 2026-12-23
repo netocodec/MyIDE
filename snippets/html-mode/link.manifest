@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: link.manifest - web app manifest
+# key: link.manifest
+# group: meta and link
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<link rel="manifest" href="${1:/manifest.webmanifest}" />

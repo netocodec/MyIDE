@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: pos.anchor - anchor positioning [new]
+# key: pos.anchor
+# group: position values
+# expand-env: ((yas-indent-line 'fixed))
+# --
+position: absolute;
+position-anchor: --${1:trigger};
+position-area: ${2:block-end};
+position-try-fallbacks: flip-block;

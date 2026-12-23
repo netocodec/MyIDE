@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_search_index — add FAISS index for embedding search
+# key: hf_dataset_search_index
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:dataset} = $1.add_faiss_index(column="${2:embeddings}")
+scores, examples = $1.get_nearest_examples("$2", ${3:query_embedding}, k=${4:5})
+$0

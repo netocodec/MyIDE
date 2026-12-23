@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_caching — control datasets caching
+# key: hf_dataset_caching
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import datasets
+
+datasets.disable_caching()  # or datasets.enable_caching()
+print(datasets.is_caching_enabled())
+${1:dataset}.cleanup_cache_files()
+$0

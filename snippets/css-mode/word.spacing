@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: word.spacing - word-spacing
+# key: word.spacing
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+word-spacing: ${1:0.1em};

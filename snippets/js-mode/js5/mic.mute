@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: mic.mute - mute / unmute
+# key: mic.mute
+# group: microphone, camera and screen
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const [track] = ${1:stream}.getAudioTracks();
+track.enabled = !track.enabled;

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: translate - translate
+# key: translate
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*translate" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+translate: ${1:0 -50%};

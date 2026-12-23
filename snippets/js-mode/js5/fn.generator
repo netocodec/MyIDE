@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: fn.generator - generator function
+# key: fn.generator
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+function* ${1:range}(${2:start, end}) {
+  for (let i = start; i < end; i++) {
+    yield i;
+  }
+}

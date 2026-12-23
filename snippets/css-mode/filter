@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: filter - filter
+# key: filter
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*filter" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+filter: ${1:blur(4px)};

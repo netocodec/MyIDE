@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_padding_truncation — enable padding and truncation
+# key: hf_tokenizers_padding_truncation
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:tokenizer}.enable_padding(pad_id=$1.token_to_id("${2:[PAD]}"), pad_token="$2"${3:, length=${4:512}})
+$1.enable_truncation(max_length=${5:512})
+$0

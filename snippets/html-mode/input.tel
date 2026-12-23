@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: input.tel - phone
+# key: input.tel
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<label for="${1:phone}">${2:Phone}</label>
+<input type="tel" id="$1" name="$1" autocomplete="tel" />

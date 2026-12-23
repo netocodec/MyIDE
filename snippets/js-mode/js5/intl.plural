@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: intl.plural - plural rules
+# key: intl.plural
+# group: strings, numbers, dates and Intl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const rule = new Intl.PluralRules("${1:en}").select(${2:count});
+const ${3:label} = { one: "${4:item}", other: "${5:items}" }[rule];

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: input.number - number
+# key: input.number
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<label for="${1:quantity}">${2:Quantity}</label>
+<input type="number" id="$1" name="$1" min="${3:0}" max="${4:100}" step="${5:1}" value="${6:1}" />

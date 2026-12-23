@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: input.datetime-local - date and time
+# key: input.datetime-local
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<label for="${1:starts-at}">${2:Starts at}</label>
+<input type="datetime-local" id="$1" name="$1" />

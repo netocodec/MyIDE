@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: button.toggle - toggle button
+# key: button.toggle
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<button type="button" aria-pressed="${1:false}">${2:Mute}</button>

@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: speech.voices - list voices (they load asynchronously)
+# key: speech.voices
+# group: audio, video and speech
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const getVoices = () =>
+  new Promise((resolve) => {
+    const voices = speechSynthesis.getVoices();
+    if (voices.length) return resolve(voices);
+    speechSynthesis.addEventListener("voiceschanged", () => resolve(speechSynthesis.getVoices()), {
+      once: true,
+    });
+  });

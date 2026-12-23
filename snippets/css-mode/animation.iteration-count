@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: animation.iteration-count - animation-iteration-count
+# key: animation.iteration-count
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+animation-iteration-count: ${1:infinite};

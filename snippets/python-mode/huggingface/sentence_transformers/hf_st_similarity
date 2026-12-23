@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_st_similarity — similarity matrix / pairwise
+# key: hf_st_similarity
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model}.similarity_fn_name = "${2:$$(yas-choose-value '("cosine" "dot" "euclidean" "manhattan"))}"
+${3:sim} = $1.similarity(${4:emb_a}, ${5:emb_b})        # (len_a, len_b)
+${6:pair} = $1.similarity_pairwise($4, $5)            # (len,)$0

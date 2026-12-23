@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: list.style-image - list-style-image
+# key: list.style-image
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+list-style-image: ${1:url("marker.svg")};

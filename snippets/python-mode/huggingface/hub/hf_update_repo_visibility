@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_update_repo_visibility — change repo visibility
+# key: hf_update_repo_visibility
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import HfApi
+
+HfApi().update_repo_settings(repo_id="${1:username/repo_name}", private=${2:False}, repo_type="${3:model}")
+$0

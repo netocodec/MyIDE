@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: offset.position - offset-position
+# key: offset.position
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+offset-position: ${1:auto};

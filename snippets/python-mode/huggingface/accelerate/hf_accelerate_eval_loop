@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_eval_loop — distributed eval with gather_for_metrics
+# key: hf_accelerate_eval_loop
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+
+${1:model}.eval()
+all_preds, all_refs = [], []
+for batch in ${2:eval_dataloader}:
+    with torch.no_grad():
+        logits = $1(**batch).logits
+    preds = logits.argmax(dim=-1)
+    preds, refs = ${3:accelerator}.gather_for_metrics((preds, batch["labels"]))
+    all_preds.append(preds.cpu())
+    all_refs.append(refs.cpu())
+preds = torch.cat(all_preds)
+refs = torch.cat(all_refs)
+$3.print("accuracy:", (preds == refs).float().mean().item())$0

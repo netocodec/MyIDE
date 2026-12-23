@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_list_repo_refs — list branches/tags/commits
+# key: hf_list_repo_refs
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import HfApi
+
+api = HfApi()
+refs = api.list_repo_refs("${1:username/repo_name}")
+print([b.name for b in refs.branches], [t.name for t in refs.tags])
+commits = api.list_repo_commits("$1")
+$0

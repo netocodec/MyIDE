@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_init_empty_weights — init model on meta device
+# key: hf_accelerate_init_empty_weights
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from accelerate import init_empty_weights
+from transformers import AutoConfig, AutoModelForCausalLM
+
+config = AutoConfig.from_pretrained("${1:model-id}")
+with init_empty_weights():
+    ${2:model} = AutoModelForCausalLM.from_config(config)$0

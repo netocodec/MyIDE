@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_callback_tensorboard — TensorBoard logging setup
+# key: hf_callback_tensorboard
+# group: huggingface.transformers.callbacks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import TrainingArguments
+
+${1:training_args} = TrainingArguments(
+    output_dir="${2:./results}",
+    report_to="tensorboard",
+    logging_dir="${3:./results/runs}",
+    logging_steps=${4:10},
+)
+# tensorboard --logdir $3
+$0

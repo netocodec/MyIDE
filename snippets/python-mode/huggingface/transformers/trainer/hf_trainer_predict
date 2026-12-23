@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_trainer_predict — Trainer.predict and decode predictions
+# key: hf_trainer_predict
+# group: huggingface.transformers.trainer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import numpy as np
+
+${1:pred_output} = ${2:trainer}.predict(${3:test_dataset})
+preds = np.argmax($1.predictions, axis=-1)
+print($1.metrics)
+$0

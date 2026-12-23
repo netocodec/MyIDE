@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_peft_lora_config_token_cls — LoraConfig for token classification (NER)
+# key: hf_peft_lora_config_token_cls
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import LoraConfig, TaskType
+
+${1:lora_config} = LoraConfig(
+    task_type=TaskType.TOKEN_CLS,
+    r=${2:16},
+    lora_alpha=${3:16},
+    lora_dropout=${4:0.1},
+    bias="all",
+    target_modules=${5:["query", "key", "value"]},
+)$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: align.items - align-items
+# key: align.items
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+align-items: ${1:$$(yas-choose-value '("normal" "stretch" "baseline" "center" "start" "end" "self-start" "self-end" "flex-start" "flex-end"))};

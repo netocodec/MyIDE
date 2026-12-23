@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_filter_batched — batched filter
+# key: hf_dataset_filter_batched
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:dataset} = $1.filter(
+    lambda batch: [${2:len(t) > ${3:10}} for t in batch["${4:text}"]],
+    batched=True,
+)
+$0

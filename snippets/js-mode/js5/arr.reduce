@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.reduce - reduce
+# key: arr.reduce
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:total} = ${2:items}.reduce((acc, ${3:item}) => acc + ${4:item.value}, ${5:0});

@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_lr_schedulers — Learning-rate schedulers (get_scheduler)
+# key: hf_lr_schedulers
+# group: huggingface.transformers.trainer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import get_scheduler
+
+${1:lr_scheduler} = get_scheduler(
+    name="${2:$$(yas-choose-value '("linear" "cosine" "cosine_with_restarts" "polynomial" "constant" "constant_with_warmup" "inverse_sqrt" "warmup_stable_decay"))}",
+    optimizer=${3:optimizer},
+    num_warmup_steps=${4:500},
+    num_training_steps=${5:num_training_steps},
+)
+$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: shape.margin - shape-margin
+# key: shape.margin
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+shape-margin: ${1:1rem};

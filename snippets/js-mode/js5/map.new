@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: map.new - Map
+# key: map.new
+# group: objects, maps and sets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:map} = new Map([["${2:key}", ${3:"value"}]]);

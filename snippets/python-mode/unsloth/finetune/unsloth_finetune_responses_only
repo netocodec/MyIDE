@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_responses_only — step 9: train only on assistant responses
+# key: unsloth_finetune_responses_only
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# ---- Step 9: mask instructions, learn only responses (boosts accuracy) ----
+trainer = train_on_responses_only(
+    trainer,
+    instruction_part="${1:<|im_start|>user\n}",
+    response_part="${2:<|im_start|>assistant\n}",
+)
+$0

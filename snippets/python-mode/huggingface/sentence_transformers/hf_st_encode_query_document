@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_st_encode_query_document — encode_query / encode_document (asymmetric)
+# key: hf_st_encode_query_document
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:query_emb} = ${2:model}.encode_query(${3:queries})
+${4:doc_emb} = $2.encode_document(${5:documents})
+${6:scores} = $2.similarity($1, $4)$0

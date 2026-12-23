@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: lay.subgrid - subgrid
+# key: lay.subgrid
+# group: layout
+# expand-env: ((yas-indent-line 'fixed))
+# --
+display: grid;
+grid-row: span ${1:3};
+grid-template-rows: subgrid;

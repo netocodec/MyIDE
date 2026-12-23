@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: text.overflow - text-overflow
+# key: text.overflow
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+text-overflow: ${1:ellipsis};

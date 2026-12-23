@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_vlm_format_dataset — Convert image/question/answer rows into VLM 'messages' + 'images' format
+# key: hf_finetune_vlm_format_dataset
+# group: huggingface.finetune.multimodal
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def to_vlm_format(example):
+    return {
+        "images": [example["${1:image}"]],
+        "messages": [
+            {"role": "user", "content": [
+                {"type": "image"},
+                {"type": "text", "text": example["${2:question}"]},
+            ]},
+            {"role": "assistant", "content": [
+                {"type": "text", "text": example["${3:answer}"]},
+            ]},
+        ],
+    }
+
+dataset = dataset.map(to_vlm_format, remove_columns=dataset.column_names)
+$0

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: store.event - react to storage changes from other tabs
+# key: store.event
+# group: storage
+# expand-env: ((yas-indent-line 'fixed))
+# --
+window.addEventListener("storage", (event) => {
+  if (event.key === "${1:key}") {
+    $0
+  }
+});

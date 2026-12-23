@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: loop.entries - for...of with index
+# key: loop.entries
+# group: control flow
+# expand-env: ((yas-indent-line 'fixed))
+# --
+for (const [${1:index}, ${2:item}] of ${3:items}.entries()) {
+  $0
+}

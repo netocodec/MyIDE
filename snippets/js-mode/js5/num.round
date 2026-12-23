@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: num.round - round to decimals
+# key: num.round
+# group: strings, numbers, dates and Intl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const round = (value, decimals = 2) => Number(value.toFixed(decimals));

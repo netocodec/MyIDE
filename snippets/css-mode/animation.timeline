@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: animation.timeline - animation-timeline [new]
+# key: animation.timeline
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+animation-timeline: ${1:view()};

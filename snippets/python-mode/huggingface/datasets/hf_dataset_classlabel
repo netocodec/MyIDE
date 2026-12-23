@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_classlabel — ClassLabel conversions
+# key: hf_dataset_classlabel
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import ClassLabel
+
+${1:labels} = ClassLabel(names=[${2:"neg", "pos"}])
+$1.str2int("${3:pos}")
+$1.int2str(${4:0})
+${5:dataset}.features["${6:label}"].names
+$0

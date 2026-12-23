@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: unsloth_preference_dataset — preference dataset (prompt/chosen/rejected) for DPO/ORPO
+# key: unsloth_preference_dataset
+# group: unsloth.data
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import load_dataset
+
+dataset = load_dataset("${1:$$(yas-choose-value '("mlabonne/orpo-dpo-mix-40k" "HuggingFaceH4/ultrafeedback_binarized" "trl-lib/ultrafeedback_binarized" "Intel/orca_dpo_pairs"))}", split="${2:train}")
+# expected columns: "prompt", "chosen", "rejected" (strings or message lists)
+$0

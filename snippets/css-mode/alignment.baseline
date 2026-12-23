@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: alignment.baseline - alignment-baseline [new]
+# key: alignment.baseline
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+alignment-baseline: ${1:$$(yas-choose-value '("baseline" "alphabetic" "ideographic" "middle" "central" "mathematical"))};

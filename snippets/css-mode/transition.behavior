@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: transition.behavior - transition-behavior [new]
+# key: transition.behavior
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+transition-behavior: ${1:$$(yas-choose-value '("normal" "allow-discrete"))};

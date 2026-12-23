@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_st_save_push — save / push SentenceTransformer
+# key: hf_st_save_push
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model}.save_pretrained("${2:my-embedder}")
+$1.push_to_hub("${3:username/my-embedder}", private=${4:True})$0

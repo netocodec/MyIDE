@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_translation_nllb — Translation pipeline with NLLB/M2M language codes
+# key: hf_pipeline_translation_nllb
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "translation",
+    model="${2:facebook/nllb-200-distilled-600M}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+${4:translated} = $1(
+    "${5:Hello world}",
+    src_lang="${6:eng_Latn}",
+    tgt_lang="${7:por_Latn}",
+    max_length=${8:400},
+)
+print($4[0]["translation_text"])
+$0

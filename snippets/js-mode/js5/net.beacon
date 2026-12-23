@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: net.beacon - send analytics when the page is hidden
+# key: net.beacon
+# group: network
+# expand-env: ((yas-indent-line 'fixed))
+# --
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") {
+    navigator.sendBeacon("${1:/analytics}", JSON.stringify(${2:payload}));
+  }
+});

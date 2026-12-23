@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_imports — step 1: imports (unsloth first)
+# key: unsloth_finetune_imports
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# ---- Step 1: imports (Unsloth MUST be imported before transformers / trl / peft) ----
+from unsloth import FastLanguageModel, is_bfloat16_supported
+from unsloth.chat_templates import get_chat_template, standardize_data_formats, train_on_responses_only
+import os
+import torch
+from datasets import load_dataset
+from trl import SFTTrainer, SFTConfig
+from transformers import TextStreamer, DataCollatorForSeq2Seq
+$0

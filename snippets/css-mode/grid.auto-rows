@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: grid.auto-rows - grid-auto-rows
+# key: grid.auto-rows
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+grid-auto-rows: ${1:minmax(0, 1fr)};

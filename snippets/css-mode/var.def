@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: var.def - custom property
+# key: var.def
+# group: variables and rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+--${1:name}: ${2:value};

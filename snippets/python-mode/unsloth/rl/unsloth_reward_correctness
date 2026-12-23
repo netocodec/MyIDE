@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: unsloth_reward_correctness — GRPO reward: exact-answer correctness
+# key: unsloth_reward_correctness
+# group: unsloth.rl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def extract_xml_answer(text: str) -> str:
+    answer = text.split("<answer>")[-1]
+    answer = answer.split("</answer>")[0]
+    return answer.strip()
+
+
+def correctness_reward_func(prompts, completions, answer, **kwargs) -> list[float]:
+    responses = [completion[0]["content"] for completion in completions]
+    extracted = [extract_xml_answer(r) for r in responses]
+    return [${1:2.0} if r == a else 0.0 for r, a in zip(extracted, answer)]
+$0

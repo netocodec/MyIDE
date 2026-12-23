@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: util.dark - dark theme with a class
+# key: util.dark
+# group: utilities
+# expand-env: ((yas-indent-line 'fixed))
+# --
+:root {
+  color-scheme: light;
+}
+
+:root.${1:dark} {
+  color-scheme: dark;
+  $0
+}

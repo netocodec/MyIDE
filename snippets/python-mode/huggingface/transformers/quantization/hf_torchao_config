@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_torchao_config — TorchAoConfig quantization (int4/int8/float8)
+# key: hf_torchao_config
+# group: huggingface.transformers.quantization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import AutoModelForCausalLM, TorchAoConfig
+from torchao.quantization import ${1:$$(yas-choose-value '("Int4WeightOnlyConfig" "Int8WeightOnlyConfig" "Int8DynamicActivationInt8WeightConfig" "Float8DynamicActivationFloat8WeightConfig"))}
+
+quantization_config = TorchAoConfig(quant_type=$1(${2:group_size=128}))
+${3:model} = AutoModelForCausalLM.from_pretrained(
+    "${4:model-id}",
+    torch_dtype=torch.bfloat16,
+    device_map="auto",
+    quantization_config=quantization_config,
+)
+$0

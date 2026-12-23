@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: writing.mode - writing-mode
+# key: writing.mode
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+writing-mode: ${1:$$(yas-choose-value '("horizontal-tb" "vertical-rl" "vertical-lr" "sideways-rl" "sideways-lr"))};

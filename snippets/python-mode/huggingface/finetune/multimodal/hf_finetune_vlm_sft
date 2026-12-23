@@ -1,0 +1,78 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_vlm_sft — Complete script: vision-language SFT (Qwen2.5-VL / Llava / Gemma 3) with TRL + custom collator
+# key: hf_finetune_vlm_sft
+# group: huggingface.finetune.multimodal
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Fine-tune a vision-language model on image+text conversations.
+Dataset rows: {"images": [PIL.Image, ...], "messages": [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": "..."}]}, ...]}"""
+import torch
+from datasets import load_dataset
+from peft import LoraConfig
+from transformers import AutoModelForImageTextToText, AutoProcessor, BitsAndBytesConfig
+from trl import SFTConfig, SFTTrainer
+
+MODEL_ID = "${1:Qwen/Qwen2.5-VL-3B-Instruct}"
+DATASET_ID = "${2:HuggingFaceH4/llava-instruct-mix-vsft}"
+OUTPUT_DIR = "${3:outputs/vlm-sft}"
+USE_4BIT = ${4:True}
+
+processor = AutoProcessor.from_pretrained(MODEL_ID)
+model = AutoModelForImageTextToText.from_pretrained(
+    MODEL_ID,
+    dtype=torch.bfloat16,
+    device_map="auto",
+    quantization_config=BitsAndBytesConfig(
+        load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16,
+        bnb_4bit_use_double_quant=True,
+    ) if USE_4BIT else None,
+)
+dataset = load_dataset(DATASET_ID)
+
+# Custom collator: render chat template, process images, mask pad + image tokens in labels
+def collate_fn(examples):
+    texts = [processor.apply_chat_template(ex["messages"], tokenize=False) for ex in examples]
+    images = [ex["images"] for ex in examples]
+    batch = processor(text=texts, images=images, return_tensors="pt", padding=True)
+    labels = batch["input_ids"].clone()
+    labels[labels == processor.tokenizer.pad_token_id] = -100
+    image_token_id = getattr(model.config, "image_token_id", None) or getattr(model.config, "image_token_index", None)
+    if image_token_id is not None:
+        labels[labels == image_token_id] = -100
+    batch["labels"] = labels
+    return batch
+
+args = SFTConfig(
+    output_dir=OUTPUT_DIR,
+    num_train_epochs=${5:1},
+    per_device_train_batch_size=${6:2},
+    gradient_accumulation_steps=8,
+    learning_rate=${7:2e-4},
+    lr_scheduler_type="cosine",
+    warmup_ratio=0.03,
+    bf16=True,
+    gradient_checkpointing=True,
+    gradient_checkpointing_kwargs={"use_reentrant": False},
+    remove_unused_columns=False,                  # keep "images" for the collator
+    dataset_kwargs={"skip_prepare_dataset": True},
+    max_length=None,                              # don't truncate image tokens
+    logging_steps=10,
+    save_steps=200,
+    report_to="none",
+)
+trainer = SFTTrainer(
+    model=model,
+    args=args,
+    train_dataset=dataset["train"],
+    eval_dataset=dataset.get("test"),
+    data_collator=collate_fn,
+    processing_class=processor,
+    peft_config=LoraConfig(
+        r=${8:16}, lora_alpha=32, lora_dropout=0.05, task_type="CAUSAL_LM",
+        target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    ),
+)
+trainer.train()
+trainer.save_model(OUTPUT_DIR)
+processor.save_pretrained(OUTPUT_DIR)
+$0

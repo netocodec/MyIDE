@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_pipeline_quant_config — PipelineQuantizationConfig
+# key: hf_diffusers_pipeline_quant_config
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from diffusers import DiffusionPipeline
+from diffusers.quantizers import PipelineQuantizationConfig
+
+quant = PipelineQuantizationConfig(
+    quant_backend="${1:$$(yas-choose-value '("bitsandbytes_4bit" "bitsandbytes_8bit" "torchao" "gguf" "quanto"))}",
+    quant_kwargs=dict(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16),
+    components_to_quantize=[${2:"transformer", "text_encoder_2"}],
+)
+${3:pipe} = DiffusionPipeline.from_pretrained("${4:model-id}", quantization_config=quant, torch_dtype=torch.bfloat16)$0

@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: anim.accordion - animate <details> height where supported
+# key: anim.accordion
+# group: animation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+:root {
+  interpolate-size: allow-keywords;
+}
+
+details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size ${1:250ms},
+    content-visibility $1 allow-discrete;
+}
+
+details[open]::details-content {
+  block-size: auto;
+}

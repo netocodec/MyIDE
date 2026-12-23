@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_generate_assisted — Assisted / speculative decoding with a draft model
+# key: hf_generate_assisted
+# group: huggingface.transformers.generation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoModelForCausalLM
+
+${1:assistant_model} = AutoModelForCausalLM.from_pretrained("${2:Qwen/Qwen2.5-0.5B-Instruct}", torch_dtype="auto", device_map="auto")
+${3:out} = ${4:model}.generate(
+    **${5:inputs},
+    assistant_model=$1,
+    max_new_tokens=${6:256},
+    ${7:num_assistant_tokens=5,}
+)
+$0

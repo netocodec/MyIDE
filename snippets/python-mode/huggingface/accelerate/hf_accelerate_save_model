@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_save_model — accelerator.save_model (safetensors, sharded)
+# key: hf_accelerate_save_model
+# group: huggingface.accelerate
+# --
+${1:accelerator}.save_model(${2:model}, "${3:outputs/model}", max_shard_size="${4:5GB}", safe_serialization=True)$0

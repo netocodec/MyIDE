@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: rtc.offer - WebRTC caller (send offer and ICE through your signaling)
+# key: rtc.offer
+# group: network
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const peer = new RTCPeerConnection({ iceServers: [{ urls: "${1:stun:stun.example.com:3478}" }] });
+for (const track of ${2:stream}.getTracks()) peer.addTrack(track, $2);
+peer.addEventListener("icecandidate", ({ candidate }) => {
+  if (candidate) ${3:signal}({ candidate });
+});
+peer.addEventListener("track", ({ streams }) => (${4:remoteVideo}.srcObject = streams[0]));
+await peer.setLocalDescription();
+$3({ description: peer.localDescription });

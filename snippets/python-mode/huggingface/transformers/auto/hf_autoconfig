@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_autoconfig — AutoConfig.from_pretrained (with overrides)
+# key: hf_autoconfig
+# group: huggingface.transformers.auto
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoConfig
+
+${1:config} = AutoConfig.from_pretrained(
+    "${2:model-id}",
+    ${3:num_labels=2,}
+    trust_remote_code=${4:False},
+)
+$0

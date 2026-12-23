@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: sel.after - a::after
+# key: sel.after
+# group: css selectors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:a}::after {
+  content: "$3";
+  $0
+}

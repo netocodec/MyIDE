@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: input.radio - radio group
+# key: input.radio
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<fieldset>
+  <legend>${1:Size}</legend>
+  <label><input type="radio" name="${2:size}" value="${3:s}" checked /> ${4:Small}</label>
+  <label><input type="radio" name="$2" value="${5:l}" /> ${6:Large}</label>
+</fieldset>

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: zoom - zoom
+# key: zoom
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*zoom" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+zoom: ${1:1.1};

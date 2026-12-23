@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_upload_file — upload a single file
+# key: hf_upload_file
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import upload_file
+
+upload_file(
+    path_or_fileobj="${1:path/to/local/file}",
+    path_in_repo="${2:file_in_repo}",
+    repo_id="${3:username/repo_name}",
+    repo_type="${4:model}",
+    commit_message="${5:Upload file}",
+    ${6:revision="${7:main}",}
+)
+$0

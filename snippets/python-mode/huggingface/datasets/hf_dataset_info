@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_info — inspect dataset structure
+# key: hf_dataset_info
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+print(${1:dataset})
+print($1.features)
+print($1.column_names)
+print($1.num_rows)
+print($1[${2:0}])
+$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: max.height - max-height
+# key: max.height
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+max-height: ${1:80dvh};

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.repeat - repeat()
+# key: fn.repeat
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+repeat(${1:3}, ${2:minmax(0, 1fr)})

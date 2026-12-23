@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.translate - translate()
+# key: fn.translate
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+translate(${1:0}, ${2:-50%})

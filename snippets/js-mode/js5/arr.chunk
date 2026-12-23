@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: arr.chunk - split into chunks
+# key: arr.chunk
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const chunk = (items, size) =>
+  Array.from({ length: Math.ceil(items.length / size) }, (_, i) =>
+    items.slice(i * size, (i + 1) * size),
+  );

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: set.ops - Set operations
+# key: set.ops
+# group: objects, maps and sets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const both = ${1:a}.intersection(${2:b});
+const all = $1.union($2);
+const onlyFirst = $1.difference($2);

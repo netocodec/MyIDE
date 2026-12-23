@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: store.local - localStorage JSON helpers
+# key: store.local
+# group: storage
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const storage = {
+  get(key, fallback = null) {
+    try {
+      return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    } catch {
+      return fallback;
+    }
+  },
+  set: (key, value) => localStorage.setItem(key, JSON.stringify(value)),
+  remove: (key) => localStorage.removeItem(key),
+};

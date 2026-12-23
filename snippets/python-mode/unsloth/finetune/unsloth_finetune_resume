@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_resume — step: resume from latest checkpoint
+# key: unsloth_finetune_resume
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# ---- Resume from checkpoint ----
+from transformers.trainer_utils import get_last_checkpoint
+
+last_ckpt = get_last_checkpoint("${1:outputs}") if os.path.isdir("$1") else None
+print("Resuming from:", last_ckpt)
+trainer_stats = trainer.train(resume_from_checkpoint=last_ckpt)
+$0

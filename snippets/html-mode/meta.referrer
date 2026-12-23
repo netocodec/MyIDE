@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: meta.referrer - referrer policy
+# key: meta.referrer
+# group: meta and link
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<meta name="referrer" content="${1:strict-origin-when-cross-origin}" />

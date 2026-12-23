@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: break.after - break-after
+# key: break.after
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+break-after: ${1:$$(yas-choose-value '("auto" "page" "left" "right"))};

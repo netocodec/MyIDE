@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_create_branch — create a branch
+# key: hf_create_branch
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import HfApi
+
+HfApi().create_branch("${1:username/repo_name}", branch="${2:dev}", repo_type="${3:model}"${4:, exist_ok=True})
+$0

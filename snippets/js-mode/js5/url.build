@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: url.build - build URL with params
+# key: url.build
+# group: URL and navigation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const url = new URL("${1:/search}", location.origin);
+url.searchParams.set("${2:q}", ${3:query});

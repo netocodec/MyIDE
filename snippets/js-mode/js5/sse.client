@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: sse.client - Server-Sent Events
+# key: sse.client
+# group: network
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const source = new EventSource("${1:/events}");
+source.addEventListener("${2:message}", (event) => {
+  const data = JSON.parse(event.data);
+  $0
+});
+source.addEventListener("error", () => console.warn("SSE connection lost, retrying"));

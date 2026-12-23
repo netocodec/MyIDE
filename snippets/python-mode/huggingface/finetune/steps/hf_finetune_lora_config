@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_lora_config — PEFT LoraConfig for causal LM (r, alpha, dropout, target modules)
+# key: hf_finetune_lora_config
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import LoraConfig, TaskType
+
+lora_config = LoraConfig(
+    r=${1:16},
+    lora_alpha=${2:32},                   # common rule: alpha = r or 2*r
+    lora_dropout=${3:0.05},
+    bias="none",
+    task_type=TaskType.${4:$$(yas-choose-value '("CAUSAL_LM" "SEQ_CLS" "SEQ_2_SEQ_LM" "TOKEN_CLS" "QUESTION_ANS" "FEATURE_EXTRACTION"))},
+    target_modules=${5:"all-linear"},     # or ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+    # modules_to_save=["lm_head", "embed_tokens"],  # train these fully (e.g. new tokens)
+    # use_rslora=True,                    # rank-stabilized LoRA
+    # use_dora=True,                      # DoRA (slower, sometimes better)
+    # init_lora_weights="pissa",          # PiSSA / "olora" / "gaussian"
+)
+$0

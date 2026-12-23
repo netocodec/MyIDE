@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_audio_classification — Audio classification pipeline
+# key: hf_pipeline_audio_classification
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "audio-classification",
+    model="${2:superb/wav2vec2-base-superb-ks}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+${4:preds} = $1("${5:audio.wav}", top_k=${6:5})
+print($4)
+$0

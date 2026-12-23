@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_info_hub — get dataset repo metadata
+# key: hf_dataset_info_hub
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import dataset_info
+
+${1:info} = dataset_info("${2:username/dataset_name}")
+print($1.card_data, $1.tags)
+$0

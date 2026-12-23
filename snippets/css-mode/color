@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: color - color
+# key: color
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*color" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+color: ${1:currentColor};

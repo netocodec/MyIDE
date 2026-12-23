@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_torch_no_grad_inference — Inference boilerplate (eval + inference_mode + autocast)
+# key: hf_torch_no_grad_inference
+# group: huggingface.transformers.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+
+${1:model}.eval()
+with torch.inference_mode(), torch.autocast(device_type="${2:cuda}", dtype=torch.${3:bfloat16}):
+    ${4:outputs} = $1(**${5:inputs})
+$0

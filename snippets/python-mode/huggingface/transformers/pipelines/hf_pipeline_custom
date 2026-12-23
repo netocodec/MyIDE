@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_custom — Custom Pipeline subclass + register
+# key: hf_pipeline_custom
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import Pipeline, AutoModelForSequenceClassification
+from transformers.pipelines import PIPELINE_REGISTRY
+
+
+class ${1:MyPipeline}(Pipeline):
+    def _sanitize_parameters(self, **kwargs):
+        preprocess_kwargs, forward_kwargs, postprocess_kwargs = {}, {}, {}
+        if "${2:top_k}" in kwargs:
+            postprocess_kwargs["$2"] = kwargs["$2"]
+        return preprocess_kwargs, forward_kwargs, postprocess_kwargs
+
+    def preprocess(self, inputs, **kwargs):
+        return self.tokenizer(inputs, return_tensors="pt", truncation=True)
+
+    def _forward(self, model_inputs, **kwargs):
+        return self.model(**model_inputs)
+
+    def postprocess(self, model_outputs, $2=1):
+        probs = model_outputs.logits.softmax(-1)[0]
+        scores, ids = probs.topk($2)
+        return [{"label": self.model.config.id2label[i.item()], "score": s.item()} for s, i in zip(scores, ids)]
+
+
+PIPELINE_REGISTRY.register_pipeline(
+    "${3:my-task}",
+    pipeline_class=$1,
+    pt_model=AutoModelForSequenceClassification,
+)
+$0

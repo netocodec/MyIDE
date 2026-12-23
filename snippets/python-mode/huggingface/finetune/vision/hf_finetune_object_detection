@@ -1,0 +1,86 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_object_detection — Complete script: object detection (DETR/RT-DETR/Conditional DETR) with albumentations
+# key: hf_finetune_object_detection
+# group: huggingface.finetune.vision
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Object detection fine-tuning. Dataset rows: image, objects={bbox: [[x,y,w,h], ...] (COCO), category: [...]}."""
+import numpy as np
+import torch
+import albumentations as A
+from datasets import load_dataset
+from transformers import AutoImageProcessor, AutoModelForObjectDetection, Trainer, TrainingArguments
+
+MODEL_ID = "${1:PekingU/rtdetr_v2_r18vd}"    # or facebook/detr-resnet-50, microsoft/conditional-detr-resnet-50
+DATASET_ID = "${2:cppe-5}"
+OUTPUT_DIR = "${3:outputs/detection}"
+IMAGE_SIZE = ${4:640}
+
+dataset = load_dataset(DATASET_ID)
+categories = dataset["train"].features["objects"].feature["category"].names
+id2label, label2id = dict(enumerate(categories)), {c: i for i, c in enumerate(categories)}
+
+processor = AutoImageProcessor.from_pretrained(
+    MODEL_ID, do_resize=True, size={"height": IMAGE_SIZE, "width": IMAGE_SIZE}, do_pad=True,
+)
+train_aug = A.Compose(
+    [A.HorizontalFlip(p=0.5), A.RandomBrightnessContrast(p=0.5), A.HueSaturationValue(p=0.1)],
+    bbox_params=A.BboxParams(format="coco", label_fields=["category"], clip=True, min_area=25),
+)
+
+def to_coco_annotations(image_id, categories_, boxes):
+    return {
+        "image_id": image_id,
+        "annotations": [
+            {"image_id": image_id, "category_id": c, "bbox": list(b), "iscrowd": 0, "area": b[2] * b[3]}
+            for c, b in zip(categories_, boxes)
+        ],
+    }
+
+def make_transform(augment):
+    def transform(batch):
+        images, annotations = [], []
+        for idx, (img, objs) in enumerate(zip(batch["image"], batch["objects"])):
+            img = np.array(img.convert("RGB"))
+            if augment:
+                out = train_aug(image=img, bboxes=objs["bbox"], category=objs["category"])
+                img, boxes, cats = out["image"], out["bboxes"], out["category"]
+            else:
+                boxes, cats = objs["bbox"], objs["category"]
+            images.append(img)
+            annotations.append(to_coco_annotations(idx, cats, boxes))
+        result = processor(images=images, annotations=annotations, return_tensors="pt")
+        result.pop("pixel_mask", None)
+        return result
+    return transform
+
+dataset["train"] = dataset["train"].with_transform(make_transform(True))
+dataset["test"] = dataset["test"].with_transform(make_transform(False))
+
+def collate_fn(batch):
+    return {
+        "pixel_values": torch.stack([x["pixel_values"] for x in batch]),
+        "labels": [x["labels"] for x in batch],
+    }
+
+model = AutoModelForObjectDetection.from_pretrained(
+    MODEL_ID, id2label=id2label, label2id=label2id, ignore_mismatched_sizes=True,
+)
+trainer = Trainer(
+    model=model,
+    args=TrainingArguments(
+        output_dir=OUTPUT_DIR, num_train_epochs=${5:30}, learning_rate=${6:5e-5},
+        per_device_train_batch_size=8, weight_decay=1e-4, max_grad_norm=0.1,
+        warmup_steps=300, bf16=True, eval_strategy="epoch", save_strategy="epoch",
+        save_total_limit=2, logging_steps=20, remove_unused_columns=False,
+        eval_do_concat_batches=False, report_to="none",
+    ),
+    train_dataset=dataset["train"],
+    eval_dataset=dataset["test"],
+    processing_class=processor,
+    data_collator=collate_fn,
+    # compute_metrics: use torchmetrics MeanAveragePrecision + processor.post_process_object_detection
+)
+trainer.train()
+trainer.save_model(OUTPUT_DIR)
+$0

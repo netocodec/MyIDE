@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_kv_cache_reuse — Reuse a prefix KV cache across prompts
+# key: hf_kv_cache_reuse
+# group: huggingface.transformers.generation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import copy
+import torch
+from transformers import DynamicCache
+
+prefix = "${1:You are a helpful assistant. Long shared system prompt...}"
+prefix_inputs = ${2:tokenizer}(prefix, return_tensors="pt").to(${3:model}.device)
+with torch.no_grad():
+    prompt_cache = $3(**prefix_inputs, past_key_values=DynamicCache()).past_key_values
+
+for question in ${4:questions}:
+    new_inputs = $2(prefix + question, return_tensors="pt").to($3.device)
+    past = copy.deepcopy(prompt_cache)
+    out = $3.generate(**new_inputs, past_key_values=past, max_new_tokens=${5:64})
+    print($2.decode(out[0], skip_special_tokens=True))
+$0

@@ -1,0 +1,23 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_asr — Automatic speech recognition pipeline (Whisper)
+# key: hf_pipeline_asr
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "automatic-speech-recognition",
+    model="${2:openai/whisper-large-v3-turbo}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+    torch_dtype="auto",
+)
+${4:result} = $1(
+    "${5:audio.mp3}",
+    chunk_length_s=${6:30},
+    batch_size=${7:8},
+    return_timestamps=${8:True},
+    generate_kwargs=dict(language="${9:english}", task="${10:$$(yas-choose-value '("transcribe" "translate"))}"),
+)
+print($4["text"])
+$0

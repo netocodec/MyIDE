@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: cond.lookup - lookup table instead of switch
+# key: cond.lookup
+# group: control flow
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:handlers} = {
+  ${2:start}: () => ${3:start()},
+  ${4:stop}: () => ${5:stop()},
+};
+$1[${6:action}]?.();

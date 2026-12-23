@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_from_list — create a Dataset from a list of dicts
+# key: hf_dataset_from_list
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import Dataset
+
+${1:dataset} = Dataset.from_list(${2:records})  # [dict(text=..., label=...), ...]
+$0

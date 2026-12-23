@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: script.inline - inline module
+# key: script.inline
+# group: scripts
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<script type="module">
+  $0
+</script>

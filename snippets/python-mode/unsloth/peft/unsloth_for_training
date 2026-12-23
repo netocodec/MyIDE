@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: unsloth_for_training — switch model back to training mode
+# key: unsloth_for_training
+# group: unsloth.peft
+# --
+FastLanguageModel.for_training(${1:model})$0

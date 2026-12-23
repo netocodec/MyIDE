@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_interleave — interleave datasets with sampling probabilities
+# key: hf_dataset_interleave
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import interleave_datasets
+
+${1:dataset} = interleave_datasets(
+    [${2:ds_a, ds_b}],
+    probabilities=[${3:0.7, 0.3}],
+    seed=${4:42},
+    stopping_strategy="${5:$$(yas-choose-value '("first_exhausted" "all_exhausted"))}",
+)
+$0

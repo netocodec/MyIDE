@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bg.blend-mode - background-blend-mode
+# key: bg.blend-mode
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+background-blend-mode: ${1:$$(yas-choose-value '("normal" "multiply" "screen" "overlay" "darken" "lighten" "color-dodge" "color-burn" "hard-light" "soft-light" "difference" "exclusion" "hue" "saturation" "color" "luminosity"))};

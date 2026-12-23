@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sel.details-content - details::details-content [new]
+# key: sel.details-content
+# group: css selectors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:details}::details-content {
+  $0
+}

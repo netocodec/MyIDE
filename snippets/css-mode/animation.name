@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: animation.name - animation-name
+# key: animation.name
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+animation-name: ${1:name};

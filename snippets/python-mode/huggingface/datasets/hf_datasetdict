@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_datasetdict — build a DatasetDict from splits
+# key: hf_datasetdict
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import DatasetDict
+
+${1:dataset} = DatasetDict(
+    train=${2:train_ds},
+    validation=${3:valid_ds},
+    ${4:test=${5:test_ds},}
+)
+$0

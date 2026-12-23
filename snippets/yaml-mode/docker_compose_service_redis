@@ -1,0 +1,26 @@
+# -*- mode: snippet -*-
+# name: docker_compose_service_redis - Redis service block
+# key: docker_compose_service_redis
+# group: docker compose/services
+# expand-env: ((yas-indent-line 'fixed))
+# --
+cache:
+  image: redis:8-alpine
+  # Password comes from the environment, so it is not stored in the container's command
+  command: ["sh", "-c", "exec redis-server --appendonly yes --requirepass \\"\$\$REDIS_PASSWORD\\""]
+  environment:
+    REDIS_PASSWORD: \${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}
+    REDISCLI_AUTH: \${REDIS_PASSWORD}
+  ports:
+    - "127.0.0.1:\${REDIS_PORT:-6379}:6379"
+  volumes:
+    - cache_data:/data
+  healthcheck:
+    test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+    interval: 10s
+    timeout: 3s
+    retries: 5
+    start_period: 10s
+    start_interval: 1s
+  restart: unless-stopped
+$0

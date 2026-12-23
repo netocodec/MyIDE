@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: mask.size - mask-size
+# key: mask.size
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+mask-size: ${1:contain};

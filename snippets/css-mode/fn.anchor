@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.anchor - anchor() [new]
+# key: fn.anchor
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+anchor(${1:bottom})

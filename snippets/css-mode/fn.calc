@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.calc - calc()
+# key: fn.calc
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+calc(${1:100%} - ${2:2rem})

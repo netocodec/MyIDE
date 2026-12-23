@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: fetch.delete - DELETE
+# key: fetch.delete
+# group: network
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const response = await fetch(\`${1:/api/items}/\${${2:id}}\`, { method: "DELETE" });
+if (!response.ok) throw new Error(\`HTTP \${response.status}\`);

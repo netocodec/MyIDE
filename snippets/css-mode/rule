@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: rule - rule
+# key: rule
+# group: variables and rules
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*rule" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:.selector} {
+  $0
+}

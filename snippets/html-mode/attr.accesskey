@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.accesskey - accesskey attribute
+# key: attr.accesskey
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+accesskey="${1:k}"

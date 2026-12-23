@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_inference_client — create an InferenceClient (serverless / providers / endpoint)
+# key: hf_inference_client
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import os
+from huggingface_hub import InferenceClient
+
+${1:client} = InferenceClient(
+    ${2:model="${3:meta-llama/Llama-3.1-8B-Instruct}",}
+    provider="${4:$$(yas-choose-value '("auto" "hf-inference" "together" "fireworks-ai" "sambanova" "groq" "novita" "nebius" "cerebras" "replicate" "fal-ai"))}",
+    api_key=os.environ["HF_TOKEN"],
+)
+$0

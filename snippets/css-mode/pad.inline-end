@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: pad.inline-end - padding-inline-end
+# key: pad.inline-end
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+padding-inline-end: ${1:1rem};

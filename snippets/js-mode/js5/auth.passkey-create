@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: auth.passkey-create - create a passkey (options come from your server) [new]
+# key: auth.passkey-create
+# group: security
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const options = await (await fetch("${1:/webauthn/register/options}", { method: "POST" })).json();
+const credential = await navigator.credentials.create({
+  publicKey: PublicKeyCredential.parseCreationOptionsFromJSON(options),
+});
+await fetch("${2:/webauthn/register/verify}", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(credential),
+});

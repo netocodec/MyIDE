@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: unsloth_fastlanguagemodel_full_finetune — load model for full fine-tuning (no LoRA)
+# key: unsloth_fastlanguagemodel_full_finetune
+# group: unsloth.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+model, tokenizer = FastLanguageModel.from_pretrained(
+    model_name="${1:unsloth/Qwen3-0.6B}",   # use a non-quantized checkpoint
+    max_seq_length=${2:2048},
+    load_in_4bit=False,
+    load_in_8bit=False,
+    full_finetuning=True,
+    dtype=None,
+)
+$0

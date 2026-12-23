@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: animation.fill-mode - animation-fill-mode
+# key: animation.fill-mode
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+animation-fill-mode: ${1:$$(yas-choose-value '("none" "forwards" "backwards" "both"))};

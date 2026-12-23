@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_login — log in to the Hub with a token
+# key: hf_login
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import os
+from huggingface_hub import login
+
+login(token=${1:os.environ["HF_TOKEN"]}${2:, add_to_git_credential=False})
+$0

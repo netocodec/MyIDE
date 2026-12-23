@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_dataloader — wrap a dataset in a PyTorch DataLoader
+# key: hf_dataset_dataloader
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from torch.utils.data import DataLoader
+from transformers import DataCollatorWithPadding
+
+${1:dataset}.set_format("torch", columns=[${2:"input_ids", "attention_mask", "labels"}])
+collator = DataCollatorWithPadding(tokenizer=${3:tokenizer})
+${4:loader} = DataLoader($1, batch_size=${5:16}, shuffle=${6:True}, collate_fn=collator, num_workers=${7:2})
+for batch in $4:
+    $0
+    break

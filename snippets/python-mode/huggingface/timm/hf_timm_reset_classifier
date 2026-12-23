@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: hf_timm_reset_classifier — replace classifier head for finetuning
+# key: hf_timm_reset_classifier
+# group: huggingface.timm
+# --
+${1:model}.reset_classifier(num_classes=${2:10})$0

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_st_multi_process — multi-process / multi-GPU encode
+# key: hf_st_multi_process
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:embeddings} = ${2:model}.encode(${3:sentences}, device=[${4:"cuda:0", "cuda:1"}], batch_size=${5:64}, chunk_size=${6:None})
+# older API: pool = model.start_multi_process_pool(); model.encode_multi_process(sentences, pool); model.stop_multi_process_pool(pool)$0

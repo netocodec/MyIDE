@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: object - external object
+# key: object
+# group: elements
+# condition: (not (looking-back "<[^<>]*" (max (point-min) (- (point) 300))))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<object type="${1:application/pdf}" data="${2:file.pdf}" width="${3:800}" height="${4:600}">
+  <a href="$2">${5:Download the file}</a>
+</object>

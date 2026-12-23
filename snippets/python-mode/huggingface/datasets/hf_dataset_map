@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_map — map a function over examples
+# key: hf_dataset_map
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def ${1:preprocess}(example):
+    example["${2:text}"] = example["$2"]${3:.lower()}
+    return example
+
+
+${4:dataset} = $4.map($1${5:, desc="${6:Preprocessing}"})
+$0

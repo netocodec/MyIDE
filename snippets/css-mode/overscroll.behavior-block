@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: overscroll.behavior-block - overscroll-behavior-block [new]
+# key: overscroll.behavior-block
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+overscroll-behavior-block: ${1:$$(yas-choose-value '("contain" "none" "auto"))};

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: animation.direction - animation-direction
+# key: animation.direction
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+animation-direction: ${1:$$(yas-choose-value '("normal" "reverse" "alternate" "alternate-reverse"))};

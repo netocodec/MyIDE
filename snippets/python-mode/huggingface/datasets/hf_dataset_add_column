@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_add_column — add a column
+# key: hf_dataset_add_column
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:dataset} = $1.add_column("${2:new_col}", ${3:values})
+$0

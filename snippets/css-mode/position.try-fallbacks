@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: position.try-fallbacks - position-try-fallbacks [new]
+# key: position.try-fallbacks
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+position-try-fallbacks: ${1:flip-block, flip-inline};

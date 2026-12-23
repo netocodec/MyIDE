@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: canvas.2d - 2D canvas, sharp on high-DPI screens
+# key: canvas.2d
+# group: canvas and animation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const canvas = document.querySelector("${1:canvas}");
+const ctx = canvas.getContext("2d");
+const ratio = window.devicePixelRatio;
+canvas.width = canvas.clientWidth * ratio;
+canvas.height = canvas.clientHeight * ratio;
+ctx.scale(ratio, ratio);
+ctx.fillStyle = "${2:tomato}";
+ctx.fillRect(${3:10, 10, 100, 50});

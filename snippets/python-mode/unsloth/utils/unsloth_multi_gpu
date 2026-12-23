@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: unsloth_multi_gpu — multi-GPU notes (DDP via accelerate/torchrun, device_map)
+# key: unsloth_multi_gpu
+# group: unsloth.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# Multi-GPU with Unsloth
+# 1) Data parallel (DDP): write a normal training script, then launch:
+#      accelerate launch ${1:train.py}
+#      torchrun --nproc_per_node ${2:2} $1
+#    Use device_map={"": local_rank} so each process holds its own copy:
+import os
+local_rank = int(os.environ.get("LOCAL_RANK", 0))
+device_map = {"": local_rank}
+# 2) Model split across GPUs (big models, inference / naive pipeline):
+#      FastLanguageModel.from_pretrained(..., device_map="balanced")
+# 3) In TrainingArguments/SFTConfig add: ddp_find_unused_parameters=False
+$0

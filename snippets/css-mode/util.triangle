@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: util.triangle - triangle
+# key: util.triangle
+# group: utilities
+# expand-env: ((yas-indent-line 'fixed))
+# --
+inline-size: ${1:1rem};
+aspect-ratio: 2 / 1;
+background: ${2:currentColor};
+clip-path: polygon(50% 0, 100% 100%, 0 100%);

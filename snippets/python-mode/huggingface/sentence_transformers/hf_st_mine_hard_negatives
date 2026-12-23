@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_st_mine_hard_negatives — mine_hard_negatives for training data
+# key: hf_st_mine_hard_negatives
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers.util import mine_hard_negatives
+
+${1:dataset} = mine_hard_negatives(
+    ${2:dataset},            # (anchor, positive) pairs
+    ${3:model},
+    range_min=${4:10},
+    range_max=${5:50},
+    num_negatives=${6:5},
+    sampling_strategy="${7:$$(yas-choose-value '("random" "top"))}",
+    output_format="${8:$$(yas-choose-value '("triplet" "n-tuple" "labeled-pair" "labeled-list"))}",
+    use_faiss=${9:False},
+)$0

@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: dom.template - clone a <template>
+# key: dom.template
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const template = document.querySelector("${1:#row-template}");
+const node = template.content.cloneNode(true);
+node.querySelector("${2:.name}").textContent = ${3:item.name};
+${4:list}.append(node);

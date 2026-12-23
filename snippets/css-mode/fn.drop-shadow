@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.drop-shadow - drop-shadow()
+# key: fn.drop-shadow
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+drop-shadow(0 ${1:4px} ${2:8px} ${3:rgb(0 0 0 / 30%)})

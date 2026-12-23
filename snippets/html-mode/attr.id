@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.id - id attribute
+# key: attr.id
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+id="${1:name}"

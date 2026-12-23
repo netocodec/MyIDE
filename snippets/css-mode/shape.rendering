@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: shape.rendering - shape-rendering
+# key: shape.rendering
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+shape-rendering: ${1:$$(yas-choose-value '("auto" "optimizeSpeed" "crispEdges" "geometricPrecision"))};

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: unsloth_save_load_lora_vllm — model.save_lora / model.load_lora (vLLM LoRA)
+# key: unsloth_save_load_lora_vllm
+# group: unsloth.inference
+# expand-env: ((yas-indent-line 'fixed))
+# --
+model.save_lora("${1:grpo_saved_lora}")
+lora_request = model.load_lora("$1")
+$0

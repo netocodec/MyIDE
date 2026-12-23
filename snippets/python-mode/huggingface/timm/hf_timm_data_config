@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_timm_data_config — resolve data config + transforms
+# key: hf_timm_data_config
+# group: huggingface.timm
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import timm
+
+data_config = timm.data.resolve_model_data_config(${1:model})
+${2:transform} = timm.data.create_transform(**data_config, is_training=${3:False})$0

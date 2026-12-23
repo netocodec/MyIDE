@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_list_models — search models with filters
+# key: hf_list_models
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import HfApi
+
+${1:models} = HfApi().list_models(
+    ${2:search="${3:llama}",}
+    ${4:author="${5:meta-llama}",}
+    ${6:pipeline_tag="${7:text-generation}",}
+    ${8:library="${9:transformers}",}
+    sort="${10:$$(yas-choose-value '("downloads" "likes" "last_modified" "trending_score"))}",
+    direction=-1,
+    limit=${11:20},
+)
+for m in $1:
+    print(m.id, m.downloads, m.likes)
+$0

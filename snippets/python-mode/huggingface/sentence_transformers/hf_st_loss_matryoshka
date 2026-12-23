@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_st_loss_matryoshka — MatryoshkaLoss wrapper
+# key: hf_st_loss_matryoshka
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers.losses import MatryoshkaLoss, MultipleNegativesRankingLoss
+
+base_loss = MultipleNegativesRankingLoss(${1:model})
+${2:loss} = MatryoshkaLoss($1, base_loss, matryoshka_dims=[${3:768, 512, 256, 128, 64}])$0

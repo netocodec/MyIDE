@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_model_torch_compile — torch.compile a transformers model
+# key: hf_model_torch_compile
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+
+${1:model} = torch.compile($1, mode="${2:$$(yas-choose-value '("default" "reduce-overhead" "max-autotune"))}"${3:, fullgraph=False})
+$0

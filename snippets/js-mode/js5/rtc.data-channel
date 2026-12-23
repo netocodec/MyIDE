@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: rtc.data-channel - WebRTC data channel
+# key: rtc.data-channel
+# group: network
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const channel = ${1:peer}.createDataChannel("${2:chat}");
+channel.addEventListener("open", () => channel.send("${3:hello}"));
+channel.addEventListener("message", (event) => {
+  $0
+});

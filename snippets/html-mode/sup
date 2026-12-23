@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: sup - <sup>
+# key: sup
+# group: elements
+# condition: (not (looking-back "<[^<>]*" (max (point-min) (- (point) 300))))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<sup>$0</sup>

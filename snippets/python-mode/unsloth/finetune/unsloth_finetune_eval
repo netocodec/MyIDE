@@ -1,0 +1,23 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_eval — step: evaluation split + eval during training
+# key: unsloth_finetune_eval
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# ---- Evaluation during training ----
+split = dataset.train_test_split(test_size=${1:0.05}, seed=3407)
+train_dataset, eval_dataset = split["train"], split["test"]
+eval_kwargs = dict(
+    eval_strategy="steps",
+    eval_steps=${2:50},
+    per_device_eval_batch_size=${3:2},
+    save_strategy="steps",
+    save_steps=$2,                     # must be a multiple of eval_steps
+    load_best_model_at_end=True,
+    metric_for_best_model="eval_loss",
+    greater_is_better=False,
+)
+# sft_config = SFTConfig(..., **eval_kwargs)
+# trainer = SFTTrainer(..., train_dataset=train_dataset, eval_dataset=eval_dataset, args=sft_config)
+# import math; metrics = trainer.evaluate(); print(metrics, "perplexity:", math.exp(metrics["eval_loss"]))
+$0

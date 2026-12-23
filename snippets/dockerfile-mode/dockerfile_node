@@ -1,0 +1,55 @@
+# -*- mode: snippet -*-
+# name: dockerfile_node - Node.js (npm, multi-stage, optional build step)
+# key: dockerfile_node
+# group: dockerfile
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# syntax=docker/dockerfile:1
+# Dockerfile - Node.js with npm (package-lock.json required)
+# Targets: dev (\`npm run dev\`) | runtime (default, production deps only)
+# Works for plain JS and TypeScript: \`npm run build\` runs only if the script exists.
+#   docker build -t myapp .              docker build --target dev -t myapp:dev .
+# Ref: https://docs.docker.com/guides/nodejs/containerize/
+
+ARG NODE_VERSION=${1:26}
+
+# ---- base ---------------------------------------------------------------------
+FROM node:\${NODE_VERSION}-slim AS base
+WORKDIR /app
+RUN mkdir -p /app/data && chown node:node /app/data
+
+# ---- deps: all dependencies, cached until the lockfile changes ---------------
+FROM base AS deps
+RUN --mount=type=bind,source=package.json,target=package.json \\
+    --mount=type=bind,source=package-lock.json,target=package-lock.json \\
+    --mount=type=cache,target=/root/.npm \\
+    npm ci --include=dev
+
+# ---- dev: source synced by \`docker compose up --watch\` -----------------------
+FROM deps AS dev
+ENV NODE_ENV=development
+COPY . .
+USER node
+EXPOSE 3000
+CMD ["npm", "run", "dev"]
+
+# ---- build: compile (if needed) and drop dev dependencies --------------------
+FROM deps AS build
+COPY . .
+RUN npm run build --if-present \\
+ && npm prune --omit=dev \\
+ && mkdir -p node_modules
+
+# ---- runtime: production image (default target) -------------------------------
+FROM base AS runtime
+ENV NODE_ENV=production
+COPY --from=build /app/package.json ./
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/${2:dist} ./$2
+USER node
+EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \\
+  CMD ["node", "-e", "fetch('http://127.0.0.1:3000${3:/health}').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+# Run node directly (not npm) so it receives SIGTERM
+CMD ["node", "$2/${4:index.js}"]
+$0

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sel.lang - a:lang(en)
+# key: sel.lang
+# group: css selectors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:a}:lang(${2:en}) {
+  $0
+}

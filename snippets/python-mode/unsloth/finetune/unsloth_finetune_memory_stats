@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_memory_stats — step: GPU memory stats
+# key: unsloth_finetune_memory_stats
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# ---- GPU memory stats ----
+gpu_stats = torch.cuda.get_device_properties(0)
+print(f"GPU = {gpu_stats.name}")
+print(f"Max memory     = {round(gpu_stats.total_memory / 1024**3, 3)} GB")
+print(f"Reserved (max) = {round(torch.cuda.max_memory_reserved() / 1024**3, 3)} GB")
+print(f"Allocated      = {round(torch.cuda.memory_allocated() / 1024**3, 3)} GB")
+$0

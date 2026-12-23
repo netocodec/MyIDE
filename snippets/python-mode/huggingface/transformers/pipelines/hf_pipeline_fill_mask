@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_fill_mask — Fill-mask pipeline
+# key: hf_pipeline_fill_mask
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "fill-mask",
+    model="${2:google-bert/bert-base-uncased}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+${4:preds} = $1(f"${5:Paris is the} {$1.tokenizer.mask_token} ${6:of France.}", top_k=${7:5})
+for p in $4:
+    print(p["token_str"], round(p["score"], 4))
+$0

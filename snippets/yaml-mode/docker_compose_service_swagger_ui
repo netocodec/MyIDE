@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: docker_compose_service_swagger_ui - Swagger UI service block
+# key: docker_compose_service_swagger_ui
+# group: docker compose/services
+# expand-env: ((yas-indent-line 'fixed))
+# --
+swagger:
+  # Swagger UI for the API spec. Start it with: docker compose --profile docs up
+  image: docker.swagger.io/swaggerapi/swagger-ui
+  profiles: [docs]
+  environment:
+    SWAGGER_JSON: /spec/${1:openapi.yaml}
+    # Or load a live spec served by the app instead of the file:
+    # SWAGGER_JSON_URL: http://localhost:\${APP_PORT:-8080}/openapi.json
+    # BASE_URL: /docs
+  volumes:
+    - ./docs:/spec:ro
+  ports:
+    - "127.0.0.1:\${SWAGGER_PORT:-8081}:8080"
+  restart: unless-stopped
+$0

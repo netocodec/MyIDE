@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_collator_seq2seq — DataCollatorForSeq2Seq
+# key: hf_collator_seq2seq
+# group: huggingface.transformers.collators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import DataCollatorForSeq2Seq
+
+${1:data_collator} = DataCollatorForSeq2Seq(
+    tokenizer=${2:tokenizer},
+    model=${3:model},
+    label_pad_token_id=-100,
+    padding=True,
+    pad_to_multiple_of=${4:8},
+)
+$0

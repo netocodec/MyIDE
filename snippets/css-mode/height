@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: height - height
+# key: height
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*height" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+height: ${1:100%};

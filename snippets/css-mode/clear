@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: clear - clear
+# key: clear
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*clear" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+clear: ${1:$$(yas-choose-value '("none" "left" "right" "both" "inline-start" "inline-end"))};

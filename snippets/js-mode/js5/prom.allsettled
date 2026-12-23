@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: prom.allsettled - run in parallel, keep every result
+# key: prom.allsettled
+# group: promises and timers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const results = await Promise.allSettled(${1:promises});
+const values = results.filter((r) => r.status === "fulfilled").map((r) => r.value);
+const errors = results.filter((r) => r.status === "rejected").map((r) => r.reason);

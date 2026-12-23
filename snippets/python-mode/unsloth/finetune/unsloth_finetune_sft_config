@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_sft_config — step 7: SFTConfig hyperparameters
+# key: unsloth_finetune_sft_config
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# ---- Step 7: training arguments ----
+sft_config = SFTConfig(
+    output_dir="${1:outputs}",
+    dataset_text_field="text",
+    max_length=max_seq_length,          # older TRL: max_seq_length
+    dataset_num_proc=2,
+    packing=False,
+    per_device_train_batch_size=${2:2},
+    gradient_accumulation_steps=${3:4}, # effective batch = 2 * 4
+    warmup_steps=${4:5},
+    num_train_epochs=${5:1},
+    max_steps=${6:-1},                  # set e.g. 60 for a quick test run
+    learning_rate=${7:2e-4},
+    logging_steps=1,
+    optim="adamw_8bit",
+    weight_decay=0.01,
+    lr_scheduler_type="${8:linear}",
+    seed=3407,
+    fp16=not is_bfloat16_supported(),
+    bf16=is_bfloat16_supported(),
+    save_strategy="steps",
+    save_steps=${9:200},
+    save_total_limit=2,
+    report_to="none",
+)
+$0

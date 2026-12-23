@@ -1,0 +1,133 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_grpo_gsm8k — end-to-end: GRPO reasoning RL on GSM8K with vLLM fast_inference
+# key: unsloth_finetune_grpo_gsm8k
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Unsloth GRPO: teach a model to reason (<reasoning>/<answer>) with reward functions + vLLM rollouts."""
+from unsloth import FastLanguageModel
+import re
+from datasets import load_dataset
+from trl import GRPOConfig, GRPOTrainer
+from vllm import SamplingParams
+
+MAX_SEQ_LENGTH = ${1:1024}
+LORA_RANK = ${2:32}
+model, tokenizer = FastLanguageModel.from_pretrained(
+    model_name="${3:$$(yas-choose-value '("unsloth/Qwen2.5-3B-Instruct" "unsloth/Meta-Llama-3.1-8B-Instruct" "unsloth/Qwen3-4B-Base" "unsloth/gemma-3-1b-it" "unsloth/Phi-4"))}",
+    max_seq_length=MAX_SEQ_LENGTH,
+    load_in_4bit=True,
+    fast_inference=True,                  # vLLM
+    max_lora_rank=LORA_RANK,
+    gpu_memory_utilization=${4:0.6},
+)
+model = FastLanguageModel.get_peft_model(
+    model,
+    r=LORA_RANK,
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    lora_alpha=LORA_RANK,
+    use_gradient_checkpointing="unsloth",
+    random_state=3407,
+)
+
+# ---------------- data ----------------
+SYSTEM_PROMPT = """Respond in the following format:
+<reasoning>
+...
+</reasoning>
+<answer>
+...
+</answer>"""
+
+
+def extract_hash_answer(text):
+    return text.split("####")[1].strip() if "####" in text else None
+
+
+def extract_xml_answer(text):
+    return text.split("<answer>")[-1].split("</answer>")[0].strip()
+
+
+dataset = load_dataset("openai/gsm8k", "main", split="train")
+dataset = dataset.map(lambda x: {
+    "prompt": [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": x["question"]}],
+    "answer": extract_hash_answer(x["answer"]),
+})
+
+
+# ---------------- rewards ----------------
+def correctness_reward_func(prompts, completions, answer, **kwargs):
+    responses = [c[0]["content"] for c in completions]
+    return [2.0 if extract_xml_answer(r) == a else 0.0 for r, a in zip(responses, answer)]
+
+
+def int_reward_func(completions, **kwargs):
+    return [0.5 if extract_xml_answer(c[0]["content"]).isdigit() else 0.0 for c in completions]
+
+
+def strict_format_reward_func(completions, **kwargs):
+    pattern = r"^<reasoning>\n.*?\n</reasoning>\n<answer>\n.*?\n</answer>\n\$"
+    return [0.5 if re.match(pattern, c[0]["content"], flags=re.DOTALL) else 0.0 for c in completions]
+
+
+def soft_format_reward_func(completions, **kwargs):
+    pattern = r"<reasoning>.*?</reasoning>\s*<answer>.*?</answer>"
+    return [0.5 if re.match(pattern, c[0]["content"], flags=re.DOTALL) else 0.0 for c in completions]
+
+
+def xmlcount_reward_func(completions, **kwargs):
+    def count(text):
+        score = 0.0
+        score += 0.125 if text.count("<reasoning>\n") == 1 else 0.0
+        score += 0.125 if text.count("\n</reasoning>\n") == 1 else 0.0
+        score += 0.125 if text.count("\n<answer>\n") == 1 else 0.0
+        score += 0.125 if text.count("\n</answer>") == 1 else 0.0
+        return score - len(text.split("</answer>")[-1]) * 0.001
+    return [count(c[0]["content"]) for c in completions]
+
+
+# ---------------- train ----------------
+max_prompt_length = ${5:256}
+training_args = GRPOConfig(
+    learning_rate=5e-6,
+    adam_beta1=0.9,
+    adam_beta2=0.99,
+    weight_decay=0.1,
+    warmup_ratio=0.1,
+    lr_scheduler_type="cosine",
+    optim="adamw_8bit",
+    logging_steps=1,
+    per_device_train_batch_size=1,
+    gradient_accumulation_steps=${6:1},
+    num_generations=${7:6},
+    max_prompt_length=max_prompt_length,
+    max_completion_length=MAX_SEQ_LENGTH - max_prompt_length,
+    max_steps=${8:250},
+    save_steps=250,
+    max_grad_norm=0.1,
+    report_to="none",
+    output_dir="outputs_grpo",
+)
+trainer = GRPOTrainer(
+    model=model,
+    processing_class=tokenizer,
+    reward_funcs=[xmlcount_reward_func, soft_format_reward_func, strict_format_reward_func, int_reward_func, correctness_reward_func],
+    args=training_args,
+    train_dataset=dataset,
+)
+trainer.train()
+
+# ---------------- test with vLLM + saved LoRA ----------------
+model.save_lora("${9:grpo_saved_lora}")
+text = tokenizer.apply_chat_template(
+    [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": "How many r's are in strawberry?"}],
+    tokenize=False, add_generation_prompt=True,
+)
+out = model.fast_generate(
+    text,
+    sampling_params=SamplingParams(temperature=0.8, top_p=0.95, max_tokens=1024),
+    lora_request=model.load_lora("$9"),
+)[0].outputs[0].text
+print(out)
+# model.save_pretrained_merged("grpo_merged", tokenizer, save_method="merged_16bit")
+$0

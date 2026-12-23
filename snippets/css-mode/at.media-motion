@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: at.media-motion - @media reduced motion
+# key: at.media-motion
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@media (prefers-reduced-motion: reduce) {
+  $0
+}

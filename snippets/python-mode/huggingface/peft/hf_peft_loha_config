@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_peft_loha_config — LoHaConfig
+# key: hf_peft_loha_config
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import LoHaConfig
+
+${1:peft_config} = LoHaConfig(
+    r=${2:16},
+    alpha=${3:16},
+    target_modules=${4:["q_proj", "v_proj"]},
+    module_dropout=${5:0.0},
+)$0

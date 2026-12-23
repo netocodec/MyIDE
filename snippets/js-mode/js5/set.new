@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: set.new - Set
+# key: set.new
+# group: objects, maps and sets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:selected} = new Set(${2:[]});

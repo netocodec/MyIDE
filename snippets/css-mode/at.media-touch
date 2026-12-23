@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: at.media-touch - @media touch devices
+# key: at.media-touch
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@media (pointer: coarse) {
+  $0
+}

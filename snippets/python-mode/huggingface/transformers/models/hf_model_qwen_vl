@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: hf_model_qwen_vl — Qwen2-VL / Qwen2.5-VL / Qwen3-VL image+video chat
+# key: hf_model_qwen_vl
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import AutoProcessor, ${1:$$(yas-choose-value '("Qwen2_5_VLForConditionalGeneration" "Qwen2VLForConditionalGeneration" "Qwen3VLForConditionalGeneration"))}
+
+${2:model_id} = "${3:Qwen/Qwen2.5-VL-7B-Instruct}"
+model = $1.from_pretrained($2, torch_dtype="auto", device_map="auto", attn_implementation="${4:sdpa}")
+processor = AutoProcessor.from_pretrained($2, min_pixels=${5:256} * 28 * 28, max_pixels=${6:1280} * 28 * 28)
+messages = [
+    {"role": "user", "content": [
+        {"type": "${7:$$(yas-choose-value '("image" "video"))}", "${8:url}": "${9:https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-VL/assets/demo.jpeg}"},
+        {"type": "text", "text": "${10:Describe this.}"},
+    ]},
+]
+inputs = processor.apply_chat_template(
+    messages, add_generation_prompt=True, tokenize=True, return_dict=True, return_tensors="pt"
+).to(model.device)
+out = model.generate(**inputs, max_new_tokens=${11:256})
+print(processor.batch_decode(out[:, inputs["input_ids"].shape[-1]:], skip_special_tokens=True)[0])
+$0

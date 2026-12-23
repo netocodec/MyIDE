@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: docker_compose_watch - develop.watch block (compose up --watch)
+# key: docker_compose_watch
+# group: docker compose/blocks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+develop:
+  # docker compose up --watch   (https://docs.docker.com/compose/how-tos/file-watch/)
+  watch:
+    - action: ${1:sync}
+      path: ${2:./src}
+      target: ${3:/app/src}
+      ignore:
+        - ${4:node_modules/}
+    - action: rebuild
+      path: ${5:package.json}
+$0

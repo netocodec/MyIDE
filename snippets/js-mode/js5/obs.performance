@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: obs.performance - Largest Contentful Paint [new]
+# key: obs.performance
+# group: observers and performance
+# expand-env: ((yas-indent-line 'fixed))
+# --
+new PerformanceObserver((list) => {
+  const entry = list.getEntries().at(-1);
+  console.log("LCP:", Math.round(entry.startTime), "ms");
+}).observe({ type: "largest-contentful-paint", buffered: true });

@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: anim.hover-lift - lift on hover
+# key: anim.hover-lift
+# group: animation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+transition: translate 200ms, box-shadow 200ms;
+
+&:hover {
+  translate: 0 ${1:-4px};
+  box-shadow: 0 12px 24px rgb(0 0 0 / 15%);
+}

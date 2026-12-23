@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: h6 - <h6>
+# key: h6
+# group: elements
+# condition: (not (looking-back "<[^<>]*" (max (point-min) (- (point) 300))))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<h6>$0</h6>

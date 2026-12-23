@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: at.import-layer - @import into a layer
+# key: at.import-layer
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@import url("${1:theme.css}") layer(${2:base});

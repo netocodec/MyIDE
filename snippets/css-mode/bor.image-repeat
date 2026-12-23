@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bor.image-repeat - border-image-repeat
+# key: bor.image-repeat
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+border-image-repeat: ${1:$$(yas-choose-value '("stretch" "repeat" "round" "space"))};

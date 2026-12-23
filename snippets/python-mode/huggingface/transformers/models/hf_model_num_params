@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_model_num_params — Count parameters / memory / dtype
+# key: hf_model_num_params
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+print(f"params: {${1:model}.num_parameters() / 1e6:.1f}M (trainable: {$1.num_parameters(only_trainable=True) / 1e6:.1f}M)")
+print(f"memory: {$1.get_memory_footprint() / 1024**3:.2f} GB | dtype: {$1.dtype} | device: {$1.device}")
+$0

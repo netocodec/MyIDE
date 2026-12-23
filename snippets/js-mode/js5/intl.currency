@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: intl.currency - format currency
+# key: intl.currency
+# group: strings, numbers, dates and Intl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:price} = new Intl.NumberFormat("${2:en-US}", {
+  style: "currency",
+  currency: "${3:USD}",
+}).format(${4:value});

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sel.placeholder-shown - input:placeholder-shown
+# key: sel.placeholder-shown
+# group: css selectors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:input}:placeholder-shown {
+  $0
+}

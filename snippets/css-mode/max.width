@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: max.width - max-width
+# key: max.width
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+max-width: ${1:60rem};

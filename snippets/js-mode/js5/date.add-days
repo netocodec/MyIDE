@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: date.add-days - add days
+# key: date.add-days
+# group: strings, numbers, dates and Intl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+function addDays(date, days) {
+  const copy = new Date(date);
+  copy.setDate(copy.getDate() + days);
+  return copy;
+}

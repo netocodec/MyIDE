@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_set_seed — set_seed
+# key: hf_accelerate_set_seed
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from accelerate.utils import set_seed
+
+set_seed(${1:42}, device_specific=${2:False})$0

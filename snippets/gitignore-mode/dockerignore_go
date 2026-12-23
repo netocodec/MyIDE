@@ -1,0 +1,36 @@
+# -*- mode: snippet -*-
+# name: dockerignore_go - .dockerignore for go
+# key: dockerignore_go
+# group: dockerignore
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# .dockerignore - go
+# VCS, editors, Docker files
+.git
+.gitignore
+**/.DS_Store
+**/*~
+**/#*#
+.idea
+.vscode
+Dockerfile*
+compose*.y*ml
+docker-compose*.y*ml
+.dockerignore
+
+# Secrets and local data
+.env
+.env.*
+!.env.example
+secrets/
+data/
+*.db
+*.sqlite3
+*.log
+
+# go
+bin
+vendor
+coverage.out
+*.test
+$1$0

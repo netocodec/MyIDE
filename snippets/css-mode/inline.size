@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: inline.size - inline-size
+# key: inline.size
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+inline-size: ${1:100%};

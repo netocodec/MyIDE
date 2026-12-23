@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: mod.export-from - re-export
+# key: mod.export-from
+# group: classes and modules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+export { ${1:name} } from "${2:./module.js}";

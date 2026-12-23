@@ -1,0 +1,60 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_translation — Complete script: translation fine-tuning (MarianMT/NLLB/mT5) + sacreBLEU
+# key: hf_finetune_translation
+# group: huggingface.finetune.nlp
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Machine translation fine-tuning with Seq2SeqTrainer."""
+import numpy as np
+import evaluate
+from datasets import load_dataset
+from transformers import (
+    AutoModelForSeq2SeqLM, AutoTokenizer, DataCollatorForSeq2Seq,
+    Seq2SeqTrainer, Seq2SeqTrainingArguments,
+)
+
+MODEL_ID = "${1:Helsinki-NLP/opus-mt-en-de}"
+DATASET_ID, DATASET_CONFIG = "${2:wmt/wmt16}", "${3:de-en}"
+SRC_LANG, TGT_LANG = "${4:en}", "${5:de}"
+OUTPUT_DIR = "${6:outputs/translation}"
+MAX_LEN = ${7:128}
+
+dataset = load_dataset(DATASET_ID, DATASET_CONFIG)
+tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+# NLLB / mBART: tokenizer.src_lang = "eng_Latn"; tokenizer.tgt_lang = "deu_Latn"
+
+def preprocess(batch):
+    sources = [ex[SRC_LANG] for ex in batch["translation"]]
+    targets = [ex[TGT_LANG] for ex in batch["translation"]]
+    return tokenizer(sources, text_target=targets, max_length=MAX_LEN, truncation=True)
+
+tokenized = dataset.map(preprocess, batched=True, remove_columns=dataset["train"].column_names)
+model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_ID)
+
+bleu = evaluate.load("sacrebleu")
+def compute_metrics(eval_pred):
+    preds, labels = eval_pred
+    preds = np.where(preds != -100, preds, tokenizer.pad_token_id)
+    labels = np.where(labels != -100, labels, tokenizer.pad_token_id)
+    dp = [p.strip() for p in tokenizer.batch_decode(preds, skip_special_tokens=True)]
+    dl = [[l.strip()] for l in tokenizer.batch_decode(labels, skip_special_tokens=True)]
+    return {"bleu": round(bleu.compute(predictions=dp, references=dl)["score"], 2)}
+
+trainer = Seq2SeqTrainer(
+    model=model,
+    args=Seq2SeqTrainingArguments(
+        output_dir=OUTPUT_DIR, num_train_epochs=${8:3}, learning_rate=${9:2e-5},
+        per_device_train_batch_size=32, per_device_eval_batch_size=64, weight_decay=0.01,
+        predict_with_generate=True, generation_max_length=MAX_LEN, bf16=True,
+        eval_strategy="epoch", save_strategy="epoch", save_total_limit=2,
+        logging_steps=100, report_to="none",
+    ),
+    train_dataset=tokenized["train"],
+    eval_dataset=tokenized["validation"],
+    processing_class=tokenizer,
+    data_collator=DataCollatorForSeq2Seq(tokenizer, model=model),
+    compute_metrics=compute_metrics,
+)
+trainer.train()
+trainer.save_model(OUTPUT_DIR)
+$0

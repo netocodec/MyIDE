@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: meta.csp - Content Security Policy (prefer the HTTP header)
+# key: meta.csp
+# group: meta and link
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<meta http-equiv="Content-Security-Policy" content="${1:default-src 'self'; img-src 'self' data:}" />

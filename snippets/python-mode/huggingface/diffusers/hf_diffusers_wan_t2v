@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_wan_t2v — Wan text-to-video
+# key: hf_diffusers_wan_t2v
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from diffusers import AutoencoderKLWan, WanPipeline
+from diffusers.utils import export_to_video
+
+model_id = "${1:Wan-AI/Wan2.1-T2V-1.3B-Diffusers}"
+vae = AutoencoderKLWan.from_pretrained(model_id, subfolder="vae", torch_dtype=torch.float32)
+${2:pipe} = WanPipeline.from_pretrained(model_id, vae=vae, torch_dtype=torch.bfloat16).to("cuda")
+frames = $2(
+    prompt="${3:a cat walks on the grass, realistic}",
+    negative_prompt="${4:blurry, low quality}",
+    height=${5:480}, width=${6:832},
+    num_frames=${7:81},
+    guidance_scale=${8:5.0},
+).frames[0]
+export_to_video(frames, "${9:output.mp4}", fps=${10:16})$0

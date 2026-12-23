@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: flex.flow - flex-flow
+# key: flex.flow
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+flex-flow: ${1:row wrap};

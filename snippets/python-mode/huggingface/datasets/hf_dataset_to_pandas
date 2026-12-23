@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_to_pandas — convert to pandas DataFrame
+# key: hf_dataset_to_pandas
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:df} = ${2:dataset}.to_pandas()
+$0

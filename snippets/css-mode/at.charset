@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: at.charset - @charset (first bytes of the file)
+# key: at.charset
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@charset "utf-8";

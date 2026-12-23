@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_import — common diffusers imports
+# key: hf_diffusers_import
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from diffusers import DiffusionPipeline, AutoPipelineForText2Image, AutoPipelineForImage2Image, AutoPipelineForInpainting
+from diffusers.utils import load_image, make_image_grid, export_to_video$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: view.timeline-axis - view-timeline-axis [new]
+# key: view.timeline-axis
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+view-timeline-axis: ${1:$$(yas-choose-value '("block" "inline" "x" "y"))};

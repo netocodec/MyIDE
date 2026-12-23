@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: object.fit - object-fit
+# key: object.fit
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+object-fit: ${1:$$(yas-choose-value '("fill" "contain" "cover" "none" "scale-down"))};

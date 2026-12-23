@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: text.decoration-line - text-decoration-line
+# key: text.decoration-line
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+text-decoration-line: ${1:$$(yas-choose-value '("none" "underline" "overline" "line-through" "spelling-error" "grammar-error"))};

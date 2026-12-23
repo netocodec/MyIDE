@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: hf_bnb_import — bitsandbytes import
+# key: hf_bnb_import
+# group: huggingface.bitsandbytes
+# --
+import bitsandbytes as bnb$0

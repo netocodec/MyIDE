@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: fn.arrow - arrow function
+# key: fn.arrow
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:name} = (${2:params}) => {
+  $0
+};

@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_dataset_filter_map — Clean a dataset: filter, map, remove/rename columns, shuffle
+# key: hf_finetune_dataset_filter_map
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# Drop empty / too long rows
+dataset = dataset.filter(lambda ex: ex["${1:text}"] is not None and len(ex["$1"].strip()) > 0)
+dataset = dataset.filter(lambda ex: len(ex["$1"]) < ${2:20000})
+
+# Rename / remove columns
+# dataset = dataset.rename_column("old_name", "new_name")
+# dataset = dataset.remove_columns(["unused_col"])
+
+# Deterministic shuffle
+dataset = dataset.shuffle(seed=42)
+$0

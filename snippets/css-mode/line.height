@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: line.height - line-height
+# key: line.height
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+line-height: ${1:1.5};

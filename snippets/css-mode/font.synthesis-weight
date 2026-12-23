@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: font.synthesis-weight - font-synthesis-weight
+# key: font.synthesis-weight
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+font-synthesis-weight: ${1:$$(yas-choose-value '("auto" "none"))};

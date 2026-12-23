@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: stroke.linejoin - stroke-linejoin
+# key: stroke.linejoin
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+stroke-linejoin: ${1:$$(yas-choose-value '("miter" "round" "bevel"))};

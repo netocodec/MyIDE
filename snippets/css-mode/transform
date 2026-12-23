@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: transform - transform
+# key: transform
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*transform" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+transform: ${1:translateY(-50%)};

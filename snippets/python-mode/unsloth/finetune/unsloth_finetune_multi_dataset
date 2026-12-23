@@ -1,0 +1,62 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_multi_dataset — end-to-end: merge several datasets into one chat SFT run
+# key: unsloth_finetune_multi_dataset
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Unsloth: combine heterogeneous datasets (ShareGPT, Alpaca, Q/A) into one conversations column."""
+from unsloth import FastLanguageModel, is_bfloat16_supported
+from unsloth.chat_templates import get_chat_template, standardize_data_formats, train_on_responses_only
+from datasets import load_dataset, concatenate_datasets
+from trl import SFTTrainer, SFTConfig
+from transformers import DataCollatorForSeq2Seq
+
+model, tokenizer = FastLanguageModel.from_pretrained(model_name="${1:unsloth/Qwen3-8B-unsloth-bnb-4bit}", max_seq_length=${2:2048}, load_in_4bit=True)
+model = FastLanguageModel.get_peft_model(
+    model, r=16, lora_alpha=16, lora_dropout=0, bias="none", use_gradient_checkpointing="unsloth", random_state=3407,
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+)
+tokenizer = get_chat_template(tokenizer, chat_template="${3:qwen3}")
+
+
+def alpaca_to_conv(ex):
+    user = ex["instruction"] + (f"\n\n{ex['input']}" if ex.get("input") else "")
+    return {"conversations": [{"role": "user", "content": user}, {"role": "assistant", "content": ex["output"]}]}
+
+
+def qa_to_conv(ex):
+    return {"conversations": [{"role": "user", "content": ex["${4:question}"]}, {"role": "assistant", "content": ex["${5:answer}"]}]}
+
+
+ds_chat = standardize_data_formats(load_dataset("${6:mlabonne/FineTome-100k}", split="train[:${7:20000}]"))
+ds_chat = ds_chat.select_columns(["conversations"])
+ds_alpaca = load_dataset("${8:yahma/alpaca-cleaned}", split="train[:${9:10000}]")
+ds_alpaca = ds_alpaca.map(alpaca_to_conv, remove_columns=ds_alpaca.column_names)
+ds_qa = load_dataset("${10:json}", data_files="${11:data/qa.jsonl}", split="train")
+ds_qa = ds_qa.map(qa_to_conv, remove_columns=ds_qa.column_names)
+
+dataset = concatenate_datasets([ds_chat, ds_alpaca, ds_qa]).shuffle(seed=3407)
+dataset = dataset.map(
+    lambda ex: {"text": [tokenizer.apply_chat_template(c, tokenize=False) for c in ex["conversations"]]},
+    batched=True,
+)
+split = dataset.train_test_split(test_size=0.02, seed=3407)
+
+trainer = SFTTrainer(
+    model=model,
+    processing_class=tokenizer,
+    train_dataset=split["train"],
+    eval_dataset=split["test"],
+    data_collator=DataCollatorForSeq2Seq(tokenizer=tokenizer),
+    args=SFTConfig(
+        dataset_text_field="text", per_device_train_batch_size=2, gradient_accumulation_steps=4, warmup_ratio=0.03,
+        num_train_epochs=1, learning_rate=2e-4, logging_steps=10, optim="adamw_8bit", lr_scheduler_type="cosine",
+        eval_strategy="steps", eval_steps=200, save_steps=200, save_total_limit=2, seed=3407,
+        fp16=not is_bfloat16_supported(), bf16=is_bfloat16_supported(), output_dir="outputs_mix", report_to="none",
+    ),
+)
+trainer = train_on_responses_only(trainer, instruction_part="<|im_start|>user\n", response_part="<|im_start|>assistant\n")
+trainer.train()
+model.save_pretrained("${12:mix_lora}")
+tokenizer.save_pretrained("$12")
+$0

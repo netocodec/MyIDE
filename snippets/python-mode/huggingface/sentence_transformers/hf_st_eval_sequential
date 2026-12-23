@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_st_eval_sequential — SequentialEvaluator / NanoBEIR
+# key: hf_st_eval_sequential
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers.evaluation import SequentialEvaluator, NanoBEIREvaluator
+
+${1:evaluator} = SequentialEvaluator([${2:sts_evaluator}, NanoBEIREvaluator(dataset_names=[${3:"msmarco", "nfcorpus"}])])$0

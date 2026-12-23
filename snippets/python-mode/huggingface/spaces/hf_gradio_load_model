@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_gradio_load_model — gr.load a Hub model or Space
+# key: hf_gradio_load_model
+# group: huggingface.spaces
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import gradio as gr
+
+gr.load("${1:models/stabilityai/stable-diffusion-xl-base-1.0}"${2:, provider="hf-inference"}).launch()$0

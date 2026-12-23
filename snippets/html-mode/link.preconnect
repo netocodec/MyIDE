@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: link.preconnect - preconnect
+# key: link.preconnect
+# group: meta and link
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<link rel="preconnect" href="${1:https://cdn.example.com}" crossorigin />

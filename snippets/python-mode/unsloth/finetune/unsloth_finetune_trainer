@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_trainer — step 8: build SFTTrainer
+# key: unsloth_finetune_trainer
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# ---- Step 8: trainer ----
+trainer = SFTTrainer(
+    model=model,
+    processing_class=tokenizer,         # older TRL: tokenizer=tokenizer
+    train_dataset=${1:dataset},
+    eval_dataset=${2:None},
+    data_collator=DataCollatorForSeq2Seq(tokenizer=tokenizer),
+    args=sft_config,
+)
+$0

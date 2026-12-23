@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: block.size - block-size
+# key: block.size
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+block-size: ${1:100%};

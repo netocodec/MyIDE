@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_autopipeline_text2image — AutoPipelineForText2Image
+# key: hf_diffusers_autopipeline_text2image
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from diffusers import AutoPipelineForText2Image
+
+${1:pipe} = AutoPipelineForText2Image.from_pretrained("${2:stabilityai/sdxl-turbo}", torch_dtype=torch.float16, variant="fp16").to("cuda")
+${3:image} = $1(prompt="${4:a cinematic shot of a raccoon}", num_inference_steps=${5:1}, guidance_scale=${6:0.0}).images[0]$0

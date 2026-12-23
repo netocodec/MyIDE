@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_optimum_main_export — export to ONNX programmatically
+# key: hf_optimum_main_export
+# group: huggingface.optimum
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from optimum.exporters.onnx import main_export
+
+main_export(
+    "${1:model-id}",
+    output="${2:onnx-out}",
+    task="${3:auto}",
+    opset=${4:None},
+    device="${5:cpu}",
+    fp16=${6:False},
+)
+# CLI: optimum-cli export onnx --model $1 --task $3 $2/$0

@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_features — define explicit Features schema
+# key: hf_dataset_features
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import Features, Value, ClassLabel, Sequence
+
+${1:features} = Features(
+    dict(
+        ${2:text}=Value("string"),
+        ${3:label}=ClassLabel(names=[${4:"neg", "pos"}]),
+        ${5:tokens}=Sequence(Value("string")),
+        ${6:score}=Value("float32"),
+    )
+)
+${7:dataset} = $7.cast($1)
+$0

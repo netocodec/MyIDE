@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.find-index - findIndex
+# key: arr.find-index
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:index} = ${2:items}.findIndex((${3:item}) => ${4:item.id === id});

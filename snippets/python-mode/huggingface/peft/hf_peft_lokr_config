@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_peft_lokr_config — LoKrConfig
+# key: hf_peft_lokr_config
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import LoKrConfig
+
+${1:peft_config} = LoKrConfig(
+    r=${2:16},
+    alpha=${3:16},
+    target_modules=${4:["q_proj", "v_proj"]},
+    decompose_factor=${5:-1},
+)$0

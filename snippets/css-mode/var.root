@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: var.root - :root design tokens
+# key: var.root
+# group: variables and rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+:root {
+  color-scheme: light dark;
+  --color-bg: light-dark(${1:#ffffff}, ${2:#0f1115});
+  --color-text: light-dark(${3:#1a1a1a}, ${4:#f3f4f6});
+  --color-accent: ${5:#4f46e5};
+  --space: ${6:1rem};
+  --radius: ${7:0.5rem};
+}

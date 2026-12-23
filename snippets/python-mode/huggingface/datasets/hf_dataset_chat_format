@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_chat_format — map a dataset into chat messages format
+# key: hf_dataset_chat_format
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def to_messages(example):
+    return dict(
+        messages=[
+            dict(role="system", content="${1:You are a helpful assistant.}"),
+            dict(role="user", content=example["${2:instruction}"]),
+            dict(role="assistant", content=example["${3:output}"]),
+        ]
+    )
+
+
+${4:dataset} = $4.map(to_messages, remove_columns=$4.column_names)
+$0

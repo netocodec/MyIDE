@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_model_loss_perplexity — Compute LM loss / perplexity for a text
+# key: hf_model_loss_perplexity
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import math
+import torch
+
+enc = ${1:tokenizer}("${2:text to score}", return_tensors="pt").to(${3:model}.device)
+with torch.no_grad():
+    loss = $3(**enc, labels=enc["input_ids"]).loss
+print(f"loss={loss.item():.4f} ppl={math.exp(loss.item()):.2f}")
+$0

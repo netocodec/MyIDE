@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: obj.destructure - object destructuring
+# key: obj.destructure
+# group: objects, maps and sets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const { ${1:id}, ${2:name} = ${3:"Unknown"}, ...rest } = ${4:object};

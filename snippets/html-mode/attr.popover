@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.popover - popover attribute
+# key: attr.popover
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+popover="${1:auto}"

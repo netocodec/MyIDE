@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: unicode.bidi - unicode-bidi
+# key: unicode.bidi
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+unicode-bidi: ${1:$$(yas-choose-value '("normal" "embed" "isolate" "bidi-override" "isolate-override" "plaintext"))};

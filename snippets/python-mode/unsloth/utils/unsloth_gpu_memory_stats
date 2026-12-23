@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: unsloth_gpu_memory_stats — print GPU memory before/after training
+# key: unsloth_gpu_memory_stats
+# group: unsloth.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+
+gpu_stats = torch.cuda.get_device_properties(${1:0})
+start_gpu_memory = round(torch.cuda.max_memory_reserved() / 1024 / 1024 / 1024, 3)
+max_memory = round(gpu_stats.total_memory / 1024 / 1024 / 1024, 3)
+print(f"GPU = {gpu_stats.name}. Max memory = {max_memory} GB.")
+print(f"{start_gpu_memory} GB of memory reserved.")
+$0

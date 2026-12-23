@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: flex.basis - flex-basis
+# key: flex.basis
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+flex-basis: ${1:auto};

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: util.shadow - soft layered shadow
+# key: util.shadow
+# group: utilities
+# expand-env: ((yas-indent-line 'fixed))
+# --
+box-shadow:
+  0 1px 2px rgb(0 0 0 / 8%),
+  0 ${1:8px} ${2:24px} rgb(0 0 0 / 12%);

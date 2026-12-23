@@ -1,0 +1,52 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_reward_model — Complete script: train an outcome reward model with TRL RewardTrainer
+# key: hf_finetune_reward_model
+# group: huggingface.finetune.llm
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Reward model = sequence classifier with a single scalar output, trained on chosen/rejected pairs
+(Bradley-Terry loss). Use it later in RLOO/PPO/GRPO or for best-of-N sampling."""
+import torch
+from datasets import load_dataset
+from peft import LoraConfig
+from transformers import AutoModelForSequenceClassification, AutoTokenizer
+from trl import RewardConfig, RewardTrainer
+
+MODEL_ID = "${1:Qwen/Qwen2.5-0.5B-Instruct}"
+DATASET_ID = "${2:trl-lib/ultrafeedback_binarized}"
+OUTPUT_DIR = "${3:outputs/reward-model}"
+
+tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+if tokenizer.pad_token is None:
+    tokenizer.pad_token = tokenizer.eos_token
+model = AutoModelForSequenceClassification.from_pretrained(MODEL_ID, num_labels=1, dtype=torch.bfloat16)
+model.config.pad_token_id = tokenizer.pad_token_id
+
+dataset = load_dataset(DATASET_ID)
+
+args = RewardConfig(
+    output_dir=OUTPUT_DIR,
+    max_length=${4:1024},
+    per_device_train_batch_size=8,
+    gradient_accumulation_steps=2,
+    learning_rate=${5:1e-5},
+    num_train_epochs=1,
+    bf16=True,
+    gradient_checkpointing=True,
+    center_rewards_coefficient=${6:0.01},  # keeps rewards centered around 0
+    eval_strategy="steps",
+    eval_steps=200,
+    logging_steps=10,
+    report_to="none",
+)
+trainer = RewardTrainer(
+    model=model,
+    args=args,
+    train_dataset=dataset["train"],
+    eval_dataset=dataset.get("test"),
+    processing_class=tokenizer,
+    peft_config=LoraConfig(r=16, lora_alpha=32, target_modules="all-linear", task_type="SEQ_CLS"),
+)
+trainer.train()
+trainer.save_model(OUTPUT_DIR)
+$0

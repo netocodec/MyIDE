@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.dir - dir attribute
+# key: attr.dir
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+dir="${1:auto}"

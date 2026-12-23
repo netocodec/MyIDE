@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.autocorrect - autocorrect attribute [new]
+# key: attr.autocorrect
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+autocorrect="${1:off}"

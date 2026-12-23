@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_train_resume — Train with resume from last checkpoint
+# key: hf_finetune_train_resume
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import os
+from transformers.trainer_utils import get_last_checkpoint
+
+last_checkpoint = None
+if os.path.isdir(${1:training_args}.output_dir):
+    last_checkpoint = get_last_checkpoint($1.output_dir)
+    if last_checkpoint:
+        print(f"Resuming from {last_checkpoint}")
+
+train_result = trainer.train(resume_from_checkpoint=last_checkpoint)  # or True for auto-detect
+trainer.save_model()
+trainer.save_state()
+$0

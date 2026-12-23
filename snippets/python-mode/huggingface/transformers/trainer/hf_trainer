@@ -1,0 +1,23 @@
+# -*- mode: snippet -*-
+# name: hf_trainer — Trainer init + train + evaluate + save
+# key: hf_trainer
+# group: huggingface.transformers.trainer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import Trainer
+
+${1:trainer} = Trainer(
+    model=${2:model},
+    args=${3:training_args},
+    train_dataset=${4:tokenized_ds["train"]},
+    eval_dataset=${5:tokenized_ds["test"]},
+    processing_class=${6:tokenizer},  # 'tokenizer=' in < 4.46
+    data_collator=${7:data_collator},
+    compute_metrics=${8:compute_metrics},
+    ${9:callbacks=[],}
+)
+$1.train(${10:resume_from_checkpoint=None})
+metrics = $1.evaluate()
+print(metrics)
+$1.save_model("${11:./final-model}")
+$0

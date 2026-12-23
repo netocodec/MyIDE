@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_feature_extraction — Feature extraction (embeddings) pipeline
+# key: hf_pipeline_feature_extraction
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "feature-extraction",
+    model="${2:sentence-transformers/all-MiniLM-L6-v2}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+import numpy as np
+
+${4:features} = $1(["${5:This is a sentence.}"], return_tensors=${6:False})
+embeddings = [np.mean(f[0], axis=0) for f in $4]  # mean pooling over tokens
+$0

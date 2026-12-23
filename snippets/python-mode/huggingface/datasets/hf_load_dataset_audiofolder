@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_load_dataset_audiofolder — load an audio dataset from a folder tree
+# key: hf_load_dataset_audiofolder
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import load_dataset, Audio
+
+# layout: ${2:data_dir}/<split>/xxx.wav + metadata.csv (file_name,transcription)
+${1:dataset} = load_dataset("audiofolder", data_dir="${2:data_dir}")
+$1 = $1.cast_column("audio", Audio(sampling_rate=${3:16000}))
+$0

@@ -1,0 +1,47 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_cross_encoder — Complete script: cross-encoder reranker fine-tune with CrossEncoderTrainer
+# key: hf_finetune_cross_encoder
+# group: huggingface.finetune.embeddings
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Train a reranker (cross-encoder) with sentence-transformers >= 4."""
+from datasets import load_dataset
+from sentence_transformers.cross_encoder import (
+    CrossEncoder, CrossEncoderTrainer, CrossEncoderTrainingArguments,
+)
+from sentence_transformers.cross_encoder.evaluation import CrossEncoderCorrelationEvaluator
+from sentence_transformers.cross_encoder.losses import BinaryCrossEntropyLoss
+
+MODEL_ID = "${1:answerdotai/ModernBERT-base}"
+DATASET_ID = "${2:sentence-transformers/stsb}"   # columns: sentence1, sentence2, score (0..1)
+OUTPUT_DIR = "${3:outputs/cross-encoder}"
+
+model = CrossEncoder(MODEL_ID, num_labels=1)
+dataset = load_dataset(DATASET_ID)
+loss = BinaryCrossEntropyLoss(model)   # MultipleNegativesRankingLoss / LambdaLoss for ranking data
+
+evaluator = CrossEncoderCorrelationEvaluator(
+    sentence_pairs=list(zip(dataset["validation"]["sentence1"], dataset["validation"]["sentence2"])),
+    scores=dataset["validation"]["score"],
+    name="sts-dev",
+)
+
+args = CrossEncoderTrainingArguments(
+    output_dir=OUTPUT_DIR,
+    num_train_epochs=${4:3},
+    per_device_train_batch_size=${5:32},
+    learning_rate=${6:2e-5},
+    warmup_ratio=0.1,
+    bf16=True,
+    eval_strategy="epoch",
+    save_strategy="epoch",
+    logging_steps=50,
+    report_to="none",
+)
+trainer = CrossEncoderTrainer(
+    model=model, args=args, train_dataset=dataset["train"], eval_dataset=dataset["validation"],
+    loss=loss, evaluator=evaluator,
+)
+trainer.train()
+model.save_pretrained(f"{OUTPUT_DIR}/final")
+$0

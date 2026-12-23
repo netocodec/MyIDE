@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_image_to_video — image-to-video (Stable Video Diffusion / I2V)
+# key: hf_diffusers_image_to_video
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from diffusers import StableVideoDiffusionPipeline
+from diffusers.utils import load_image, export_to_video
+
+${1:pipe} = StableVideoDiffusionPipeline.from_pretrained(
+    "${2:stabilityai/stable-video-diffusion-img2vid-xt}", torch_dtype=torch.float16, variant="fp16"
+)
+$1.enable_model_cpu_offload()
+image = load_image("${3:input.png}").resize((1024, 576))
+frames = $1(image, decode_chunk_size=${4:8}, motion_bucket_id=${5:127}, noise_aug_strength=${6:0.02},
+            generator=torch.manual_seed(${7:42})).frames[0]
+export_to_video(frames, "${8:generated.mp4}", fps=${9:7})$0

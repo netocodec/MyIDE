@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: hf_peft_delete_adapter — delete adapter by name
+# key: hf_peft_delete_adapter
+# group: huggingface.peft
+# --
+${1:model}.delete_adapter("${2:adapter_name}")$0

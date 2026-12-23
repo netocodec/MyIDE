@@ -1,0 +1,38 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_training_args — transformers TrainingArguments with common options
+# key: hf_finetune_training_args
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import TrainingArguments
+
+training_args = TrainingArguments(
+    output_dir="${1:outputs/model}",
+    num_train_epochs=${2:3},
+    per_device_train_batch_size=${3:16},
+    per_device_eval_batch_size=${4:32},
+    gradient_accumulation_steps=${5:1},
+    learning_rate=${6:2e-5},
+    weight_decay=${7:0.01},
+    warmup_ratio=0.06,
+    lr_scheduler_type="${8:$$(yas-choose-value '("linear" "cosine" "constant" "cosine_with_restarts" "polynomial"))}",
+    optim="adamw_torch_fused",
+    bf16=True,                                # or fp16=True
+    tf32=True,                                # Ampere+ matmul speedup
+    gradient_checkpointing=False,
+    dataloader_num_workers=4,
+    eval_strategy="${9:$$(yas-choose-value '("epoch" "steps" "no"))}",  # "evaluation_strategy" in old versions
+    save_strategy="$9",
+    logging_strategy="steps",
+    logging_steps=50,
+    save_total_limit=2,
+    load_best_model_at_end=True,
+    metric_for_best_model="${10:eval_loss}",
+    greater_is_better=False,                  # True for accuracy/f1
+    report_to="${11:none}",
+    run_name="${12:run-1}",
+    seed=42,
+    push_to_hub=False,
+    remove_unused_columns=True,               # set False for custom collators / vision
+)
+$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: clip.path - clip-path
+# key: clip.path
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+clip-path: ${1:inset(0 round 1rem)};

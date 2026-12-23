@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: page.print - print
+# key: page.print
+# group: device
+# expand-env: ((yas-indent-line 'fixed))
+# --
+window.print();

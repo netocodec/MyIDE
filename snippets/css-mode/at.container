@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: at.container - @container size query
+# key: at.container
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@container ${1:card} (inline-size > ${2:30rem}) {
+  $0
+}

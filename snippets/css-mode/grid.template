@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: grid.template - grid-template
+# key: grid.template
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+grid-template: ${1:auto 1fr auto / 16rem 1fr};

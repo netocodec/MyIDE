@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: pos.relative - position: relative
+# key: pos.relative
+# group: position values
+# expand-env: ((yas-indent-line 'fixed))
+# --
+position: relative;

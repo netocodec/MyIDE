@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_st_cross_encoder — CrossEncoder predict / rank
+# key: hf_st_cross_encoder
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers import CrossEncoder
+
+${1:reranker} = CrossEncoder("${2:cross-encoder/ms-marco-MiniLM-L6-v2}", max_length=${3:512})
+${4:scores} = $1.predict([(${5:query}, doc) for doc in ${6:documents}])
+${7:ranked} = $1.rank($5, $6, top_k=${8:5}, return_documents=True)
+for r in $7:
+    print(f"{r['score']:.3f}\t{r['text']}")$0

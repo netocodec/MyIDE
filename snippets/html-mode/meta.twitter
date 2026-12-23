@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: meta.twitter - X / Twitter card
+# key: meta.twitter
+# group: meta and link
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<meta name="twitter:card" content="${1:summary_large_image}" />
+<meta name="twitter:title" content="${2:Title}" />
+<meta name="twitter:description" content="${3:Description}" />
+<meta name="twitter:image" content="${4:https://example.com/og.png}" />

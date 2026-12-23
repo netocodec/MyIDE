@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_inference_test — step 11: quick inference test after training
+# key: unsloth_finetune_inference_test
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# ---- Step 11: test the fine-tuned model ----
+FastLanguageModel.for_inference(model)
+messages = [{"role": "user", "content": "${1:Explain LoRA in two sentences.}"}]
+inputs = tokenizer.apply_chat_template(
+    messages, tokenize=True, add_generation_prompt=True, return_tensors="pt", return_dict=True
+).to("cuda")
+_ = model.generate(
+    **inputs,
+    streamer=TextStreamer(tokenizer, skip_prompt=True),
+    max_new_tokens=${2:256},
+    temperature=${3:0.7},
+    top_p=${4:0.8},
+    use_cache=True,
+)
+$0

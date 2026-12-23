@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.data - data-* attribute
+# key: attr.data
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+data-${1:name}="${2:value}"

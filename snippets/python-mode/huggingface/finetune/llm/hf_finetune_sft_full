@@ -1,0 +1,70 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_sft_full — Complete script: full-parameter SFT of a small causal LM with TRL
+# key: hf_finetune_sft_full
+# group: huggingface.finetune.llm
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Full fine-tuning (all weights) of a causal LM on a chat dataset with TRL SFTTrainer.
+Launch: python train.py   |   multi-GPU: accelerate launch train.py
+"""
+import torch
+from datasets import load_dataset
+from transformers import AutoModelForCausalLM, AutoTokenizer, set_seed
+from trl import SFTConfig, SFTTrainer
+
+# ---------------- Config ----------------
+MODEL_ID = "${1:Qwen/Qwen2.5-0.5B-Instruct}"
+DATASET_ID = "${2:HuggingFaceH4/ultrachat_200k}"
+TRAIN_SPLIT, EVAL_SPLIT = "${3:train_sft}", "${4:test_sft}"
+OUTPUT_DIR = "${5:outputs/sft-full}"
+MAX_LENGTH = ${6:2048}
+EPOCHS = ${7:1}
+LR = ${8:2e-5}
+BATCH_SIZE = ${9:4}
+GRAD_ACCUM = ${10:8}
+set_seed(42)
+
+# ---------------- Data ----------------
+# Expects a "messages" column: [{"role": "user"|"assistant"|"system", "content": str}, ...]
+train_ds = load_dataset(DATASET_ID, split=TRAIN_SPLIT).select_columns(["messages"])
+eval_ds = load_dataset(DATASET_ID, split=EVAL_SPLIT).select_columns(["messages"]).select(range(500))
+
+# ---------------- Model / tokenizer ----------------
+tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+if tokenizer.pad_token is None:
+    tokenizer.pad_token = tokenizer.eos_token
+model = AutoModelForCausalLM.from_pretrained(
+    MODEL_ID, dtype=torch.bfloat16, attn_implementation="sdpa"
+)
+
+# ---------------- Training ----------------
+args = SFTConfig(
+    output_dir=OUTPUT_DIR,
+    num_train_epochs=EPOCHS,
+    per_device_train_batch_size=BATCH_SIZE,
+    per_device_eval_batch_size=BATCH_SIZE,
+    gradient_accumulation_steps=GRAD_ACCUM,
+    learning_rate=LR,
+    lr_scheduler_type="cosine",
+    warmup_ratio=0.03,
+    bf16=True,
+    gradient_checkpointing=True,
+    max_length=MAX_LENGTH,          # "max_seq_length" in TRL < 0.20
+    logging_steps=10,
+    eval_strategy="steps",
+    eval_steps=200,
+    save_steps=200,
+    save_total_limit=2,
+    report_to="${11:none}",
+)
+trainer = SFTTrainer(
+    model=model,
+    args=args,
+    train_dataset=train_ds,
+    eval_dataset=eval_ds,
+    processing_class=tokenizer,
+)
+trainer.train()
+trainer.save_model(OUTPUT_DIR)
+tokenizer.save_pretrained(OUTPUT_DIR)
+$0

@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_from_objects — Pipeline built from already-loaded model/tokenizer
+# key: hf_pipeline_from_objects
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "${2:text-generation}",
+    model=${3:model},
+    tokenizer=${4:tokenizer},
+)
+$0

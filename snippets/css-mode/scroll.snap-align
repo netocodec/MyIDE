@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: scroll.snap-align - scroll-snap-align
+# key: scroll.snap-align
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+scroll-snap-align: ${1:start};

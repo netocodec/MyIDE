@@ -1,0 +1,46 @@
+# -*- mode: snippet -*-
+# name: dockerfile_rust - Rust (cargo with cache mounts, slim runtime)
+# key: dockerfile_rust
+# group: dockerfile
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# syntax=docker/dockerfile:1
+# Dockerfile - Rust service (cargo build --release with cached registry and target dir)
+# Ref: https://docs.docker.com/guides/rust/build-images/
+
+ARG RUST_VERSION=${1:1.100}
+ARG APP_NAME=${2:myapp}
+
+# ---- build --------------------------------------------------------------------
+FROM rust:\${RUST_VERSION}-slim-trixie AS build
+ARG APP_NAME
+WORKDIR /app
+# Only for crates that link OpenSSL (prefer rustls to skip this):
+# RUN apt-get update && apt-get install -y --no-install-recommends pkg-config libssl-dev
+# target/ is a cache mount, so the binary is copied out in the same step.
+# Add more bind mounts if the build needs them (migrations/, build.rs, .sqlx/ ...).
+RUN --mount=type=bind,source=src,target=src \\
+    --mount=type=bind,source=Cargo.toml,target=Cargo.toml \\
+    --mount=type=bind,source=Cargo.lock,target=Cargo.lock \\
+    --mount=type=cache,target=/app/target \\
+    --mount=type=cache,target=/usr/local/cargo/git/db \\
+    --mount=type=cache,target=/usr/local/cargo/registry \\
+    cargo build --locked --release \\
+ && cp ./target/release/\$APP_NAME /bin/server
+
+# ---- runtime: same Debian release as the builder, so glibc matches ------------
+FROM debian:trixie-slim AS runtime
+RUN apt-get update \\
+ && apt-get install -y --no-install-recommends ca-certificates \\
+ && rm -rf /var/lib/apt/lists/*
+ARG UID=10001
+RUN useradd --uid \${UID} --no-create-home --shell /usr/sbin/nologin app \\
+ && mkdir -p /app/data && chown app:app /app/data
+WORKDIR /app
+COPY --from=build /bin/server /usr/local/bin/server
+USER app
+EXPOSE 8080
+# No curl in the image: add a \`healthcheck\` subcommand to the binary if you need one
+# HEALTHCHECK CMD ["server", "healthcheck"]
+CMD ["server"]
+$0

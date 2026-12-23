@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: ev.abort - remove many listeners with one AbortController
+# key: ev.abort
+# group: events
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const controller = new AbortController();
+const { signal } = controller;
+${1:window}.addEventListener("${2:resize}", ${3:onResize}, { signal });
+${4:window}.addEventListener("${5:scroll}", ${6:onScroll}, { signal, passive: true });
+// controller.abort();

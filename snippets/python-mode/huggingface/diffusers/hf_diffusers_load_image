@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_load_image — load_image from URL/path
+# key: hf_diffusers_load_image
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from diffusers.utils import load_image
+
+${1:image} = load_image("${2:https://example.com/image.png}").convert("RGB")$0

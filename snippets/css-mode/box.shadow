@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: box.shadow - box-shadow
+# key: box.shadow
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+box-shadow: ${1:0 2px 8px rgb(0 0 0 / 15%)};

@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: unsloth_save_pretrained_merged — merge LoRA and save (16bit / 4bit / lora)
+# key: unsloth_save_pretrained_merged
+# group: unsloth.saving
+# expand-env: ((yas-indent-line 'fixed))
+# --
+model.save_pretrained_merged(
+    "${1:model_merged}",
+    tokenizer,
+    save_method="${2:$$(yas-choose-value '("merged_16bit" "merged_4bit" "lora"))}",
+)
+$0

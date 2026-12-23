@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_map_tokenize — tokenize a dataset with a transformers tokenizer
+# key: hf_dataset_map_tokenize
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoTokenizer
+
+tokenizer = AutoTokenizer.from_pretrained("${1:bert-base-uncased}")
+
+
+def tokenize(batch):
+    return tokenizer(
+        batch["${2:text}"],
+        truncation=True,
+        max_length=${3:512},
+        padding=${4:False},
+    )
+
+
+${5:tokenized} = ${6:dataset}.map(tokenize, batched=True, remove_columns=["$2"])
+$0

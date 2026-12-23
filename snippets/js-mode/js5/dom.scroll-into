@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: dom.scroll-into - scroll element into view
+# key: dom.scroll-into
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:element}.scrollIntoView({ behavior: "smooth", block: "${2:start}" });

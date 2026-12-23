@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_fsdp_plugin — FullyShardedDataParallelPlugin (FSDP2)
+# key: hf_accelerate_fsdp_plugin
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from accelerate import Accelerator, FullyShardedDataParallelPlugin
+
+${1:fsdp_plugin} = FullyShardedDataParallelPlugin(
+    fsdp_version=${2:2},
+    reshard_after_forward=${3:True},
+    auto_wrap_policy="${4:transformer_based_wrap}",
+    transformer_cls_names_to_wrap=[${5:"LlamaDecoderLayer"}],
+    state_dict_type="${6:SHARDED_STATE_DICT}",
+    cpu_ram_efficient_loading=${7:True},
+    activation_checkpointing=${8:False},
+)
+${9:accelerator} = Accelerator(mixed_precision="${10:bf16}", fsdp_plugin=$1)$0

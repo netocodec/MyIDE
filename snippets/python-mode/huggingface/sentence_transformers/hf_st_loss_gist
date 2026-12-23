@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_st_loss_gist — GISTEmbedLoss (guided in-batch negatives)
+# key: hf_st_loss_gist
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers import SentenceTransformer
+from sentence_transformers.losses import GISTEmbedLoss
+
+guide = SentenceTransformer("${1:all-MiniLM-L6-v2}")
+${2:loss} = GISTEmbedLoss(${3:model}, guide, temperature=${4:0.01})$0

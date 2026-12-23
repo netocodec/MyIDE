@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: dom.data - read data-* attribute
+# key: dom.data
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:id} = ${2:element}.dataset.${3:id};

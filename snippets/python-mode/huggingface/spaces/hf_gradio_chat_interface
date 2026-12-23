@@ -1,0 +1,25 @@
+# -*- mode: snippet -*-
+# name: hf_gradio_chat_interface — Gradio ChatInterface with streaming LLM
+# key: hf_gradio_chat_interface
+# group: huggingface.spaces
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import gradio as gr
+from threading import Thread
+from transformers import AutoModelForCausalLM, AutoTokenizer, TextIteratorStreamer
+
+model_id = "${1:Qwen/Qwen2.5-0.5B-Instruct}"
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype="auto", device_map="auto")
+
+def ${2:respond}(message, history):
+    messages = history + [dict(role="user", content=message)]
+    inputs = tokenizer.apply_chat_template(messages, add_generation_prompt=True, return_tensors="pt", return_dict=True).to(model.device)
+    streamer = TextIteratorStreamer(tokenizer, skip_prompt=True, skip_special_tokens=True)
+    Thread(target=model.generate, kwargs=dict(**inputs, streamer=streamer, max_new_tokens=${3:512})).start()
+    partial = ""
+    for token in streamer:
+        partial += token
+        yield partial
+
+gr.ChatInterface($2, type="messages", title="${4:Chat}").launch()$0

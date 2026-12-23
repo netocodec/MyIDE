@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.flat - flat
+# key: arr.flat
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:flat} = ${2:nested}.flat(${3:Infinity});

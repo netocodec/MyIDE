@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_set_seed — set_seed for reproducibility
+# key: hf_set_seed
+# group: huggingface.transformers.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import set_seed
+
+set_seed(${1:42}${2:, deterministic=False})
+$0

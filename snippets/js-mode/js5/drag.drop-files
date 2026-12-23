@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: drag.drop-files - drop files on an element
+# key: drag.drop-files
+# group: events
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:dropzone}.addEventListener("dragover", (event) => event.preventDefault());
+$1.addEventListener("drop", (event) => {
+  event.preventDefault();
+  const files = [...event.dataTransfer.files];
+  $0
+});

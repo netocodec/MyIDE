@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: dom.class - toggle class
+# key: dom.class
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:element}.classList.toggle("${2:active}", ${3:isActive});

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sel.scope - :scope
+# key: sel.scope
+# group: css selectors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+:scope {
+  $0
+}

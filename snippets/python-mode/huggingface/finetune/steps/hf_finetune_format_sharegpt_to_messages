@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_format_sharegpt_to_messages — Convert ShareGPT (from/value) conversations into role/content messages
+# key: hf_finetune_format_sharegpt_to_messages
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+ROLE_MAP = {"system": "system", "human": "user", "user": "user", "gpt": "assistant", "assistant": "assistant"}
+
+def sharegpt_to_messages(example):
+    messages = [
+        {"role": ROLE_MAP[turn["${2:from}"]], "content": turn["${3:value}"]}
+        for turn in example["${1:conversations}"]
+    ]
+    return {"messages": messages}
+
+dataset = dataset.map(sharegpt_to_messages, remove_columns=dataset.column_names)
+$0

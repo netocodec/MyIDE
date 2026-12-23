@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.autofocus - autofocus attribute
+# key: attr.autofocus
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+autofocus

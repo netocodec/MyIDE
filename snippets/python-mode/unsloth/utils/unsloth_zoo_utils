@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: unsloth_zoo_utils — unsloth_zoo helpers (dataset utils, vLLM utils)
+# key: unsloth_zoo_utils
+# group: unsloth.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# unsloth_zoo ships helper utilities used internally by Unsloth
+from unsloth_zoo.dataset_utils import train_on_responses_only as zoo_train_on_responses_only
+from unsloth_zoo.vision_utils import process_vision_info  # Qwen-VL style image/video extraction
+from unsloth_zoo.utils import Version
+import unsloth, unsloth_zoo
+
+print("unsloth", unsloth.__version__, "| unsloth_zoo", unsloth_zoo.__version__)
+$0

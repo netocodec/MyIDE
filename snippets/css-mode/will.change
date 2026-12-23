@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: will.change - will-change
+# key: will.change
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+will-change: ${1:transform};

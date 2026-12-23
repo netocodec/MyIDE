@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: fn.memoize - memoize by arguments
+# key: fn.memoize
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+function memoize(fn, key = (...args) => JSON.stringify(args)) {
+  const cache = new Map();
+  return function (...args) {
+    const id = key(...args);
+    if (!cache.has(id)) cache.set(id, fn.apply(this, args));
+    return cache.get(id);
+  };
+}

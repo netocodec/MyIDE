@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_timm_inference — timm image classification inference
+# key: hf_timm_inference
+# group: huggingface.timm
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+import timm
+from PIL import Image
+
+model = timm.create_model("${1:convnext_tiny.fb_in22k_ft_in1k}", pretrained=True).eval()
+cfg = timm.data.resolve_model_data_config(model)
+tf = timm.data.create_transform(**cfg, is_training=False)
+img = Image.open("${2:image.jpg}").convert("RGB")
+with torch.no_grad():
+    probs = model(tf(img).unsqueeze(0)).softmax(dim=-1)
+top5_prob, top5_idx = torch.topk(probs, k=${3:5})
+print(top5_prob, top5_idx)$0

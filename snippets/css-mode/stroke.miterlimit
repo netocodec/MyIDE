@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: stroke.miterlimit - stroke-miterlimit
+# key: stroke.miterlimit
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+stroke-miterlimit: ${1:4};

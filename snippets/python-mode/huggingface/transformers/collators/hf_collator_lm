@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_collator_lm — DataCollatorForLanguageModeling (causal or masked)
+# key: hf_collator_lm
+# group: huggingface.transformers.collators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import DataCollatorForLanguageModeling
+
+${1:data_collator} = DataCollatorForLanguageModeling(
+    tokenizer=${2:tokenizer},
+    mlm=${3:False},  # True for BERT-style MLM
+    mlm_probability=${4:0.15},
+    pad_to_multiple_of=${5:8},
+)
+$0

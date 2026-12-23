@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_model_save_load — save_pretrained / from_pretrained (safetensors, sharding)
+# key: hf_model_save_load
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model}.save_pretrained("${2:./my-model}", safe_serialization=True, max_shard_size="${3:5GB}")
+${4:tokenizer}.save_pretrained("$2")
+
+# reload
+from transformers import AutoModelForCausalLM, AutoTokenizer
+$1 = AutoModelForCausalLM.from_pretrained("$2", torch_dtype="auto", device_map="auto")
+$4 = AutoTokenizer.from_pretrained("$2")
+$0

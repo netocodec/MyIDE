@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: date.iso - ISO date string (UTC)
+# key: date.iso
+# group: strings, numbers, dates and Intl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:today} = new Date().toISOString().slice(0, 10);

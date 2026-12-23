@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: caption.side - caption-side
+# key: caption.side
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+caption-side: ${1:$$(yas-choose-value '("top" "bottom"))};

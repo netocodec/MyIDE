@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: table.layout - table-layout
+# key: table.layout
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+table-layout: ${1:$$(yas-choose-value '("auto" "fixed"))};

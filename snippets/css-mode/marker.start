@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: marker.start - marker-start
+# key: marker.start
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+marker-start: ${1:url(#arrow)};

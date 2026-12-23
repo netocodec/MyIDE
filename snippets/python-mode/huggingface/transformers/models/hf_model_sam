@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: hf_model_sam — SAM: point-prompted segmentation
+# key: hf_model_sam
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from PIL import Image
+from transformers import SamModel, SamProcessor
+
+${1:model} = SamModel.from_pretrained("${2:facebook/sam-vit-base}").to("${3:cuda}")
+processor = SamProcessor.from_pretrained("$2")
+image = Image.open("${4:image.jpg}").convert("RGB")
+input_points = [[[${5:450, 600}]]]
+inputs = processor(image, input_points=input_points, return_tensors="pt").to("$3")
+with torch.no_grad():
+    outputs = $1(**inputs)
+masks = processor.image_processor.post_process_masks(
+    outputs.pred_masks.cpu(), inputs["original_sizes"].cpu(), inputs["reshaped_input_sizes"].cpu()
+)
+scores = outputs.iou_scores
+$0

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: at.font-feature-values - @font-feature-values
+# key: at.font-feature-values
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@font-feature-values ${1:Font One} {
+  @styleset {
+    ${2:nice-style}: ${3:12};
+  }
+}

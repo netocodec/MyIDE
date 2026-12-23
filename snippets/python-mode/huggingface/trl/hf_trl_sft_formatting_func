@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_trl_sft_formatting_func — formatting_func for SFTTrainer
+# key: hf_trl_sft_formatting_func
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def ${1:formatting_func}(example):
+    return (
+        f"### Instruction:\n{example['${2:instruction}']}\n\n"
+        f"### Input:\n{example['${3:input}']}\n\n"
+        f"### Response:\n{example['${4:output}']}"
+    )
+$0

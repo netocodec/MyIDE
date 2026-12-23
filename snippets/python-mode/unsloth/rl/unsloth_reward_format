@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: unsloth_reward_format — GRPO rewards: strict & soft XML format regex
+# key: unsloth_reward_format
+# group: unsloth.rl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import re
+
+
+def strict_format_reward_func(completions, **kwargs) -> list[float]:
+    """Reward completions that match the exact multi-line format."""
+    pattern = r"^<reasoning>\n.*?\n</reasoning>\n<answer>\n.*?\n</answer>\n\$"
+    responses = [completion[0]["content"] for completion in completions]
+    return [${1:0.5} if re.match(pattern, r, flags=re.DOTALL) else 0.0 for r in responses]
+
+
+def soft_format_reward_func(completions, **kwargs) -> list[float]:
+    """Reward completions that loosely follow the format."""
+    pattern = r"<reasoning>.*?</reasoning>\s*<answer>.*?</answer>"
+    responses = [completion[0]["content"] for completion in completions]
+    return [${2:0.5} if re.match(pattern, r, flags=re.DOTALL) else 0.0 for r in responses]
+$0

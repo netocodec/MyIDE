@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bor.right-width - border-right-width
+# key: bor.right-width
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+border-right-width: ${1:1px};

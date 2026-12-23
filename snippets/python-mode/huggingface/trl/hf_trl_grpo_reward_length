@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_trl_grpo_reward_length — GRPO reward: target length
+# key: hf_trl_grpo_reward_length
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def ${1:length_reward}(completions, **kwargs):
+    target = ${2:200}
+    texts = [c[0]["content"] if isinstance(c, list) else c for c in completions]
+    return [-abs(target - len(t)) / target for t in texts]
+$0

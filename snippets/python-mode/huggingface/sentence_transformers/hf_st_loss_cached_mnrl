@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_st_loss_cached_mnrl — CachedMultipleNegativesRankingLoss (GradCache)
+# key: hf_st_loss_cached_mnrl
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers.losses import CachedMultipleNegativesRankingLoss
+
+${1:loss} = CachedMultipleNegativesRankingLoss(${2:model}, mini_batch_size=${3:32})$0

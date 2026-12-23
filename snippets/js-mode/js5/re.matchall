@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: re.matchall - loop over all regex matches
+# key: re.matchall
+# group: strings, numbers, dates and Intl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+for (const match of ${1:text}.matchAll(/${2:\\w+}/g)) {
+  ${0:console.log(match[0], match.index);}
+}

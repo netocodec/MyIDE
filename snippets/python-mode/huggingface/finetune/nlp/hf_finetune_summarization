@@ -1,0 +1,79 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_summarization — Complete script: summarization with T5/BART and Seq2SeqTrainer + ROUGE
+# key: hf_finetune_summarization
+# group: huggingface.finetune.nlp
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Abstractive summarization with an encoder-decoder model."""
+import numpy as np
+import evaluate
+import nltk
+from datasets import load_dataset
+from transformers import (
+    AutoModelForSeq2SeqLM, AutoTokenizer, DataCollatorForSeq2Seq,
+    Seq2SeqTrainer, Seq2SeqTrainingArguments,
+)
+
+MODEL_ID = "${1:google/flan-t5-base}"
+DATASET_ID, DATASET_CONFIG = "${2:abisee/cnn_dailymail}", "${3:3.0.0}"
+SOURCE_COL, TARGET_COL = "${4:article}", "${5:highlights}"
+PREFIX = "${6:summarize: }"                  # T5 task prefix ("" for BART/Pegasus)
+OUTPUT_DIR = "${7:outputs/summarization}"
+MAX_SOURCE_LEN, MAX_TARGET_LEN = ${8:1024}, ${9:128}
+
+nltk.download("punkt_tab", quiet=True)
+dataset = load_dataset(DATASET_ID, DATASET_CONFIG)
+tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+
+def preprocess(batch):
+    inputs = [PREFIX + doc for doc in batch[SOURCE_COL]]
+    model_inputs = tokenizer(inputs, max_length=MAX_SOURCE_LEN, truncation=True)
+    labels = tokenizer(text_target=batch[TARGET_COL], max_length=MAX_TARGET_LEN, truncation=True)
+    model_inputs["labels"] = labels["input_ids"]
+    return model_inputs
+
+tokenized = dataset.map(preprocess, batched=True, remove_columns=dataset["train"].column_names)
+model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_ID)
+
+rouge = evaluate.load("rouge")
+def compute_metrics(eval_pred):
+    preds, labels = eval_pred
+    preds = np.where(preds != -100, preds, tokenizer.pad_token_id)
+    labels = np.where(labels != -100, labels, tokenizer.pad_token_id)
+    dp = ["\n".join(nltk.sent_tokenize(p.strip())) for p in tokenizer.batch_decode(preds, skip_special_tokens=True)]
+    dl = ["\n".join(nltk.sent_tokenize(l.strip())) for l in tokenizer.batch_decode(labels, skip_special_tokens=True)]
+    result = rouge.compute(predictions=dp, references=dl, use_stemmer=True)
+    return {k: round(v * 100, 2) for k, v in result.items()}
+
+args = Seq2SeqTrainingArguments(
+    output_dir=OUTPUT_DIR,
+    num_train_epochs=${10:3},
+    learning_rate=${11:5e-5},
+    per_device_train_batch_size=8,
+    per_device_eval_batch_size=8,
+    gradient_accumulation_steps=2,
+    weight_decay=0.01,
+    warmup_ratio=0.05,
+    bf16=True,                        # T5 is unstable in fp16 -> prefer bf16/fp32
+    predict_with_generate=True,
+    generation_max_length=MAX_TARGET_LEN,
+    generation_num_beams=4,
+    eval_strategy="epoch",
+    save_strategy="epoch",
+    load_best_model_at_end=True,
+    metric_for_best_model="rougeL",
+    logging_steps=50,
+    report_to="none",
+)
+trainer = Seq2SeqTrainer(
+    model=model,
+    args=args,
+    train_dataset=tokenized["train"],
+    eval_dataset=tokenized["validation"].select(range(1000)),
+    processing_class=tokenizer,
+    data_collator=DataCollatorForSeq2Seq(tokenizer, model=model, label_pad_token_id=-100),
+    compute_metrics=compute_metrics,
+)
+trainer.train()
+trainer.save_model(OUTPUT_DIR)
+$0

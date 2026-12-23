@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bg.image - background-image
+# key: bg.image
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+background-image: ${1:url("image.png")};

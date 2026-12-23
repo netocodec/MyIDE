@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_rename_columns — rename several columns
+# key: hf_dataset_rename_columns
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:dataset} = $1.rename_columns(dict(${2:old_name}="${3:new_name}"))
+$0

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: unsloth_reward_int — GRPO reward: answer is an integer
+# key: unsloth_reward_int
+# group: unsloth.rl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def int_reward_func(completions, **kwargs) -> list[float]:
+    responses = [completion[0]["content"] for completion in completions]
+    extracted = [extract_xml_answer(r) for r in responses]
+    return [${1:0.5} if r.isdigit() else 0.0 for r in extracted]
+$0

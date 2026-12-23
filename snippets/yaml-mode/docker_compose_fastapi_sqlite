@@ -1,34 +1,45 @@
 # -*- mode: snippet -*-
-# name: docker_compose_fastapi_sqlite
+# name: docker_compose_fastapi_sqlite - FastAPI + SQLite
 # key: docker_compose_fastapi_sqlite
 # group: docker compose
 # expand-env: ((yas-indent-line 'fixed))
 # --
-# docker-compose.yml - FastAPI + SQLite (file database, no DB server)
-# Usage: docker compose up -d --build   (requires Dockerfile and .env)
+# compose.yaml - FastAPI + SQLite
+# Dev:  docker compose up --build --watch   (needs a .env file and the matching dockerfile_* snippet)
+# Prod: use the docker_compose_prod_fastapi_sqlite snippet (compose.prod.yaml)
+# Note: FastAPI serves Swagger UI itself at /docs
+# Ref:  https://docs.docker.com/reference/compose-file/
 name: ${1:myapp}
 
 services:
   web:
     build:
       context: .
-      dockerfile: Dockerfile
-    command: uvicorn \${APP_MODULE:-app.main:app} --host 0.0.0.0 --port 8000 --reload
+      target: \${BUILD_TARGET:-dev}
     env_file:
-      - .env
+      - path: .env
+        required: false
     environment:
       APP_ENV: \${APP_ENV:-development}
       # Four slashes = absolute path inside the container
-      DATABASE_URL: sqlite:////data/\${SQLITE_DB:-app.db}
+      DATABASE_URL: sqlite:////app/data/\${SQLITE_DB:-app.db}
     ports:
       - "127.0.0.1:\${APP_PORT:-8000}:8000"
     volumes:
-      - ./:/app
-      - app_data:/app/data
-      - db_data:/data
+      - db_data:/app/data
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+          ignore:
+            - .venv/
+            - data/
+            - .git/
+        - action: rebuild
+          path: ${2:requirements.txt}
     restart: unless-stopped
 
 volumes:
-  app_data:
   db_data:
 $0

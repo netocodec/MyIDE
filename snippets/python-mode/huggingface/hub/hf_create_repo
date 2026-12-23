@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_create_repo — create a model/dataset/space repo
+# key: hf_create_repo
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import create_repo
+
+${1:repo_url} = create_repo(
+    "${2:username/repo_name}",
+    repo_type="${3:$$(yas-choose-value '("model" "dataset" "space"))}",
+    private=${4:True},
+    exist_ok=${5:True},
+    ${6:space_sdk="${7:gradio}",}
+)
+$0

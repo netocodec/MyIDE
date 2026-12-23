@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_batched_dataset — Run a pipeline over a datasets.Dataset with KeyDataset (batched, streaming)
+# key: hf_pipeline_batched_dataset
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+from transformers.pipelines.pt_utils import KeyDataset
+from tqdm.auto import tqdm
+
+${1:pipe} = pipeline("${2:text-classification}", model="${3:model-id}", device_map="auto")
+${4:results} = []
+for out in tqdm($1(KeyDataset(${5:dataset}, "${6:text}"), batch_size=${7:32}, truncation=True), total=len($5)):
+    $4.append(out)
+$0

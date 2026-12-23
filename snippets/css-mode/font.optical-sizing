@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: font.optical-sizing - font-optical-sizing
+# key: font.optical-sizing
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+font-optical-sizing: ${1:$$(yas-choose-value '("auto" "none"))};

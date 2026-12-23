@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: date.format - format date (Intl.DateTimeFormat)
+# key: date.format
+# group: strings, numbers, dates and Intl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:formatted} = new Intl.DateTimeFormat(${2:undefined}, {
+  dateStyle: "${3:medium}",
+  timeStyle: "${4:short}",
+}).format(${5:new Date()});

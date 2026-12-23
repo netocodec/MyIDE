@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: fn.async-generator - async generator (paginated API)
+# key: fn.async-generator
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+async function* ${1:fetchPages}(url) {
+  let next = url;
+  while (next) {
+    const response = await fetch(next);
+    if (!response.ok) throw new Error(\`HTTP \${response.status}\`);
+    const page = await response.json();
+    yield page.${2:items};
+    next = page.${3:next};
+  }
+}

@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: fetch.post - POST JSON
+# key: fetch.post
+# group: network
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const response = await fetch("${1:/api/items}", {
+  method: "${2:POST}",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(${3:payload}),
+});
+if (!response.ok) throw new Error(\`HTTP \${response.status}\`);
+const ${4:data} = await response.json();

@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_st_loss_triplet — TripletLoss
+# key: hf_st_loss_triplet
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers.losses import TripletLoss, TripletDistanceMetric
+
+# data: (anchor, positive, negative)
+${1:loss} = TripletLoss(${2:model}, distance_metric=TripletDistanceMetric.${3:EUCLIDEAN}, triplet_margin=${4:5})$0

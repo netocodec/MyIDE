@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_model_gpt2 — GPT-2 LM head model
+# key: hf_model_gpt2
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import GPT2TokenizerFast, GPT2LMHeadModel
+
+tokenizer = GPT2TokenizerFast.from_pretrained("${1:openai-community/gpt2}")
+${2:model} = GPT2LMHeadModel.from_pretrained("$1")
+inputs = tokenizer("${3:Hello, I'm a language model,}", return_tensors="pt")
+out = $2.generate(**inputs, max_new_tokens=${4:40}, do_sample=True, top_k=50, pad_token_id=tokenizer.eos_token_id)
+print(tokenizer.decode(out[0]))
+$0

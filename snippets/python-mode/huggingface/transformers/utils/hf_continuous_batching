@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_continuous_batching — Continuous batching generation (generate_batch)
+# key: hf_continuous_batching
+# group: huggingface.transformers.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import GenerationConfig
+
+generation_config = GenerationConfig(max_new_tokens=${1:256}, do_sample=False, eos_token_id=${2:tokenizer}.eos_token_id, pad_token_id=$2.pad_token_id)
+inputs = [$2.apply_chat_template([{"role": "user", "content": p}], add_generation_prompt=True) for p in ${3:prompts}]
+results = ${4:model}.generate_batch(inputs=inputs, generation_config=generation_config)  # model loaded with attn_implementation="sdpa_paged"
+for req_id, res in results.items():
+    print($2.decode(res.generated_tokens, skip_special_tokens=True))
+$0

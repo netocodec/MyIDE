@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_trl_cpo — CPOConfig + CPOTrainer (incl. SimPO)
+# key: hf_trl_cpo
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import CPOConfig, CPOTrainer  # newer TRL: from trl.experimental.cpo import ...
+
+${1:trainer} = CPOTrainer(
+    model=${2:model},
+    args=CPOConfig(
+        output_dir="${3:outputs/cpo}",
+        loss_type="${4:$$(yas-choose-value '("sigmoid" "hinge" "ipo" "simpo"))}",
+        cpo_alpha=${5:1.0},  # set 0.0 with loss_type="simpo" for pure SimPO
+        beta=${6:0.1},
+    ),
+    train_dataset=${7:dataset},
+    processing_class=${8:tokenizer},
+)
+$1.train()$0

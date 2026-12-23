@@ -1,0 +1,51 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_clip_contrastive — Complete script: CLIP/SigLIP contrastive image-text fine-tuning
+# key: hf_finetune_clip_contrastive
+# group: huggingface.finetune.multimodal
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Contrastive fine-tuning of CLIP on image-caption pairs (return_loss=True computes the CLIP loss)."""
+import torch
+from datasets import load_dataset
+from transformers import CLIPModel, CLIPProcessor, Trainer, TrainingArguments
+
+MODEL_ID = "${1:openai/clip-vit-base-patch32}"
+DATASET_ID = "${2:jxie/flickr8k}"
+IMAGE_COL, CAPTION_COL = "${3:image}", "${4:caption_0}"
+OUTPUT_DIR = "${5:outputs/clip}"
+
+processor = CLIPProcessor.from_pretrained(MODEL_ID)
+model = CLIPModel.from_pretrained(MODEL_ID)
+dataset = load_dataset(DATASET_ID)
+
+def collate_fn(examples):
+    batch = processor(
+        text=[e[CAPTION_COL] for e in examples],
+        images=[e[IMAGE_COL].convert("RGB") for e in examples],
+        return_tensors="pt", padding="max_length", truncation=True, max_length=77,
+    )
+    batch["return_loss"] = True
+    return batch
+
+# Optionally freeze the vision tower and train only the text side (or vice versa)
+FREEZE_VISION = ${6:False}
+if FREEZE_VISION:
+    for p in model.vision_model.parameters():
+        p.requires_grad = False
+
+trainer = Trainer(
+    model=model,
+    args=TrainingArguments(
+        output_dir=OUTPUT_DIR, num_train_epochs=${7:5}, learning_rate=${8:5e-6},
+        per_device_train_batch_size=${9:64},    # larger batches = more in-batch negatives
+        weight_decay=0.1, warmup_ratio=0.1, bf16=True, eval_strategy="epoch",
+        save_strategy="epoch", logging_steps=20, remove_unused_columns=False, report_to="none",
+    ),
+    train_dataset=dataset["train"],
+    eval_dataset=dataset.get("validation"),
+    data_collator=collate_fn,
+)
+trainer.train()
+trainer.save_model(OUTPUT_DIR)
+processor.save_pretrained(OUTPUT_DIR)
+$0

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_whoami — show the logged-in user
+# key: hf_whoami
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import whoami
+
+${1:user} = whoami(${2:token=None})
+print($1["name"])
+$0

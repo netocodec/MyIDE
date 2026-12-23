@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_save_to_disk — save a dataset to disk (arrow)
+# key: hf_save_to_disk
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:dataset}.save_to_disk("${2:path/to/dataset}"${3:, num_proc=${4:4}})
+$0

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_shard — take a shard of a dataset (data parallel)
+# key: hf_dataset_shard
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:shard} = ${2:dataset}.shard(num_shards=${3:4}, index=${4:0}${5:, contiguous=True})
+$0

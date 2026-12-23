@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bor.image-outset - border-image-outset
+# key: bor.image-outset
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+border-image-outset: ${1:0};

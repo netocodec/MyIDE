@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.oklch - oklch()
+# key: fn.oklch
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+oklch(${1:65%} ${2:0.2} ${3:260})

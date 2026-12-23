@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_load_dataset_remote_files — load files from URLs
+# key: hf_load_dataset_remote_files
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import load_dataset
+
+base_url = "${1:https://example.com/data/}"
+${2:dataset} = load_dataset(
+    "${3:json}",
+    data_files=dict(train=base_url + "${4:train.jsonl}", test=base_url + "${5:test.jsonl}"),
+)
+$0

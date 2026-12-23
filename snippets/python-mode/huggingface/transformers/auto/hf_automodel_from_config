@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_automodel_from_config — Instantiate a randomly-initialized model from config
+# key: hf_automodel_from_config
+# group: huggingface.transformers.auto
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoConfig, ${1:AutoModelForCausalLM}
+
+config = AutoConfig.from_pretrained("${2:model-id}", ${3:num_hidden_layers=4})
+${4:model} = $1.from_config(config${5:, torch_dtype="auto"})
+print(f"{$4.num_parameters() / 1e6:.1f}M parameters")
+$0

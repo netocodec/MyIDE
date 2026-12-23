@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_image_feature_extraction — Image feature extraction pipeline
+# key: hf_pipeline_image_feature_extraction
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "image-feature-extraction",
+    model="${2:google/vit-base-patch16-224-in21k}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+${4:features} = $1("${5:image.jpg}", return_tensors=True, pool=${6:True})
+print($4.shape)
+$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: font.synthesis-small-caps - font-synthesis-small-caps
+# key: font.synthesis-small-caps
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+font-synthesis-small-caps: ${1:$$(yas-choose-value '("auto" "none"))};

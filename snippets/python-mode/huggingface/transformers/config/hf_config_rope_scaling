@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_config_rope_scaling — Extend context with RoPE scaling (YaRN/linear/dynamic)
+# key: hf_config_rope_scaling
+# group: huggingface.transformers.config
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoConfig, AutoModelForCausalLM
+
+config = AutoConfig.from_pretrained("${1:model-id}")
+config.rope_scaling = dict(
+    rope_type="${2:$$(yas-choose-value '("yarn" "linear" "dynamic" "llama3" "longrope"))}",
+    factor=${3:4.0},
+    original_max_position_embeddings=${4:32768},
+)
+config.max_position_embeddings = ${5:131072}
+${6:model} = AutoModelForCausalLM.from_pretrained("$1", config=config, torch_dtype="auto", device_map="auto")
+$0

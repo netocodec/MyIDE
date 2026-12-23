@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: transition.duration - transition-duration
+# key: transition.duration
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+transition-duration: ${1:200ms};

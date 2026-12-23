@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.clamp - clamp()
+# key: fn.clamp
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+clamp(${1:1rem}, ${2:0.5rem + 2vw}, ${3:2rem})

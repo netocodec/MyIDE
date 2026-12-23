@@ -1,0 +1,43 @@
+# -*- mode: snippet -*-
+# name: dockerfile_go - Go (static binary, cross-platform, distroless)
+# key: dockerfile_go
+# group: dockerfile
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# syntax=docker/dockerfile:1
+# Dockerfile - Go service, static binary on distroless (no shell, runs as nonroot)
+# Cross-builds natively: docker buildx build --platform linux/amd64,linux/arm64 -t myapp .
+# Ref: https://docs.docker.com/guides/golang/build-images/
+
+ARG GO_VERSION=${1:1.27}
+
+# ---- build --------------------------------------------------------------------
+FROM --platform=\$BUILDPLATFORM golang:\${GO_VERSION} AS build
+WORKDIR /src
+# Module download is cached until go.mod/go.sum change (remove the go.sum mount if you have no deps)
+RUN --mount=type=cache,target=/go/pkg/mod \\
+    --mount=type=bind,source=go.mod,target=go.mod \\
+    --mount=type=bind,source=go.sum,target=go.sum \\
+    go mod download -x
+ARG TARGETOS TARGETARCH
+# CGO_ENABLED=1 is needed for mattn/go-sqlite3: then drop --platform above and use
+# gcr.io/distroless/base-debian12 (glibc) as the runtime image.
+ARG CGO_ENABLED=0
+RUN --mount=type=cache,target=/go/pkg/mod \\
+    --mount=type=cache,target=/root/.cache/go-build \\
+    --mount=type=bind,target=. \\
+    CGO_ENABLED=\$CGO_ENABLED GOOS=\$TARGETOS GOARCH=\$TARGETARCH \\
+    go build -trimpath -ldflags="-s -w" -o /out/server ${2:./cmd/server} \\
+ && mkdir -p /out/data
+
+# ---- runtime: production image (default target) -------------------------------
+FROM gcr.io/distroless/static-debian12:nonroot AS runtime
+WORKDIR /app
+COPY --from=build /out/server /usr/local/bin/server
+COPY --from=build --chown=nonroot:nonroot /out/data /app/data
+USER nonroot:nonroot
+EXPOSE 8080
+# Distroless has no shell or curl: for a HEALTHCHECK, add a subcommand to the binary, e.g.
+# HEALTHCHECK CMD ["/usr/local/bin/server", "healthcheck"]
+ENTRYPOINT ["/usr/local/bin/server"]
+$0

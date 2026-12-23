@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: sw.register - register a service worker
+# key: sw.register
+# group: workers and tabs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      await navigator.serviceWorker.register("${1:/sw.js}");
+    } catch (error) {
+      console.error("Service worker registration failed:", error);
+    }
+  });
+}

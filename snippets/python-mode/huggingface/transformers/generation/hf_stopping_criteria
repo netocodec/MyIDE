@@ -1,0 +1,26 @@
+# -*- mode: snippet -*-
+# name: hf_stopping_criteria — Custom StoppingCriteria / stop strings
+# key: hf_stopping_criteria
+# group: huggingface.transformers.generation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import StoppingCriteria, StoppingCriteriaList
+
+
+class ${1:StopOnTokens}(StoppingCriteria):
+    def __init__(self, stop_ids):
+        self.stop_ids = stop_ids
+
+    def __call__(self, input_ids: torch.LongTensor, scores: torch.FloatTensor, **kwargs) -> torch.BoolTensor:
+        return torch.isin(input_ids[:, -1], torch.tensor(self.stop_ids, device=input_ids.device))
+
+
+stop_ids = ${2:tokenizer}.convert_tokens_to_ids([${3:"<|im_end|>"}])
+${4:out} = ${5:model}.generate(
+    **${6:inputs},
+    max_new_tokens=${7:256},
+    stopping_criteria=StoppingCriteriaList([$1(stop_ids)]),
+    # alternative: stop_strings=["\n\nUser:"], tokenizer=$2,
+)
+$0

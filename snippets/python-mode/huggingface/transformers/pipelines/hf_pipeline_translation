@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_translation — Translation pipeline
+# key: hf_pipeline_translation
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "translation",
+    model="${2:Helsinki-NLP/opus-mt-en-fr}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+${4:translated} = $1("${5:Hello, how are you?}", max_length=${6:256})
+print($4[0]["translation_text"])
+$0

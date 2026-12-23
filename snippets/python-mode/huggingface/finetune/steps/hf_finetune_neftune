@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_neftune — Enable NEFTune noisy embeddings in SFT
+# key: hf_finetune_neftune
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# NEFTune adds noise to embeddings during training; often improves chat quality
+sft_config.neftune_noise_alpha = ${1:5}
+# or SFTConfig(..., neftune_noise_alpha=5) / TrainingArguments(..., neftune_noise_alpha=5)
+$0

@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: unsloth_fastlanguagemodel_vllm — FastLanguageModel with vLLM fast_inference (GRPO/RL)
+# key: unsloth_fastlanguagemodel_vllm
+# group: unsloth.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from unsloth import FastLanguageModel
+
+max_seq_length = ${1:2048}
+lora_rank = ${2:32}
+
+model, tokenizer = FastLanguageModel.from_pretrained(
+    model_name="${3:$$(yas-choose-value '("unsloth/Qwen3-4B-Base" "unsloth/Qwen2.5-3B-Instruct" "unsloth/Meta-Llama-3.1-8B-Instruct" "unsloth/gemma-3-1b-it" "unsloth/Phi-4"))}",
+    max_seq_length=max_seq_length,
+    load_in_4bit=${4:True},           # False for 16-bit LoRA
+    fast_inference=True,              # vLLM backend for fast generation
+    max_lora_rank=lora_rank,
+    gpu_memory_utilization=${5:0.6},  # lower if out of memory
+)
+$0

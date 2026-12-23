@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: device.motion - accelerometer (iOS asks permission, from a click)
+# key: device.motion
+# group: device
+# expand-env: ((yas-indent-line 'fixed))
+# --
+async function listenMotion(onMotion) {
+  if (typeof DeviceMotionEvent.requestPermission === "function") {
+    if ((await DeviceMotionEvent.requestPermission()) !== "granted") return;
+  }
+  window.addEventListener("devicemotion", ({ accelerationIncludingGravity: a }) => onMotion(a));
+}

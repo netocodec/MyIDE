@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_automodel_video_classification — AutoModelForVideoClassification (VideoMAE)
+# key: hf_automodel_video_classification
+# group: huggingface.transformers.auto
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import numpy as np
+import torch
+from transformers import AutoModelForVideoClassification, AutoImageProcessor
+
+${1:model_id} = "${2:MCG-NJU/videomae-base-finetuned-kinetics}"
+processor = AutoImageProcessor.from_pretrained($1)
+model = AutoModelForVideoClassification.from_pretrained($1)
+video = list(np.random.randint(0, 255, (${3:16}, 3, 224, 224), dtype=np.uint8))  # replace with real frames
+inputs = processor(video, return_tensors="pt")
+with torch.no_grad():
+    logits = model(**inputs).logits
+print(model.config.id2label[logits.argmax(-1).item()])
+$0

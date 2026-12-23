@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_trl_dpo_dataset_format — preference dataset row formats
+# key: hf_trl_dpo_dataset_format
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import Dataset
+
+${1:dataset} = Dataset.from_list([
+    # standard
+    {"prompt": "${2:The sky is}", "chosen": " blue.", "rejected": " green."},
+    # conversational
+    # {"prompt": [{"role": "user", "content": "..."}],
+    #  "chosen": [{"role": "assistant", "content": "..."}],
+    #  "rejected": [{"role": "assistant", "content": "..."}]},
+])$0

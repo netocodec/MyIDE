@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: empty.cells - empty-cells
+# key: empty.cells
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+empty-cells: ${1:$$(yas-choose-value '("show" "hide"))};

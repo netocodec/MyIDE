@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: text.underline-position - text-underline-position
+# key: text.underline-position
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+text-underline-position: ${1:under};

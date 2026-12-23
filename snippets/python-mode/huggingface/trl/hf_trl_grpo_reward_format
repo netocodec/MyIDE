@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_trl_grpo_reward_format — GRPO reward: regex format check
+# key: hf_trl_grpo_reward_format
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import re
+
+def ${1:format_reward}(completions, **kwargs):
+    """Reward 1.0 if completion matches <think>...</think><answer>...</answer>."""
+    pattern = r"${2:^<think>.*?</think>\s*<answer>.*?</answer>\$}"
+    texts = [c[0]["content"] if isinstance(c, list) else c for c in completions]
+    return [1.0 if re.match(pattern, t, re.DOTALL) else 0.0 for t in texts]
+$0

@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: details.group - accordion, one open at a time
+# key: details.group
+# group: components without JavaScript
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<details name="${1:faq}" open>
+  <summary>${2:Question 1}</summary>
+  <p>${3:Answer 1}</p>
+</details>
+<details name="$1">
+  <summary>${4:Question 2}</summary>
+  <p>${5:Answer 2}</p>
+</details>

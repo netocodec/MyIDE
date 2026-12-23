@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_unwrap_save — unwrap model and save_pretrained
+# key: hf_accelerate_unwrap_save
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:accelerator}.wait_for_everyone()
+unwrapped = $1.unwrap_model(${2:model})
+unwrapped.save_pretrained(
+    "${3:outputs/final}",
+    is_main_process=$1.is_main_process,
+    save_function=$1.save,
+    state_dict=$1.get_state_dict($2),
+)
+if $1.is_main_process:
+    ${4:tokenizer}.save_pretrained("$3")$0

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_evaluate_accuracy — accuracy metric
+# key: hf_evaluate_accuracy
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import evaluate
+
+accuracy = evaluate.load("accuracy")
+accuracy.compute(predictions=${1:preds}, references=${2:labels})
+$0

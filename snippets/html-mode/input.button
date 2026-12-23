@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: input.button - button input
+# key: input.button
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<input type="button" value="${1:Label}" />

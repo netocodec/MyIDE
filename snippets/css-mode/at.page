@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: at.page - @page
+# key: at.page
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@page {
+  size: ${1:A4};
+  margin: ${2:2cm};
+}

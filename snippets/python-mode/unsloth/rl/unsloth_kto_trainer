@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: unsloth_kto_trainer — KTO training (unpaired desirable/undesirable labels)
+# key: unsloth_kto_trainer
+# group: unsloth.rl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import KTOConfig, KTOTrainer
+
+# dataset columns: "prompt", "completion", "label" (bool)
+kto_trainer = KTOTrainer(
+    model=model,
+    processing_class=tokenizer,
+    train_dataset=${1:dataset},
+    args=KTOConfig(
+        beta=${2:0.1},
+        desirable_weight=${3:1.0},
+        undesirable_weight=${4:1.0},
+        max_length=${5:1024},
+        per_device_train_batch_size=${6:2},
+        gradient_accumulation_steps=${7:4},
+        num_train_epochs=${8:1},
+        learning_rate=${9:5e-6},
+        optim="adamw_8bit",
+        logging_steps=1,
+        output_dir="${10:outputs}",
+        report_to="none",
+    ),
+)
+kto_trainer.train()
+$0

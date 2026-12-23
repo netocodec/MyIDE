@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: util.fluid-type - fluid font size
+# key: util.fluid-type
+# group: utilities
+# expand-env: ((yas-indent-line 'fixed))
+# --
+font-size: clamp(${1:1rem}, ${2:0.9rem + 0.5vw}, ${3:1.25rem});

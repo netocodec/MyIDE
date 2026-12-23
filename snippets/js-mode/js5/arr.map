@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.map - map
+# key: arr.map
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:result} = ${2:items}.map((${3:item}) => ${4:item});

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: fn.iife-async - async immediately invoked function
+# key: fn.iife-async
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+(async () => {
+  $0
+})();

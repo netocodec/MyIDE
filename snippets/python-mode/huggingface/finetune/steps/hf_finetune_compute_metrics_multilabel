@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_compute_metrics_multilabel — compute_metrics for multi-label classification (sigmoid + threshold)
+# key: hf_finetune_compute_metrics_multilabel
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import numpy as np
+from sklearn.metrics import f1_score, roc_auc_score, accuracy_score
+
+THRESHOLD = ${1:0.5}
+
+def compute_metrics(eval_pred):
+    logits, labels = eval_pred
+    probs = 1 / (1 + np.exp(-logits))
+    preds = (probs >= THRESHOLD).astype(int)
+    return {
+        "f1_micro": f1_score(labels, preds, average="micro", zero_division=0),
+        "f1_macro": f1_score(labels, preds, average="macro", zero_division=0),
+        "roc_auc": roc_auc_score(labels, probs, average="micro"),
+        "subset_accuracy": accuracy_score(labels, preds),
+    }
+$0

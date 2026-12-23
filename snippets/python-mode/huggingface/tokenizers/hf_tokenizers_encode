@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_encode — encode a single string and inspect output
+# key: hf_tokenizers_encode
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:encoding} = ${2:tokenizer}.encode("${3:Hello, y'all!}"${4:, "${5:pair sentence}"})
+print($1.tokens)
+print($1.ids)
+print($1.offsets)
+print($1.attention_mask)
+print($1.type_ids)
+print($1.word_ids)
+$0

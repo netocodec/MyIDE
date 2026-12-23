@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_model_freeze — Freeze base model / specific layers
+# key: hf_model_freeze
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+for name, param in ${1:model}.named_parameters():
+    param.requires_grad = ${2:"classifier" in name}
+
+trainable = sum(p.numel() for p in $1.parameters() if p.requires_grad)
+total = sum(p.numel() for p in $1.parameters())
+print(f"trainable: {trainable:,} / {total:,} ({100 * trainable / total:.2f}%)")
+$0

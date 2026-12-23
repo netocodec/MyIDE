@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: unsloth_sft_trainer — trl SFTTrainer with an Unsloth model
+# key: unsloth_sft_trainer
+# group: unsloth.training
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import SFTTrainer, SFTConfig
+
+trainer = SFTTrainer(
+    model=model,
+    processing_class=tokenizer,              # older TRL: tokenizer=tokenizer
+    train_dataset=${1:dataset},
+    eval_dataset=${2:None},
+    args=SFTConfig(
+        dataset_text_field="text",
+        max_length=${3:2048},
+        per_device_train_batch_size=${4:2},
+        gradient_accumulation_steps=${5:4},
+        warmup_steps=5,
+        max_steps=${6:60},
+        learning_rate=${7:2e-4},
+        logging_steps=1,
+        optim="adamw_8bit",
+        weight_decay=0.01,
+        lr_scheduler_type="linear",
+        seed=3407,
+        output_dir="${8:outputs}",
+        report_to="none",
+    ),
+)
+$0

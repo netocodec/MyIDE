@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_save_push — save / push pipeline
+# key: hf_diffusers_save_push
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:pipe}.save_pretrained("${2:my-pipeline}", safe_serialization=True, variant=${3:None})
+# $1.push_to_hub("${4:username/my-pipeline}")$0

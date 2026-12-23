@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_timm_create_model — timm.create_model
+# key: hf_timm_create_model
+# group: huggingface.timm
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import timm
+
+${1:model} = timm.create_model(
+    "${2:hf-hub:timm/vit_base_patch16_224.augreg2_in21k_ft_in1k}",
+    pretrained=${3:True},
+    num_classes=${4:1000},  # set 0 for feature extraction / new count for finetune
+    drop_rate=${5:0.0},
+)
+$1.eval()$0

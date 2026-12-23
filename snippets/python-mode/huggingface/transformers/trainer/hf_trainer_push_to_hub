@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_trainer_push_to_hub — Push trained model + model card to Hub
+# key: hf_trainer_push_to_hub
+# group: huggingface.transformers.trainer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:trainer}.push_to_hub(
+    commit_message="${2:End of training}",
+    ${3:finetuned_from="base-model-id",}
+    tags=[${4:"text-classification"}],
+    dataset="${5:dataset-name}",
+)
+$0

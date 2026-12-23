@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_table_qa — Table question answering pipeline
+# key: hf_pipeline_table_qa
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "table-question-answering",
+    model="${2:google/tapas-base-finetuned-wtq}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+import pandas as pd
+
+table = pd.DataFrame(${4:data}).astype(str)
+${5:answer} = $1(table=table, query="${6:How many stars does transformers have?}")
+print($5["answer"])
+$0

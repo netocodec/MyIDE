@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_load_dataset — step 4: load dataset (hub or local)
+# key: unsloth_finetune_load_dataset
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# ---- Step 4: load dataset ----
+dataset = load_dataset("${1:mlabonne/FineTome-100k}", split="${2:train}")
+# local: load_dataset("json", data_files="data/train.jsonl", split="train")
+print(dataset)
+print(dataset[0])
+$0

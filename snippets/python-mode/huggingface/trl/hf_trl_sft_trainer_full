@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_trl_sft_trainer_full — SFTTrainer with model, tokenizer, peft, eval
+# key: hf_trl_sft_trainer_full
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import SFTTrainer
+
+${1:trainer} = SFTTrainer(
+    model=${2:model},
+    args=${3:training_args},
+    train_dataset=${4:train_dataset},
+    eval_dataset=${5:eval_dataset},
+    processing_class=${6:tokenizer},  # formerly tokenizer=
+    peft_config=${7:lora_config},
+    formatting_func=${8:None},
+    callbacks=${9:None},
+)
+$1.train(resume_from_checkpoint=${10:None})
+$1.save_model("${11:outputs/final}")$0

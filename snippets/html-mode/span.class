@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: span.class - span with class
+# key: span.class
+# group: elements
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<span class="${1:name}">$0</span>

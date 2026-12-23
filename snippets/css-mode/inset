@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: inset - inset
+# key: inset
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*inset" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+inset: ${1:0};

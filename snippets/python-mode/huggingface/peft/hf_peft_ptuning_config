@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_peft_ptuning_config — P-tuning (PromptEncoderConfig)
+# key: hf_peft_ptuning_config
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import PromptEncoderConfig, TaskType
+
+${1:peft_config} = PromptEncoderConfig(
+    task_type=TaskType.${2:SEQ_CLS},
+    num_virtual_tokens=${3:20},
+    encoder_hidden_size=${4:128},
+)$0

@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_model_encoder_decoder — EncoderDecoderModel from two pretrained checkpoints
+# key: hf_model_encoder_decoder
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import EncoderDecoderModel, AutoTokenizer
+
+tokenizer = AutoTokenizer.from_pretrained("${1:google-bert/bert-base-uncased}")
+${2:model} = EncoderDecoderModel.from_encoder_decoder_pretrained("$1", "${3:google-bert/bert-base-uncased}")
+$2.config.decoder_start_token_id = tokenizer.cls_token_id
+$2.config.pad_token_id = tokenizer.pad_token_id
+$0

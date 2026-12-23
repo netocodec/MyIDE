@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_flatten — flatten nested struct columns
+# key: hf_dataset_flatten
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:dataset} = $1.flatten()
+$0

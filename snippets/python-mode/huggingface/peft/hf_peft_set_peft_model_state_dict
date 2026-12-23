@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_peft_set_peft_model_state_dict — load/get adapter state dict
+# key: hf_peft_set_peft_model_state_dict
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import get_peft_model_state_dict, set_peft_model_state_dict
+
+${1:state} = get_peft_model_state_dict(${2:model})
+set_peft_model_state_dict($2, $1)$0

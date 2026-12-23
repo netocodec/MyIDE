@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: width - width
+# key: width
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*width" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+width: ${1:100%};

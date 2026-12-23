@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: scroll.timeline-axis - scroll-timeline-axis [new]
+# key: scroll.timeline-axis
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+scroll-timeline-axis: ${1:$$(yas-choose-value '("block" "inline" "x" "y"))};

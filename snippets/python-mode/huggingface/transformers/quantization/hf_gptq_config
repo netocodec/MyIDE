@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_gptq_config — GPTQConfig: quantize a model with GPTQ (gptqmodel)
+# key: hf_gptq_config
+# group: huggingface.transformers.quantization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoModelForCausalLM, AutoTokenizer, GPTQConfig
+
+${1:model_id} = "${2:facebook/opt-125m}"
+tokenizer = AutoTokenizer.from_pretrained($1)
+gptq_config = GPTQConfig(
+    bits=${3:4},
+    dataset="${4:$$(yas-choose-value '("c4" "wikitext2" "c4-new"))}",
+    tokenizer=tokenizer,
+    group_size=${5:128},
+    desc_act=${6:False},
+)
+${7:quantized_model} = AutoModelForCausalLM.from_pretrained($1, device_map="auto", quantization_config=gptq_config)
+$7.save_pretrained("${8:./model-gptq}")
+tokenizer.save_pretrained("$8")
+$0

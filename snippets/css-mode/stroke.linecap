@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: stroke.linecap - stroke-linecap
+# key: stroke.linecap
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+stroke-linecap: ${1:$$(yas-choose-value '("butt" "round" "square"))};

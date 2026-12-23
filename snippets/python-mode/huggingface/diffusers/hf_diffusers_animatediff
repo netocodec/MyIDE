@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_animatediff — AnimateDiff text-to-video
+# key: hf_diffusers_animatediff
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from diffusers import AnimateDiffPipeline, DDIMScheduler, MotionAdapter
+from diffusers.utils import export_to_gif
+
+adapter = MotionAdapter.from_pretrained("${1:guoyww/animatediff-motion-adapter-v1-5-2}", torch_dtype=torch.float16)
+${2:pipe} = AnimateDiffPipeline.from_pretrained("${3:emilianJR/epiCRealism}", motion_adapter=adapter, torch_dtype=torch.float16)
+$2.scheduler = DDIMScheduler.from_pretrained("$3", subfolder="scheduler", clip_sample=False,
+                                             timestep_spacing="linspace", beta_schedule="linear", steps_offset=1)
+$2.enable_vae_slicing()
+$2.enable_model_cpu_offload()
+output = $2(prompt="${4:a panda playing guitar, sunset}", num_frames=${5:16}, guidance_scale=${6:7.5},
+            num_inference_steps=${7:25}, generator=torch.Generator("cpu").manual_seed(${8:42}))
+export_to_gif(output.frames[0], "${9:animation.gif}")$0

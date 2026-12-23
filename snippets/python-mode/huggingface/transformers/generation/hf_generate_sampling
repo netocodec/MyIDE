@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_generate_sampling — Multinomial sampling with top-k/top-p/min-p
+# key: hf_generate_sampling
+# group: huggingface.transformers.generation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:out} = ${2:model}.generate(
+    **${3:inputs},
+    do_sample=True,
+    max_new_tokens=${4:256},
+    temperature=${5:0.8},
+    top_k=${6:50},
+    top_p=${7:0.95},
+    min_p=${8:0.05},
+    num_return_sequences=${9:1},
+)
+$0

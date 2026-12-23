@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_sd3 — Stable Diffusion 3 / 3.5
+# key: hf_diffusers_sd3
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from diffusers import StableDiffusion3Pipeline
+
+${1:pipe} = StableDiffusion3Pipeline.from_pretrained("${2:stabilityai/stable-diffusion-3.5-medium}", torch_dtype=torch.bfloat16).to("cuda")
+${3:image} = $1(
+    "${4:a capybara holding a sign that reads Hello World}",
+    num_inference_steps=${5:28},
+    guidance_scale=${6:3.5},
+    max_sequence_length=${7:256},
+).images[0]$0

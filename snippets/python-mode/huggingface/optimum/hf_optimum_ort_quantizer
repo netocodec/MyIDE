@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_optimum_ort_quantizer — dynamic quantization with ORTQuantizer
+# key: hf_optimum_ort_quantizer
+# group: huggingface.optimum
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from optimum.onnxruntime import ORTQuantizer
+from optimum.onnxruntime.configuration import AutoQuantizationConfig
+
+quantizer = ORTQuantizer.from_pretrained(${1:ort_model})
+qconfig = AutoQuantizationConfig.${2:$$(yas-choose-value '("avx512_vnni" "avx2" "avx512" "arm64" "tensorrt"))}(is_static=${3:False}, per_channel=${4:False})
+quantizer.quantize(save_dir="${5:onnx-quantized}", quantization_config=qconfig)$0

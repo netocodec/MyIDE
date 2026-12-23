@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_autoimageprocessor — AutoImageProcessor with resize / normalize overrides
+# key: hf_autoimageprocessor
+# group: huggingface.transformers.auto
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoImageProcessor
+
+${1:image_processor} = AutoImageProcessor.from_pretrained(
+    "${2:google/vit-base-patch16-224}",
+    use_fast=${3:True},
+    ${4:do_resize=True,}
+)
+inputs = $1(images=${5:images}, return_tensors="pt")
+$0

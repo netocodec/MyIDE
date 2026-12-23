@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_automodel_next_sentence — AutoModelForNextSentencePrediction
+# key: hf_automodel_next_sentence
+# group: huggingface.transformers.auto
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import AutoModelForNextSentencePrediction, AutoTokenizer
+
+${1:model_id} = "${2:google-bert/bert-base-uncased}"
+tokenizer = AutoTokenizer.from_pretrained($1)
+${3:model} = AutoModelForNextSentencePrediction.from_pretrained($1${4:, device_map="auto"})
+
+inputs = tokenizer("${5:The sky is blue.}", "${6:It is a sunny day.}", return_tensors="pt").to($3.device)
+with torch.no_grad():
+    logits = $3(**inputs).logits
+print("is_next prob:", logits.softmax(-1)[0, 0].item())
+$0

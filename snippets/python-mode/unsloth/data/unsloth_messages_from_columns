@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: unsloth_messages_from_columns — build messages list from question/answer columns
+# key: unsloth_messages_from_columns
+# group: unsloth.data
+# expand-env: ((yas-indent-line 'fixed))
+# --
+SYSTEM_PROMPT = "${1:You are a helpful assistant.}"
+
+
+def to_messages(example):
+    return {
+        "conversations": [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": example["${2:question}"]},
+            {"role": "assistant", "content": example["${3:answer}"]},
+        ]
+    }
+
+
+dataset = dataset.map(to_messages, remove_columns=dataset.column_names)
+$0

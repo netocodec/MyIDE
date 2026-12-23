@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_trl_liger_kernel — enable Liger kernel in TRL config
+# key: hf_trl_liger_kernel
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:training_args} = ${2:SFTConfig}(
+    output_dir="${3:outputs}",
+    use_liger_kernel=True,  # pip install liger-kernel
+)$0

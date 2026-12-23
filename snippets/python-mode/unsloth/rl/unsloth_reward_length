@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: unsloth_reward_length — GRPO reward: target completion length
+# key: unsloth_reward_length
+# group: unsloth.rl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def length_reward_func(completions, **kwargs) -> list[float]:
+    target, tolerance = ${1:300}, ${2:150}
+    scores = []
+    for c in completions:
+        n = len(c[0]["content"].split())
+        scores.append(max(0.0, 1.0 - abs(n - target) / tolerance) * ${3:0.5})
+    return scores
+$0

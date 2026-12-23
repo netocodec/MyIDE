@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: unsloth_generate_alpaca — inference using alpaca_prompt
+# key: unsloth_generate_alpaca
+# group: unsloth.inference
+# expand-env: ((yas-indent-line 'fixed))
+# --
+FastLanguageModel.for_inference(model)
+inputs = tokenizer(
+    [alpaca_prompt.format("${1:Continue the fibonnaci sequence.}", "${2:1, 1, 2, 3, 5, 8}", "")],
+    return_tensors="pt",
+).to("cuda")
+outputs = model.generate(**inputs, max_new_tokens=${3:128}, use_cache=True)
+print(tokenizer.batch_decode(outputs)[0])
+$0

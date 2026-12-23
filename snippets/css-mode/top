@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: top - top
+# key: top
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*top" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+top: ${1:0};

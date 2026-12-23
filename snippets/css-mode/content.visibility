@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: content.visibility - content-visibility [new]
+# key: content.visibility
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+content-visibility: ${1:$$(yas-choose-value '("visible" "auto" "hidden"))};

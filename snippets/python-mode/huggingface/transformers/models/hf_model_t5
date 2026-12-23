@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_model_t5 — T5 / FLAN-T5 conditional generation
+# key: hf_model_t5
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import T5Tokenizer, T5ForConditionalGeneration
+
+tokenizer = T5Tokenizer.from_pretrained("${1:google/flan-t5-base}")
+${2:model} = T5ForConditionalGeneration.from_pretrained("$1", device_map="auto")
+input_ids = tokenizer("${3:translate English to German: The house is wonderful.}", return_tensors="pt").input_ids.to($2.device)
+out = $2.generate(input_ids, max_new_tokens=${4:64})
+print(tokenizer.decode(out[0], skip_special_tokens=True))
+$0

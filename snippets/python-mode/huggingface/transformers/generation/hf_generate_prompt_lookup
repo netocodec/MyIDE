@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_generate_prompt_lookup — Prompt lookup decoding (n-gram speculation)
+# key: hf_generate_prompt_lookup
+# group: huggingface.transformers.generation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:out} = ${2:model}.generate(**${3:inputs}, prompt_lookup_num_tokens=${4:10}, max_new_tokens=${5:256})
+$0

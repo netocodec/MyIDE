@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_zero_shot_object_detection — Zero-shot object detection pipeline (OWL-ViT / Grounding DINO)
+# key: hf_pipeline_zero_shot_object_detection
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "zero-shot-object-detection",
+    model="${2:google/owlv2-base-patch16-ensemble}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+${4:detections} = $1(
+    "${5:image.jpg}",
+    candidate_labels=[${6:"cat", "remote control", "couch"}],
+    threshold=${7:0.1},
+)
+print($4)
+$0

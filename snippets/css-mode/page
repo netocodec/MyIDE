@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: page - page
+# key: page
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*page" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+page: ${1:chapter};

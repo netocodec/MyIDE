@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: unsloth_save_lora — save LoRA adapters locally (and/or push)
+# key: unsloth_save_lora
+# group: unsloth.saving
+# expand-env: ((yas-indent-line 'fixed))
+# --
+model.save_pretrained("${1:lora_model}")
+tokenizer.save_pretrained("$1")
+# model.push_to_hub("${2:your_name}/$1", token=os.environ["HF_TOKEN"])
+# tokenizer.push_to_hub("$2/$1", token=os.environ["HF_TOKEN"])
+$0

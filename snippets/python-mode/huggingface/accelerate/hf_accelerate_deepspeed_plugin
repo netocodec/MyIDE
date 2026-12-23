@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_deepspeed_plugin — DeepSpeedPlugin (ZeRO)
+# key: hf_accelerate_deepspeed_plugin
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from accelerate import Accelerator, DeepSpeedPlugin
+
+${1:ds_plugin} = DeepSpeedPlugin(
+    zero_stage=${2:$$(yas-choose-value '("2" "3" "1"))},
+    gradient_accumulation_steps=${3:4},
+    gradient_clipping=${4:1.0},
+    offload_optimizer_device="${5:none}",  # "cpu" / "nvme"
+    offload_param_device="${6:none}",
+    zero3_init_flag=${7:False},
+    zero3_save_16bit_model=${8:True},
+)
+${9:accelerator} = Accelerator(mixed_precision="${10:bf16}", deepspeed_plugin=$1)$0

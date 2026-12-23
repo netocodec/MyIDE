@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_trl_cli — TRL CLI commands (comment)
+# key: hf_trl_cli
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# trl sft --model_name_or_path ${1:Qwen/Qwen2.5-0.5B} --dataset_name ${2:trl-lib/Capybara} --output_dir ${3:outputs/sft} --use_peft
+# trl dpo --model_name_or_path $1 --dataset_name trl-lib/ultrafeedback_binarized --output_dir outputs/dpo
+# trl grpo --model_name_or_path $1 --dataset_name trl-lib/DeepMath-103K --reward_funcs accuracy_reward
+# trl reward --model_name_or_path $1 --dataset_name trl-lib/ultrafeedback_binarized
+# trl sft --config ${4:sft_config.yaml}
+# trl vllm-serve --model $1
+# accelerate launch --config_file ${5:zero3.yaml} -m trl.cli sft ...
+# trl env$0

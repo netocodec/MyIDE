@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_space_manage — restart / pause / set hardware and secrets of a Space
+# key: hf_space_manage
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import HfApi
+
+api = HfApi()
+repo_id = "${1:username/my-space}"
+api.add_space_secret(repo_id, "${2:API_KEY}", "${3:value}")
+api.add_space_variable(repo_id, "${4:MODEL_ID}", "${5:value}")
+api.request_space_hardware(repo_id, "${6:$$(yas-choose-value '("cpu-basic" "cpu-upgrade" "t4-small" "t4-medium" "a10g-small" "a10g-large" "a100-large" "l4x1"))}")
+api.restart_space(repo_id${7:, factory_reboot=False})
+${8:api.pause_space(repo_id)}
+print(api.get_space_runtime(repo_id))
+$0

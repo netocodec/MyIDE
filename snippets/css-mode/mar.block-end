@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: mar.block-end - margin-block-end
+# key: mar.block-end
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+margin-block-end: ${1:1rem};

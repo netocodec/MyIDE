@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: flex.wrap - flex-wrap
+# key: flex.wrap
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+flex-wrap: ${1:$$(yas-choose-value '("nowrap" "wrap" "wrap-reverse"))};

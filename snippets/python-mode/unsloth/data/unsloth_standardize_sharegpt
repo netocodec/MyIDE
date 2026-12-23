@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: unsloth_standardize_sharegpt — convert ShareGPT (from/value) to role/content
+# key: unsloth_standardize_sharegpt
+# group: unsloth.data
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from unsloth.chat_templates import standardize_sharegpt
+
+dataset = standardize_sharegpt(dataset)
+$0

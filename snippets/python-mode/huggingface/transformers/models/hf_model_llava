@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: hf_model_llava — LLaVA / LLaVA-NeXT / LLaVA-OneVision VLM
+# key: hf_model_llava
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import AutoProcessor, ${1:$$(yas-choose-value '("LlavaForConditionalGeneration" "LlavaNextForConditionalGeneration" "LlavaOnevisionForConditionalGeneration"))}
+
+${2:model_id} = "${3:llava-hf/llava-1.5-7b-hf}"
+processor = AutoProcessor.from_pretrained($2)
+model = $1.from_pretrained($2, torch_dtype=torch.float16, device_map="auto")
+conversation = [
+    {"role": "user", "content": [
+        {"type": "image", "url": "${4:https://www.ilankelman.org/stopsigns/australia.jpg}"},
+        {"type": "text", "text": "${5:What is shown in this image?}"},
+    ]},
+]
+inputs = processor.apply_chat_template(
+    conversation, add_generation_prompt=True, tokenize=True, return_dict=True, return_tensors="pt"
+).to(model.device, torch.float16)
+out = model.generate(**inputs, max_new_tokens=${6:200})
+print(processor.decode(out[0, inputs["input_ids"].shape[-1]:], skip_special_tokens=True))
+$0

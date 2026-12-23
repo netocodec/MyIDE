@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_accelerator — Accelerator() with common options
+# key: hf_accelerate_accelerator
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from accelerate import Accelerator
+
+${1:accelerator} = Accelerator(
+    mixed_precision="${2:$$(yas-choose-value '("bf16" "fp16" "fp8" "no"))}",
+    gradient_accumulation_steps=${3:1},
+    log_with=${4:None},  # "wandb", "tensorboard", "all"
+    project_dir="${5:outputs}",
+)
+device = $1.device$0

@@ -1,0 +1,25 @@
+# -*- mode: snippet -*-
+# name: unsloth_tts_orpheus_load — load Orpheus TTS (Llama-based) for fine-tuning
+# key: unsloth_tts_orpheus_load
+# group: unsloth.audio
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from unsloth import FastLanguageModel
+
+model, tokenizer = FastLanguageModel.from_pretrained(
+    model_name="${1:$$(yas-choose-value '("unsloth/orpheus-3b-0.1-ft" "unsloth/orpheus-3b-0.1-pretrained" "unsloth/Llasa-1B" "unsloth/Llasa-3B" "unsloth/Spark-TTS-0.5B" "unsloth/Oute-TTS-1.0-1B"))}",
+    max_seq_length=${2:2048},
+    dtype=None,
+    load_in_4bit=${3:False},
+)
+model = FastLanguageModel.get_peft_model(
+    model,
+    r=${4:64},
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    lora_alpha=${5:64},
+    lora_dropout=0,
+    bias="none",
+    use_gradient_checkpointing="unsloth",
+    random_state=3407,
+)
+$0

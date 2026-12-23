@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: canvas.webgl - WebGL2 context
+# key: canvas.webgl
+# group: canvas and animation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const gl = ${1:canvas}.getContext("webgl2");
+if (!gl) throw new Error("WebGL2 is not available");
+gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+gl.clearColor(0, 0, 0, 1);
+gl.clear(gl.COLOR_BUFFER_BIT);

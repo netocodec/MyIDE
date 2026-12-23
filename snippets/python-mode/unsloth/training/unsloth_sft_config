@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: unsloth_sft_config — trl SFTConfig tuned for Unsloth
+# key: unsloth_sft_config
+# group: unsloth.training
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import SFTConfig
+from unsloth import is_bfloat16_supported
+
+args = SFTConfig(
+    output_dir="${1:outputs}",
+    dataset_text_field="${2:text}",
+    max_length=${3:2048},                    # older TRL: max_seq_length
+    dataset_num_proc=${4:2},
+    packing=${5:False},                      # True = 5x faster on short sequences
+    per_device_train_batch_size=${6:2},
+    gradient_accumulation_steps=${7:4},
+    warmup_steps=${8:5},
+    # num_train_epochs=1,                    # use instead of max_steps for a full run
+    max_steps=${9:60},
+    learning_rate=${10:2e-4},                # 2e-5 for full fine-tune / long runs
+    logging_steps=${11:1},
+    optim="${12:$$(yas-choose-value '("adamw_8bit" "paged_adamw_8bit" "adamw_torch_fused" "adamw_torch" "lion_8bit"))}",
+    weight_decay=${13:0.01},
+    lr_scheduler_type="${14:$$(yas-choose-value '("linear" "cosine" "constant" "cosine_with_restarts" "constant_with_warmup"))}",
+    seed=3407,
+    fp16=not is_bfloat16_supported(),
+    bf16=is_bfloat16_supported(),
+    report_to="${15:$$(yas-choose-value '("none" "wandb" "tensorboard" "trackio"))}",
+)
+$0

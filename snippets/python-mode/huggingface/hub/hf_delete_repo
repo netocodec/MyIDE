@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_delete_repo — delete a repo
+# key: hf_delete_repo
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import delete_repo
+
+delete_repo("${1:username/repo_name}", repo_type="${2:model}"${3:, missing_ok=True})
+$0

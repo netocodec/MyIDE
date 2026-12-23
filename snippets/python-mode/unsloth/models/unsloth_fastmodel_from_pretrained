@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: unsloth_fastmodel_from_pretrained — FastModel.from_pretrained (Gemma 3/3n, Qwen3, Mistral 3, any arch)
+# key: unsloth_fastmodel_from_pretrained
+# group: unsloth.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from unsloth import FastModel
+import torch
+
+model, tokenizer = FastModel.from_pretrained(
+    model_name="${1:$$(yas-choose-value '("unsloth/gemma-3-4b-it" "unsloth/gemma-3-12b-it" "unsloth/gemma-3-27b-it" "unsloth/gemma-3n-E4B-it" "unsloth/gemma-3n-E2B-it" "unsloth/Qwen3-8B" "unsloth/Qwen3-30B-A3B" "unsloth/Mistral-Small-3.2-24B-Instruct-2506" "unsloth/gpt-oss-20b"))}",
+    max_seq_length=${2:2048},
+    load_in_4bit=${3:True},
+    load_in_8bit=${4:False},
+    full_finetuning=${5:False},
+    dtype=None,
+    token=${6:None},
+    # auto_model=AutoModelForSequenceClassification,  # custom head (any transformers Auto class)
+)
+$0

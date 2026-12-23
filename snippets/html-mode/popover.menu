@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: popover.menu - popover menu
+# key: popover.menu
+# group: components without JavaScript
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<button type="button" popovertarget="${1:menu}">${2:Open menu}</button>
+<div id="$1" popover>
+  $0
+</div>

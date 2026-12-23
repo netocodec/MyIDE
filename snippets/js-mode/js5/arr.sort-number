@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.sort-number - sorted copy by number
+# key: arr.sort-number
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:sorted} = ${2:items}.toSorted((a, b) => a.${3:price} - b.$3);

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.inert - inert attribute
+# key: attr.inert
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+inert

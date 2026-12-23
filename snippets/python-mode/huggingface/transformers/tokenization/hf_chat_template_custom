@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_chat_template_custom — Set a custom Jinja chat template (ChatML)
+# key: hf_chat_template_custom
+# group: huggingface.transformers.tokenization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:tokenizer}.chat_template = (
+    "{% for message in messages %}"
+    "{{ '<|im_start|>' + message['role'] + '\n' + message['content'] + '<|im_end|>' + '\n' }}"
+    "{% endfor %}"
+    "{% if add_generation_prompt %}{{ '<|im_start|>assistant\n' }}{% endif %}"
+)
+$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: anchor.name - anchor-name [new]
+# key: anchor.name
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+anchor-name: ${1:--trigger};

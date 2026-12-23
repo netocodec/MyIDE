@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_flux — FLUX.1 pipeline
+# key: hf_diffusers_flux
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from diffusers import FluxPipeline
+
+${1:pipe} = FluxPipeline.from_pretrained("${2:black-forest-labs/FLUX.1-dev}", torch_dtype=torch.bfloat16)
+$1.enable_model_cpu_offload()
+${3:image} = $1(
+    "${4:a cat holding a sign that says hello world}",
+    height=${5:1024},
+    width=${6:1024},
+    guidance_scale=${7:3.5},
+    num_inference_steps=${8:28},  # schnell: 4 steps, guidance 0.0
+    max_sequence_length=${9:512},
+    generator=torch.Generator("cpu").manual_seed(${10:0}),
+).images[0]$0

@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizer_add_tokens — Add new / special tokens and resize embeddings
+# key: hf_tokenizer_add_tokens
+# group: huggingface.transformers.tokenization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+num_added = ${1:tokenizer}.add_tokens([${2:"<new_tok1>", "<new_tok2>"}])
+num_added += $1.add_special_tokens(
+    {"additional_special_tokens": [${3:"<|tool_call|>"}], "pad_token": "${4:<|pad|>}"}
+)
+${5:model}.resize_token_embeddings(len($1), pad_to_multiple_of=${6:64})
+print(f"Added {num_added} tokens; new vocab: {len($1)}")
+$0

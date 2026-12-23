@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_hub_get_token — get stored token programmatically
+# key: hf_hub_get_token
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import get_token
+
+${1:token} = get_token()
+$0

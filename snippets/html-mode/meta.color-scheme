@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: meta.color-scheme - color scheme
+# key: meta.color-scheme
+# group: meta and link
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<meta name="color-scheme" content="${1:light dark}" />

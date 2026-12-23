@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: dom.create - create and append element
+# key: dom.create
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:element} = document.createElement("${2:div}");
+$1.className = "${3:card}";
+$1.textContent = ${4:text};
+${5:document.body}.append($1);

@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_concatenate — concatenate datasets
+# key: hf_dataset_concatenate
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import concatenate_datasets
+
+${1:dataset} = concatenate_datasets([${2:ds_a, ds_b}]${3:, axis=0})
+$0

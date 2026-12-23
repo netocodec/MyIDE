@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.hidden - hidden attribute
+# key: attr.hidden
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+hidden

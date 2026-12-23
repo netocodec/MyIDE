@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bor.inline-end-color - border-inline-end-color
+# key: bor.inline-end-color
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+border-inline-end-color: ${1:currentColor};

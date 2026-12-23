@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: cond.switch - switch
+# key: cond.switch
+# group: control flow
+# expand-env: ((yas-indent-line 'fixed))
+# --
+switch (${1:value}) {
+  case ${2:"a"}: {
+    $3
+    break;
+  }
+  default: {
+    $0
+  }
+}

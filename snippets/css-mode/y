@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: y - y
+# key: y
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*y" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+y: ${1:10px};

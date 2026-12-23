@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_peft_disable_adapter — run base model with adapters disabled
+# key: hf_peft_disable_adapter
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with ${1:model}.disable_adapter():
+    ${2:base_out} = $1(**${3:inputs})$0

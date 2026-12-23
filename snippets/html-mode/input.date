@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: input.date - date
+# key: input.date
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<label for="${1:date}">${2:Date}</label>
+<input type="date" id="$1" name="$1" min="${3:2026-01-01}" />

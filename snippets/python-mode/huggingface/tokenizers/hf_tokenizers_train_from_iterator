@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_train_from_iterator — train a tokenizer from a python iterator / dataset
+# key: hf_tokenizers_train_from_iterator
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def batch_iterator(batch_size=${1:1000}):
+    for i in range(0, len(${2:dataset}), batch_size):
+        yield $2[i : i + batch_size]["${3:text}"]
+
+
+${4:tokenizer}.train_from_iterator(batch_iterator(), trainer=${5:trainer}, length=len($2))
+$0

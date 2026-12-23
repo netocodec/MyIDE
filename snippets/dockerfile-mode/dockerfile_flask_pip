@@ -1,0 +1,57 @@
+# -*- mode: snippet -*-
+# name: dockerfile_flask_pip - Flask (pip + requirements.txt, multi-stage)
+# key: dockerfile_flask_pip
+# group: dockerfile
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# syntax=docker/dockerfile:1
+# Dockerfile - Flask with pip (requirements.txt must include gunicorn)
+# Targets: dev (hot reload) | runtime (default)
+#   docker build -t myapp .              docker build --target dev -t myapp:dev .
+# Ref: https://docs.docker.com/build/building/best-practices/
+
+ARG PYTHON_VERSION=${1:3.14}
+
+# ---- base: shared runtime settings and non-root user ------------------------
+FROM python:\${PYTHON_VERSION}-slim AS base
+ENV PYTHONDONTWRITEBYTECODE=1 \\
+    PYTHONUNBUFFERED=1 \\
+    VIRTUAL_ENV=/opt/venv \\
+    PATH="/opt/venv/bin:\$PATH"
+WORKDIR /app
+ARG UID=10001
+RUN useradd --uid \${UID} --no-create-home --shell /usr/sbin/nologin app \\
+ && mkdir -p /app/data && chown app:app /app/data
+
+# ---- builder: install dependencies into a virtualenv -------------------------
+FROM base AS builder
+# Build tools for packages without wheels (psycopg2, mysqlclient, ...): uncomment if needed
+# RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \\
+#     --mount=type=cache,target=/var/lib/apt,sharing=locked \\
+#     rm -f /etc/apt/apt.conf.d/docker-clean \\
+#  && apt-get update && apt-get install -y --no-install-recommends build-essential libpq-dev
+RUN python -m venv \$VIRTUAL_ENV
+RUN --mount=type=cache,target=/root/.cache/pip \\
+    --mount=type=bind,source=requirements.txt,target=requirements.txt \\
+    pip install -r requirements.txt
+
+# ---- dev: source is synced by \`docker compose up --watch\` -------------------
+FROM base AS dev
+COPY --from=builder /opt/venv /opt/venv
+# Dev-only tools: RUN --mount=type=cache,target=/root/.cache/pip pip install -r requirements-dev.txt
+COPY . .
+USER app
+EXPOSE 5000
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--reload", "--access-logfile", "-", "${2:app:app}"]
+
+# ---- runtime: production image (default target) -----------------------------
+FROM base AS runtime
+COPY --from=builder /opt/venv /opt/venv
+COPY . .
+USER app
+EXPOSE 5000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \\
+  CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000${3:/health}', timeout=4)"]
+# Worker count: set WEB_CONCURRENCY (gunicorn reads it), default 1
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--access-logfile", "-", "$2"]
+$0

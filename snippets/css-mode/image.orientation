@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: image.orientation - image-orientation
+# key: image.orientation
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+image-orientation: ${1:from-image};

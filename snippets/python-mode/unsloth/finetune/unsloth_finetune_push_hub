@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_push_hub — step 15: push adapters / merged / GGUF to the Hub
+# key: unsloth_finetune_push_hub
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# ---- Step 15: push to the Hugging Face Hub ----
+HF_REPO = "${1:your_name}/${2:my-finetune}"
+HF_TOKEN = os.environ.get("HF_TOKEN")
+model.push_to_hub(HF_REPO + "-lora", token=HF_TOKEN)
+tokenizer.push_to_hub(HF_REPO + "-lora", token=HF_TOKEN)
+model.push_to_hub_merged(HF_REPO, tokenizer, save_method="${3:merged_16bit}", token=HF_TOKEN)
+model.push_to_hub_gguf(HF_REPO + "-GGUF", tokenizer, quantization_method=["q4_k_m", "q8_0"], token=HF_TOKEN)
+$0

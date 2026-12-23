@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: perf.measure - measure code with User Timing
+# key: perf.measure
+# group: observers and performance
+# expand-env: ((yas-indent-line 'fixed))
+# --
+performance.mark("${1:task}-start");
+$0
+const measure = performance.measure("$1", "$1-start");
+console.log(\`\${measure.name}: \${measure.duration.toFixed(1)} ms\`);

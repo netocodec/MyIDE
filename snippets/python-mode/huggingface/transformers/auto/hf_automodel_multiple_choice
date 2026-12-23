@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_automodel_multiple_choice — AutoModelForMultipleChoice + inference
+# key: hf_automodel_multiple_choice
+# group: huggingface.transformers.auto
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import AutoModelForMultipleChoice, AutoTokenizer
+
+${1:model_id} = "${2:FacebookAI/roberta-base}"
+tokenizer = AutoTokenizer.from_pretrained($1)
+${3:model} = AutoModelForMultipleChoice.from_pretrained($1${4:, device_map="auto"})
+
+prompt = "${5:France has a bread law, which requires baguettes to be made with...}"
+choices = [${6:"flour, water, salt and yeast.", "butter and sugar."}]
+inputs = tokenizer([prompt] * len(choices), choices, return_tensors="pt", padding=True)
+inputs = {k: v.unsqueeze(0).to($3.device) for k, v in inputs.items()}  # (1, num_choices, seq_len)
+with torch.no_grad():
+    logits = $3(**inputs).logits
+print(choices[logits.argmax().item()])
+$0

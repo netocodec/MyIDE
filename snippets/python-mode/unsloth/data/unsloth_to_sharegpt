@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: unsloth_to_sharegpt — merge multiple columns into ShareGPT conversations
+# key: unsloth_to_sharegpt
+# group: unsloth.data
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from unsloth import to_sharegpt
+
+# [[ ... ]] marks optional parts that are dropped if the column is empty
+dataset = to_sharegpt(
+    dataset,
+    merged_prompt="{${1:instruction}}[[\nYour input is:\n{${2:input}}]]",
+    output_column_name="${3:output}",
+    conversation_extension=${4:3},   # merge N random rows into one multi-turn conversation
+)
+$0

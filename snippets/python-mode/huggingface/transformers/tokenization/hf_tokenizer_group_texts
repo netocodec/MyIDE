@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizer_group_texts — Concatenate and chunk texts into blocks (causal LM pretraining)
+# key: hf_tokenizer_group_texts
+# group: huggingface.transformers.tokenization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from itertools import chain
+
+${1:block_size} = ${2:1024}
+
+
+def group_texts(examples):
+    concatenated = {k: list(chain(*examples[k])) for k in examples.keys()}
+    total_length = len(concatenated[list(examples.keys())[0]])
+    total_length = (total_length // $1) * $1
+    result = {
+        k: [t[i : i + $1] for i in range(0, total_length, $1)]
+        for k, t in concatenated.items()
+    }
+    result["labels"] = result["input_ids"].copy()
+    return result
+
+${3:lm_dataset} = ${4:tokenized_ds}.map(group_texts, batched=True, num_proc=${5:4})
+$0

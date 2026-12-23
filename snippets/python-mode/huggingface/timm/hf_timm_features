@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_timm_features — timm feature extraction (features_only / forward_features)
+# key: hf_timm_features
+# group: huggingface.timm
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import timm
+
+${1:backbone} = timm.create_model("${2:resnet50}", pretrained=True, features_only=True, out_indices=${3:(1, 2, 3, 4)})
+${4:feature_maps} = $1(${5:x})
+for f in $4:
+    print(f.shape)
+# pooled embedding: model = timm.create_model(name, pretrained=True, num_classes=0); emb = model(x)$0

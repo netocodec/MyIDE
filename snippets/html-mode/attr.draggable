@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.draggable - draggable attribute
+# key: attr.draggable
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+draggable="${1:true}"

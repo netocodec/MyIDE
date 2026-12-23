@@ -1,0 +1,25 @@
+# -*- mode: snippet -*-
+# name: hf_model_whisper — Whisper: processor + model + long-form transcription
+# key: hf_model_whisper
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import WhisperProcessor, WhisperForConditionalGeneration
+
+processor = WhisperProcessor.from_pretrained("${1:openai/whisper-small}")
+${2:model} = WhisperForConditionalGeneration.from_pretrained("$1", torch_dtype=torch.float16, device_map="auto")
+
+inputs = processor(
+    ${3:audio_array}, sampling_rate=16000, return_tensors="pt",
+    truncation=False, padding="longest", return_attention_mask=True,
+).to($2.device, torch.float16)
+ids = $2.generate(
+    **inputs,
+    language="${4:en}",
+    task="${5:$$(yas-choose-value '("transcribe" "translate"))}",
+    return_timestamps=${6:True},
+    condition_on_prev_tokens=False,
+)
+print(processor.batch_decode(ids, skip_special_tokens=True))
+$0

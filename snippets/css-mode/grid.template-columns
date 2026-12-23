@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: grid.template-columns - grid-template-columns
+# key: grid.template-columns
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+grid-template-columns: ${1:repeat(3, minmax(0, 1fr))};

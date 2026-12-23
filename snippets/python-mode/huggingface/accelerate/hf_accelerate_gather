@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_gather — gather / reduce / pad_across_processes
+# key: hf_accelerate_gather
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:tensor} = ${2:accelerator}.pad_across_processes(${3:tensor}, dim=${4:1}, pad_index=${5:0})
+${6:gathered} = $2.gather($1)
+${7:mean_loss} = $2.reduce(${8:loss}, reduction="${9:mean}")$0

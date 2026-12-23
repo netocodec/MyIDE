@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: stop.color - stop-color
+# key: stop.color
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+stop-color: ${1:currentColor};

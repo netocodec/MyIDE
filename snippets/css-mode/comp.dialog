@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: comp.dialog - dialog with entry and exit animation [new]
+# key: comp.dialog
+# group: components
+# expand-env: ((yas-indent-line 'fixed))
+# --
+dialog {
+  border: 0;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  opacity: 0;
+  translate: 0 1rem;
+  transition:
+    opacity 200ms,
+    translate 200ms,
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+
+  &[open] {
+    opacity: 1;
+    translate: 0;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+
+  &::backdrop {
+    background: rgb(0 0 0 / ${1:50%});
+  }
+}

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: outline.width - outline-width
+# key: outline.width
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+outline-width: ${1:1px};

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: mic.stop - stop microphone or camera (turns the indicator off)
+# key: mic.stop
+# group: microphone, camera and screen
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:stream}.getTracks().forEach((track) => track.stop());

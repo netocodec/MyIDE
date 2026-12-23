@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_trainer_compute_metrics_ner — compute_metrics for NER (seqeval)
+# key: hf_trainer_compute_metrics_ner
+# group: huggingface.transformers.trainer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import numpy as np
+import evaluate
+
+seqeval = evaluate.load("seqeval")
+${1:label_list} = ${2:dataset["train"].features["ner_tags"].feature.names}
+
+
+def compute_metrics(eval_pred):
+    logits, labels = eval_pred
+    preds = np.argmax(logits, axis=-1)
+    true_preds = [[$1[p] for p, l in zip(pred, lab) if l != -100] for pred, lab in zip(preds, labels)]
+    true_labels = [[$1[l] for p, l in zip(pred, lab) if l != -100] for pred, lab in zip(preds, labels)]
+    r = seqeval.compute(predictions=true_preds, references=true_labels)
+    return {"precision": r["overall_precision"], "recall": r["overall_recall"], "f1": r["overall_f1"], "accuracy": r["overall_accuracy"]}
+$0

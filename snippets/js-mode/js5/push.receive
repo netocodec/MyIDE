@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: push.receive - push handler (inside the service worker)
+# key: push.receive
+# group: permissions and notifications
+# expand-env: ((yas-indent-line 'fixed))
+# --
+self.addEventListener("push", (event) => {
+  const { title = "${1:New message}", ...options } = event.data?.json() ?? {};
+  event.waitUntil(self.registration.showNotification(title, options));
+});

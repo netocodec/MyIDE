@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sel.any-link - a:any-link
+# key: sel.any-link
+# group: css selectors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:a}:any-link {
+  $0
+}

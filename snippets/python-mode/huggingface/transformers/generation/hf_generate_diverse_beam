@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_generate_diverse_beam — Diverse (group) beam search
+# key: hf_generate_diverse_beam
+# group: huggingface.transformers.generation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:out} = ${2:model}.generate(
+    **${3:inputs},
+    max_new_tokens=${4:128},
+    num_beams=${5:6},
+    num_beam_groups=${6:3},
+    diversity_penalty=${7:1.0},
+    num_return_sequences=${8:3},
+)
+$0

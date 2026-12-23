@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_textual_inversion — load textual inversion embedding
+# key: hf_diffusers_textual_inversion
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:pipe}.load_textual_inversion("${2:sd-concepts-library/cat-toy}", token="${3:<cat-toy>}")
+${4:image} = $1("a $3 on a beach").images[0]$0

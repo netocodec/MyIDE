@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: cond.nullish - optional chaining + nullish default
+# key: cond.nullish
+# group: control flow
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:name} = ${2:user}?.${3:profile}?.${4:name} ?? ${5:"Unknown"};

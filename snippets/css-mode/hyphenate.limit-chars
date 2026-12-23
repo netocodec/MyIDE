@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: hyphenate.limit-chars - hyphenate-limit-chars [new]
+# key: hyphenate.limit-chars
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+hyphenate-limit-chars: ${1:6 3 2};

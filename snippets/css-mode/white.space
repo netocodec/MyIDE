@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: white.space - white-space
+# key: white.space
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+white-space: ${1:$$(yas-choose-value '("normal" "pre" "pre-wrap" "pre-line" "collapse" "preserve" "preserve-breaks" "break-spaces" "wrap" "nowrap"))};

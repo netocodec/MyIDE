@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: offset.distance - offset-distance
+# key: offset.distance
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+offset-distance: ${1:50%};

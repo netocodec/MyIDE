@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_save_load_state — checkpoint with save_state/load_state
+# key: hf_accelerate_save_load_state
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from accelerate import Accelerator
+from accelerate.utils import ProjectConfiguration
+
+${1:accelerator} = Accelerator(
+    project_config=ProjectConfiguration(project_dir="${2:outputs}", automatic_checkpoint_naming=True, total_limit=${3:3})
+)
+# ... prepare(...)
+$1.register_for_checkpointing(${4:lr_scheduler})
+$1.save_state()                      # -> outputs/checkpoints/checkpoint_N
+$1.load_state("${5:outputs/checkpoints/checkpoint_0}")
+${6:skipped_dl} = $1.skip_first_batches(${7:train_dataloader}, ${8:num_batches_done})$0

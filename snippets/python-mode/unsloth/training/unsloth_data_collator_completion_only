@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: unsloth_data_collator_completion_only — DataCollatorForSeq2Seq (needed with train_on_responses_only)
+# key: unsloth_data_collator_completion_only
+# group: unsloth.training
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import DataCollatorForSeq2Seq
+
+data_collator = DataCollatorForSeq2Seq(tokenizer=tokenizer, padding=${1:True}, pad_to_multiple_of=${2:8})
+$0

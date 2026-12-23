@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: form.submit - handle submit with FormData
+# key: form.submit
+# group: forms
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:form}.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const data = Object.fromEntries(new FormData(event.currentTarget));
+  $0
+});

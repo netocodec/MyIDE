@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_peft_vera_config — VeraConfig
+# key: hf_peft_vera_config
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import VeraConfig
+
+${1:peft_config} = VeraConfig(
+    r=${2:256},
+    target_modules=${3:["q_proj", "v_proj"]},
+    vera_dropout=${4:0.0},
+    save_projection=True,
+)$0

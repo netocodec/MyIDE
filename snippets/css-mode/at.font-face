@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: at.font-face - @font-face
+# key: at.font-face
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@font-face {
+  font-family: "${1:Inter}";
+  src: url("${2:/fonts/inter.woff2}") format("woff2");
+  font-weight: ${3:100 900};
+  font-style: normal;
+  font-display: swap;
+}

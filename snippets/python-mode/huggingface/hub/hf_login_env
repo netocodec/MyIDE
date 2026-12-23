@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_login_env — log in using HF_TOKEN from env / .env file
+# key: hf_login_env
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import os
+from huggingface_hub import login
+
+${1:from dotenv import load_dotenv
+
+load_dotenv()
+}login(token=os.environ["${2:HF_TOKEN}"])
+$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.color-relative - relative color
+# key: fn.color-relative
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+oklch(from var(--${1:accent}) calc(l - ${2:0.1}) c h)

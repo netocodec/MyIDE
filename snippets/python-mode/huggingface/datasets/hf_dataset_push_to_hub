@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_push_to_hub — push a dataset to the Hub
+# key: hf_dataset_push_to_hub
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:dataset}.push_to_hub(
+    "${2:username/dataset_name}",
+    ${3:config_name="${4:default}",}
+    private=${5:True},
+    ${6:max_shard_size="${7:500MB}",}
+    token=${8:None},
+)
+$0

@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: unsloth_llama_cpp_manual — manual GGUF conversion with llama.cpp
+# key: unsloth_llama_cpp_manual
+# group: unsloth.saving
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# 1) Save merged 16-bit weights
+model.save_pretrained_merged("${1:merged_model}", tokenizer, save_method="merged_16bit")
+# 2) Shell (llama.cpp):
+#   git clone https://github.com/ggml-org/llama.cpp && cmake -B llama.cpp/build llama.cpp -DGGML_CUDA=ON
+#   cmake --build llama.cpp/build --config Release -j --target llama-quantize llama-cli
+#   python llama.cpp/convert_hf_to_gguf.py $1 --outfile ${2:model-f16.gguf} --outtype f16
+#   ./llama.cpp/build/bin/llama-quantize $2 ${3:model-Q4_K_M.gguf} Q4_K_M
+$0

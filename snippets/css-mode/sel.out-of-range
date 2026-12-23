@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sel.out-of-range - input:out-of-range
+# key: sel.out-of-range
+# group: css selectors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:input}:out-of-range {
+  $0
+}

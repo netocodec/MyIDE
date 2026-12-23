@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_duplicate_space — duplicate a Space
+# key: hf_duplicate_space
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import HfApi
+
+HfApi().duplicate_space(
+    from_id="${1:owner/space}",
+    to_id="${2:username/my-space}",
+    private=${3:True},
+    ${4:hardware="${5:t4-small}",}
+)
+$0

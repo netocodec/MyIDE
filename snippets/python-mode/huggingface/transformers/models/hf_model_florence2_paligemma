@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_model_florence2_paligemma — PaliGemma image-text-to-text with task prompts
+# key: hf_model_florence2_paligemma
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from PIL import Image
+from transformers import AutoProcessor, PaliGemmaForConditionalGeneration
+
+${1:model_id} = "${2:google/paligemma2-3b-mix-224}"
+model = PaliGemmaForConditionalGeneration.from_pretrained($1, torch_dtype=torch.bfloat16, device_map="auto")
+processor = AutoProcessor.from_pretrained($1)
+image = Image.open("${3:image.jpg}")
+prompt = "${4:$$(yas-choose-value '("caption en" "detect cat" "segment cat" "ocr" "answer en what is this?"))}"
+inputs = processor(text=prompt, images=image, return_tensors="pt").to(model.device, torch.bfloat16)
+out = model.generate(**inputs, max_new_tokens=${5:100}, do_sample=False)
+print(processor.decode(out[0, inputs["input_ids"].shape[-1]:], skip_special_tokens=True))
+$0

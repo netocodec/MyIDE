@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_st_quantize_embeddings — quantize embeddings (int8 / binary)
+# key: hf_st_quantize_embeddings
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers.quantization import quantize_embeddings
+
+${1:binary_emb} = quantize_embeddings(${2:embeddings}, precision="${3:$$(yas-choose-value '("binary" "ubinary" "int8" "uint8"))}"${4:, calibration_embeddings=None})$0

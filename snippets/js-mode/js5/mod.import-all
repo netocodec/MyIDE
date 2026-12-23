@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: mod.import-all - namespace import
+# key: mod.import-all
+# group: classes and modules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import * as ${1:module} from "${2:./module.js}";

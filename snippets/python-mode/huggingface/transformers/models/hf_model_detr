@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_model_detr — DETR object detection
+# key: hf_model_detr
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from PIL import Image
+from transformers import DetrImageProcessor, DetrForObjectDetection
+
+processor = DetrImageProcessor.from_pretrained("${1:facebook/detr-resnet-50}", revision="no_timm")
+${2:model} = DetrForObjectDetection.from_pretrained("$1", revision="no_timm")
+image = Image.open("${3:image.jpg}")
+inputs = processor(images=image, return_tensors="pt")
+with torch.no_grad():
+    outputs = $2(**inputs)
+results = processor.post_process_object_detection(outputs, target_sizes=torch.tensor([image.size[::-1]]), threshold=${4:0.9})[0]
+for score, label, box in zip(results["scores"], results["labels"], results["boxes"]):
+    print($2.config.id2label[label.item()], round(score.item(), 3), box.tolist())
+$0

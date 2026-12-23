@@ -1,0 +1,107 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_whisper_stt — end-to-end: Whisper speech-to-text LoRA fine-tune
+# key: unsloth_finetune_whisper_stt
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Unsloth STT: fine-tune Whisper on (audio, transcript) data."""
+from unsloth import FastModel, is_bfloat16_supported
+import numpy as np
+import torch
+import evaluate
+from datasets import load_dataset, Audio
+from transformers import WhisperForConditionalGeneration, Seq2SeqTrainer, Seq2SeqTrainingArguments
+
+model, tokenizer = FastModel.from_pretrained(      # tokenizer == WhisperProcessor
+    model_name="${1:$$(yas-choose-value '("unsloth/whisper-large-v3" "unsloth/whisper-large-v3-turbo" "unsloth/whisper-small"))}",
+    dtype=None,
+    load_in_4bit=False,
+    auto_model=WhisperForConditionalGeneration,
+    whisper_language="${2:English}",
+    whisper_task="transcribe",
+)
+model.generation_config.language = "<|${3:en}|>"
+model.generation_config.task = "transcribe"
+model.config.suppress_tokens = []
+model.generation_config.forced_decoder_ids = None
+model = FastModel.get_peft_model(
+    model, r=64, lora_alpha=64, lora_dropout=0, bias="none", target_modules=["q_proj", "v_proj"],
+    use_gradient_checkpointing="unsloth", random_state=3407, task_type=None,
+)
+
+AUDIO_COL, TEXT_COL = "${4:audio}", "${5:text}"
+dataset = load_dataset("${6:MrDragonFox/Elise}", split="train")
+dataset = dataset.cast_column(AUDIO_COL, Audio(sampling_rate=16000))
+
+
+def prepare(example):
+    audio = example[AUDIO_COL]
+    features = tokenizer.feature_extractor(audio["array"], sampling_rate=audio["sampling_rate"])
+    return {
+        "input_features": features.input_features[0],
+        "labels": tokenizer.tokenizer(example[TEXT_COL]).input_ids,
+    }
+
+
+dataset = dataset.map(prepare, remove_columns=dataset.column_names).train_test_split(test_size=0.06, seed=3407)
+
+
+class DataCollatorSpeechSeq2SeqWithPadding:
+    def __init__(self, processor):
+        self.processor = processor
+
+    def __call__(self, features):
+        inputs = [{"input_features": f["input_features"]} for f in features]
+        batch = self.processor.feature_extractor.pad(inputs, return_tensors="pt")
+        labels_batch = self.processor.tokenizer.pad([{"input_ids": f["labels"]} for f in features], return_tensors="pt")
+        labels = labels_batch["input_ids"].masked_fill(labels_batch.attention_mask.ne(1), -100)
+        if (labels[:, 0] == self.processor.tokenizer.bos_token_id).all().cpu().item():
+            labels = labels[:, 1:]
+        batch["labels"] = labels
+        return batch
+
+
+wer_metric = evaluate.load("wer")
+
+
+def compute_metrics(pred):
+    pred_ids = pred.predictions[0] if isinstance(pred.predictions, tuple) else pred.predictions
+    pred_ids = np.argmax(pred_ids, axis=-1) if pred_ids.ndim == 3 else pred_ids
+    label_ids = np.where(pred.label_ids == -100, tokenizer.tokenizer.pad_token_id, pred.label_ids)
+    pred_str = tokenizer.batch_decode(pred_ids, skip_special_tokens=True)
+    label_str = tokenizer.batch_decode(label_ids, skip_special_tokens=True)
+    return {"wer": 100 * wer_metric.compute(predictions=pred_str, references=label_str)}
+
+
+trainer = Seq2SeqTrainer(
+    model=model,
+    train_dataset=dataset["train"],
+    eval_dataset=dataset["test"],
+    data_collator=DataCollatorSpeechSeq2SeqWithPadding(processor=tokenizer),
+    tokenizer=tokenizer.feature_extractor,
+    compute_metrics=compute_metrics,
+    args=Seq2SeqTrainingArguments(
+        per_device_train_batch_size=1,
+        gradient_accumulation_steps=4,
+        warmup_steps=5,
+        max_steps=${7:60},
+        learning_rate=1e-4,
+        logging_steps=1,
+        optim="adamw_8bit",
+        fp16=not is_bfloat16_supported(),
+        bf16=is_bfloat16_supported(),
+        weight_decay=0.001,
+        remove_unused_columns=False,
+        lr_scheduler_type="linear",
+        label_names=["labels"],
+        eval_steps=5,
+        eval_strategy="steps",
+        seed=3407,
+        output_dir="outputs_whisper",
+        report_to="none",
+    ),
+)
+trainer.train()
+model.save_pretrained("${8:whisper_lora}")
+tokenizer.save_pretrained("$8")
+$0

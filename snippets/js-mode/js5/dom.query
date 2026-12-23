@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: dom.query - querySelector
+# key: dom.query
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:element} = document.querySelector("${2:.selector}");

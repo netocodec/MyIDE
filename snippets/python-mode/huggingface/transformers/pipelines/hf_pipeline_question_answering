@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_question_answering — Extractive question answering pipeline
+# key: hf_pipeline_question_answering
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "question-answering",
+    model="${2:deepset/roberta-base-squad2}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+${4:answer} = $1(
+    question="${5:Where do I live?}",
+    context="${6:My name is Sarah and I live in London.}",
+    top_k=${7:1},
+    max_answer_len=${8:30},
+    handle_impossible_answer=${9:False},
+)
+print($4)
+$0

@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_peft_oft_config — OFTConfig (orthogonal finetuning)
+# key: hf_peft_oft_config
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import OFTConfig
+
+${1:peft_config} = OFTConfig(
+    r=${2:0},
+    oft_block_size=${3:32},
+    target_modules=${4:["q_proj", "v_proj"]},
+    module_dropout=${5:0.0},
+)$0

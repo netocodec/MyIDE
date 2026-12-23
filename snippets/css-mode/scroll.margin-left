@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: scroll.margin-left - scroll-margin-left
+# key: scroll.margin-left
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+scroll-margin-left: ${1:1rem};

@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_compute_metrics_multilabel — compute_metrics for multi-label classification
+# key: hf_compute_metrics_multilabel
+# group: huggingface.transformers.trainer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import numpy as np
+from sklearn.metrics import f1_score, roc_auc_score
+
+
+def compute_metrics(eval_pred):
+    logits, labels = eval_pred
+    probs = 1 / (1 + np.exp(-logits))
+    preds = (probs >= ${1:0.5}).astype(int)
+    return {
+        "f1_micro": f1_score(labels, preds, average="micro"),
+        "f1_macro": f1_score(labels, preds, average="macro"),
+        "roc_auc": roc_auc_score(labels, probs, average="micro"),
+    }
+$0

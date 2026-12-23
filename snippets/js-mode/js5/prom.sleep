@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: prom.sleep - sleep
+# key: prom.sleep
+# group: promises and timers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));

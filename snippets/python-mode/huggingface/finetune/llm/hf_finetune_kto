@@ -1,0 +1,48 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_kto — Complete script: KTO with unpaired desirable/undesirable feedback
+# key: hf_finetune_kto
+# group: huggingface.finetune.llm
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""KTO: learns from binary feedback (thumbs up/down) -> {prompt, completion, label}."""
+import torch
+from datasets import load_dataset
+from peft import LoraConfig
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from trl import KTOConfig, KTOTrainer
+
+MODEL_ID = "${1:Qwen/Qwen2.5-0.5B-Instruct}"
+DATASET_ID = "${2:trl-lib/kto-mix-14k}"
+OUTPUT_DIR = "${3:outputs/kto}"
+
+tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+if tokenizer.pad_token is None:
+    tokenizer.pad_token = tokenizer.eos_token
+model = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=torch.bfloat16, device_map="auto")
+dataset = load_dataset(DATASET_ID)
+
+args = KTOConfig(
+    output_dir=OUTPUT_DIR,
+    beta=${4:0.1},
+    desirable_weight=${5:1.0},     # rebalance if #desirable != #undesirable
+    undesirable_weight=${6:1.0},
+    max_length=1024,
+    per_device_train_batch_size=4,  # KTO needs batch size > 1 for KL estimation
+    gradient_accumulation_steps=4,
+    learning_rate=${7:5e-7},
+    num_train_epochs=1,
+    bf16=True,
+    logging_steps=10,
+    report_to="none",
+)
+trainer = KTOTrainer(
+    model=model,
+    args=args,
+    train_dataset=dataset["train"],
+    eval_dataset=dataset.get("test"),
+    processing_class=tokenizer,
+    peft_config=LoraConfig(r=16, lora_alpha=32, target_modules="all-linear", task_type="CAUSAL_LM"),
+)
+trainer.train()
+trainer.save_model(OUTPUT_DIR)
+$0

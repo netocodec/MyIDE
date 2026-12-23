@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: mask.position - mask-position
+# key: mask.position
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+mask-position: ${1:center};

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: flex.grow - flex-grow
+# key: flex.grow
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+flex-grow: ${1:1};

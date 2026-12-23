@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: text.emphasis-position - text-emphasis-position
+# key: text.emphasis-position
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+text-emphasis-position: ${1:over right};

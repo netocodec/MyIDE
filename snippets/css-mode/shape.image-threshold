@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: shape.image-threshold - shape-image-threshold
+# key: shape.image-threshold
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+shape-image-threshold: ${1:0.5};

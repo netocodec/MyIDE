@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_decoders — set a decoder
+# key: hf_tokenizers_decoders
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from tokenizers import decoders
+
+${1:tokenizer}.decoder = decoders.${2:$$(yas-choose-value '("ByteLevel" "WordPiece" "Metaspace" "BPEDecoder" "CTC"))}()
+print($1.decode(${3:ids}))
+$0

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: visibility - visibility
+# key: visibility
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*visibility" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+visibility: ${1:$$(yas-choose-value '("visible" "hidden" "collapse"))};

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: float - float
+# key: float
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*float" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+float: ${1:$$(yas-choose-value '("left" "right" "none" "inline-start" "inline-end"))};

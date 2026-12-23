@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_depth_estimation — Depth estimation pipeline
+# key: hf_pipeline_depth_estimation
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "depth-estimation",
+    model="${2:depth-anything/Depth-Anything-V2-Small-hf}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+${4:result} = $1("${5:image.jpg}")
+$4["depth"].save("${6:depth.png}")  # PIL image; raw tensor in $4["predicted_depth"]
+$0

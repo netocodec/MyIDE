@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: text.emphasis-color - text-emphasis-color
+# key: text.emphasis-color
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+text-emphasis-color: ${1:currentColor};

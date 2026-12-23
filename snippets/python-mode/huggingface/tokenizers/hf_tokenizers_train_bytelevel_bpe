@@ -1,0 +1,23 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_train_bytelevel_bpe — train a GPT-2 style byte-level BPE tokenizer
+# key: hf_tokenizers_train_bytelevel_bpe
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from tokenizers import Tokenizer, pre_tokenizers, decoders, processors
+from tokenizers.models import BPE
+from tokenizers.trainers import BpeTrainer
+
+tokenizer = Tokenizer(BPE())
+tokenizer.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=${1:False})
+trainer = BpeTrainer(
+    vocab_size=${2:50257},
+    min_frequency=${3:2},
+    special_tokens=["${4:<|endoftext|>}"],
+    initial_alphabet=pre_tokenizers.ByteLevel.alphabet(),
+)
+tokenizer.train(files=${5:["data.txt"]}, trainer=trainer)
+tokenizer.post_processor = processors.ByteLevel(trim_offsets=False)
+tokenizer.decoder = decoders.ByteLevel()
+tokenizer.save("${6:tokenizer.json}")
+$0

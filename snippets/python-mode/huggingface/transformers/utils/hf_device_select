@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_device_select — Pick best available device and dtype
+# key: hf_device_select
+# group: huggingface.transformers.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+
+${1:device} = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
+${2:dtype} = torch.bfloat16 if torch.cuda.is_available() and torch.cuda.is_bf16_supported() else torch.float16 if $1 != "cpu" else torch.float32
+print($1, $2)
+$0

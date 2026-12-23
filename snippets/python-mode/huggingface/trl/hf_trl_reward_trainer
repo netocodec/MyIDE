@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_trl_reward_trainer — RewardConfig + RewardTrainer
+# key: hf_trl_reward_trainer
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoModelForSequenceClassification, AutoTokenizer
+from trl import RewardConfig, RewardTrainer
+
+tokenizer = AutoTokenizer.from_pretrained("${1:Qwen/Qwen2.5-0.5B-Instruct}")
+model = AutoModelForSequenceClassification.from_pretrained("$1", num_labels=1)
+model.config.pad_token_id = tokenizer.pad_token_id
+
+${2:trainer} = RewardTrainer(
+    model=model,
+    args=RewardConfig(output_dir="${3:outputs/reward}", max_length=${4:1024}, center_rewards_coefficient=${5:0.01}),
+    processing_class=tokenizer,
+    train_dataset=${6:dataset},  # chosen / rejected (+ optional prompt)
+    peft_config=${7:None},
+)
+$2.train()$0

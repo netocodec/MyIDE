@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.radial-gradient - radial-gradient()
+# key: fn.radial-gradient
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+radial-gradient(circle at ${1:center}, ${2:#4f46e5}, ${3:transparent 70%})

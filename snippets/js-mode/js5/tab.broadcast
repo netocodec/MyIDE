@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: tab.broadcast - talk to other tabs (BroadcastChannel)
+# key: tab.broadcast
+# group: workers and tabs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const channel = new BroadcastChannel("${1:app}");
+channel.addEventListener("message", ({ data }) => {
+  $0
+});
+channel.postMessage(${2:{ type: "logout" \}});

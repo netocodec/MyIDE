@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: column.rule-width - column-rule-width
+# key: column.rule-width
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+column-rule-width: ${1:1px};

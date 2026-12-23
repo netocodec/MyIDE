@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_evaluate_load — load any evaluate metric
+# key: hf_evaluate_load
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import evaluate
+
+${1:metric} = evaluate.load("${2:$$(yas-choose-value '("accuracy" "f1" "precision" "recall" "bleu" "sacrebleu" "rouge" "meteor" "bertscore" "seqeval" "wer" "cer" "perplexity" "exact_match" "squad" "squad_v2" "matthews_correlation" "pearsonr" "spearmanr" "mse" "mae" "chrf" "ter" "google_bleu" "glue" "roc_auc"))}")
+${3:results} = $1.compute(predictions=${4:preds}, references=${5:refs})
+print($3)
+$0

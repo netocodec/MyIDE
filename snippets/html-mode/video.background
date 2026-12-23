@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: video.background - silent looping video
+# key: video.background
+# group: links, images and media
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<video autoplay muted loop playsinline poster="${1:poster.jpg}">
+  <source src="${2:video.mp4}" type="video/mp4" />
+</video>

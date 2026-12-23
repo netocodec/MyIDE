@@ -1,0 +1,28 @@
+# -*- mode: snippet -*-
+# name: hf_chat_template_tools — apply_chat_template with tools (function calling)
+# key: hf_chat_template_tools
+# group: huggingface.transformers.tokenization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def ${1:get_current_temperature}(location: str, unit: str = "celsius") -> float:
+    """
+    Get the current temperature at a location.
+
+    Args:
+        location: The location to get the temperature for, in the format "City, Country"
+        unit: The unit to return the temperature in. (choices: ["celsius", "fahrenheit"])
+    """
+    return 22.0
+
+
+messages = [{"role": "user", "content": "${2:What's the temperature in Paris right now?}"}]
+inputs = ${3:tokenizer}.apply_chat_template(
+    messages,
+    tools=[$1],
+    add_generation_prompt=True,
+    return_dict=True,
+    return_tensors="pt",
+).to(${4:model}.device)
+out = $4.generate(**inputs, max_new_tokens=${5:256})
+print($3.decode(out[0, inputs["input_ids"].shape[-1]:]))
+$0

@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_model_wav2vec2 — Wav2Vec2 CTC model
+# key: hf_model_wav2vec2
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import Wav2Vec2Processor, Wav2Vec2ForCTC
+
+processor = Wav2Vec2Processor.from_pretrained("${1:facebook/wav2vec2-base-960h}")
+${2:model} = Wav2Vec2ForCTC.from_pretrained("$1")
+inputs = processor(${3:audio_array}, sampling_rate=16000, return_tensors="pt")
+with torch.no_grad():
+    logits = $2(**inputs).logits
+print(processor.batch_decode(logits.argmax(-1)))
+$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: text.align - text-align
+# key: text.align
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+text-align: ${1:$$(yas-choose-value '("start" "end" "left" "right" "center" "justify"))};

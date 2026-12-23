@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: font.feature-settings - font-feature-settings
+# key: font.feature-settings
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+font-feature-settings: ${1:"tnum"};

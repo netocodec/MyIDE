@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: hf_automodel_object_detection — AutoModelForObjectDetection + post_process_object_detection
+# key: hf_automodel_object_detection
+# group: huggingface.transformers.auto
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from PIL import Image
+from transformers import AutoModelForObjectDetection, AutoImageProcessor
+
+${1:model_id} = "${2:facebook/detr-resnet-50}"
+processor = AutoImageProcessor.from_pretrained($1)
+${3:model} = AutoModelForObjectDetection.from_pretrained($1${4:, device_map="auto"})
+image = Image.open("${5:image.jpg}").convert("RGB")
+inputs = processor(images=image, return_tensors="pt").to($3.device)
+with torch.no_grad():
+    outputs = $3(**inputs)
+target_sizes = torch.tensor([image.size[::-1]])
+results = processor.post_process_object_detection(outputs, threshold=${6:0.9}, target_sizes=target_sizes)[0]
+for score, label, box in zip(results["scores"], results["labels"], results["boxes"]):
+    print($3.config.id2label[label.item()], round(score.item(), 3), [round(b, 1) for b in box.tolist()])
+$0

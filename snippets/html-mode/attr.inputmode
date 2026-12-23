@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.inputmode - inputmode attribute
+# key: attr.inputmode
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+inputmode="${1:numeric}"

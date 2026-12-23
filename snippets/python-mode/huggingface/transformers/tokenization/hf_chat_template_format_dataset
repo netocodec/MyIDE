@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_chat_template_format_dataset — Format conversational dataset to text with chat template
+# key: hf_chat_template_format_dataset
+# group: huggingface.transformers.tokenization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def ${1:format_chat}(example):
+    example["${2:text}"] = ${3:tokenizer}.apply_chat_template(
+        example["${4:messages}"], tokenize=False, add_generation_prompt=False
+    )
+    return example
+
+${5:dataset} = $5.map($1, num_proc=${6:4})
+$0

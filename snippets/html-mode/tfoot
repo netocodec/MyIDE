@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: tfoot - <tfoot>
+# key: tfoot
+# group: elements
+# condition: (not (looking-back "<[^<>]*" (max (point-min) (- (point) 300))))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<tfoot>
+  <tr>
+    <td>$0</td>
+  </tr>
+</tfoot>

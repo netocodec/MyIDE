@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_timm_list_models — list timm models
+# key: hf_timm_list_models
+# group: huggingface.timm
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import timm
+
+print(timm.list_models("${1:*vit*}", pretrained=${2:True})[:${3:20}])$0

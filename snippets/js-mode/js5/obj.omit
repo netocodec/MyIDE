@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: obj.omit - omit keys
+# key: obj.omit
+# group: objects, maps and sets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const omit = (object, keys) =>
+  Object.fromEntries(Object.entries(object).filter(([key]) => !keys.includes(key)));

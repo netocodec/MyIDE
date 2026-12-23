@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_compute_metrics_regression — compute_metrics for Trainer (regression)
+# key: hf_compute_metrics_regression
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import numpy as np
+import evaluate
+
+mse = evaluate.load("mse")
+pearson = evaluate.load("pearsonr")
+
+
+def compute_metrics(eval_pred):
+    preds, labels = eval_pred
+    preds = np.squeeze(preds)
+    return dict(
+        **mse.compute(predictions=preds, references=labels),
+        **pearson.compute(predictions=preds, references=labels),
+    )
+$0

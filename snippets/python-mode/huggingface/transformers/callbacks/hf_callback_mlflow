@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_callback_mlflow — MLflow logging setup
+# key: hf_callback_mlflow
+# group: huggingface.transformers.callbacks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import os
+
+os.environ["MLFLOW_EXPERIMENT_NAME"] = "${1:my-experiment}"
+os.environ["MLFLOW_TRACKING_URI"] = "${2:http://localhost:5000}"
+os.environ["HF_MLFLOW_LOG_ARTIFACTS"] = "${3:0}"
+# TrainingArguments(..., report_to="mlflow")
+$0

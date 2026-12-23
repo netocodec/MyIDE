@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.steps - steps()
+# key: fn.steps
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+steps(${1:4}, ${2:end})

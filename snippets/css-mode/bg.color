@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bg.color - background-color
+# key: bg.color
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+background-color: ${1:currentColor};

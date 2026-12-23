@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: prom.race - first settled
+# key: prom.race
+# group: promises and timers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:result} = await Promise.race(${2:promises});

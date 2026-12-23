@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: unsloth_load_dataset — load a Hugging Face dataset
+# key: unsloth_load_dataset
+# group: unsloth.data
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import load_dataset
+
+dataset = load_dataset("${1:$$(yas-choose-value '("yahma/alpaca-cleaned" "mlabonne/FineTome-100k" "philschmid/guanaco-sharegpt-style" "HuggingFaceH4/ultrachat_200k" "openai/gsm8k" "unsloth/OpenMathReasoning-mini" "HuggingFaceH4/Multilingual-Thinking" "unsloth/LaTeX_OCR" "unsloth/Radiology_mini"))}", split="${2:train}")
+$0

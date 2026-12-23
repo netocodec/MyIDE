@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: animation.range-start - animation-range-start [new]
+# key: animation.range-start
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+animation-range-start: ${1:entry 0%};

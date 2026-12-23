@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_serve_chat_cli — transformers serve / chat CLI (OpenAI-compatible)
+# key: hf_serve_chat_cli
+# group: huggingface.transformers.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# Shell:
+#   transformers serve --port ${1:8000}
+#   transformers chat ${2:Qwen/Qwen2.5-0.5B-Instruct}
+from openai import OpenAI
+
+client = OpenAI(base_url="http://localhost:$1/v1", api_key="${3:unused}")
+response = client.chat.completions.create(
+    model="$2",
+    messages=[{"role": "user", "content": "${4:Hello!}"}],
+)
+print(response.choices[0].message.content)
+$0

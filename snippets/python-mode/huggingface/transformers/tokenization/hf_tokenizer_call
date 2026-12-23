@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizer_call — Tokenizer __call__ with padding/truncation
+# key: hf_tokenizer_call
+# group: huggingface.transformers.tokenization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:encoded} = ${2:tokenizer}(
+    ${3:texts},
+    padding="${4:$$(yas-choose-value '("max_length" "longest" "do_not_pad"))}",
+    truncation=${5:True},
+    max_length=${6:512},
+    return_tensors="${7:$$(yas-choose-value '("pt" "np" "tf"))}",
+    return_attention_mask=True,
+)
+$0

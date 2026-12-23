@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_image_to_image — Image-to-image (super resolution) pipeline
+# key: hf_pipeline_image_to_image
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "image-to-image",
+    model="${2:caidas/swin2SR-classical-sr-x2-64}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+${4:upscaled} = $1("${5:image.jpg}")
+$4.save("${6:upscaled.png}")
+$0

@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: mic.record - record the microphone to a Blob
+# key: mic.record
+# group: microphone, camera and screen
+# expand-env: ((yas-indent-line 'fixed))
+# --
+async function recordMic() {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  const type = ["audio/webm;codecs=opus", "audio/mp4"].find((t) => MediaRecorder.isTypeSupported(t));
+  const recorder = new MediaRecorder(stream, type ? { mimeType: type } : {});
+  const chunks = [];
+  recorder.addEventListener("dataavailable", (event) => chunks.push(event.data));
+  const finished = new Promise((resolve) => {
+    recorder.addEventListener("stop", () => {
+      stream.getTracks().forEach((track) => track.stop());
+      resolve(new Blob(chunks, { type: recorder.mimeType }));
+    });
+  });
+  recorder.start();
+  return {
+    stop() {
+      recorder.stop();
+      return finished;
+    },
+  };
+}
+// const recording = await recordMic();
+// const blob = await recording.stop();
+// audio.src = URL.createObjectURL(blob);

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: position.visibility - position-visibility [new]
+# key: position.visibility
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+position-visibility: ${1:$$(yas-choose-value '("always" "no-overflow"))};

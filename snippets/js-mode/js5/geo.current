@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: geo.current - current position (HTTPS, asks permission)
+# key: geo.current
+# group: device
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const getPosition = (options) =>
+  new Promise((resolve, reject) => navigator.geolocation.getCurrentPosition(resolve, reject, options));
+try {
+  const { coords } = await getPosition({ enableHighAccuracy: ${1:false}, timeout: 10_000 });
+  console.log(coords.latitude, coords.longitude, coords.accuracy);
+} catch (error) {
+  console.warn("Location unavailable:", error.message);
+}

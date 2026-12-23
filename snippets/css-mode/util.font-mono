@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: util.font-mono - monospace font stack
+# key: util.font-mono
+# group: utilities
+# expand-env: ((yas-indent-line 'fixed))
+# --
+font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: position - position
+# key: position
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*position" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+position: ${1:$$(yas-choose-value '("static" "relative" "absolute" "sticky" "fixed"))};

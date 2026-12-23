@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: unsloth_hf_login — log in to the Hugging Face Hub (token from env)
+# key: unsloth_hf_login
+# group: unsloth.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import os
+from huggingface_hub import login
+
+login(token=os.environ.get("${1:HF_TOKEN}"))
+$0

@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_model_llama — Llama (LlamaForCausalLM) loading
+# key: hf_model_llama
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import AutoTokenizer, LlamaForCausalLM
+
+tokenizer = AutoTokenizer.from_pretrained("${1:meta-llama/Llama-3.1-8B-Instruct}")
+${2:model} = LlamaForCausalLM.from_pretrained("$1", torch_dtype=torch.bfloat16, device_map="auto", attn_implementation="${3:sdpa}")
+$0

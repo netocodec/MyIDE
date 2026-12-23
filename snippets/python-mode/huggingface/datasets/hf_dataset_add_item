@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_add_item — append a row
+# key: hf_dataset_add_item
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:dataset} = $1.add_item(dict(${2:text}="${3:...}"))
+$0

@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_cuda_memory — CUDA memory stats / cleanup
+# key: hf_cuda_memory
+# group: huggingface.transformers.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import gc
+import torch
+
+print(f"allocated: {torch.cuda.memory_allocated() / 1024**3:.2f} GB | reserved: {torch.cuda.memory_reserved() / 1024**3:.2f} GB | peak: {torch.cuda.max_memory_allocated() / 1024**3:.2f} GB")
+${1:# del model}
+gc.collect()
+torch.cuda.empty_cache()
+$0

@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: meta.og - Open Graph
+# key: meta.og
+# group: meta and link
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<meta property="og:type" content="${1:website}" />
+<meta property="og:title" content="${2:Title}" />
+<meta property="og:description" content="${3:Description}" />
+<meta property="og:url" content="${4:https://example.com/}" />
+<meta property="og:image" content="${5:https://example.com/og.png}" />
+<meta property="og:image:alt" content="${6:Image description}" />

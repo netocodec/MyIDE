@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_map_fn_kwargs — map with extra kwargs and indices
+# key: hf_dataset_map_fn_kwargs
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def ${1:fn}(example, idx, ${2:prefix}):
+    example["${3:id}"] = idx
+    example["${4:text}"] = $2 + example["$4"]
+    return example
+
+
+${5:dataset} = $5.map($1, with_indices=True, fn_kwargs=dict($2="${6:Q: }"))
+$0

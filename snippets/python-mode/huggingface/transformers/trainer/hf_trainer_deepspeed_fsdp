@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_trainer_deepspeed_fsdp — TrainingArguments for DeepSpeed / FSDP
+# key: hf_trainer_deepspeed_fsdp
+# group: huggingface.transformers.trainer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import TrainingArguments
+
+${1:training_args} = TrainingArguments(
+    output_dir="${2:./results}",
+    per_device_train_batch_size=${3:4},
+    gradient_accumulation_steps=${4:8},
+    bf16=True,
+    gradient_checkpointing=True,
+    ${5:deepspeed="ds_config_zero3.json",}
+    # FSDP alternative:
+    # fsdp="full_shard auto_wrap",
+    # fsdp_config=dict(transformer_layer_cls_to_wrap=["LlamaDecoderLayer"], use_orig_params=True),
+)
+# launch: accelerate launch train.py  |  torchrun --nproc_per_node=8 train.py  |  deepspeed train.py
+$0

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sel.list - h1, h2
+# key: sel.list
+# group: css selectors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:h1}, ${2:h2} {
+  $0
+}

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: display - display
+# key: display
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*display" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+display: ${1:$$(yas-choose-value '("block" "inline" "flow-root" "table" "flex" "grid" "list-item" "table-row-group" "table-header-group" "table-footer-group" "table-row" "table-cell" "table-column-group" "table-column" "table-caption" "contents" "none" "inline-block" "inline-table" "inline-flex" "inline-grid"))};

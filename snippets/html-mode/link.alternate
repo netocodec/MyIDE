@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: link.alternate - language version
+# key: link.alternate
+# group: meta and link
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<link rel="alternate" hreflang="${1:pt-BR}" href="${2:https://example.com/pt-br/}" />

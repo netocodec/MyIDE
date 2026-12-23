@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_evaluate_push_to_hub — push evaluation results into a model card
+# key: hf_evaluate_push_to_hub
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import evaluate
+
+evaluate.push_to_hub(
+    model_id="${1:username/my-model}",
+    metric_value=${2:0.9},
+    metric_type="${3:accuracy}",
+    metric_name="${4:Accuracy}",
+    dataset_type="${5:imdb}",
+    dataset_name="${6:IMDb}",
+    dataset_split="${7:test}",
+    task_type="${8:text-classification}",
+    task_name="${9:Text Classification}",
+)
+$0

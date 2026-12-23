@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: font.variation-settings - font-variation-settings
+# key: font.variation-settings
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+font-variation-settings: ${1:"wght" 600};

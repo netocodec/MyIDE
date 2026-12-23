@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_infer_auto_device_map — compute device map with memory limits
+# key: hf_accelerate_infer_auto_device_map
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from accelerate import infer_auto_device_map
+
+${1:device_map} = infer_auto_device_map(
+    ${2:model},
+    max_memory=dict(${3:[(0, "20GiB"), (1, "20GiB"), ("cpu", "64GiB")]}),
+    no_split_module_classes=[${4:"LlamaDecoderLayer"}],
+    dtype="${5:bfloat16}",
+)$0

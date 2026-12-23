@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_launch_cli — accelerate CLI commands (comment)
+# key: hf_accelerate_launch_cli
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# accelerate config                      # interactive setup
+# accelerate env
+# accelerate test
+# accelerate launch ${1:train.py} --arg value
+# accelerate launch --num_processes ${2:2} --mixed_precision bf16 $1
+# accelerate launch --config_file ${3:accelerate_config.yaml} $1
+# accelerate launch --multi_gpu --num_machines 2 --machine_rank 0 --main_process_ip IP --main_process_port 29500 $1
+# accelerate launch --use_deepspeed --zero_stage 3 $1
+# accelerate launch --use_fsdp --fsdp_version 2 $1
+# accelerate merge-weights ${4:checkpoint_dir} ${5:out_dir}   # merge FSDP sharded weights
+# accelerate estimate-memory ${6:meta-llama/Llama-3.1-8B}$0

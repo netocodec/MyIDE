@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: lay.center - center with grid
+# key: lay.center
+# group: layout
+# expand-env: ((yas-indent-line 'fixed))
+# --
+display: grid;
+place-items: center;

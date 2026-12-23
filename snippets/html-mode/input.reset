@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: input.reset - reset button
+# key: input.reset
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<input type="reset" value="${1:Reset}" />

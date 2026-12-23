@@ -1,0 +1,26 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_image_text_to_text — Image-text-to-text (VLM chat) pipeline
+# key: hf_pipeline_image_text_to_text
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "image-text-to-text",
+    model="${2:Qwen/Qwen2.5-VL-3B-Instruct}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+    torch_dtype="auto",
+)
+messages = [
+    {
+        "role": "user",
+        "content": [
+            {"type": "image", "url": "${4:https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/pipeline-cat-chonk.jpeg}"},
+            {"type": "text", "text": "${5:Describe this image.}"},
+        ],
+    }
+]
+${6:out} = $1(text=messages, max_new_tokens=${7:128}, return_full_text=False)
+print($6[0]["generated_text"])
+$0

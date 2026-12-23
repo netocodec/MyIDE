@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: left - left
+# key: left
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*left" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+left: ${1:0};

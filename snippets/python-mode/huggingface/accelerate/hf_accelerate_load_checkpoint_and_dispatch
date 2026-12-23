@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_load_checkpoint_and_dispatch — big model inference: load + dispatch
+# key: hf_accelerate_load_checkpoint_and_dispatch
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from accelerate import init_empty_weights, load_checkpoint_and_dispatch
+from transformers import AutoConfig, AutoModelForCausalLM
+
+config = AutoConfig.from_pretrained("${1:model-id}")
+with init_empty_weights():
+    ${2:model} = AutoModelForCausalLM.from_config(config)
+$2 = load_checkpoint_and_dispatch(
+    $2,
+    checkpoint="${3:/path/to/checkpoint}",
+    device_map="${4:auto}",
+    no_split_module_classes=[${5:"LlamaDecoderLayer"}],
+    offload_folder=${6:None},
+    dtype="${7:bfloat16}",
+)$0

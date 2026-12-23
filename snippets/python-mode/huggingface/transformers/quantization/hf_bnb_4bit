@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: hf_bnb_4bit — BitsAndBytesConfig 4-bit (QLoRA NF4) + load
+# key: hf_bnb_4bit
+# group: huggingface.transformers.quantization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import AutoModelForCausalLM, BitsAndBytesConfig
+
+${1:bnb_config} = BitsAndBytesConfig(
+    load_in_4bit=True,
+    bnb_4bit_quant_type="${2:$$(yas-choose-value '("nf4" "fp4"))}",
+    bnb_4bit_compute_dtype=torch.${3:$$(yas-choose-value '("bfloat16" "float16" "float32"))},
+    bnb_4bit_use_double_quant=${4:True},
+    bnb_4bit_quant_storage=torch.${5:uint8},
+)
+${6:model} = AutoModelForCausalLM.from_pretrained(
+    "${7:meta-llama/Llama-3.1-8B-Instruct}",
+    quantization_config=$1,
+    device_map="${8:auto}",
+)
+$0

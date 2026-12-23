@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_zero_shot_audio_classification — Zero-shot audio classification pipeline (CLAP)
+# key: hf_pipeline_zero_shot_audio_classification
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "zero-shot-audio-classification",
+    model="${2:laion/clap-htsat-unfused}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+${4:preds} = $1("${5:audio.wav}", candidate_labels=[${6:"dog barking", "vacuum cleaner"}])
+print($4)
+$0

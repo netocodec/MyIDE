@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: at.layer - @layer block
+# key: at.layer
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@layer ${1:components} {
+  $0
+}

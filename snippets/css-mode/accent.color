@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: accent.color - accent-color [new]
+# key: accent.color
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+accent-color: ${1:#4f46e5};

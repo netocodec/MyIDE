@@ -1,0 +1,64 @@
+# -*- mode: snippet -*-
+# name: docker_compose_node_sqlite - Node.js + SQLite
+# key: docker_compose_node_sqlite
+# group: docker compose
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# compose.yaml - Node.js + SQLite
+# Dev:  docker compose up --build --watch   (needs a .env file and the matching dockerfile_* snippet)
+# Prod: use the docker_compose_prod_node_sqlite snippet (compose.prod.yaml)
+# Docs: docker compose --profile docs up   (Swagger UI, reads ./docs/${9:openapi.yaml})
+# Ref:  https://docs.docker.com/reference/compose-file/
+name: ${1:myapp}
+
+services:
+  web:
+    build:
+      context: .
+      target: \${BUILD_TARGET:-dev}
+    init: true
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: \${NODE_ENV:-development}
+      PORT: 3000
+      SQLITE_PATH: /app/data/\${SQLITE_DB:-app.db}
+    ports:
+      - "127.0.0.1:\${APP_PORT:-3000}:3000"
+    volumes:
+      - db_data:/app/data
+    develop:
+      watch:
+        - action: sync
+          path: .
+          target: /app
+          ignore:
+            - node_modules/
+            - dist/
+            - data/
+            - .git/
+        - action: rebuild
+          path: package.json
+        - action: rebuild
+          path: package-lock.json
+    restart: unless-stopped
+
+  swagger:
+    # Swagger UI for the API spec. Start it with: docker compose --profile docs up
+    image: docker.swagger.io/swaggerapi/swagger-ui
+    profiles: [docs]
+    environment:
+      SWAGGER_JSON: /spec/$9
+      # Or load a live spec served by the app instead of the file:
+      # SWAGGER_JSON_URL: http://localhost:\${APP_PORT:-3000}/openapi.json
+      # BASE_URL: /docs
+    volumes:
+      - ./docs:/spec:ro
+    ports:
+      - "127.0.0.1:\${SWAGGER_PORT:-8081}:8080"
+    restart: unless-stopped
+
+volumes:
+  db_data:
+$0

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_evaluate_roc_auc — ROC AUC
+# key: hf_evaluate_roc_auc
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import evaluate
+
+roc_auc = evaluate.load("roc_auc"${1:, "${2:multiclass}"})
+roc_auc.compute(references=${3:labels}, prediction_scores=${4:scores}${5:, multi_class="ovr"})
+$0

@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_automodel_seq2seq — AutoModelForSeq2SeqLM (T5/BART/mT5) + generate
+# key: hf_automodel_seq2seq
+# group: huggingface.transformers.auto
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+
+${1:model_id} = "${2:google/flan-t5-base}"
+tokenizer = AutoTokenizer.from_pretrained($1)
+${3:model} = AutoModelForSeq2SeqLM.from_pretrained($1${4:, device_map="auto"})
+
+inputs = tokenizer(${5:["summarize: Your long text here..."]}, padding=True, truncation=True, max_length=${6:512}, return_tensors="pt").to($3.device)
+with torch.no_grad():
+    out = $3.generate(**inputs, max_new_tokens=${7:128}, num_beams=${8:4})
+print(tokenizer.batch_decode(out, skip_special_tokens=True))
+$0

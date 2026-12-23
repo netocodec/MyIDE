@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: crypto.uuid - random UUID (HTTPS)
+# key: crypto.uuid
+# group: security
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:id} = crypto.randomUUID();

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.image-set - image-set()
+# key: fn.image-set
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+image-set("${1:image.avif}" type("image/avif"), "${2:image.png}" type("image/png"))

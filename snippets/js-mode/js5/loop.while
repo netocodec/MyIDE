@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: loop.while - while
+# key: loop.while
+# group: control flow
+# expand-env: ((yas-indent-line 'fixed))
+# --
+while (${1:condition}) {
+  $0
+}

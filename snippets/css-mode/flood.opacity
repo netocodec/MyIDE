@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: flood.opacity - flood-opacity
+# key: flood.opacity
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+flood-opacity: ${1:1};

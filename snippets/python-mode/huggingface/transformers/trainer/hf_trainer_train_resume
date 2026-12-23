@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_trainer_train_resume — Resume training from last checkpoint
+# key: hf_trainer_train_resume
+# group: huggingface.transformers.trainer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers.trainer_utils import get_last_checkpoint
+
+last_checkpoint = get_last_checkpoint(${1:training_args}.output_dir)
+${2:train_result} = ${3:trainer}.train(resume_from_checkpoint=last_checkpoint)
+$3.log_metrics("train", $2.metrics)
+$3.save_metrics("train", $2.metrics)
+$3.save_state()
+$0

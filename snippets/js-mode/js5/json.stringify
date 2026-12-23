@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: json.stringify - pretty JSON
+# key: json.stringify
+# group: objects, maps and sets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:json} = JSON.stringify(${2:data}, null, 2);

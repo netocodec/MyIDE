@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_train_unigram — train a SentencePiece-style Unigram tokenizer
+# key: hf_tokenizers_train_unigram
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from tokenizers import Tokenizer, normalizers, pre_tokenizers, decoders, Regex
+from tokenizers.models import Unigram
+from tokenizers.trainers import UnigramTrainer
+
+tokenizer = Tokenizer(Unigram())
+tokenizer.normalizer = normalizers.Sequence(
+    [normalizers.NFKC(), normalizers.Replace(Regex(" {2,}"), " ")]
+)
+tokenizer.pre_tokenizer = pre_tokenizers.Metaspace()
+trainer = UnigramTrainer(
+    vocab_size=${1:32000},
+    special_tokens=[${2:"<pad>", "<unk>", "<s>", "</s>"}],
+    unk_token="<unk>",
+)
+tokenizer.train(files=${3:["data.txt"]}, trainer=trainer)
+tokenizer.decoder = decoders.Metaspace()
+tokenizer.save("${4:tokenizer.json}")
+$0

@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_text_generation — Text generation pipeline
+# key: hf_pipeline_text_generation
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "text-generation",
+    model="${2:Qwen/Qwen2.5-0.5B-Instruct}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+    torch_dtype="auto",
+)
+${4:outputs} = $1(
+    "${5:Once upon a time}",
+    max_new_tokens=${6:128},
+    do_sample=${7:True},
+    temperature=${8:0.7},
+    top_p=${9:0.9},
+    return_full_text=${10:False},
+)
+print($4[0]["generated_text"])
+$0

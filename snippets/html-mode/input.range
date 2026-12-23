@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: input.range - range
+# key: input.range
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<label for="${1:volume}">${2:Volume}</label>
+<input type="range" id="$1" name="$1" min="${3:0}" max="${4:100}" value="${5:50}" />

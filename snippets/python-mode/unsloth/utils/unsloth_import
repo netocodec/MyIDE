@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: unsloth_import — core Unsloth imports (must precede transformers/trl)
+# key: unsloth_import
+# group: unsloth.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from unsloth import FastLanguageModel, FastModel, FastVisionModel, is_bfloat16_supported
+from unsloth.chat_templates import get_chat_template, standardize_sharegpt, standardize_data_formats, train_on_responses_only
+import torch
+$0

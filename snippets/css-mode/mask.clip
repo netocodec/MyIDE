@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: mask.clip - mask-clip
+# key: mask.clip
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+mask-clip: ${1:$$(yas-choose-value '("content-box" "padding-box" "border-box"))};

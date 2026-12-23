@@ -1,0 +1,71 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_continued_pretraining — Complete script: continued pretraining (CLM) on raw text with Trainer + group_texts
+# key: hf_finetune_continued_pretraining
+# group: huggingface.finetune.llm
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Continued pretraining / domain adaptation of a causal LM on raw text."""
+import math
+import torch
+from datasets import load_dataset
+from transformers import (
+    AutoModelForCausalLM, AutoTokenizer, DataCollatorForLanguageModeling,
+    Trainer, TrainingArguments, set_seed,
+)
+
+MODEL_ID = "${1:gpt2}"
+DATASET_ID, DATASET_CONFIG = "${2:wikitext}", "${3:wikitext-2-raw-v1}"
+TEXT_COLUMN = "${4:text}"
+OUTPUT_DIR = "${5:outputs/clm}"
+BLOCK_SIZE = ${6:1024}
+set_seed(42)
+
+raw = load_dataset(DATASET_ID, DATASET_CONFIG)  # or load_dataset("text", data_files=...)
+tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+if tokenizer.pad_token is None:
+    tokenizer.pad_token = tokenizer.eos_token
+
+def tokenize(batch):
+    return tokenizer([t + tokenizer.eos_token for t in batch[TEXT_COLUMN]])
+
+tokenized = raw.map(tokenize, batched=True, num_proc=4, remove_columns=raw["train"].column_names)
+
+def group_texts(examples):
+    concatenated = {k: sum(examples[k], []) for k in examples}
+    total = (len(concatenated["input_ids"]) // BLOCK_SIZE) * BLOCK_SIZE
+    result = {k: [t[i : i + BLOCK_SIZE] for i in range(0, total, BLOCK_SIZE)] for k, t in concatenated.items()}
+    result["labels"] = result["input_ids"].copy()
+    return result
+
+lm_ds = tokenized.map(group_texts, batched=True, num_proc=4)
+
+model = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=torch.bfloat16)
+args = TrainingArguments(
+    output_dir=OUTPUT_DIR,
+    num_train_epochs=${7:1},
+    per_device_train_batch_size=${8:8},
+    gradient_accumulation_steps=4,
+    learning_rate=${9:5e-5},
+    weight_decay=0.01,
+    warmup_ratio=0.05,
+    lr_scheduler_type="cosine",
+    bf16=True,
+    eval_strategy="steps",
+    eval_steps=500,
+    save_steps=500,
+    logging_steps=50,
+    report_to="none",
+)
+trainer = Trainer(
+    model=model,
+    args=args,
+    train_dataset=lm_ds["train"],
+    eval_dataset=lm_ds["validation"],
+    processing_class=tokenizer,
+    data_collator=DataCollatorForLanguageModeling(tokenizer, mlm=False),
+)
+trainer.train()
+metrics = trainer.evaluate()
+print(f"Perplexity: {math.exp(metrics['eval_loss']):.2f}")
+trainer.save_model(OUTPUT_DIR)
+$0

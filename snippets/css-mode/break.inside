@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: break.inside - break-inside
+# key: break.inside
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+break-inside: ${1:$$(yas-choose-value '("auto" "avoid" "avoid-page" "avoid-column"))};

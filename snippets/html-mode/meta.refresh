@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: meta.refresh - redirect
+# key: meta.refresh
+# group: meta and link
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<meta http-equiv="refresh" content="${1:0}; url=${2:https://example.com}" />

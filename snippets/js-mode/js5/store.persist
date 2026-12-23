@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: store.persist - storage quota and persistence
+# key: store.persist
+# group: storage
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const { usage, quota } = await navigator.storage.estimate();
+const persisted = await navigator.storage.persist();
+console.log(\`\${((usage / quota) * 100).toFixed(1)}% used, persisted: \${persisted}\`);

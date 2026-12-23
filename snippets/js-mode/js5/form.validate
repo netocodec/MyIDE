@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: form.validate - custom validation message
+# key: form.validate
+# group: forms
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:input}.addEventListener("input", () => {
+  const valid = ${2:input.value.length >= 8};
+  $1.setCustomValidity(valid ? "" : "${3:Use at least 8 characters}");
+  $1.reportValidity();
+});

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: z.index - z-index
+# key: z.index
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+z-index: ${1:1};

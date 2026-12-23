@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_map_batched — batched map with num_proc and remove_columns
+# key: hf_dataset_map_batched
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def ${1:preprocess}(batch):
+    return dict(${2:length}=[len(x) for x in batch["${3:text}"]])
+
+
+${4:dataset} = $4.map(
+    $1,
+    batched=True,
+    batch_size=${5:1000},
+    num_proc=${6:4},
+    remove_columns=${7:$4["train"].column_names},
+    load_from_cache_file=${8:True},
+    desc="${9:Processing}",
+)
+$0

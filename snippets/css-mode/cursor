@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: cursor - cursor
+# key: cursor
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*cursor" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+cursor: ${1:pointer};

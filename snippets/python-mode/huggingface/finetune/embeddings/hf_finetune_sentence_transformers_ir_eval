@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_sentence_transformers_ir_eval — InformationRetrievalEvaluator for embedding fine-tunes (MRR/NDCG/Recall)
+# key: hf_finetune_sentence_transformers_ir_eval
+# group: huggingface.finetune.embeddings
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers.evaluation import InformationRetrievalEvaluator
+
+# queries: {qid: text}, corpus: {doc_id: text}, relevant_docs: {qid: set(doc_ids)}
+ir_evaluator = InformationRetrievalEvaluator(
+    queries=${1:queries},
+    corpus=${2:corpus},
+    relevant_docs=${3:relevant_docs},
+    name="${4:ir-dev}",
+    mrr_at_k=[10],
+    ndcg_at_k=[10],
+    accuracy_at_k=[1, 5, 10],
+    batch_size=64,
+)
+print(ir_evaluator(model))
+$0

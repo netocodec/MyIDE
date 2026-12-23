@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: speech.listen - speech to text (webkit prefix in Safari)
+# key: speech.listen
+# group: audio, video and speech
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const Recognition = window.SpeechRecognition ?? window.webkitSpeechRecognition;
+if (Recognition) {
+  const recognition = new Recognition();
+  recognition.lang = "${1:en-US}";
+  recognition.interimResults = true;
+  recognition.addEventListener("result", (event) => {
+    const text = [...event.results].map((result) => result[0].transcript).join("");
+    ${2:onText}(text);
+  });
+  recognition.addEventListener("error", (event) => console.warn("Speech error:", event.error));
+  recognition.start();
+}

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: grid - grid
+# key: grid
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*grid" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+grid: ${1:auto-flow / 1fr 1fr};

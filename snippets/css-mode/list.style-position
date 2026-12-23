@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: list.style-position - list-style-position
+# key: list.style-position
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+list-style-position: ${1:$$(yas-choose-value '("inside" "outside"))};

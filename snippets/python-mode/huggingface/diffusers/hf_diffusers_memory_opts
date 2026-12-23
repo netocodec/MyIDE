@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_memory_opts — memory optimizations (offload, slicing, tiling)
+# key: hf_diffusers_memory_opts
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:pipe}.enable_model_cpu_offload()        # whole models moved on demand
+# $1.enable_sequential_cpu_offload()      # most memory saving, slowest
+$1.enable_attention_slicing()
+$1.vae.enable_slicing()
+$1.vae.enable_tiling()
+# $1.enable_xformers_memory_efficient_attention()  # pip install xformers$0

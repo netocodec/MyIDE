@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: view.transition-name - view-transition-name [new]
+# key: view.transition-name
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+view-transition-name: ${1:hero};

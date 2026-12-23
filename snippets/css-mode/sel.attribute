@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sel.attribute - input[type="text"]
+# key: sel.attribute
+# group: css selectors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:input}[${2:type}="${3:text}"] {
+  $0
+}

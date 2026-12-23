@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: stroke.width - stroke-width
+# key: stroke.width
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+stroke-width: ${1:2};

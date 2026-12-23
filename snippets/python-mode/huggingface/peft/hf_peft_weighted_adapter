@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_peft_weighted_adapter — combine adapters with add_weighted_adapter
+# key: hf_peft_weighted_adapter
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model}.add_weighted_adapter(
+    adapters=[${2:"adapter_a", "adapter_b"}],
+    weights=[${3:0.7, 0.3}],
+    adapter_name="${4:merged}",
+    combination_type="${5:$$(yas-choose-value '("svd" "linear" "cat" "ties" "dare_ties" "dare_linear" "magnitude_prune"))}",
+    density=${6:0.2},  # used by ties / dare / magnitude_prune
+)
+$1.set_adapter("$4")$0

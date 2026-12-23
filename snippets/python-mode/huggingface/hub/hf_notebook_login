@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_notebook_login — interactive login widget in notebooks
+# key: hf_notebook_login
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import notebook_login
+
+notebook_login()
+$0

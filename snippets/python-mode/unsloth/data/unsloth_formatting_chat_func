@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: unsloth_formatting_chat_func — map conversations -> text using tokenizer chat template
+# key: unsloth_formatting_chat_func
+# group: unsloth.data
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def formatting_prompts_func(examples):
+    convos = examples["${1:conversations}"]
+    texts = [
+        tokenizer.apply_chat_template(convo, tokenize=False, add_generation_prompt=False)${2:.removeprefix("<bos>")}
+        for convo in convos
+    ]
+    return {"text": texts}
+
+
+dataset = dataset.map(formatting_prompts_func, batched=True)
+$0

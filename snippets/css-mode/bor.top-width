@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bor.top-width - border-top-width
+# key: bor.top-width
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+border-top-width: ${1:1px};

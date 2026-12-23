@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_st_semantic_search — util.semantic_search over corpus
+# key: hf_st_semantic_search
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers import util
+
+corpus_emb = ${1:model}.encode(${2:corpus}, convert_to_tensor=True, normalize_embeddings=True)
+query_emb = $1.encode(${3:queries}, convert_to_tensor=True, normalize_embeddings=True)
+hits = util.semantic_search(query_emb, corpus_emb, top_k=${4:5}, score_function=util.${5:dot_score})
+for q, q_hits in zip($3, hits):
+    print(q)
+    for h in q_hits:
+        print(f"  {h['score']:.4f}  {$2[h['corpus_id']]}")$0

@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: file.pick - open the file picker (from a click)
+# key: file.pick
+# group: files
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const pickFiles = ({ accept = "${1:image/*}", multiple = false } = {}) =>
+  new Promise((resolve) => {
+    const input = Object.assign(document.createElement("input"), { type: "file", accept, multiple });
+    input.addEventListener("change", () => resolve([...input.files]));
+    input.addEventListener("cancel", () => resolve([]));
+    input.click();
+  });

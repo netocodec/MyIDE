@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: outline.color - outline-color
+# key: outline.color
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+outline-color: ${1:currentColor};

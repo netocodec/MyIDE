@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: unsloth_save_vision_merged — save/push a fine-tuned vision model
+# key: unsloth_save_vision_merged
+# group: unsloth.saving
+# expand-env: ((yas-indent-line 'fixed))
+# --
+model.save_pretrained("${1:lora_vision_model}")
+tokenizer.save_pretrained("$1")
+model.save_pretrained_merged("${2:vision_merged}", tokenizer, save_method="merged_16bit")
+# model.push_to_hub_merged("${3:your_name}/$2", tokenizer, token=os.environ["HF_TOKEN"])
+$0

@@ -1,0 +1,27 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_text_classification_weighted_loss — Trainer subclass with class-weighted cross-entropy for imbalanced data
+# key: hf_finetune_text_classification_weighted_loss
+# group: huggingface.finetune.nlp
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import numpy as np
+import torch
+from torch import nn
+from transformers import Trainer
+from sklearn.utils.class_weight import compute_class_weight
+
+labels_np = np.array(${1:tokenized["train"]["labels"]})
+class_weights = torch.tensor(
+    compute_class_weight("balanced", classes=np.unique(labels_np), y=labels_np), dtype=torch.float
+)
+
+class WeightedLossTrainer(Trainer):
+    def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
+        labels = inputs.pop("labels")
+        outputs = model(**inputs)
+        loss_fct = nn.CrossEntropyLoss(weight=class_weights.to(outputs.logits.device))
+        loss = loss_fct(outputs.logits.view(-1, model.config.num_labels), labels.view(-1))
+        return (loss, outputs) if return_outputs else loss
+
+# trainer = WeightedLossTrainer(model=model, args=args, train_dataset=..., eval_dataset=..., ...)
+$0

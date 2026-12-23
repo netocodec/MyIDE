@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_pre_tokenizers — configure pre-tokenizers
+# key: hf_tokenizers_pre_tokenizers
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from tokenizers import pre_tokenizers
+
+${1:tokenizer}.pre_tokenizer = pre_tokenizers.Sequence(
+    [
+        pre_tokenizers.${2:$$(yas-choose-value '("Whitespace" "WhitespaceSplit" "BertPreTokenizer" "Punctuation" "Metaspace"))}(),
+        pre_tokenizers.Digits(individual_digits=${3:True}),
+    ]
+)
+print($1.pre_tokenizer.pre_tokenize_str("${4:Hello, world 123!}"))
+$0

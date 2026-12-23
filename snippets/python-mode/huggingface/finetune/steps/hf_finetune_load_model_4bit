@@ -1,0 +1,27 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_load_model_4bit — Load model quantized in 4-bit NF4 (QLoRA) with BitsAndBytesConfig
+# key: hf_finetune_load_model_4bit
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import AutoModelForCausalLM, BitsAndBytesConfig
+
+bnb_config = BitsAndBytesConfig(
+    load_in_4bit=True,
+    bnb_4bit_quant_type="${1:nf4}",               # "nf4" or "fp4"
+    bnb_4bit_compute_dtype=torch.bfloat16,       # float16 on GPUs without bf16
+    bnb_4bit_use_double_quant=${2:True},
+    # bnb_4bit_quant_storage=torch.bfloat16,     # needed for FSDP + QLoRA
+)
+# 8-bit alternative: BitsAndBytesConfig(load_in_8bit=True)
+
+model = AutoModelForCausalLM.from_pretrained(
+    "${3:meta-llama/Llama-3.1-8B-Instruct}",
+    quantization_config=bnb_config,
+    dtype=torch.bfloat16,
+    attn_implementation="sdpa",
+    device_map="auto",
+)
+model.config.use_cache = False
+$0

@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_format_dataset — step 6: standardize + render conversations to text
+# key: unsloth_finetune_format_dataset
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# ---- Step 6: format dataset -> "text" column ----
+dataset = standardize_data_formats(dataset)   # ShareGPT from/value -> role/content
+
+
+def formatting_prompts_func(examples):
+    convos = examples["${1:conversations}"]
+    texts = [tokenizer.apply_chat_template(c, tokenize=False, add_generation_prompt=False) for c in convos]
+    return {"text": texts}
+
+
+dataset = dataset.map(formatting_prompts_func, batched=True, num_proc=${2:2})
+print(dataset[0]["text"])
+$0

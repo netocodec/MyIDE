@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.nonce - nonce attribute
+# key: attr.nonce
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+nonce="${1:value}"

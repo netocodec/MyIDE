@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_mask_generation — Mask generation pipeline (SAM)
+# key: hf_pipeline_mask_generation
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "mask-generation",
+    model="${2:facebook/sam-vit-base}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+${4:outputs} = $1("${5:image.jpg}", points_per_batch=${6:64}, pred_iou_thresh=${7:0.88})
+masks = $4["masks"]
+scores = $4["scores"]
+$0

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizer_save_push — Save tokenizer locally and push to Hub
+# key: hf_tokenizer_save_push
+# group: huggingface.transformers.tokenization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:tokenizer}.save_pretrained("${2:./my-tokenizer}")
+$1.push_to_hub("${3:username/my-tokenizer}", private=${4:True})
+$0

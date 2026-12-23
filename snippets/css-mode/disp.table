@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: disp.table - display: table
+# key: disp.table
+# group: display values
+# expand-env: ((yas-indent-line 'fixed))
+# --
+display: table;

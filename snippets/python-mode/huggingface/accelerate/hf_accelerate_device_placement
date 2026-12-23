@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_device_placement — transformers device_map + max_memory (big model)
+# key: hf_accelerate_device_placement
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoModelForCausalLM
+
+${1:model} = AutoModelForCausalLM.from_pretrained(
+    "${2:model-id}",
+    device_map="${3:$$(yas-choose-value '("auto" "balanced" "balanced_low_0" "sequential"))}",
+    max_memory=dict(${4:[(0, "20GiB"), ("cpu", "60GiB")]}),
+    offload_folder="${5:offload}",
+    torch_dtype="auto",
+)
+print($1.hf_device_map)$0

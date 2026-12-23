@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_seq2seq_trainer — Seq2SeqTrainer
+# key: hf_seq2seq_trainer
+# group: huggingface.transformers.trainer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import Seq2SeqTrainer, DataCollatorForSeq2Seq
+
+data_collator = DataCollatorForSeq2Seq(${1:tokenizer}, model=${2:model})
+${3:trainer} = Seq2SeqTrainer(
+    model=$2,
+    args=${4:training_args},
+    train_dataset=${5:tokenized_ds["train"]},
+    eval_dataset=${6:tokenized_ds["validation"]},
+    processing_class=$1,
+    data_collator=data_collator,
+    compute_metrics=${7:compute_metrics},
+)
+$3.train()
+$0

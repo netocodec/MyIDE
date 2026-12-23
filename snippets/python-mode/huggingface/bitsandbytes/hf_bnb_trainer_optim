@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: hf_bnb_trainer_optim — TrainingArguments optim with bnb
+# key: hf_bnb_trainer_optim
+# group: huggingface.bitsandbytes
+# --
+optim="${1:$$(yas-choose-value '("paged_adamw_8bit" "paged_adamw_32bit" "adamw_bnb_8bit" "adamw_8bit" "paged_lion_8bit" "lion_8bit" "paged_ademamix_8bit"))}",$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bg.origin - background-origin
+# key: bg.origin
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+background-origin: ${1:$$(yas-choose-value '("content-box" "padding-box" "border-box"))};

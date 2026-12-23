@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_fp8_config — FineGrainedFP8Config (FP8 weights)
+# key: hf_fp8_config
+# group: huggingface.transformers.quantization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoModelForCausalLM, FineGrainedFP8Config
+
+quantization_config = FineGrainedFP8Config()
+${1:model} = AutoModelForCausalLM.from_pretrained("${2:model-id}", device_map="auto", quantization_config=quantization_config)
+$0

@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_peft_adalora_config — AdaLoraConfig (adaptive rank)
+# key: hf_peft_adalora_config
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import AdaLoraConfig
+
+${1:peft_config} = AdaLoraConfig(
+    init_r=${2:12},
+    target_r=${3:8},
+    tinit=${4:200},
+    tfinal=${5:1000},
+    deltaT=${6:10},
+    total_step=${7:3000},  # required: total training steps
+    lora_alpha=${8:32},
+    target_modules=${9:["q_proj", "v_proj"]},
+    task_type="${10:CAUSAL_LM}",
+)
+# in the training loop call: model.base_model.update_and_allocate(global_step)$0

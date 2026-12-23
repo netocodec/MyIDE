@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.unique-by - unique by property
+# key: arr.unique-by
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:unique} = [...new Map(${2:items}.map((item) => [item.${3:id}, item])).values()];

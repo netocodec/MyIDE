@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: file.download - download generated content
+# key: file.download
+# group: files
+# expand-env: ((yas-indent-line 'fixed))
+# --
+function download(content, filename, type = "${1:text/plain}") {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  Object.assign(document.createElement("a"), { href: url, download: filename }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

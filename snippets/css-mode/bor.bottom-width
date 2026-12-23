@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bor.bottom-width - border-bottom-width
+# key: bor.bottom-width
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+border-bottom-width: ${1:1px};

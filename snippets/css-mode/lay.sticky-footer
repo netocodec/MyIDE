@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: lay.sticky-footer - footer at the bottom of the page
+# key: lay.sticky-footer
+# group: layout
+# expand-env: ((yas-indent-line 'fixed))
+# --
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-block-size: 100dvh;
+  margin: 0;
+}

@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: share.link - native share sheet (copies the link where unsupported, e.g. Firefox desktop)
+# key: share.link
+# group: device
+# expand-env: ((yas-indent-line 'fixed))
+# --
+async function share({ title = document.title, url = location.href } = {}) {
+  if (!navigator.share) return navigator.clipboard.writeText(url);
+  try {
+    await navigator.share({ title, url });
+  } catch (error) {
+    if (error.name !== "AbortError") throw error;
+  }
+}

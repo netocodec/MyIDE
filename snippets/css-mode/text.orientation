@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: text.orientation - text-orientation
+# key: text.orientation
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+text-orientation: ${1:$$(yas-choose-value '("mixed" "upright" "sideways"))};

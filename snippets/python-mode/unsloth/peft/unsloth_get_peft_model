@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: unsloth_get_peft_model — FastLanguageModel.get_peft_model (LoRA/QLoRA, all args)
+# key: unsloth_get_peft_model
+# group: unsloth.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+model = FastLanguageModel.get_peft_model(
+    model,
+    r=${1:16},                         # LoRA rank: 8, 16, 32, 64, 128
+    target_modules=[
+        "q_proj", "k_proj", "v_proj", "o_proj",
+        "gate_proj", "up_proj", "down_proj",
+    ],
+    lora_alpha=${2:16},                # usually r or 2*r
+    lora_dropout=${3:0},               # 0 is optimized
+    bias="${4:none}",                  # "none" is optimized
+    use_gradient_checkpointing=${5:$$(yas-choose-value '("'unsloth'" "True" "False"))}, # "unsloth" = 30% less VRAM, 2x larger batches
+    random_state=${6:3407},
+    use_rslora=${7:False},             # rank-stabilized LoRA
+    loftq_config=${8:None},            # LoftQ init
+    # modules_to_save=["embed_tokens", "lm_head"],  # continued pretraining / new tokens
+)
+model.print_trainable_parameters()
+$0

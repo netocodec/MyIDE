@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_peft_ia3_config — IA3Config
+# key: hf_peft_ia3_config
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import IA3Config, TaskType
+
+${1:peft_config} = IA3Config(
+    task_type=TaskType.${2:CAUSAL_LM},
+    target_modules=${3:["k_proj", "v_proj", "down_proj"]},
+    feedforward_modules=${4:["down_proj"]},
+)$0

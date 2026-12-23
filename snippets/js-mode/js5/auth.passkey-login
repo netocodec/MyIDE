@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: auth.passkey-login - sign in with a passkey (options come from your server) [new]
+# key: auth.passkey-login
+# group: security
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const options = await (await fetch("${1:/webauthn/login/options}", { method: "POST" })).json();
+const credential = await navigator.credentials.get({
+  publicKey: PublicKeyCredential.parseRequestOptionsFromJSON(options),
+});
+await fetch("${2:/webauthn/login/verify}", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(credential),
+});

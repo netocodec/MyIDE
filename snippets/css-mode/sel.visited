@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sel.visited - a:visited
+# key: sel.visited
+# group: css selectors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:a}:visited {
+  $0
+}

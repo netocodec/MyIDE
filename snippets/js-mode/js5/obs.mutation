@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: obs.mutation - DOM changes
+# key: obs.mutation
+# group: observers and performance
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const observer = new MutationObserver((mutations) => {
+  for (const mutation of mutations) {
+    $0
+  }
+});
+observer.observe(${1:element}, { childList: true, subtree: true, attributes: ${2:false} });

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: screen.pip - video picture-in-picture (from a click) [new]
+# key: screen.pip
+# group: microphone, camera and screen
+# expand-env: ((yas-indent-line 'fixed))
+# --
+if (document.pictureInPictureElement) {
+  await document.exitPictureInPicture();
+} else if (document.pictureInPictureEnabled) {
+  await ${1:video}.requestPictureInPicture();
+}

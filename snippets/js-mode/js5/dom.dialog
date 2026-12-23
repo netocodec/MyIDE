@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: dom.dialog - open a <dialog> and read its result
+# key: dom.dialog
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const dialog = document.querySelector("${1:dialog}");
+dialog.addEventListener("close", () => {
+  if (dialog.returnValue === "${2:confirm}") {
+    $0
+  }
+});
+dialog.showModal();

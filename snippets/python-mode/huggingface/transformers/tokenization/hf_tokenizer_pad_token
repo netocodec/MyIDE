@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizer_pad_token — Set pad token / padding side for decoder-only models
+# key: hf_tokenizer_pad_token
+# group: huggingface.transformers.tokenization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+if ${1:tokenizer}.pad_token is None:
+    $1.pad_token = $1.${2:$$(yas-choose-value '("eos_token" "unk_token"))}
+$1.padding_side = "${3:$$(yas-choose-value '("left" "right"))}"  # left for batched generation, right for training
+${4:model}.config.pad_token_id = $1.pad_token_id
+$0

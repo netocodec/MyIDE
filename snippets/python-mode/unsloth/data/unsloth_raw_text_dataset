@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: unsloth_raw_text_dataset — raw text corpus for continued pretraining (add EOS)
+# key: unsloth_raw_text_dataset
+# group: unsloth.data
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import load_dataset
+
+dataset = load_dataset("${1:text}", data_files="${2:corpus/*.txt}", split="train", sample_by="${3:document}")
+EOS_TOKEN = tokenizer.eos_token
+dataset = dataset.map(lambda ex: {"text": [t + EOS_TOKEN for t in ex["text"]]}, batched=True)
+$0

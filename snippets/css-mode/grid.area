@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: grid.area - grid-area
+# key: grid.area
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+grid-area: ${1:main};

@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_chat_template_assistant_mask — Get assistant-token mask via {% generation %} templates
+# key: hf_chat_template_assistant_mask
+# group: huggingface.transformers.tokenization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+out = ${1:tokenizer}.apply_chat_template(
+    ${2:messages},
+    tokenize=True,
+    return_dict=True,
+    return_assistant_tokens_mask=True,  # template must use {% generation %} blocks
+)
+labels = [tok if m else -100 for tok, m in zip(out["input_ids"], out["assistant_masks"])]
+$0

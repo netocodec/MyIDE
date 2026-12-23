@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_import — import tokenizers library components
+# key: hf_tokenizers_import
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from tokenizers import Tokenizer, normalizers, pre_tokenizers, decoders, processors, trainers, models, Regex
+from tokenizers.models import BPE, WordPiece, Unigram, WordLevel
+from tokenizers.trainers import BpeTrainer, WordPieceTrainer, UnigramTrainer, WordLevelTrainer
+$0

@@ -1,0 +1,23 @@
+# -*- mode: snippet -*-
+# name: unsloth_grpo_trainer — trl GRPOTrainer with reward functions
+# key: unsloth_grpo_trainer
+# group: unsloth.rl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import GRPOTrainer
+
+trainer = GRPOTrainer(
+    model=model,
+    processing_class=tokenizer,
+    reward_funcs=[
+        ${1:xmlcount_reward_func},
+        ${2:soft_format_reward_func},
+        ${3:strict_format_reward_func},
+        ${4:int_reward_func},
+        ${5:correctness_reward_func},
+    ],
+    args=training_args,
+    train_dataset=${6:dataset},
+)
+trainer.train()
+$0

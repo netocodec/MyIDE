@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: util.scrollbar - scrollbar colors
+# key: util.scrollbar
+# group: utilities
+# expand-env: ((yas-indent-line 'fixed))
+# --
+scrollbar-width: thin;
+scrollbar-color: ${1:#888} ${2:transparent};

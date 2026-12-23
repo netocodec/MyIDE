@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: cookie.get - read cookie
+# key: cookie.get
+# group: storage
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const getCookie = (name) => {
+  const row = document.cookie.split("; ").find((cookie) => cookie.startsWith(\`\${name}=\`));
+  return row ? decodeURIComponent(row.slice(name.length + 1)) : null;
+};

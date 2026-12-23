@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_byte_fallback_bpe — Llama-style BPE with byte fallback
+# key: hf_tokenizers_byte_fallback_bpe
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from tokenizers import Tokenizer, normalizers, decoders
+from tokenizers.models import BPE
+from tokenizers.trainers import BpeTrainer
+
+tokenizer = Tokenizer(BPE(unk_token="<unk>", byte_fallback=True, fuse_unk=True))
+tokenizer.normalizer = normalizers.Sequence([normalizers.Prepend("▁"), normalizers.Replace(" ", "▁")])
+tokenizer.decoder = decoders.Sequence(
+    [decoders.Replace("▁", " "), decoders.ByteFallback(), decoders.Fuse(), decoders.Strip(" ", 1, 0)]
+)
+trainer = BpeTrainer(vocab_size=${1:32000}, special_tokens=["<unk>", "<s>", "</s>"])
+tokenizer.train(files=${2:["data.txt"]}, trainer=trainer)
+$0

@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_compute_metrics_classification — compute_metrics for Trainer (classification)
+# key: hf_compute_metrics_classification
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import numpy as np
+import evaluate
+
+${1:metrics} = evaluate.combine(["accuracy", "f1", "precision", "recall"])
+
+
+def compute_metrics(eval_pred):
+    logits, labels = eval_pred
+    predictions = np.argmax(logits, axis=-1)
+    return $1.compute(predictions=predictions, references=labels${2:, average="${3:macro}"})
+$0

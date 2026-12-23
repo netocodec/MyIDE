@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: shape.outside - shape-outside
+# key: shape.outside
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+shape-outside: ${1:circle(50%)};

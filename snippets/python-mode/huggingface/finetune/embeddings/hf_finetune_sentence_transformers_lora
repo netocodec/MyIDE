@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_sentence_transformers_lora — Add a LoRA adapter to a SentenceTransformer before training
+# key: hf_finetune_sentence_transformers_lora
+# group: huggingface.finetune.embeddings
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import LoraConfig, TaskType
+
+model.add_adapter(LoraConfig(
+    task_type=TaskType.FEATURE_EXTRACTION,
+    r=${1:16},
+    lora_alpha=${2:32},
+    lora_dropout=0.1,
+    inference_mode=False,
+))
+$0

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: at.counter-style - @counter-style
+# key: at.counter-style
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@counter-style ${1:thumbs} {
+  system: cyclic;
+  symbols: "${2:👍}";
+  suffix: " ";
+}

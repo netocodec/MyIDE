@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_autocast — autocast context
+# key: hf_accelerate_autocast
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with ${1:accelerator}.autocast():
+    ${2:outputs} = ${3:model}(**${4:batch})$0

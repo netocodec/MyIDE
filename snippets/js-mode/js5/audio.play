@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: audio.play - play a sound (needs a user gesture first)
+# key: audio.play
+# group: audio, video and speech
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const audio = new Audio("${1:/sound.mp3}");
+audio.volume = ${2:0.5};
+await audio.play();

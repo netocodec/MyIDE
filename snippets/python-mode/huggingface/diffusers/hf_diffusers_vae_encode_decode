@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_vae_encode_decode — VAE encode/decode latents
+# key: hf_diffusers_vae_encode_decode
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from diffusers import AutoencoderKL
+from diffusers.image_processor import VaeImageProcessor
+
+vae = AutoencoderKL.from_pretrained("${1:stabilityai/sd-vae-ft-mse}").to("cuda")
+proc = VaeImageProcessor(vae_scale_factor=2 ** (len(vae.config.block_out_channels) - 1))
+pixels = proc.preprocess(${2:pil_image}).to("cuda")
+with torch.no_grad():
+    latents = vae.encode(pixels).latent_dist.sample() * vae.config.scaling_factor
+    decoded = vae.decode(latents / vae.config.scaling_factor).sample
+${3:image} = proc.postprocess(decoded)[0]$0

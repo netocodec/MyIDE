@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_upload_large_folder — resumable multi-commit upload of a huge folder
+# key: hf_upload_large_folder
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import HfApi
+
+HfApi().upload_large_folder(
+    repo_id="${1:username/repo_name}",
+    repo_type="${2:$$(yas-choose-value '("model" "dataset" "space"))}",
+    folder_path="${3:./big_folder}",
+    num_workers=${4:8},
+)
+$0

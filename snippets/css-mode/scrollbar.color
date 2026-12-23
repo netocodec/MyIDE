@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: scrollbar.color - scrollbar-color [new]
+# key: scrollbar.color
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+scrollbar-color: ${1:#888 transparent};

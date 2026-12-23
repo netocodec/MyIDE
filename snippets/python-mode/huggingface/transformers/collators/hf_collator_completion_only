@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: hf_collator_completion_only — Custom collator: mask prompt tokens (train on completions only)
+# key: hf_collator_completion_only
+# group: huggingface.transformers.collators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+
+
+class ${1:CompletionOnlyCollator}:
+    def __init__(self, tokenizer, response_template="${2:<|im_start|>assistant\n}", max_length=${3:2048}):
+        self.tokenizer = tokenizer
+        self.template_ids = tokenizer(response_template, add_special_tokens=False)["input_ids"]
+        self.max_length = max_length
+
+    def _find(self, ids):
+        n = len(self.template_ids)
+        for i in range(len(ids) - n + 1):
+            if ids[i : i + n] == self.template_ids:
+                return i + n
+        return None
+
+    def __call__(self, examples):
+        batch = self.tokenizer(
+            [e["text"] for e in examples], padding=True, truncation=True,
+            max_length=self.max_length, return_tensors="pt",
+        )
+        labels = batch["input_ids"].clone()
+        for i, ids in enumerate(batch["input_ids"].tolist()):
+            start = self._find(ids)
+            labels[i, : start if start is not None else len(ids)] = -100
+        labels[batch["attention_mask"] == 0] = -100
+        batch["labels"] = labels
+        return batch
+$0

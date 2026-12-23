@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_static_cache_compile — Static cache + torch.compile for fast generation
+# key: hf_static_cache_compile
+# group: huggingface.transformers.generation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+
+${1:model}.generation_config.cache_implementation = "static"
+$1.forward = torch.compile($1.forward, mode="${2:$$(yas-choose-value '("reduce-overhead" "max-autotune" "default"))}", fullgraph=True)
+${3:out} = $1.generate(**${4:inputs}, max_new_tokens=${5:128}, do_sample=False)  # first calls compile; later calls are fast
+$0

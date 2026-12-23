@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_preprocess_logits_for_metrics — reduce memory: argmax logits before metrics
+# key: hf_preprocess_logits_for_metrics
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def preprocess_logits_for_metrics(logits, labels):
+    if isinstance(logits, tuple):
+        logits = logits[0]
+    return logits.argmax(dim=-1)
+$0

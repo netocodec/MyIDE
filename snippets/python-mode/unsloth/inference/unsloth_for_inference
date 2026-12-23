@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: unsloth_for_inference — enable Unsloth 2x faster inference
+# key: unsloth_for_inference
+# group: unsloth.inference
+# --
+FastLanguageModel.for_inference(${1:model})$0

@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_st_sparse_encoder — SparseEncoder (SPLADE)
+# key: hf_st_sparse_encoder
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers import SparseEncoder
+
+${1:model} = SparseEncoder("${2:naver/splade-cocondenser-ensembledistil}")
+${3:q} = $1.encode_query(${4:queries})
+${5:d} = $1.encode_document(${6:documents})
+print($1.similarity($3, $5))
+print($1.decode($3[0], top_k=${7:10}))$0

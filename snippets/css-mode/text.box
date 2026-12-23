@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: text.box - text-box [new]
+# key: text.box
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+text-box: ${1:trim-both cap alphabetic};

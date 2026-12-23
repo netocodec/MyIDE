@@ -1,0 +1,35 @@
+# -*- mode: snippet -*-
+# name: docker_compose_swagger - Swagger UI + Swagger Editor stack
+# key: docker_compose_swagger
+# group: docker compose
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# compose.yaml - Swagger UI + Swagger Editor for an OpenAPI spec in ./docs
+# Usage: docker compose up -d
+#   UI:     http://localhost:\${SWAGGER_PORT:-8081}
+#   Editor: http://localhost:\${SWAGGER_EDITOR_PORT:-8082}
+name: ${1:api-docs}
+
+services:
+  swagger-ui:
+    image: docker.swagger.io/swaggerapi/swagger-ui
+    environment:
+      SWAGGER_JSON: /spec/${2:openapi.yaml}
+      # Several specs in one UI (replaces SWAGGER_JSON):
+      # URLS: '[{"url": "/spec/v1.yaml", "name": "v1"}, {"url": "/spec/v2.yaml", "name": "v2"}]'
+    volumes:
+      - ./docs:/spec:ro
+    ports:
+      - "127.0.0.1:\${SWAGGER_PORT:-8081}:8080"
+    restart: unless-stopped
+
+  swagger-editor:
+    image: docker.swagger.io/swaggerapi/swagger-editor
+    environment:
+      SWAGGER_FILE: /spec/$2
+    volumes:
+      - ./docs:/spec:ro
+    ports:
+      - "127.0.0.1:\${SWAGGER_EDITOR_PORT:-8082}:8080"
+    restart: unless-stopped
+$0

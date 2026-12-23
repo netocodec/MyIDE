@@ -1,0 +1,29 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_format_alpaca — Format Alpaca-style instruction/input/output into prompt text
+# key: hf_finetune_format_alpaca
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+ALPACA_PROMPT = """Below is an instruction that describes a task${1:, paired with an input that provides further context}. Write a response that appropriately completes the request.
+
+### Instruction:
+{instruction}
+
+### Input:
+{input}
+
+### Response:
+{output}"""
+
+EOS = tokenizer.eos_token  # always append EOS so the model learns to stop
+
+def format_alpaca(example):
+    text = ALPACA_PROMPT.format(
+        instruction=example["${2:instruction}"],
+        input=example.get("${3:input}", "") or "",
+        output=example["${4:output}"],
+    ) + EOS
+    return {"text": text}
+
+dataset = dataset.map(format_alpaca, remove_columns=dataset.column_names)
+$0

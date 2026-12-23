@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_token_classification — NER / token classification pipeline
+# key: hf_pipeline_token_classification
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "token-classification",
+    model="${2:dslim/bert-base-NER}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+    aggregation_strategy="${7:$$(yas-choose-value '("simple" "first" "average" "max" "none"))}",
+)
+${4:entities} = $1(
+    "${5:Hugging Face is based in New York City.}",
+)
+for ent in $4:
+    print(ent["entity_group"], ent["word"], round(ent["score"], 3), ent["start"], ent["end"])
+$0

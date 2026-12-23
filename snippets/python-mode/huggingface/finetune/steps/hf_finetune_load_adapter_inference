@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_load_adapter_inference — Load base model + LoRA adapter for inference (no merge)
+# key: hf_finetune_load_adapter_inference
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from peft import AutoPeftModelForCausalLM
+from transformers import AutoTokenizer
+
+ADAPTER = "${1:outputs/sft-model}"   # local dir or hub id containing adapter_config.json
+model = AutoPeftModelForCausalLM.from_pretrained(ADAPTER, dtype=torch.bfloat16, device_map="auto")
+tokenizer = AutoTokenizer.from_pretrained(ADAPTER)
+model.eval()
+$0

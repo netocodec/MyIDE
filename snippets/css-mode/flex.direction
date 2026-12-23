@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: flex.direction - flex-direction
+# key: flex.direction
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+flex-direction: ${1:$$(yas-choose-value '("row" "row-reverse" "column" "column-reverse"))};

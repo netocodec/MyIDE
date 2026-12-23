@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_list_spaces — search spaces
+# key: hf_list_spaces
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import HfApi
+
+for s in HfApi().list_spaces(search="${1:chat}", sort="likes", limit=${2:20}):
+    print(s.id, s.likes)
+$0

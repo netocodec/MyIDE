@@ -1,0 +1,26 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_sft_trainer — TRL SFTTrainer (with optional LoRA peft_config) and train
+# key: hf_finetune_sft_trainer
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import SFTTrainer
+
+trainer = SFTTrainer(
+    model=${1:model},                         # model object or hub id string
+    args=${2:sft_config},
+    train_dataset=${3:dataset["train"]},
+    eval_dataset=${4:dataset["test"]},
+    processing_class=tokenizer,               # "tokenizer=" in TRL < 0.12
+    peft_config=${5:lora_config},             # None for full fine-tuning
+    # formatting_func=formatting_func,        # custom example -> text function
+    # callbacks=[EarlyStoppingCallback(early_stopping_patience=3)],
+)
+if hasattr(trainer.model, "print_trainable_parameters"):
+    trainer.model.print_trainable_parameters()
+
+train_result = trainer.train()
+trainer.log_metrics("train", train_result.metrics)
+trainer.save_metrics("train", train_result.metrics)
+trainer.save_state()
+$0

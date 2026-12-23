@@ -1,0 +1,85 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_text_classification — Complete script: text classification with an encoder (BERT/DeBERTa/ModernBERT)
+# key: hf_finetune_text_classification
+# group: huggingface.finetune.nlp
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Single-label text classification with AutoModelForSequenceClassification + Trainer."""
+import numpy as np
+import evaluate
+from datasets import load_dataset
+from transformers import (
+    AutoModelForSequenceClassification, AutoTokenizer, DataCollatorWithPadding,
+    EarlyStoppingCallback, Trainer, TrainingArguments,
+)
+
+MODEL_ID = "${1:distilbert/distilbert-base-uncased}"
+DATASET_ID = "${2:imdb}"
+TEXT_COL, LABEL_COL = "${3:text}", "${4:label}"
+OUTPUT_DIR = "${5:outputs/text-cls}"
+MAX_LENGTH = ${6:256}
+
+dataset = load_dataset(DATASET_ID)
+if "validation" not in dataset:
+    split = dataset["train"].train_test_split(test_size=0.1, seed=42)
+    dataset["train"], dataset["validation"] = split["train"], split["test"]
+
+# Label mappings (works when the label column is a ClassLabel)
+label_names = dataset["train"].features[LABEL_COL].names
+id2label = dict(enumerate(label_names))
+label2id = {v: k for k, v in id2label.items()}
+
+tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+def preprocess(batch):
+    return tokenizer(batch[TEXT_COL], truncation=True, max_length=MAX_LENGTH)
+
+tokenized = dataset.map(preprocess, batched=True)
+if LABEL_COL != "labels":
+    tokenized = tokenized.rename_column(LABEL_COL, "labels")
+
+model = AutoModelForSequenceClassification.from_pretrained(
+    MODEL_ID, num_labels=len(label_names), id2label=id2label, label2id=label2id,
+)
+
+accuracy, f1 = evaluate.load("accuracy"), evaluate.load("f1")
+def compute_metrics(eval_pred):
+    logits, labels = eval_pred
+    preds = np.argmax(logits, axis=-1)
+    return {
+        **accuracy.compute(predictions=preds, references=labels),
+        **f1.compute(predictions=preds, references=labels, average="weighted"),
+    }
+
+args = TrainingArguments(
+    output_dir=OUTPUT_DIR,
+    num_train_epochs=${7:3},
+    learning_rate=${8:2e-5},
+    per_device_train_batch_size=${9:16},
+    per_device_eval_batch_size=64,
+    weight_decay=0.01,
+    warmup_ratio=0.1,
+    bf16=True,
+    eval_strategy="epoch",
+    save_strategy="epoch",
+    load_best_model_at_end=True,
+    metric_for_best_model="f1",
+    greater_is_better=True,
+    save_total_limit=2,
+    logging_steps=50,
+    report_to="none",
+)
+trainer = Trainer(
+    model=model,
+    args=args,
+    train_dataset=tokenized["train"],
+    eval_dataset=tokenized["validation"],
+    processing_class=tokenizer,
+    data_collator=DataCollatorWithPadding(tokenizer),
+    compute_metrics=compute_metrics,
+    callbacks=[EarlyStoppingCallback(early_stopping_patience=2)],
+)
+trainer.train()
+if "test" in tokenized:
+    print(trainer.evaluate(tokenized["test"], metric_key_prefix="test"))
+trainer.save_model(OUTPUT_DIR)
+$0

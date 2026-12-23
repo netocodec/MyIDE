@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_bnb_linear8bitlt — Linear8bitLt (LLM.int8)
+# key: hf_bnb_linear8bitlt
+# group: huggingface.bitsandbytes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+import bitsandbytes as bnb
+
+${1:layer} = bnb.nn.Linear8bitLt(${2:1024}, ${3:1024}, bias=${4:True}, has_fp16_weights=False, threshold=${5:6.0})
+$1.load_state_dict(${6:fp16_linear}.state_dict())
+$1 = $1.to("cuda")  # quantization happens on .to(cuda)$0

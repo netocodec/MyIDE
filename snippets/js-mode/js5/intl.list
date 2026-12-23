@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: intl.list - format list ("a, b and c")
+# key: intl.list
+# group: strings, numbers, dates and Intl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:text} = new Intl.ListFormat("${2:en}", { type: "conjunction" }).format(${3:items});

@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: unsloth_orpo_trainer — ORPO training (SFT + preference in one step)
+# key: unsloth_orpo_trainer
+# group: unsloth.rl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import ORPOConfig, ORPOTrainer
+
+orpo_trainer = ORPOTrainer(
+    model=model,
+    processing_class=tokenizer,
+    train_dataset=${1:dataset},
+    args=ORPOConfig(
+        beta=${2:0.1},
+        max_length=${3:1024},
+        max_prompt_length=${4:512},
+        max_completion_length=${5:512},
+        per_device_train_batch_size=${6:2},
+        gradient_accumulation_steps=${7:4},
+        optim="adamw_8bit",
+        lr_scheduler_type="linear",
+        num_train_epochs=${8:1},
+        learning_rate=${9:8e-6},
+        logging_steps=1,
+        output_dir="${10:outputs}",
+        report_to="none",
+    ),
+)
+orpo_trainer.train()
+$0

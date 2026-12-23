@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: fn.closure - closure with private state
+# key: fn.closure
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+function ${1:createCounter}(count = 0) {
+  return {
+    increment: () => ++count,
+    reset: () => (count = 0),
+    get value() {
+      return count;
+    },
+  };
+}

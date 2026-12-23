@@ -1,0 +1,26 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_load_dataset — Load a dataset from the Hub or local files (json/csv/parquet), optional subsample
+# key: hf_finetune_load_dataset
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import load_dataset
+
+# Source: Hub id ("org/name") or a local builder ("json", "csv", "parquet", "text")
+dataset = load_dataset(
+    "${1:HuggingFaceH4/ultrachat_200k}",
+    ${2:None},                      # config / subset name, e.g. "default"
+    split="${3:train_sft}",
+    # data_files={"train": "data/train.jsonl", "test": "data/test.jsonl"},  # local files
+    # streaming=True,                # iterate without downloading everything
+    # revision="main",
+)
+
+# Optional quick subsample for debugging
+N_SAMPLES = ${4:None}
+if N_SAMPLES:
+    dataset = dataset.shuffle(seed=42).select(range(min(N_SAMPLES, len(dataset))))
+
+print(dataset)
+print(dataset[0])
+$0

@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: unsloth_vllm_serve_notes — serve merged/LoRA models with vLLM, llama.cpp, Ollama
+# key: unsloth_vllm_serve_notes
+# group: unsloth.inference
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# ---- vLLM (OpenAI-compatible server) ----
+#   vllm serve ${1:./model_merged} --max-model-len ${2:8192}
+#   vllm serve ${3:unsloth/Meta-Llama-3.1-8B-Instruct} --enable-lora --lora-modules myadapter=./lora_model
+# ---- llama.cpp ----
+#   ./llama.cpp/llama-cli -m ${4:model/unsloth.Q4_K_M.gguf} -cnv --temp 0.7
+#   ./llama.cpp/llama-server -m $4 --port 8080 -c 8192
+# ---- Ollama ----
+#   ollama create ${5:my-model} -f ./model/Modelfile && ollama run $5
+from openai import OpenAI
+
+client = OpenAI(base_url="http://localhost:${6:8000}/v1", api_key="EMPTY")
+resp = client.chat.completions.create(model="$1", messages=[{"role": "user", "content": "Hi!"}])
+print(resp.choices[0].message.content)
+$0

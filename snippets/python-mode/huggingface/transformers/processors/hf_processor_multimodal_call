@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_processor_multimodal_call — Processor call for text+images
+# key: hf_processor_multimodal_call
+# group: huggingface.transformers.processors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:inputs} = ${2:processor}(
+    text=${3:texts},
+    images=${4:images},
+    padding=True,
+    return_tensors="pt",
+).to(${5:model}.device)
+$0

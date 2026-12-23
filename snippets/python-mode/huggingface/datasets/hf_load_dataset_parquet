@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_load_dataset_parquet — load parquet files
+# key: hf_load_dataset_parquet
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import load_dataset
+
+${1:dataset} = load_dataset("parquet", data_files="${2:data/*.parquet}")
+$0

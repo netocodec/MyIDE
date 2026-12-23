@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_trl_sft_prompt_completion — SFT on prompt/completion dataset
+# key: hf_trl_sft_prompt_completion
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import Dataset
+from trl import SFTConfig, SFTTrainer
+
+${1:dataset} = Dataset.from_list([
+    {"prompt": "${2:The sky is}", "completion": "${3: blue.}"},
+])
+${4:trainer} = SFTTrainer(
+    model="${5:Qwen/Qwen2.5-0.5B}",
+    train_dataset=$1,
+    args=SFTConfig(output_dir="${6:outputs/sft-pc}", completion_only_loss=True),
+)
+$4.train()$0

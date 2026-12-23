@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_optimum_openvino — OpenVINO OVModelFor* (+ int4/int8 weights)
+# key: hf_optimum_openvino
+# group: huggingface.optimum
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from optimum.intel import ${1:$$(yas-choose-value '("OVModelForCausalLM" "OVModelForSequenceClassification" "OVModelForFeatureExtraction" "OVStableDiffusionPipeline"))}, OVWeightQuantizationConfig
+
+${2:model} = $1.from_pretrained(
+    "${3:model-id}",
+    export=True,
+    quantization_config=OVWeightQuantizationConfig(bits=${4:4}),
+)
+$2.save_pretrained("${5:ov-model}")$0

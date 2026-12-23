@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_trl_clone_chat_template — clone chat template from another tokenizer
+# key: hf_trl_clone_chat_template
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import clone_chat_template
+
+${1:model}, ${2:tokenizer}, ${3:added_tokens} = clone_chat_template($1, $2, "${4:Qwen/Qwen3-0.6B}")$0

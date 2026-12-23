@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: fn.callback - function that takes a callback
+# key: fn.callback
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+function ${1:name}(${2:value}, callback) {
+  callback($2);
+}

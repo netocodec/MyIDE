@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: cam.start - show the camera in a <video>
+# key: cam.start
+# group: microphone, camera and screen
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const stream = await navigator.mediaDevices.getUserMedia({
+  video: { facingMode: "${1:user}", width: { ideal: 1280 }, height: { ideal: 720 } },
+  audio: ${2:false},
+});
+const video = document.querySelector("${3:video}");
+video.playsInline = true;
+video.muted = true;
+video.srcObject = stream;
+await video.play();

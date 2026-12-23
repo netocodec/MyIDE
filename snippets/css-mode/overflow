@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: overflow - overflow
+# key: overflow
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*overflow" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+overflow: ${1:$$(yas-choose-value '("visible" "hidden" "clip" "scroll" "auto"))};

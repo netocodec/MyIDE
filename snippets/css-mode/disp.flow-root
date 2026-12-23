@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: disp.flow-root - display: flow-root
+# key: disp.flow-root
+# group: display values
+# expand-env: ((yas-indent-line 'fixed))
+# --
+display: flow-root;

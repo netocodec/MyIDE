@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: audio.decode - load and play an audio buffer
+# key: audio.decode
+# group: audio, video and speech
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const context = new AudioContext();
+const data = await (await fetch("${1:/sound.mp3}")).arrayBuffer();
+const buffer = await context.decodeAudioData(data);
+const source = new AudioBufferSourceNode(context, { buffer });
+source.connect(context.destination);
+source.start();

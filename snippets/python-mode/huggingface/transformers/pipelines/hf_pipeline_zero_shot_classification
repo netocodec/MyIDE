@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_zero_shot_classification — Zero-shot text classification pipeline
+# key: hf_pipeline_zero_shot_classification
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "zero-shot-classification",
+    model="${2:facebook/bart-large-mnli}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+${4:result} = $1(
+    "${5:I have a problem with my iphone that needs to be resolved asap!}",
+    candidate_labels=[${6:"urgent", "not urgent", "phone", "tablet"}],
+    multi_label=${7:True},
+    hypothesis_template="This example is about {}.",
+)
+print(list(zip($4["labels"], $4["scores"])))
+$0

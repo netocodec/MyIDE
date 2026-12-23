@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: num.random-int - random integer (inclusive)
+# key: num.random-int
+# group: strings, numbers, dates and Intl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;

@@ -1,0 +1,54 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_mlm — Complete script: masked language modeling (BERT/RoBERTa domain adaptation)
+# key: hf_finetune_mlm
+# group: huggingface.finetune.nlp
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Masked LM fine-tuning (domain adaptation of an encoder)."""
+import math
+from datasets import load_dataset
+from transformers import (
+    AutoModelForMaskedLM, AutoTokenizer, DataCollatorForLanguageModeling,
+    Trainer, TrainingArguments,
+)
+
+MODEL_ID = "${1:answerdotai/ModernBERT-base}"
+DATASET_ID, DATASET_CONFIG = "${2:wikitext}", "${3:wikitext-2-raw-v1}"
+TEXT_COL = "${4:text}"
+OUTPUT_DIR = "${5:outputs/mlm}"
+BLOCK_SIZE = ${6:512}
+
+tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+raw = load_dataset(DATASET_ID, DATASET_CONFIG)
+tokenized = raw.map(
+    lambda b: tokenizer(b[TEXT_COL], return_special_tokens_mask=True),
+    batched=True, num_proc=4, remove_columns=raw["train"].column_names,
+)
+
+def group_texts(examples):
+    concatenated = {k: sum(examples[k], []) for k in examples}
+    total = (len(concatenated["input_ids"]) // BLOCK_SIZE) * BLOCK_SIZE
+    return {k: [t[i : i + BLOCK_SIZE] for i in range(0, total, BLOCK_SIZE)] for k, t in concatenated.items()}
+
+lm_ds = tokenized.map(group_texts, batched=True, num_proc=4)
+
+model = AutoModelForMaskedLM.from_pretrained(MODEL_ID)
+collator = DataCollatorForLanguageModeling(tokenizer, mlm=True, mlm_probability=${7:0.15})
+
+trainer = Trainer(
+    model=model,
+    args=TrainingArguments(
+        output_dir=OUTPUT_DIR, num_train_epochs=${8:3}, learning_rate=${9:5e-5},
+        per_device_train_batch_size=16, per_device_eval_batch_size=32, weight_decay=0.01,
+        warmup_ratio=0.06, bf16=True, eval_strategy="epoch", save_strategy="epoch",
+        logging_steps=50, report_to="none",
+    ),
+    train_dataset=lm_ds["train"],
+    eval_dataset=lm_ds["validation"],
+    processing_class=tokenizer,
+    data_collator=collator,
+)
+trainer.train()
+print(f"Perplexity: {math.exp(trainer.evaluate()['eval_loss']):.2f}")
+trainer.save_model(OUTPUT_DIR)
+$0

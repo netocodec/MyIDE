@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_evaluate_wer_cer — WER and CER for ASR
+# key: hf_evaluate_wer_cer
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import evaluate
+
+wer = evaluate.load("wer")
+cer = evaluate.load("cer")
+print(wer.compute(predictions=${1:preds}, references=${2:refs}))
+print(cer.compute(predictions=$1, references=$2))
+$0

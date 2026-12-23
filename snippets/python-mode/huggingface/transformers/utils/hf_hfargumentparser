@@ -1,0 +1,26 @@
+# -*- mode: snippet -*-
+# name: hf_hfargumentparser — HfArgumentParser with dataclasses (CLI training scripts)
+# key: hf_hfargumentparser
+# group: huggingface.transformers.utils
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from dataclasses import dataclass, field
+from transformers import HfArgumentParser, TrainingArguments
+
+
+@dataclass
+class ModelArguments:
+    model_name_or_path: str = field(default="${1:model-id}", metadata={"help": "Model checkpoint"})
+    trust_remote_code: bool = field(default=False)
+
+
+@dataclass
+class DataArguments:
+    dataset_name: str = field(default="${2:dataset-name}")
+    max_seq_length: int = field(default=${3:1024})
+
+
+parser = HfArgumentParser((ModelArguments, DataArguments, TrainingArguments))
+model_args, data_args, training_args = parser.parse_args_into_dataclasses()
+# or: parser.parse_yaml_file("config.yaml") / parser.parse_json_file("config.json")
+$0

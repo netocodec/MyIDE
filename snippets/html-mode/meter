@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: meter - gauge
+# key: meter
+# group: elements
+# condition: (not (looking-back "<[^<>]*" (max (point-min) (- (point) 300))))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<meter min="0" max="${1:100}" low="${2:25}" high="${3:75}" optimum="${4:80}" value="${5:60}">$5%</meter>

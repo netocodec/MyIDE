@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.find - find
+# key: arr.find
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:found} = ${2:items}.find((${3:item}) => ${4:item.id === id});

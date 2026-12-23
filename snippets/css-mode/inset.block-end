@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: inset.block-end - inset-block-end
+# key: inset.block-end
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+inset-block-end: ${1:0};

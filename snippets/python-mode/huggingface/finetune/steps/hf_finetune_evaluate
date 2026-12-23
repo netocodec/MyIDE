@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_evaluate — Evaluate and predict on test set, log/save metrics
+# key: hf_finetune_evaluate
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+metrics = trainer.evaluate(eval_dataset=${1:tokenized["test"]}, metric_key_prefix="${2:test}")
+trainer.log_metrics("$2", metrics)
+trainer.save_metrics("$2", metrics)
+
+# Raw predictions (logits + labels + metrics)
+predictions = trainer.predict($1)
+print(predictions.metrics)
+# import numpy as np; pred_ids = np.argmax(predictions.predictions, axis=-1)
+$0

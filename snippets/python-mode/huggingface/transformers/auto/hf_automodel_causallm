@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_automodel_causallm — AutoModelForCausalLM + tokenizer, full loading options
+# key: hf_automodel_causallm
+# group: huggingface.transformers.auto
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+${1:model_id} = "${2:Qwen/Qwen2.5-1.5B-Instruct}"
+${3:tokenizer} = AutoTokenizer.from_pretrained($1)
+${4:model} = AutoModelForCausalLM.from_pretrained(
+    $1,
+    torch_dtype=${5:$$(yas-choose-value '("torch.bfloat16" "torch.float16" "torch.float32" "\"auto\""))},  # dtype= in transformers >= 4.56
+    device_map="${6:auto}",
+    attn_implementation="${7:$$(yas-choose-value '("sdpa" "flash_attention_2" "eager" "flex_attention"))}",
+    low_cpu_mem_usage=True,
+    trust_remote_code=${8:False},
+)
+$4.eval()
+$0

@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_vocab — inspect vocabulary
+# key: hf_tokenizers_vocab
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+vocab = ${1:tokenizer}.get_vocab()
+print($1.get_vocab_size(with_added_tokens=True))
+print($1.token_to_id("${2:[UNK]}"), $1.id_to_token(${3:0}))
+$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: vector.effect - vector-effect
+# key: vector.effect
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+vector-effect: ${1:$$(yas-choose-value '("none" "non-scaling-stroke"))};

@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: iter.lazy - lazy iterator helpers [new]
+# key: iter.lazy
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:result} = ${2:items}
+  .values()
+  .filter((item) => ${3:item.active})
+  .map((item) => ${4:item.name})
+  .take(${5:10})
+  .toArray();

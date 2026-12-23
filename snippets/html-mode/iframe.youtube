@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: iframe.youtube - YouTube embed
+# key: iframe.youtube
+# group: links, images and media
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<iframe
+  src="https://www.youtube-nocookie.com/embed/${1:VIDEO_ID}"
+  title="${2:Video title}"
+  width="560"
+  height="315"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  referrerpolicy="strict-origin-when-cross-origin"
+  loading="lazy"
+  allowfullscreen
+></iframe>

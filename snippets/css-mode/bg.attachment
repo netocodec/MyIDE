@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bg.attachment - background-attachment
+# key: bg.attachment
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+background-attachment: ${1:$$(yas-choose-value '("scroll" "fixed" "local"))};

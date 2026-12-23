@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: unsloth_batch_generate — batched generation with left padding
+# key: unsloth_batch_generate
+# group: unsloth.inference
+# expand-env: ((yas-indent-line 'fixed))
+# --
+FastLanguageModel.for_inference(model)
+tokenizer.padding_side = "left"
+prompts = ${1:["Hello!", "What is LoRA?"]}
+texts = [tokenizer.apply_chat_template([{"role": "user", "content": p}], tokenize=False, add_generation_prompt=True) for p in prompts]
+batch = tokenizer(texts, return_tensors="pt", padding=True, add_special_tokens=False).to("cuda")
+outputs = model.generate(**batch, max_new_tokens=${2:256}, use_cache=True)
+for out in tokenizer.batch_decode(outputs[:, batch["input_ids"].shape[1]:], skip_special_tokens=True):
+    print(out, "\n---")
+$0

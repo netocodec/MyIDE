@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_hub_import — import common huggingface_hub objects
+# key: hf_hub_import
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import (
+    HfApi,
+    login,
+    whoami,
+    hf_hub_download,
+    snapshot_download,
+    upload_file,
+    upload_folder,
+    create_repo,
+    InferenceClient,
+)
+$0

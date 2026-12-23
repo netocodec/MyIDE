@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_post_process — manually post-process an encoding
+# key: hf_tokenizers_post_process
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+enc = ${1:tokenizer}.post_process(${2:encoding}${3:, pair=None}, add_special_tokens=${4:True})
+$0

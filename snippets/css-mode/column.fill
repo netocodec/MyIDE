@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: column.fill - column-fill
+# key: column.fill
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+column-fill: ${1:$$(yas-choose-value '("auto" "balance"))};

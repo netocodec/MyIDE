@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_shuffle — shuffle a dataset
+# key: hf_dataset_shuffle
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:dataset} = $1.shuffle(seed=${2:42})${3:.flatten_indices()}
+$0

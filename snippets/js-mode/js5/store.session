@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: store.session - sessionStorage
+# key: store.session
+# group: storage
+# expand-env: ((yas-indent-line 'fixed))
+# --
+sessionStorage.setItem("${1:key}", JSON.stringify(${2:value}));
+const ${3:saved} = JSON.parse(sessionStorage.getItem("$1"));

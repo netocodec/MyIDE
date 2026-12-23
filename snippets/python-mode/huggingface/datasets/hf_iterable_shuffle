@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_iterable_shuffle — buffer shuffle an IterableDataset
+# key: hf_iterable_shuffle
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:stream} = $1.shuffle(seed=${2:42}, buffer_size=${3:10_000})
+# per-epoch reshuffle: $1.set_epoch(epoch)
+$0

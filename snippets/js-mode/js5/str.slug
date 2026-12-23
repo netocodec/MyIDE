@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: str.slug - slugify
+# key: str.slug
+# group: strings, numbers, dates and Intl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const slugify = (text) =>
+  text
+    .normalize("NFD")
+    .replace(/\\p{Diacritic}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+\$/g, "");

@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: unsloth_ollama_serve_subprocess — start Ollama from Python (Colab/notebook)
+# key: unsloth_ollama_serve_subprocess
+# group: unsloth.saving
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import subprocess, time
+
+# curl -fsSL https://ollama.com/install.sh | sh
+subprocess.Popen(["ollama", "serve"])
+time.sleep(3)
+subprocess.run(["ollama", "create", "${1:unsloth_model}", "-f", "./${2:model}/Modelfile"], check=True)
+$0

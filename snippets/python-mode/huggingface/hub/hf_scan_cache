@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_scan_cache — scan and prune the local HF cache
+# key: hf_scan_cache
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import scan_cache_dir
+
+cache_info = scan_cache_dir()
+print(f"Total size: {cache_info.size_on_disk_str}")
+for repo in sorted(cache_info.repos, key=lambda r: r.size_on_disk, reverse=True):
+    print(repo.repo_id, repo.repo_type, repo.size_on_disk_str)
+${1:strategy = cache_info.delete_revisions(*[rev.commit_hash for repo in cache_info.repos if repo.repo_id == "${2:repo_id}" for rev in repo.revisions])
+print("Will free", strategy.expected_freed_size_str)
+strategy.execute()}
+$0

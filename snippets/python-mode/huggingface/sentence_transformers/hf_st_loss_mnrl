@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_st_loss_mnrl — MultipleNegativesRankingLoss
+# key: hf_st_loss_mnrl
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers.losses import MultipleNegativesRankingLoss
+
+# data: (anchor, positive) or (anchor, positive, negative)
+${1:loss} = MultipleNegativesRankingLoss(${2:model}, scale=${3:20.0})$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: text.emphasis-style - text-emphasis-style
+# key: text.emphasis-style
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+text-emphasis-style: ${1:filled dot};

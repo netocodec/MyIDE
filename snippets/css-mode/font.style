@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: font.style - font-style
+# key: font.style
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+font-style: ${1:italic};

@@ -1,0 +1,46 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_sft_config — TRL SFTConfig with common hyperparameters
+# key: hf_finetune_sft_config
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import SFTConfig
+
+sft_config = SFTConfig(
+    output_dir="${1:outputs/sft-model}",
+    num_train_epochs=${2:3},
+    # max_steps=1000,                         # overrides epochs
+    per_device_train_batch_size=${3:4},
+    per_device_eval_batch_size=$3,
+    gradient_accumulation_steps=${4:4},
+    learning_rate=${5:2e-4},                  # ~2e-4 for LoRA, ~1e-5..2e-5 for full fine-tune
+    lr_scheduler_type="${6:$$(yas-choose-value '("cosine" "linear" "constant_with_warmup" "cosine_with_min_lr"))}",
+    warmup_ratio=0.03,
+    weight_decay=0.0,
+    optim="${7:$$(yas-choose-value '("adamw_torch_fused" "paged_adamw_8bit" "adamw_8bit" "adafactor"))}",
+    max_grad_norm=1.0,
+    bf16=True,                                # fp16=True on GPUs without bf16
+    gradient_checkpointing=True,
+    gradient_checkpointing_kwargs={"use_reentrant": False},
+    # ---- data ----
+    max_length=${8:2048},                     # "max_seq_length" in TRL < 0.20
+    packing=${9:False},                       # pack short samples into full sequences
+    dataset_text_field="text",                # used for plain-text datasets
+    assistant_only_loss=False,                # True -> loss only on assistant turns (needs generation tags in template)
+    completion_only_loss=None,                # None -> True for prompt/completion datasets
+    dataset_num_proc=4,
+    # ---- logging / eval / saving ----
+    logging_steps=10,
+    eval_strategy="steps",                    # "evaluation_strategy" in transformers < 4.46
+    eval_steps=${10:100},
+    save_strategy="steps",
+    save_steps=$10,
+    save_total_limit=2,
+    load_best_model_at_end=True,
+    metric_for_best_model="eval_loss",
+    report_to="${11:$$(yas-choose-value '("none" "wandb" "tensorboard" "mlflow"))}",
+    seed=42,
+    push_to_hub=False,
+    # hub_model_id="username/my-model",
+)
+$0

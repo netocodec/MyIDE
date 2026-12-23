@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_load_dataset_pandas — Build a Dataset from a pandas DataFrame / python lists
+# key: hf_finetune_load_dataset_pandas
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import pandas as pd
+from datasets import Dataset, DatasetDict
+
+df = pd.read_csv("${1:data.csv}")
+df = df.dropna(subset=["${2:text}", "${3:label}"])
+dataset = Dataset.from_pandas(df, preserve_index=False)
+# dataset = Dataset.from_list([{"text": "...", "label": 0}, ...])
+# dataset = Dataset.from_dict({"text": [...], "label": [...]})
+dataset = dataset.train_test_split(test_size=${4:0.1}, seed=42)
+print(dataset)
+$0

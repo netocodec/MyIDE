@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: at.layer-order - @layer order
+# key: at.layer-order
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@layer ${1:reset, base, components, utilities};

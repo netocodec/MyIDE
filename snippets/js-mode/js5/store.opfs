@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: store.opfs - private file system (OPFS) [new]
+# key: store.opfs
+# group: storage
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const root = await navigator.storage.getDirectory();
+const handle = await root.getFileHandle("${1:notes.txt}", { create: true });
+const writable = await handle.createWritable();
+await writable.write(${2:text});
+await writable.close();
+const content = await (await handle.getFile()).text();

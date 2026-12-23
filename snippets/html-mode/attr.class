@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.class - class attribute
+# key: attr.class
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class="${1:name}"

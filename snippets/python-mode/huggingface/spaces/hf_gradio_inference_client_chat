@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_gradio_inference_client_chat — Gradio chat via InferenceClient (serverless)
+# key: hf_gradio_inference_client_chat
+# group: huggingface.spaces
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import gradio as gr
+from huggingface_hub import InferenceClient
+
+client = InferenceClient("${1:meta-llama/Llama-3.1-8B-Instruct}")
+
+def ${2:respond}(message, history):
+    messages = history + [dict(role="user", content=message)]
+    out = ""
+    for chunk in client.chat_completion(messages, max_tokens=${3:512}, stream=True):
+        out += chunk.choices[0].delta.content or ""
+        yield out
+
+gr.ChatInterface($2, type="messages").launch()$0

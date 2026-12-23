@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_datasets_env — datasets environment variables
+# key: hf_datasets_env
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import os
+
+os.environ["HF_DATASETS_CACHE"] = "${1:/path/to/cache}"
+os.environ["HF_DATASETS_OFFLINE"] = "${2:0}"
+os.environ["HF_HUB_ENABLE_HF_TRANSFER"] = "${3:1}"  # pip install hf_transfer
+$0

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: button.icon - icon button with accessible name
+# key: button.icon
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<button type="button" aria-label="${1:Close}">
+  $0
+</button>

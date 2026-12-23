@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: dom.component - custom element with shadow DOM
+# key: dom.component
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:UserCard} extends HTMLElement {
+  static observedAttributes = ["${2:name}"];
+
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" }).innerHTML = \`
+      <style>:host { display: block; }</style>
+      <p></p>
+    \`;
+  }
+
+  connectedCallback() {
+    this.#render();
+  }
+
+  attributeChangedCallback() {
+    this.#render();
+  }
+
+  #render() {
+    this.shadowRoot.querySelector("p").textContent = this.getAttribute("$2") ?? "";
+  }
+}
+customElements.define("${3:user-card}", $1);

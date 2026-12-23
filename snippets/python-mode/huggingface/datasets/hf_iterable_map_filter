@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_iterable_map_filter — lazy map/filter on IterableDataset
+# key: hf_iterable_map_filter
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:stream} = (
+    $1
+    .filter(lambda x: ${2:len(x["text"]) > 0})
+    .map(${3:tokenize}, batched=True, remove_columns=[${4:"text"}])
+)
+$0

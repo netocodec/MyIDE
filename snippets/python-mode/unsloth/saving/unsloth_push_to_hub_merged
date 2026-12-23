@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: unsloth_push_to_hub_merged — merge LoRA and push to the Hub
+# key: unsloth_push_to_hub_merged
+# group: unsloth.saving
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import os
+
+model.push_to_hub_merged(
+    "${1:your_name}/${2:model_merged}",
+    tokenizer,
+    save_method="${3:$$(yas-choose-value '("merged_16bit" "merged_4bit" "lora"))}",
+    token=os.environ.get("HF_TOKEN"),
+    # private=True,
+)
+$0

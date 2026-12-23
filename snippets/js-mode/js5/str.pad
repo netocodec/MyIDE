@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: str.pad - padStart
+# key: str.pad
+# group: strings, numbers, dates and Intl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:padded} = String(${2:value}).padStart(${3:2}, "${4:0}");

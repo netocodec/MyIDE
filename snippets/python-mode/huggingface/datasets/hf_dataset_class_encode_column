@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_class_encode_column — convert a string column to ClassLabel
+# key: hf_dataset_class_encode_column
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:dataset} = $1.class_encode_column("${2:label}")
+label_names = $1.features["$2"].names
+id2label = dict(enumerate(label_names))
+label2id = {v: k for k, v in id2label.items()}
+$0

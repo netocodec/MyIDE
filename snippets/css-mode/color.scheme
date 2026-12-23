@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: color.scheme - color-scheme
+# key: color.scheme
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+color-scheme: ${1:light dark};

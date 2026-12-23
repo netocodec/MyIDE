@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: fetch.auth - request with a bearer token
+# key: fetch.auth
+# group: network
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const response = await fetch("${1:/api/me}", {
+  headers: { Authorization: \`Bearer \${${2:token}}\` },
+});

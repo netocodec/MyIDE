@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: iframe.sandbox - sandboxed iframe
+# key: iframe.sandbox
+# group: links, images and media
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<iframe src="${1:https://example.com}" title="${2:Title}" sandbox="${3:allow-scripts}" loading="lazy"></iframe>

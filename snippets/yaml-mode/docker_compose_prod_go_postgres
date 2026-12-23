@@ -1,0 +1,118 @@
+# -*- mode: snippet -*-
+# name: docker_compose_prod_go_postgres - Go + PostgreSQL (production)
+# key: docker_compose_prod_go_postgres
+# group: docker compose/production
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# compose.prod.yaml - Go + PostgreSQL (production, standalone: do not merge with the dev file)
+# Deploy:   docker compose --env-file .env.prod -f compose.prod.yaml up -d --build --wait
+# Registry: build and push IMAGE:TAG in CI, then \`up -d --no-build --pull always\` on the server
+# .env.prod:     POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD (optional: IMAGE, TAG). Never commit it.
+# .env.prod.app: optional, extra settings passed to the app container only
+# Passwords end up in a URL: use URL-safe ones, e.g. \`openssl rand -hex 32\`
+# Docs: add \`--profile docs\` (Swagger UI on 127.0.0.1, reads ./docs/${9:openapi.yaml})
+# Ref:  https://docs.docker.com/compose/how-tos/production/
+name: ${1:myapp}-prod   # own project name, so it never shares volumes with the dev stack
+
+x-logging: &logging
+  driver: local   # rotates by default, unlike json-file
+  options:
+    max-size: 10m
+    max-file: "3"
+
+services:
+  web:
+    image: \${IMAGE:-$1}:\${TAG:-latest}
+    build:
+      context: .
+    init: true
+    env_file:
+      - path: .env.prod.app
+        required: false
+    environment:
+      APP_ENV: production
+      PORT: 8080
+      DATABASE_URL: postgres://\${POSTGRES_USER:?set POSTGRES_USER in .env.prod}:\${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.prod}@db:5432/\${POSTGRES_DB:?set POSTGRES_DB in .env.prod}
+    ports:
+      # Loopback only: put a TLS reverse proxy in front. Published ports bypass host firewall rules.
+      - "\${APP_BIND:-127.0.0.1}:\${APP_PORT:-8080}:8080"
+    networks: [frontend, backend]
+    depends_on:
+      db:
+        condition: service_healthy
+        restart: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "${2:1.0}"
+          memory: ${3:512M}
+          pids: 200
+    stop_grace_period: 30s
+    logging: *logging
+    restart: unless-stopped
+
+  db:
+    # PostgreSQL 18+: mount the parent dir. For 17 or older mount /var/lib/postgresql/data instead.
+    # Major upgrades need pg_upgrade or dump/restore: never just bump this tag.
+    image: postgres:18-alpine
+    shm_size: 256mb
+    environment:
+      POSTGRES_DB: \${POSTGRES_DB}
+      POSTGRES_USER: \${POSTGRES_USER}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password]
+    networks: [backend]   # no published port: use \`docker compose exec db psql\`
+    volumes:
+      - db_data:/var/lib/postgresql
+    healthcheck:
+      # TCP on 127.0.0.1 only answers once init is done (the init server skips networking)
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \\"\$\$POSTGRES_USER\\" -d \\"\$\$POSTGRES_DB\\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+      start_interval: 2s
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          memory: ${4:1G}
+    stop_grace_period: 1m   # let the database flush and shut down cleanly
+    logging: *logging
+    restart: unless-stopped
+
+  swagger:
+    image: docker.swagger.io/swaggerapi/swagger-ui:v5.36.0
+    profiles: [docs]
+    environment:
+      SWAGGER_JSON: /spec/$9
+      SUPPORTED_SUBMIT_METHODS: "[]"   # read-only docs: disables "Try it out"
+    volumes:
+      - ./docs:/spec:ro
+    ports:
+      - "127.0.0.1:\${SWAGGER_PORT:-8081}:8080"
+    networks: [frontend]
+    security_opt:
+      - no-new-privileges:true
+    logging: *logging
+    restart: unless-stopped
+
+networks:
+  frontend:
+  backend:
+    internal: true   # the database has no route to the internet
+
+secrets:   # values come from .env.prod, mounted in the db container at /run/secrets
+  postgres_password:
+    environment: POSTGRES_PASSWORD
+
+volumes:
+  db_data:
+$0

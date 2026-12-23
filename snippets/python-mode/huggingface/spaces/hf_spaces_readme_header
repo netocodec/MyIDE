@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_spaces_readme_header — Space README YAML header (string)
+# key: hf_spaces_readme_header
+# group: huggingface.spaces
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:README} = """---
+title: ${2:My Space}
+emoji: ${3:🤗}
+colorFrom: ${4:blue}
+colorTo: ${5:purple}
+sdk: ${6:$$(yas-choose-value '("gradio" "streamlit" "docker" "static"))}
+sdk_version: ${7:5.0.0}
+app_file: ${8:app.py}
+pinned: false
+license: ${9:apache-2.0}
+---
+"""$0

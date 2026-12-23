@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: font.variant-caps - font-variant-caps
+# key: font.variant-caps
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+font-variant-caps: ${1:$$(yas-choose-value '("normal" "small-caps" "all-small-caps" "petite-caps" "all-petite-caps" "unicase" "titling-caps"))};

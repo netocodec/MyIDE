@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: video - video player
+# key: video
+# group: elements
+# condition: (not (looking-back "<[^<>]*" (max (point-min) (- (point) 300))))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<video controls width="${1:1280}" height="${2:720}" poster="${3:poster.jpg}" preload="metadata">
+  <source src="${4:video.mp4}" type="video/mp4" />
+  <track kind="captions" src="${5:captions.vtt}" srclang="${6:en}" label="${7:English}" />
+</video>

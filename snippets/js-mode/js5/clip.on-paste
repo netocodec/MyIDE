@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: clip.on-paste - handle pasted files
+# key: clip.on-paste
+# group: device
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:document}.addEventListener("paste", (event) => {
+  const files = [...event.clipboardData.files];
+  if (!files.length) return;
+  event.preventDefault();
+  $0
+});

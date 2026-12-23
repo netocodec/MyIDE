@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_delete_file — delete a file / folder from a repo
+# key: hf_delete_file
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import HfApi
+
+api = HfApi()
+api.delete_file(path_in_repo="${1:file.bin}", repo_id="${2:username/repo_name}", repo_type="${3:model}")
+${4:api.delete_folder(path_in_repo="${5:folder}", repo_id="$2", repo_type="$3")}
+$0

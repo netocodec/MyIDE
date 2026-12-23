@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_model_bart — BART summarization model
+# key: hf_model_bart
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import BartTokenizer, BartForConditionalGeneration
+
+tokenizer = BartTokenizer.from_pretrained("${1:facebook/bart-large-cnn}")
+${2:model} = BartForConditionalGeneration.from_pretrained("$1")
+inputs = tokenizer([${3:article}], max_length=1024, truncation=True, return_tensors="pt")
+summary_ids = $2.generate(inputs["input_ids"], num_beams=${4:4}, min_length=${5:30}, max_length=${6:130})
+print(tokenizer.batch_decode(summary_ids, skip_special_tokens=True)[0])
+$0

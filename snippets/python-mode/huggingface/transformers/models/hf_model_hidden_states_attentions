@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_model_hidden_states_attentions — Get hidden states and attentions from forward
+# key: hf_model_hidden_states_attentions
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+
+with torch.no_grad():
+    ${1:outputs} = ${2:model}(**${3:inputs}, output_hidden_states=True, output_attentions=True)
+hidden_states = $1.hidden_states  # tuple(num_layers + 1) of (batch, seq, hidden)
+attentions = $1.attentions        # tuple(num_layers) of (batch, heads, seq, seq); needs attn_implementation="eager"
+$0

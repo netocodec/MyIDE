@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: num.clamp - clamp number
+# key: num.clamp
+# group: strings, numbers, dates and Intl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const clamp = (value, min, max) => Math.min(Math.max(value, min), max);

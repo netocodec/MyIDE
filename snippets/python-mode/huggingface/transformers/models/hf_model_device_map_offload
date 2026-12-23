@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_model_device_map_offload — Big model loading: device_map, max_memory, CPU/disk offload
+# key: hf_model_device_map_offload
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model} = ${2:AutoModelForCausalLM}.from_pretrained(
+    "${3:model-id}",
+    torch_dtype="auto",
+    device_map="${4:$$(yas-choose-value '("auto" "balanced" "balanced_low_0" "sequential"))}",
+    max_memory={0: "${5:20GiB}", 1: "${6:20GiB}", "cpu": "${7:64GiB}"},
+    offload_folder="${8:./offload}",
+    offload_state_dict=True,
+)
+print($1.hf_device_map)
+$0

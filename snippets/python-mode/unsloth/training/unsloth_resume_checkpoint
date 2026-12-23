@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: unsloth_resume_checkpoint — resume training from the latest checkpoint
+# key: unsloth_resume_checkpoint
+# group: unsloth.training
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers.trainer_utils import get_last_checkpoint
+
+last_checkpoint = get_last_checkpoint("${1:outputs}")
+print("Resuming from", last_checkpoint)
+trainer_stats = trainer.train(resume_from_checkpoint=last_checkpoint or ${2:False})
+$0

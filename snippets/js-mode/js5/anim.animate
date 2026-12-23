@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: anim.animate - Web Animations API
+# key: anim.animate
+# group: canvas and animation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const animation = ${1:element}.animate(
+  [
+    { opacity: 0, transform: "translateY(10px)" },
+    { opacity: 1, transform: "none" },
+  ],
+  { duration: ${2:300}, easing: "ease-out", fill: "backwards" },
+);
+await animation.finished;

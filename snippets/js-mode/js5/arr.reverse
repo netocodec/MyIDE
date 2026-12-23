@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.reverse - reversed copy
+# key: arr.reverse
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:reversed} = ${2:items}.toReversed();

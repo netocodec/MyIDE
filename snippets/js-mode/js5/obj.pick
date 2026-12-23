@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: obj.pick - pick keys
+# key: obj.pick
+# group: objects, maps and sets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const pick = (object, keys) =>
+  Object.fromEntries(keys.filter((key) => Object.hasOwn(object, key)).map((key) => [key, object[key]]));

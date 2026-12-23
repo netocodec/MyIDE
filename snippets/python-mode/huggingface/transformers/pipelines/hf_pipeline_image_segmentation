@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_image_segmentation — Image segmentation pipeline
+# key: hf_pipeline_image_segmentation
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "image-segmentation",
+    model="${2:facebook/mask2former-swin-base-coco-panoptic}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+${4:segments} = $1("${5:image.jpg}", subtask="${6:$$(yas-choose-value '("panoptic" "semantic" "instance"))}")
+for seg in $4:
+    print(seg["label"], seg["score"])
+    seg["mask"].save(f"mask_{seg['label']}.png")
+$0

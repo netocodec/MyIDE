@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: dom.component-form - form-associated custom element
+# key: dom.component-form
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:RatingInput} extends HTMLElement {
+  static formAssociated = true;
+  #internals = this.attachInternals();
+  #value = "";
+
+  get value() {
+    return this.#value;
+  }
+
+  set value(value) {
+    this.#value = String(value);
+    this.#internals.setFormValue(this.#value);
+  }
+}
+customElements.define("${2:rating-input}", $1);

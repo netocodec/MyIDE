@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: ev.once - listen once
+# key: ev.once
+# group: events
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:element}.addEventListener("${2:click}", ${3:handler}, { once: true });

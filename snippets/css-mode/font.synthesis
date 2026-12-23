@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: font.synthesis - font-synthesis
+# key: font.synthesis
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+font-synthesis: ${1:none};

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_text_streamer — Stream tokens to stdout with TextStreamer
+# key: hf_text_streamer
+# group: huggingface.transformers.generation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import TextStreamer
+
+${1:streamer} = TextStreamer(${2:tokenizer}, skip_prompt=True, skip_special_tokens=True)
+_ = ${3:model}.generate(**${4:inputs}, streamer=$1, max_new_tokens=${5:512})
+$0

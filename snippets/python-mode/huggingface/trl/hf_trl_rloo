@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_trl_rloo — RLOOConfig + RLOOTrainer
+# key: hf_trl_rloo
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import RLOOConfig, RLOOTrainer
+
+${1:trainer} = RLOOTrainer(
+    model="${2:Qwen/Qwen2.5-0.5B-Instruct}",
+    reward_funcs=${3:reward_func},
+    args=RLOOConfig(output_dir="${4:outputs/rloo}", num_generations=${5:4}),
+    train_dataset=${6:dataset},
+)
+$1.train()$0

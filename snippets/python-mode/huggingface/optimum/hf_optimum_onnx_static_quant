@@ -1,0 +1,23 @@
+# -*- mode: snippet -*-
+# name: hf_optimum_onnx_static_quant — static quantization with calibration dataset
+# key: hf_optimum_onnx_static_quant
+# group: huggingface.optimum
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from functools import partial
+from optimum.onnxruntime import ORTQuantizer
+from optimum.onnxruntime.configuration import AutoQuantizationConfig, AutoCalibrationConfig
+
+quantizer = ORTQuantizer.from_pretrained(${1:ort_model})
+qconfig = AutoQuantizationConfig.arm64(is_static=True, per_channel=False)
+
+def preprocess_fn(ex, tokenizer):
+    return tokenizer(ex["${2:sentence}"])
+
+calib = quantizer.get_calibration_dataset(
+    "${3:glue}", dataset_config_name="${4:sst2}",
+    preprocess_function=partial(preprocess_fn, tokenizer=${5:tokenizer}),
+    num_samples=${6:50}, dataset_split="train",
+)
+ranges = quantizer.fit(dataset=calib, calibration_config=AutoCalibrationConfig.minmax(calib), operators_to_quantize=qconfig.operators_to_quantize)
+quantizer.quantize(save_dir="${7:onnx-static-quant}", calibration_tensors_range=ranges, quantization_config=qconfig)$0

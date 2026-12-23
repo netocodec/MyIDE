@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: link - link element
+# key: link
+# group: elements
+# condition: (not (looking-back "<[^<>]*" (max (point-min) (- (point) 300))))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<link rel="${1:stylesheet}" href="${2:style.css}" />

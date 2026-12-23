@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_accumulate — gradient accumulation context
+# key: hf_accelerate_accumulate
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+with ${1:accelerator}.accumulate(${2:model}):
+    ${3:loss} = $2(**${4:batch}).loss
+    $1.backward($3)
+    ${5:optimizer}.step()
+    ${6:lr_scheduler}.step()
+    $5.zero_grad()$0

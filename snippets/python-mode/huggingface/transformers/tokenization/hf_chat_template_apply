@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_chat_template_apply — apply_chat_template (string or tensors)
+# key: hf_chat_template_apply
+# group: huggingface.transformers.tokenization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:messages} = [
+    {"role": "system", "content": "${2:You are a helpful assistant.}"},
+    {"role": "user", "content": "${3:Hello!}"},
+]
+${4:inputs} = ${5:tokenizer}.apply_chat_template(
+    $1,
+    tokenize=${6:True},
+    add_generation_prompt=${7:True},
+    return_tensors="pt",
+    return_dict=True,
+    ${8:enable_thinking=False,}  # extra kwargs are forwarded to the Jinja template
+).to(${9:model}.device)
+$0

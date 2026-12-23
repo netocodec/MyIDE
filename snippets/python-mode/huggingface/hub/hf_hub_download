@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_hub_download — download a single file from a repo (cached)
+# key: hf_hub_download
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import hf_hub_download
+
+${1:local_path} = hf_hub_download(
+    repo_id="${2:username/repo_name}",
+    filename="${3:config.json}",
+    ${4:subfolder=None,}
+    repo_type="${5:model}",
+    revision="${6:main}",
+    ${7:local_dir="${8:./downloads}",}
+)
+$0

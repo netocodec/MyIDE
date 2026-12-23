@@ -18,11 +18,14 @@ Now we have code snippets to help us to code more faster and be more efficient, 
     * FastAPI
     * Shadcn Framwork with blocks
     * Docker (Flask, postgres,...)
+    * Docker File (Flask, postgres,...)
     * ReactJS
     * Vuetify
     * VueJS
     * Golang builtin functions
     * Golang Echo framework
+    * HF and Unsloth Support
+    * JS/CSS/HTML Code Snippets
 * Company Integration
 * New replace strings and regexp
 * Centaur Tab Mode
@@ -36,5 +39,5 @@ Now we have code snippets to help us to code more faster and be more efficient, 
 * New [org-supertask](https://github.com/netocodec/org-supertask) package for better task manager
 
 ---
-Updated on: 15/12/2026
+Updated on: 23/12/2026
 ---

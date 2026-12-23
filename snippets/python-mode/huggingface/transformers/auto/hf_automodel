@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_automodel — AutoModel (base model, hidden states)
+# key: hf_automodel
+# group: huggingface.transformers.auto
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import AutoModel, AutoTokenizer
+
+${1:model_id} = "${2:google-bert/bert-base-uncased}"
+tokenizer = AutoTokenizer.from_pretrained($1)
+${3:model} = AutoModel.from_pretrained($1, torch_dtype="auto", device_map="${4:auto}")
+
+inputs = tokenizer(${5:["Hello world!"]}, padding=True, truncation=True, return_tensors="pt").to($3.device)
+with torch.no_grad():
+    outputs = $3(**inputs)
+last_hidden = outputs.last_hidden_state  # (batch, seq_len, hidden)
+$0

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_peft_push_adapter — push adapter (and tokenizer) to Hub
+# key: hf_peft_push_adapter
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model}.push_to_hub("${2:username/my-lora-adapter}", private=${3:True})
+${4:tokenizer}.push_to_hub("$2")$0

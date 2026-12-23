@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_model_gradient_checkpointing — Enable gradient checkpointing + input grads
+# key: hf_model_gradient_checkpointing
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model}.gradient_checkpointing_enable(gradient_checkpointing_kwargs=dict(use_reentrant=False))
+$1.enable_input_require_grads()
+$1.config.use_cache = False
+$0

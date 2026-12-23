@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: hf_config_from_scratch — Model-specific config from scratch (e.g. LlamaConfig)
+# key: hf_config_from_scratch
+# group: huggingface.transformers.config
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import ${1:LlamaConfig}, ${2:LlamaForCausalLM}
+
+${3:config} = $1(
+    vocab_size=${4:32000},
+    hidden_size=${5:1024},
+    intermediate_size=${6:2816},
+    num_hidden_layers=${7:12},
+    num_attention_heads=${8:16},
+    num_key_value_heads=${9:4},
+    max_position_embeddings=${10:4096},
+    rope_theta=${11:10000.0},
+    tie_word_embeddings=${12:False},
+)
+${13:model} = $2($3)
+print(f"{$13.num_parameters() / 1e6:.1f}M params")
+$0

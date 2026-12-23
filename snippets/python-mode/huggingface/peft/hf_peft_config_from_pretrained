@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_peft_config_from_pretrained — read PeftConfig (base model name)
+# key: hf_peft_config_from_pretrained
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import PeftConfig
+
+${1:config} = PeftConfig.from_pretrained("${2:adapter-id}")
+print($1.base_model_name_or_path)$0

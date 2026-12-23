@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: ruby.align - ruby-align [new]
+# key: ruby.align
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+ruby-align: ${1:$$(yas-choose-value '("start" "center" "space-between" "space-around"))};

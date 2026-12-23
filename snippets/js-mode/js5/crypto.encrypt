@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: crypto.encrypt - AES-GCM encrypt and decrypt
+# key: crypto.encrypt
+# group: security
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const key = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+const iv = crypto.getRandomValues(new Uint8Array(12)); // never reuse an IV with the same key
+const encrypted = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(${1:text}));
+const decrypted = new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, encrypted));

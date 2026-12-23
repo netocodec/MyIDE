@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_save_model — Save model + tokenizer locally (adapter or full) and model card
+# key: hf_finetune_save_model
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+OUTPUT_DIR = "${1:outputs/final-model}"
+
+trainer.save_model(OUTPUT_DIR)            # LoRA -> saves adapter only; full FT -> full weights
+tokenizer.save_pretrained(OUTPUT_DIR)
+# trainer.create_model_card(model_name="${2:my-model}", dataset_name="${3:dataset}")
+
+# Without a Trainer:
+# model.save_pretrained(OUTPUT_DIR, safe_serialization=True, max_shard_size="5GB")
+$0

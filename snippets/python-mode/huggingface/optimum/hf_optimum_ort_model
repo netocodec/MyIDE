@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_optimum_ort_model — ORTModelFor* (ONNX Runtime) load/export
+# key: hf_optimum_ort_model
+# group: huggingface.optimum
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from optimum.onnxruntime import ${1:$$(yas-choose-value '("ORTModelForSequenceClassification" "ORTModelForCausalLM" "ORTModelForFeatureExtraction" "ORTModelForQuestionAnswering" "ORTModelForTokenClassification" "ORTModelForSeq2SeqLM" "ORTModelForSpeechSeq2Seq" "ORTModelForImageClassification"))}
+from transformers import AutoTokenizer
+
+${2:model} = $1.from_pretrained("${3:distilbert-base-uncased-finetuned-sst-2-english}", export=${4:True}, provider="${5:CPUExecutionProvider}")
+${6:tokenizer} = AutoTokenizer.from_pretrained("$3")
+$2.save_pretrained("${7:onnx-model}")
+$6.save_pretrained("$7")$0

@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_trainer_compute_metrics_classification — compute_metrics for classification (evaluate)
+# key: hf_trainer_compute_metrics_classification
+# group: huggingface.transformers.trainer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import numpy as np
+import evaluate
+
+accuracy = evaluate.load("accuracy")
+f1 = evaluate.load("f1")
+
+
+def compute_metrics(eval_pred):
+    logits, labels = eval_pred
+    preds = np.argmax(logits, axis=-1)
+    return {
+        **accuracy.compute(predictions=preds, references=labels),
+        **f1.compute(predictions=preds, references=labels, average="${1:$$(yas-choose-value '("weighted" "macro" "micro" "binary"))}"),
+    }
+$0

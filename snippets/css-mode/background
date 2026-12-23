@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: background - background
+# key: background
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*background" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+background: ${1:#fff};

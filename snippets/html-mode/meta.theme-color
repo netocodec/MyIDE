@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: meta.theme-color - theme color, light and dark
+# key: meta.theme-color
+# group: meta and link
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<meta name="theme-color" content="${1:#ffffff}" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="${2:#111111}" media="(prefers-color-scheme: dark)" />

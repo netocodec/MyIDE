@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: webkit.text-stroke - -webkit-text-stroke
+# key: webkit.text-stroke
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+-webkit-text-stroke: ${1:1px currentColor};

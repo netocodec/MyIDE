@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizer_train_new_from_iterator — Train a new tokenizer from an existing one
+# key: hf_tokenizer_train_new_from_iterator
+# group: huggingface.transformers.tokenization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoTokenizer
+
+old_tokenizer = AutoTokenizer.from_pretrained("${1:gpt2}")
+
+
+def batch_iterator(batch_size=${2:1000}):
+    for i in range(0, len(${3:dataset}), batch_size):
+        yield $3[i : i + batch_size]["${4:text}"]
+
+${5:new_tokenizer} = old_tokenizer.train_new_from_iterator(batch_iterator(), vocab_size=${6:32000})
+$5.save_pretrained("${7:./new-tokenizer}")
+$0

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: at.supports-selector - @supports selector()
+# key: at.supports-selector
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@supports selector(${1::has(a)}) {
+  $0
+}

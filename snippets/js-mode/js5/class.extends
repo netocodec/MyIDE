@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: class.extends - subclass
+# key: class.extends
+# group: classes and modules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Child} extends ${2:Parent} {
+  constructor(${3:options}) {
+    super($3);
+    $0
+  }
+}

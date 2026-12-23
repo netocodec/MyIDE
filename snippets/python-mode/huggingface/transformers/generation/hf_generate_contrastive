@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_generate_contrastive — Contrastive search
+# key: hf_generate_contrastive
+# group: huggingface.transformers.generation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:out} = ${2:model}.generate(
+    **${3:inputs},
+    max_new_tokens=${4:128},
+    penalty_alpha=${5:0.6},
+    top_k=${6:4},
+)
+$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: input.hidden - hidden
+# key: input.hidden
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<input type="hidden" name="${1:csrf_token}" value="${2:value}" />

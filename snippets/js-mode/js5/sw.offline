@@ -1,0 +1,30 @@
+# -*- mode: snippet -*-
+# name: sw.offline - service worker: precache and offline fallback
+# key: sw.offline
+# group: workers and tabs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const CACHE = "${1:app-v1}";
+const ASSETS = [${2:"/", "/style.css", "/app.js", "/offline.html"}];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)));
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))),
+    ),
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  if (request.method !== "GET") return;
+  if (request.mode === "navigate") {
+    event.respondWith(fetch(request).catch(() => caches.match("${3:/offline.html}")));
+    return;
+  }
+  event.respondWith(caches.match(request).then((cached) => cached ?? fetch(request)));
+});

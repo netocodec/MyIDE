@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: dom.ready - run when the DOM is ready
+# key: dom.ready
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", ${1:init}, { once: true });
+} else {
+  $1();
+}

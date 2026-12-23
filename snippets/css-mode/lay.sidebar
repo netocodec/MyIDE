@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: lay.sidebar - sidebar layout
+# key: lay.sidebar
+# group: layout
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:.layout} {
+  display: grid;
+  gap: ${2:1.5rem};
+
+  @media (width >= ${3:768px}) {
+    grid-template-columns: ${4:16rem} minmax(0, 1fr);
+  }
+}

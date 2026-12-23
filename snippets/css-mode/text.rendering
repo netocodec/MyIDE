@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: text.rendering - text-rendering
+# key: text.rendering
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+text-rendering: ${1:$$(yas-choose-value '("auto" "optimizeSpeed" "optimizeLegibility" "geometricPrecision"))};

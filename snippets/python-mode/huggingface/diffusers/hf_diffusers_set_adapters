@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_set_adapters — combine multiple LoRAs with weights
+# key: hf_diffusers_set_adapters
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:pipe}.load_lora_weights("${2:lora-a}", adapter_name="${3:a}")
+$1.load_lora_weights("${4:lora-b}", adapter_name="${5:b}")
+$1.set_adapters(["$3", "$5"], adapter_weights=[${6:0.7}, ${7:0.5}])
+print($1.get_active_adapters())
+# $1.disable_lora(); $1.enable_lora(); $1.delete_adapters("$3")$0

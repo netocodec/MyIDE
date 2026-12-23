@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: stroke.dashoffset - stroke-dashoffset
+# key: stroke.dashoffset
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+stroke-dashoffset: ${1:4};

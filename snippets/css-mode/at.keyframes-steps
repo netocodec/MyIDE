@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: at.keyframes-steps - @keyframes percentages
+# key: at.keyframes-steps
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@keyframes ${1:name} {
+  0%,
+  100% {
+    ${2:transform: none;}
+  }
+  50% {
+    ${0:transform: scale(1.05);}
+  }
+}

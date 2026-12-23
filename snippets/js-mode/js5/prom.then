@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: prom.then - then / catch / finally chain
+# key: prom.then
+# group: promises and timers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:promise}
+  .then((${2:result}) => {
+    $0
+  })
+  .catch((error) => console.error(error))
+  .finally(() => ${3:stopLoading()});

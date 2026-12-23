@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_scheduler_swap — swap scheduler
+# key: hf_diffusers_scheduler_swap
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from diffusers import ${1:$$(yas-choose-value '("DPMSolverMultistepScheduler" "EulerDiscreteScheduler" "EulerAncestralDiscreteScheduler" "UniPCMultistepScheduler" "DDIMScheduler" "LCMScheduler" "PNDMScheduler" "HeunDiscreteScheduler" "FlowMatchEulerDiscreteScheduler"))}
+
+${2:pipe}.scheduler = $1.from_config($2.scheduler.config${3:, use_karras_sigmas=True})
+print($2.scheduler.compatibles)$0

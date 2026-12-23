@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: font.variant-ligatures - font-variant-ligatures
+# key: font.variant-ligatures
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+font-variant-ligatures: ${1:none};

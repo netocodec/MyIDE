@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: screen.fullscreen - toggle fullscreen (from a click)
+# key: screen.fullscreen
+# group: microphone, camera and screen
+# expand-env: ((yas-indent-line 'fixed))
+# --
+async function toggleFullscreen(element = document.documentElement) {
+  if (document.fullscreenElement) await document.exitFullscreen();
+  else await element.requestFullscreen();
+}

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_safetensors_transformers — save a transformers model as safetensors (sharded)
+# key: hf_safetensors_transformers
+# group: huggingface.safetensors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:model}.save_pretrained("${2:output_dir}", safe_serialization=True, max_shard_size="${3:5GB}")
+$0

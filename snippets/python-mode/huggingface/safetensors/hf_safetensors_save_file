@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_safetensors_save_file — save a dict of torch tensors to .safetensors
+# key: hf_safetensors_save_file
+# group: huggingface.safetensors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from safetensors.torch import save_file
+
+tensors = dict(${1:weight}=torch.zeros(${2:2, 2}))
+save_file(tensors, "${3:model.safetensors}"${4:, metadata=dict(format="pt")})
+$0

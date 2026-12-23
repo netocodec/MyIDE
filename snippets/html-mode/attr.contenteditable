@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.contenteditable - contenteditable attribute
+# key: attr.contenteditable
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+contenteditable="${1:true}"

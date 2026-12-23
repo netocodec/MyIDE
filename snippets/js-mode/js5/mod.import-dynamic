@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: mod.import-dynamic - dynamic import (lazy load)
+# key: mod.import-dynamic
+# group: classes and modules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const { ${1:name} } = await import("${2:./module.js}");

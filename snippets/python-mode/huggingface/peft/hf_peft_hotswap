@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_peft_hotswap — hotswap LoRA adapters without recompiling
+# key: hf_peft_hotswap
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from peft.utils.hotswap import prepare_model_for_compiled_hotswap, hotswap_adapter
+
+${1:model}.load_adapter("${2:adapter_1}", adapter_name="default")
+prepare_model_for_compiled_hotswap($1, target_rank=${3:64})
+$1 = torch.compile($1)
+# ... inference ...
+hotswap_adapter($1, "${4:adapter_2}", adapter_name="default", torch_device="${5:cuda}")$0

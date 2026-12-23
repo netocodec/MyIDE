@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_trl_grpo_vllm — GRPO with vLLM generation (colocate/server)
+# key: hf_trl_grpo_vllm
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import GRPOConfig
+
+${1:training_args} = GRPOConfig(
+    output_dir="${2:outputs/grpo-vllm}",
+    use_vllm=True,
+    vllm_mode="${3:$$(yas-choose-value '("colocate" "server"))}",
+    vllm_gpu_memory_utilization=${4:0.3},  # colocate only
+    vllm_server_base_url=${5:None},  # server mode, e.g. "http://localhost:8000"
+)
+# server mode: run first ->  trl vllm-serve --model ${6:Qwen/Qwen2.5-7B}$0

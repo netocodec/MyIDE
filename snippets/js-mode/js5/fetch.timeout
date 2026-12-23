@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: fetch.timeout - request with timeout
+# key: fetch.timeout
+# group: network
+# expand-env: ((yas-indent-line 'fixed))
+# --
+try {
+  const response = await fetch("${1:/api/items}", { signal: AbortSignal.timeout(${2:5000}) });
+  $0
+} catch (error) {
+  if (error.name === "TimeoutError") console.warn("Request timed out");
+  else throw error;
+}

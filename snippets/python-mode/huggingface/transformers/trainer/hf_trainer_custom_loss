@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: hf_trainer_custom_loss — Custom Trainer subclass overriding compute_loss (weighted loss)
+# key: hf_trainer_custom_loss
+# group: huggingface.transformers.trainer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from torch import nn
+from transformers import Trainer
+
+
+class ${1:WeightedLossTrainer}(Trainer):
+    def __init__(self, *args, class_weights=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.class_weights = class_weights
+
+    def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
+        labels = inputs.pop("labels")
+        outputs = model(**inputs)
+        logits = outputs.get("logits")
+        weight = self.class_weights.to(logits.device) if self.class_weights is not None else None
+        loss_fct = nn.CrossEntropyLoss(weight=weight)
+        loss = loss_fct(logits.view(-1, model.config.num_labels), labels.view(-1))
+        return (loss, outputs) if return_outputs else loss
+
+
+${2:trainer} = $1(
+    model=${3:model},
+    args=${4:training_args},
+    train_dataset=${5:train_ds},
+    eval_dataset=${6:eval_ds},
+    class_weights=torch.tensor([${7:1.0, 2.0}]),
+)
+$0

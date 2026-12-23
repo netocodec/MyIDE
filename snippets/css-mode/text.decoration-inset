@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: text.decoration-inset - text-decoration-inset [new]
+# key: text.decoration-inset
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+text-decoration-inset: ${1:auto};

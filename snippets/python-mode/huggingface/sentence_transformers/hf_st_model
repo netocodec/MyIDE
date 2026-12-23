@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_st_model — load SentenceTransformer
+# key: hf_st_model
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers import SentenceTransformer
+
+${1:model} = SentenceTransformer(
+    "${2:sentence-transformers/all-MiniLM-L6-v2}",
+    device="${3:cuda}",
+    trust_remote_code=${4:False},
+    truncate_dim=${5:None},
+    model_kwargs=dict(torch_dtype="${6:auto}"),
+)$0

@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_ip_adapter — IP-Adapter image prompt
+# key: hf_diffusers_ip_adapter
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from diffusers import AutoPipelineForText2Image
+from diffusers.utils import load_image
+
+${1:pipe} = AutoPipelineForText2Image.from_pretrained("stabilityai/stable-diffusion-xl-base-1.0", torch_dtype=torch.float16).to("cuda")
+$1.load_ip_adapter("h94/IP-Adapter", subfolder="${2:sdxl_models}", weight_name="${3:ip-adapter_sdxl.bin}")
+$1.set_ip_adapter_scale(${4:0.6})
+${5:image} = $1(
+    prompt="${6:a polar bear sitting in a chair drinking a milkshake}",
+    ip_adapter_image=load_image("${7:reference.png}"),
+    negative_prompt="${8:deformed, ugly, wrong proportion, low res}",
+).images[0]$0

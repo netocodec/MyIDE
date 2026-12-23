@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: ev.beforeunload - warn about unsaved changes
+# key: ev.beforeunload
+# group: events
+# expand-env: ((yas-indent-line 'fixed))
+# --
+window.addEventListener("beforeunload", (event) => {
+  if (${1:hasUnsavedChanges}) event.preventDefault();
+});

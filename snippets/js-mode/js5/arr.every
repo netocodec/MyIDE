@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.every - every
+# key: arr.every
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:allValid} = ${2:items}.every((${3:item}) => ${4:item.valid});

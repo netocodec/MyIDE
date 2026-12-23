@@ -1,0 +1,48 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_kto — end-to-end: KTO with unpaired thumbs-up/down data
+# key: unsloth_finetune_kto
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Unsloth KTO: learn from binary feedback (prompt, completion, label=True/False)."""
+from unsloth import FastLanguageModel, is_bfloat16_supported
+from unsloth.chat_templates import get_chat_template
+from datasets import load_dataset
+from trl import KTOConfig, KTOTrainer
+
+model, tokenizer = FastLanguageModel.from_pretrained(model_name="${1:unsloth/Qwen2.5-7B-Instruct-bnb-4bit}", max_seq_length=${2:2048}, load_in_4bit=True)
+model = FastLanguageModel.get_peft_model(
+    model, r=16, lora_alpha=16, lora_dropout=0, bias="none",
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    use_gradient_checkpointing="unsloth", random_state=3407,
+)
+tokenizer = get_chat_template(tokenizer, chat_template="${3:qwen-2.5}")
+dataset = load_dataset("${4:trl-lib/kto-mix-14k}", split="train")   # prompt / completion / label
+
+kto_trainer = KTOTrainer(
+    model=model,
+    processing_class=tokenizer,
+    train_dataset=dataset,
+    args=KTOConfig(
+        beta=0.1,
+        desirable_weight=${5:1.0},
+        undesirable_weight=${6:1.0},     # balance if label ratio is skewed
+        max_length=1024,
+        per_device_train_batch_size=2,
+        gradient_accumulation_steps=4,
+        warmup_ratio=0.1,
+        num_train_epochs=1,
+        learning_rate=${7:5e-6},
+        optim="adamw_8bit",
+        lr_scheduler_type="linear",
+        logging_steps=1,
+        fp16=not is_bfloat16_supported(),
+        bf16=is_bfloat16_supported(),
+        output_dir="outputs_kto",
+        report_to="none",
+    ),
+)
+kto_trainer.train()
+model.save_pretrained("${8:kto_lora}")
+tokenizer.save_pretrained("$8")
+$0

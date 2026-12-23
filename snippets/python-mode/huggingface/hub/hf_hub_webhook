@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_hub_webhook — WebhooksServer for Hub webhooks
+# key: hf_hub_webhook
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import WebhooksServer, WebhookPayload
+
+app = WebhooksServer(webhook_secret="${1:my_secret}")
+
+
+@app.add_webhook("/${2:on_update}")
+async def $2(payload: WebhookPayload):
+    if payload.repo.type == "${3:model}" and payload.event.action == "update":
+        ${4:print(payload.repo.name)}
+
+
+app.launch()
+$0

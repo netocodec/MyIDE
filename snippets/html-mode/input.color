@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: input.color - color
+# key: input.color
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<label for="${1:color}">${2:Color}</label>
+<input type="color" id="$1" name="$1" value="${3:#4f46e5}" />

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_optimum_bettertransformer — BetterTransformer (deprecated note) / SDPA
+# key: hf_optimum_bettertransformer
+# group: huggingface.optimum
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# BetterTransformer is deprecated: native SDPA is used by default in transformers.
+from transformers import AutoModel
+
+${1:model} = AutoModel.from_pretrained("${2:model-id}", attn_implementation="${3:sdpa}")
+# legacy: from optimum.bettertransformer import BetterTransformer; model = BetterTransformer.transform(model)$0

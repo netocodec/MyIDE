@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: script.sri - CDN script with integrity
+# key: script.sri
+# group: scripts
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<script src="${1:https://cdn.example.com/lib.js}" integrity="${2:sha384-...}" crossorigin="anonymous"></script>

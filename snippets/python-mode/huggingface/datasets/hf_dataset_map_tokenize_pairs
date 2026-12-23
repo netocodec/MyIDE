@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_map_tokenize_pairs — tokenize sentence pairs
+# key: hf_dataset_map_tokenize_pairs
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def tokenize(batch):
+    return tokenizer(
+        batch["${1:sentence1}"],
+        batch["${2:sentence2}"],
+        truncation=${3:True},
+        max_length=${4:256},
+    )
+
+
+${5:tokenized} = ${6:dataset}.map(tokenize, batched=True)
+$0

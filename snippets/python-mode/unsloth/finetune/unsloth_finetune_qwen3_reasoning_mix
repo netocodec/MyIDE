@@ -1,0 +1,97 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_qwen3_reasoning_mix — end-to-end: Qwen3 SFT mixing reasoning (CoT) and chat data
+# key: unsloth_finetune_qwen3_reasoning_mix
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Unsloth: Qwen3 fine-tune that keeps reasoning ability by mixing CoT + non-reasoning chat data."""
+from unsloth import FastLanguageModel
+from unsloth.chat_templates import standardize_sharegpt
+import pandas as pd
+from datasets import load_dataset, Dataset
+from trl import SFTTrainer, SFTConfig
+from transformers import TextStreamer
+
+model, tokenizer = FastLanguageModel.from_pretrained(
+    model_name="${1:$$(yas-choose-value '("unsloth/Qwen3-14B" "unsloth/Qwen3-8B" "unsloth/Qwen3-4B" "unsloth/Qwen3-1.7B" "unsloth/Qwen3-30B-A3B"))}",
+    max_seq_length=${2:2048},
+    load_in_4bit=True,
+    load_in_8bit=False,
+    full_finetuning=False,
+)
+model = FastLanguageModel.get_peft_model(
+    model,
+    r=${3:32},
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    lora_alpha=${4:32},
+    lora_dropout=0,
+    bias="none",
+    use_gradient_checkpointing="unsloth",
+    random_state=3407,
+)
+
+# ---- reasoning data (problem / generated_solution) ----
+reasoning_dataset = load_dataset("${5:unsloth/OpenMathReasoning-mini}", split="cot")
+# ---- non-reasoning chat data (ShareGPT) ----
+non_reasoning_dataset = load_dataset("${6:mlabonne/FineTome-100k}", split="train")
+
+
+def generate_conversation(examples):
+    conversations = []
+    for problem, solution in zip(examples["problem"], examples["generated_solution"]):
+        conversations.append([
+            {"role": "user", "content": problem},
+            {"role": "assistant", "content": solution},
+        ])
+    return {"conversations": conversations}
+
+
+reasoning_conversations = tokenizer.apply_chat_template(
+    reasoning_dataset.map(generate_conversation, batched=True)["conversations"], tokenize=False
+)
+non_reasoning_conversations = tokenizer.apply_chat_template(
+    standardize_sharegpt(non_reasoning_dataset)["conversations"], tokenize=False
+)
+
+chat_percentage = ${7:0.25}   # 25% chat, 75% reasoning
+non_reasoning_subset = pd.Series(non_reasoning_conversations).sample(
+    int(len(reasoning_conversations) * (chat_percentage / (1 - chat_percentage))), random_state=2407
+)
+data = pd.concat([pd.Series(reasoning_conversations), pd.Series(non_reasoning_subset)])
+data.name = "text"
+combined_dataset = Dataset.from_pandas(pd.DataFrame(data)).shuffle(seed=3407)
+
+trainer = SFTTrainer(
+    model=model,
+    processing_class=tokenizer,
+    train_dataset=combined_dataset,
+    eval_dataset=None,
+    args=SFTConfig(
+        dataset_text_field="text",
+        per_device_train_batch_size=2,
+        gradient_accumulation_steps=4,
+        warmup_steps=5,
+        max_steps=${8:30},
+        learning_rate=2e-4,
+        logging_steps=1,
+        optim="adamw_8bit",
+        weight_decay=0.01,
+        lr_scheduler_type="linear",
+        seed=3407,
+        output_dir="outputs",
+        report_to="none",
+    ),
+)
+trainer_stats = trainer.train()
+
+# ---- inference: thinking ON (temp 0.6, top_p 0.95) / OFF (temp 0.7, top_p 0.8) ----
+messages = [{"role": "user", "content": "Solve (x + 2)^2 = 0."}]
+text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, enable_thinking=${9:True})
+_ = model.generate(
+    **tokenizer(text, return_tensors="pt").to("cuda"),
+    max_new_tokens=1024, temperature=0.6, top_p=0.95, top_k=20,
+    streamer=TextStreamer(tokenizer, skip_prompt=True),
+)
+model.save_pretrained("${10:qwen3_lora}")
+tokenizer.save_pretrained("$10")
+$0

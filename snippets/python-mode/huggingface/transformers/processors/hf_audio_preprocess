@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_audio_preprocess — Audio preprocessing: resample + feature extractor map
+# key: hf_audio_preprocess
+# group: huggingface.transformers.processors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import Audio
+
+${1:dataset} = $1.cast_column("${2:audio}", Audio(sampling_rate=${3:feature_extractor}.sampling_rate))
+
+
+def preprocess_function(examples):
+    audio_arrays = [x["array"] for x in examples["$2"]]
+    return $3(audio_arrays, sampling_rate=$3.sampling_rate, max_length=${4:16000}, truncation=True)
+
+${5:encoded} = $1.map(preprocess_function, remove_columns=["$2"], batched=True)
+$0

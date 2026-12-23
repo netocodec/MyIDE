@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_whisper_preprocess — Whisper dataset preprocessing (features + labels)
+# key: hf_whisper_preprocess
+# group: huggingface.transformers.processors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import Audio
+
+${1:dataset} = $1.cast_column("${2:audio}", Audio(sampling_rate=16000))
+
+
+def prepare_dataset(batch):
+    audio = batch["$2"]
+    batch["input_features"] = ${3:processor}.feature_extractor(audio["array"], sampling_rate=audio["sampling_rate"]).input_features[0]
+    batch["labels"] = $3.tokenizer(batch["${4:sentence}"]).input_ids
+    return batch
+
+$1 = $1.map(prepare_dataset, remove_columns=$1.column_names${5:["train"]}, num_proc=${6:4})
+$0

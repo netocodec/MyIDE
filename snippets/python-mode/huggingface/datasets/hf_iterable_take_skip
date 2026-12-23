@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_iterable_take_skip — take/skip on IterableDataset
+# key: hf_iterable_take_skip
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:head} = ${2:stream}.take(${3:1000})
+${4:rest} = $2.skip($3)
+$0

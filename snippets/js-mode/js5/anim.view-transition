@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: anim.view-transition - animate a DOM update [new]
+# key: anim.view-transition
+# group: canvas and animation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (document.startViewTransition && !reduced) {
+  document.startViewTransition(() => ${1:updateDom()});
+} else {
+  $1;
+}

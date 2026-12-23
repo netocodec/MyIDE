@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_load_model — Load a causal LM in bf16 with attention implementation and device_map
+# key: hf_finetune_load_model
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import AutoModelForCausalLM
+
+model = AutoModelForCausalLM.from_pretrained(
+    "${1:meta-llama/Llama-3.2-1B-Instruct}",
+    dtype=torch.${2:$$(yas-choose-value '("bfloat16" "float16" "float32"))},   # "torch_dtype" in transformers < 4.56
+    attn_implementation="${3:$$(yas-choose-value '("sdpa" "flash_attention_2" "eager"))}",
+    device_map="${4:auto}",          # remove when training with accelerate/DeepSpeed/FSDP
+    trust_remote_code=False,
+)
+model.config.use_cache = False       # required with gradient checkpointing
+# model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+print(f"params: {model.num_parameters() / 1e6:.1f}M")
+$0

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: at.property - @property typed variable [new]
+# key: at.property
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@property --${1:angle} {
+  syntax: "${2:<angle>}";
+  inherits: ${3:false};
+  initial-value: ${4:0deg};
+}

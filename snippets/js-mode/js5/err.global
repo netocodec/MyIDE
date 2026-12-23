@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: err.global - global error handlers
+# key: err.global
+# group: control flow
+# expand-env: ((yas-indent-line 'fixed))
+# --
+window.addEventListener("error", (event) => {
+  ${1:console.error}("Uncaught error:", event.error ?? event.message);
+});
+window.addEventListener("unhandledrejection", (event) => {
+  $1("Unhandled rejection:", event.reason);
+});

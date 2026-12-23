@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.spellcheck - spellcheck attribute
+# key: attr.spellcheck
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+spellcheck="${1:false}"

@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_evaluate_rouge — ROUGE metric
+# key: hf_evaluate_rouge
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import evaluate
+
+rouge = evaluate.load("rouge")
+rouge.compute(predictions=${1:preds}, references=${2:refs}, use_stemmer=${3:True}${4:, rouge_types=["rouge1", "rouge2", "rougeL", "rougeLsum"]})
+$0

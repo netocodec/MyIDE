@@ -1,0 +1,70 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_text_classification — end-to-end: text classification via label tokens + responses-only
+# key: unsloth_finetune_text_classification
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Unsloth: LLM text classifier. The model learns to answer with one label word;
+prediction compares the logits of the label tokens only (robust, no free-form parsing)."""
+from unsloth import FastLanguageModel, is_bfloat16_supported
+from unsloth.chat_templates import get_chat_template, train_on_responses_only
+import torch
+from datasets import load_dataset
+from trl import SFTTrainer, SFTConfig
+from transformers import DataCollatorForSeq2Seq
+
+LABELS = ${1:["negative", "positive"]}
+TEXT_COL, LABEL_COL = "${2:text}", "${3:label}"   # label column holds an int index into LABELS
+PROMPT = "Classify the text into one of: " + ", ".join(LABELS) + ".\n\nText: {}"
+
+model, tokenizer = FastLanguageModel.from_pretrained(model_name="${4:unsloth/Qwen3-4B-Instruct-2507}", max_seq_length=${5:1024}, load_in_4bit=True)
+model = FastLanguageModel.get_peft_model(
+    model, r=16, lora_alpha=16, lora_dropout=0, bias="none", use_gradient_checkpointing="unsloth", random_state=3407,
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+)
+tokenizer = get_chat_template(tokenizer, chat_template="${6:qwen3}")
+
+ds = load_dataset("${7:stanfordnlp/imdb}")
+train_ds = ds["train"].shuffle(seed=3407).select(range(${8:4000}))
+test_ds = ds["test"].shuffle(seed=3407).select(range(${9:500}))
+
+
+def to_text(ex):
+    msgs = [{"role": "user", "content": PROMPT.format(ex[TEXT_COL][:3000])},
+            {"role": "assistant", "content": LABELS[ex[LABEL_COL]]}]
+    return {"text": tokenizer.apply_chat_template(msgs, tokenize=False)}
+
+
+train_ds = train_ds.map(to_text)
+trainer = SFTTrainer(
+    model=model,
+    processing_class=tokenizer,
+    train_dataset=train_ds,
+    data_collator=DataCollatorForSeq2Seq(tokenizer=tokenizer),
+    args=SFTConfig(
+        dataset_text_field="text", per_device_train_batch_size=4, gradient_accumulation_steps=2, warmup_steps=10,
+        num_train_epochs=1, learning_rate=2e-4, logging_steps=10, optim="adamw_8bit", lr_scheduler_type="linear",
+        seed=3407, output_dir="outputs_cls", report_to="none",
+        fp16=not is_bfloat16_supported(), bf16=is_bfloat16_supported(),
+    ),
+)
+trainer = train_on_responses_only(trainer, instruction_part="${10:<|im_start|>user\n}", response_part="${11:<|im_start|>assistant\n}")
+trainer.train()
+
+# ---- evaluation: argmax over the first token of each label ----
+FastLanguageModel.for_inference(model)
+label_token_ids = [tokenizer(l, add_special_tokens=False).input_ids[0] for l in LABELS]
+correct = 0
+for ex in test_ds:
+    prompt = tokenizer.apply_chat_template(
+        [{"role": "user", "content": PROMPT.format(ex[TEXT_COL][:3000])}], tokenize=False, add_generation_prompt=True,
+        # enable_thinking=False,   # Qwen3 hybrid models
+    )
+    inputs = tokenizer(prompt, return_tensors="pt", add_special_tokens=False).to("cuda")
+    with torch.no_grad():
+        logits = model(**inputs).logits[0, -1, label_token_ids]
+    correct += int(logits.argmax().item() == ex[LABEL_COL])
+print(f"Accuracy: {correct / len(test_ds):.3f}")
+model.save_pretrained("${12:classifier_lora}")
+tokenizer.save_pretrained("$12")
+$0

@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_text_iterator_streamer — TextIteratorStreamer in a background thread (for UIs/APIs)
+# key: hf_text_iterator_streamer
+# group: huggingface.transformers.generation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from threading import Thread
+from transformers import TextIteratorStreamer
+
+${1:streamer} = TextIteratorStreamer(${2:tokenizer}, skip_prompt=True, skip_special_tokens=True, timeout=${3:60.0})
+generation_kwargs = dict(**${4:inputs}, streamer=$1, max_new_tokens=${5:512}, do_sample=True, temperature=${6:0.7})
+thread = Thread(target=${7:model}.generate, kwargs=generation_kwargs)
+thread.start()
+
+generated = ""
+for new_text in $1:
+    generated += new_text
+    print(new_text, end="", flush=True)
+thread.join()
+$0

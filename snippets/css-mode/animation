@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: animation - animation
+# key: animation
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*animation" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+animation: ${1:name 300ms ease-out both};

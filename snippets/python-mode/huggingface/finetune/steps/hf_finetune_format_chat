@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_format_chat — Format 'messages' conversations with tokenizer.apply_chat_template
+# key: hf_finetune_format_chat
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def format_chat(example):
+    """Turns [{"role": ..., "content": ...}, ...] into a single training string."""
+    text = tokenizer.apply_chat_template(
+        example["${1:messages}"],
+        tokenize=False,
+        add_generation_prompt=False,
+    )
+    return {"text": text}
+
+dataset = dataset.map(format_chat, remove_columns=dataset.column_names, num_proc=${2:4})
+print(dataset[0]["text"][:1000])
+# NOTE: SFTTrainer handles a "messages" column natively -- this is only needed for custom pipelines
+$0

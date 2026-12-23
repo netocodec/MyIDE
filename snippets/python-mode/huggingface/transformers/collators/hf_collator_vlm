@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_collator_vlm — Custom collator for VLM fine-tuning (processor + label masking)
+# key: hf_collator_vlm
+# group: huggingface.transformers.collators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def ${1:collate_fn}(examples):
+    texts = [${2:processor}.apply_chat_template(e["${3:messages}"], tokenize=False) for e in examples]
+    images = [e["${4:images}"] for e in examples]
+    batch = $2(text=texts, images=images, return_tensors="pt", padding=True)
+    labels = batch["input_ids"].clone()
+    labels[labels == $2.tokenizer.pad_token_id] = -100
+    image_token_id = $2.tokenizer.convert_tokens_to_ids(${5:$2.image_token})
+    labels[labels == image_token_id] = -100
+    batch["labels"] = labels
+    return batch
+$0

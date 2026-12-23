@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_trl_xpo_nash_md — XPO / Nash-MD online trainers
+# key: hf_trl_xpo_nash_md
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import ${1:$$(yas-choose-value '("XPOConfig" "NashMDConfig"))}, ${2:$$(yas-choose-value '("XPOTrainer" "NashMDTrainer"))}
+# newer TRL: from trl.experimental.xpo / trl.experimental.nash_md
+
+${3:trainer} = $2(
+    model=${4:model},
+    judge=${5:judge},
+    args=$1(output_dir="${6:outputs/online}"),
+    processing_class=${7:tokenizer},
+    train_dataset=${8:prompt_dataset},
+)
+$3.train()$0

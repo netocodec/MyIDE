@@ -1,0 +1,85 @@
+# -*- mode: snippet -*-
+# name: docker_compose_go_mysql - Go + MySQL
+# key: docker_compose_go_mysql
+# group: docker compose
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# compose.yaml - Go + MySQL
+# Dev:  docker compose up --build --watch   (needs a .env file and the matching dockerfile_* snippet)
+# Prod: use the docker_compose_prod_go_mysql snippet (compose.prod.yaml)
+# Docs: docker compose --profile docs up   (Swagger UI, reads ./docs/${9:openapi.yaml})
+# Ref:  https://docs.docker.com/reference/compose-file/
+name: ${1:myapp}
+
+services:
+  web:
+    build:
+      context: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      APP_ENV: \${APP_ENV:-development}
+      PORT: 8080
+      DATABASE_URL: mysql://\${MYSQL_USER}:\${MYSQL_PASSWORD}@db:3306/\${MYSQL_DATABASE}
+      # go-sql-driver/mysql takes a DSN, not a URL:
+      MYSQL_DSN: \${MYSQL_USER}:\${MYSQL_PASSWORD}@tcp(db:3306)/\${MYSQL_DATABASE}?parseTime=true
+    ports:
+      - "127.0.0.1:\${APP_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+        restart: true
+    develop:
+      watch:
+        # Compiled language: rebuild the image on source changes (Go build cache is mounted)
+        - action: rebuild
+          path: .
+          ignore:
+            - bin/
+            - data/
+            - .git/
+    restart: unless-stopped
+
+  db:
+    # 9.7 is the current LTS. Use mysql:8.4 if a client still needs mysql_native_password.
+    # utf8mb4 / utf8mb4_0900_ai_ci are already the defaults.
+    image: mysql:9.7
+    environment:
+      MYSQL_DATABASE: \${MYSQL_DATABASE:?set MYSQL_DATABASE in .env}
+      MYSQL_USER: \${MYSQL_USER:?set MYSQL_USER in .env}
+      MYSQL_PASSWORD: \${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: \${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:\${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      # - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # TCP on 127.0.0.1 only answers once init is done (the init server skips networking)
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root --password=\\"\$\$MYSQL_ROOT_PASSWORD\\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+      start_interval: 2s
+    restart: unless-stopped
+
+  swagger:
+    # Swagger UI for the API spec. Start it with: docker compose --profile docs up
+    image: docker.swagger.io/swaggerapi/swagger-ui
+    profiles: [docs]
+    environment:
+      SWAGGER_JSON: /spec/$9
+      # Or load a live spec served by the app instead of the file:
+      # SWAGGER_JSON_URL: http://localhost:\${APP_PORT:-8080}/openapi.json
+      # BASE_URL: /docs
+    volumes:
+      - ./docs:/spec:ro
+    ports:
+      - "127.0.0.1:\${SWAGGER_PORT:-8081}:8080"
+    restart: unless-stopped
+
+volumes:
+  db_data:
+$0

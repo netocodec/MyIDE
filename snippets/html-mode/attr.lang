@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.lang - lang attribute
+# key: attr.lang
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+lang="${1:en}"

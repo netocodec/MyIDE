@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: baseline.shift - baseline-shift [new]
+# key: baseline.shift
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+baseline-shift: ${1:0};

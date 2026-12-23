@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline — Generic pipeline(task, model)
+# key: hf_pipeline
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    task="${2:$$(yas-choose-value '("text-generation" "text-classification" "token-classification" "question-answering" "summarization" "translation" "fill-mask" "zero-shot-classification" "feature-extraction" "image-classification" "object-detection" "image-segmentation" "depth-estimation" "image-to-text" "image-text-to-text" "automatic-speech-recognition" "audio-classification" "text-to-audio" "zero-shot-image-classification" "zero-shot-object-detection" "document-question-answering" "visual-question-answering" "mask-generation" "video-classification" "image-feature-extraction" "text2text-generation" "table-question-answering"))}",
+    model="${3:model-id}",
+    device_map="${4:auto}",
+    torch_dtype="${5:auto}",  # renamed to dtype= in recent versions
+)
+${6:result} = $1(${7:inputs})
+$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: scroll.padding-top - scroll-padding-top
+# key: scroll.padding-top
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+scroll-padding-top: ${1:1rem};

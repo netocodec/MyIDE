@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: scroll.padding-inline-start - scroll-padding-inline-start
+# key: scroll.padding-inline-start
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+scroll-padding-inline-start: ${1:1rem};

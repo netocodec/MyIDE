@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hf_auto_register — Register a custom config/model with Auto classes
+# key: hf_auto_register
+# group: huggingface.transformers.auto
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoConfig, AutoModel, PretrainedConfig, PreTrainedModel
+
+
+class ${1:MyConfig}(PretrainedConfig):
+    model_type = "${2:my-model}"
+
+    def __init__(self, hidden_size=${3:256}, **kwargs):
+        self.hidden_size = hidden_size
+        super().__init__(**kwargs)
+
+
+class ${4:MyModel}(PreTrainedModel):
+    config_class = $1
+
+    def __init__(self, config):
+        super().__init__(config)
+        ...
+
+
+AutoConfig.register("$2", $1)
+AutoModel.register($1, $4)
+# For Hub sharing with trust_remote_code:
+# $1.register_for_auto_class()
+# $4.register_for_auto_class("AutoModel")
+$0

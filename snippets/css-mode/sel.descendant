@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sel.descendant - .parent .child
+# key: sel.descendant
+# group: css selectors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:.parent} ${2:.child} {
+  $0
+}

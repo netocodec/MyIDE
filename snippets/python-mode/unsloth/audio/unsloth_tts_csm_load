@@ -1,0 +1,27 @@
+# -*- mode: snippet -*-
+# name: unsloth_tts_csm_load — load Sesame CSM-1B TTS with FastModel
+# key: unsloth_tts_csm_load
+# group: unsloth.audio
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from unsloth import FastModel
+from transformers import CsmForConditionalGeneration
+
+model, processor = FastModel.from_pretrained(
+    model_name="${1:unsloth/csm-1b}",
+    max_seq_length=${2:2048},
+    dtype=None,
+    auto_model=CsmForConditionalGeneration,
+    load_in_4bit=False,
+)
+model = FastModel.get_peft_model(
+    model,
+    r=${3:32},
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    lora_alpha=${4:32},
+    lora_dropout=0,
+    bias="none",
+    use_gradient_checkpointing="unsloth",
+    random_state=3407,
+)
+$0

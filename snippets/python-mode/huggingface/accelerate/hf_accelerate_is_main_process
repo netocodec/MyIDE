@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_is_main_process — main-process-only block / print
+# key: hf_accelerate_is_main_process
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+if ${1:accelerator}.is_main_process:
+    ${2:print("only on rank 0")}
+$1.print(${3:"printed once"})$0

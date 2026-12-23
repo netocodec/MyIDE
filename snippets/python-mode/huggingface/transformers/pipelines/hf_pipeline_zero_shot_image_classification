@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_zero_shot_image_classification — Zero-shot image classification pipeline (CLIP/SigLIP)
+# key: hf_pipeline_zero_shot_image_classification
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "zero-shot-image-classification",
+    model="${2:google/siglip-so400m-patch14-384}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+${4:preds} = $1(
+    "${5:image.jpg}",
+    candidate_labels=[${6:"a photo of a cat", "a photo of a dog"}],
+)
+print($4)
+$0

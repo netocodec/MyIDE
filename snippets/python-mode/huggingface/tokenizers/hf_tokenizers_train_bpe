@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_train_bpe — train a BPE tokenizer from scratch
+# key: hf_tokenizers_train_bpe
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from tokenizers import Tokenizer, normalizers, pre_tokenizers, decoders
+from tokenizers.models import BPE
+from tokenizers.trainers import BpeTrainer
+
+tokenizer = Tokenizer(BPE(unk_token="${1:[UNK]}"))
+tokenizer.normalizer = normalizers.Sequence([normalizers.NFD(), normalizers.StripAccents()])
+tokenizer.pre_tokenizer = pre_tokenizers.Whitespace()
+trainer = BpeTrainer(
+    vocab_size=${2:30000},
+    min_frequency=${3:2},
+    special_tokens=["$1", "${4:[CLS]}", "${5:[SEP]}", "${6:[PAD]}", "${7:[MASK]}"],
+)
+tokenizer.train(files=${8:["data.txt"]}, trainer=trainer)
+tokenizer.decoder = decoders.BPEDecoder()
+tokenizer.save("${9:tokenizer.json}")
+$0

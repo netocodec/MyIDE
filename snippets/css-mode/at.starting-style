@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: at.starting-style - @starting-style (entry animation) [new]
+# key: at.starting-style
+# group: at-rules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+@starting-style {
+  ${0:opacity: 0;}
+}

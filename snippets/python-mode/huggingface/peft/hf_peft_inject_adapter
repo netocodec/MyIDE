@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_peft_inject_adapter — inject LoRA into any torch model
+# key: hf_peft_inject_adapter
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import LoraConfig, inject_adapter_in_model
+
+${1:lora_config} = LoraConfig(r=${2:8}, lora_alpha=${3:16}, target_modules=${4:["linear"]})
+${5:model} = inject_adapter_in_model($1, ${6:model})$0

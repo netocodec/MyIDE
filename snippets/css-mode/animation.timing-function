@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: animation.timing-function - animation-timing-function
+# key: animation.timing-function
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+animation-timing-function: ${1:ease-out};

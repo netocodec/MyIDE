@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: sel.before - a::before
+# key: sel.before
+# group: css selectors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:a}::before {
+  content: "$3";
+  $0
+}

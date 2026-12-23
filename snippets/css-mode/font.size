@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: font.size - font-size
+# key: font.size
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+font-size: ${1:1rem};

@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: nav.intercept - client-side routing (Navigation API) [new]
+# key: nav.intercept
+# group: URL and navigation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+navigation.addEventListener("navigate", (event) => {
+  const url = new URL(event.destination.url);
+  if (!event.canIntercept || event.hashChange || event.downloadRequest !== null) return;
+  if (!url.pathname.startsWith("${1:/app/}")) return;
+  event.intercept({
+    async handler() {
+      await ${2:renderPage}(url.pathname);
+    },
+  });
+});

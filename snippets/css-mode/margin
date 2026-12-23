@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: margin - margin
+# key: margin
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*margin" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+margin: ${1:1rem};

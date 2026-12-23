@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_image_to_text — Image captioning (image-to-text) pipeline
+# key: hf_pipeline_image_to_text
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "image-to-text",
+    model="${2:Salesforce/blip-image-captioning-base}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+${4:caption} = $1("${5:image.jpg}", max_new_tokens=${6:50})
+print($4[0]["generated_text"])
+$0

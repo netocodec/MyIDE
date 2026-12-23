@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: dockerfile_healthcheck - HTTP HEALTHCHECK
+# key: dockerfile_healthcheck
+# group: dockerfile/blocks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+HEALTHCHECK --interval=${1:30s} --timeout=5s --start-period=${2:15s} --retries=3 \\
+  CMD ${3:wget -qO- http://127.0.0.1:8080/health || exit 1}
+$0

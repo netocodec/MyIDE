@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_collator_vision — Custom collator for image classification
+# key: hf_collator_vision
+# group: huggingface.transformers.collators
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+
+
+def ${1:collate_fn}(examples):
+    pixel_values = torch.stack([e["pixel_values"] for e in examples])
+    labels = torch.tensor([e["${2:label}"] for e in examples])
+    return {"pixel_values": pixel_values, "labels": labels}
+$0

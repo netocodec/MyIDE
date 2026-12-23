@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: audio.beep - beep with Web Audio
+# key: audio.beep
+# group: audio, video and speech
+# expand-env: ((yas-indent-line 'fixed))
+# --
+function beep({ frequency = ${1:440}, duration = ${2:0.2} } = {}) {
+  const context = new AudioContext();
+  const gain = new GainNode(context, { gain: 0.2 });
+  const oscillator = new OscillatorNode(context, { frequency });
+  oscillator.connect(gain).connect(context.destination);
+  gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + duration);
+  oscillator.start();
+  oscillator.stop(context.currentTime + duration);
+  oscillator.addEventListener("ended", () => context.close());
+}

@@ -1,0 +1,26 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_config_yaml — accelerate config YAML templates (string)
+# key: hf_accelerate_config_yaml
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:ACCELERATE_CONFIG} = """\
+compute_environment: LOCAL_MACHINE
+distributed_type: ${2:$$(yas-choose-value '("MULTI_GPU" "DEEPSPEED" "FSDP" "NO"))}
+mixed_precision: ${3:bf16}
+num_machines: ${4:1}
+num_processes: ${5:2}
+machine_rank: 0
+main_training_function: main
+gpu_ids: all
+# deepspeed_config:
+#   zero_stage: 3
+#   offload_optimizer_device: none
+#   zero3_init_flag: true
+# fsdp_config:
+#   fsdp_version: 2
+#   fsdp_auto_wrap_policy: TRANSFORMER_BASED_WRAP
+#   fsdp_state_dict_type: SHARDED_STATE_DICT
+"""
+with open("${6:accelerate_config.yaml}", "w") as f:
+    f.write($1)$0

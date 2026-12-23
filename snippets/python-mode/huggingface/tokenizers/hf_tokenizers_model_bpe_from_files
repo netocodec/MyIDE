@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_tokenizers_model_bpe_from_files — build a BPE model from existing vocab/merges
+# key: hf_tokenizers_model_bpe_from_files
+# group: huggingface.tokenizers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from tokenizers import Tokenizer
+from tokenizers.models import BPE
+
+${1:tokenizer} = Tokenizer(BPE.from_file("${2:vocab.json}", "${3:merges.txt}"${4:, unk_token="<unk>"}))
+$0

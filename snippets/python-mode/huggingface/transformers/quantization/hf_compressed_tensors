@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_compressed_tensors — Load compressed-tensors (llm-compressor) checkpoint
+# key: hf_compressed_tensors
+# group: huggingface.transformers.quantization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoModelForCausalLM
+
+# quantization_config is read from config.json (quant_method="compressed-tensors")
+${1:model} = AutoModelForCausalLM.from_pretrained(
+    "${2:nm-testing/Meta-Llama-3.1-8B-Instruct-FP8-hf}",
+    torch_dtype="auto",
+    device_map="auto",
+)
+$0

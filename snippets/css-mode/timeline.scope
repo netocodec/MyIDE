@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: timeline.scope - timeline-scope [new]
+# key: timeline.scope
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+timeline-scope: ${1:--scroller};

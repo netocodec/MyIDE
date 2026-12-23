@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: unsloth_gpt_oss_load — load gpt-oss (20B/120B) with Unsloth
+# key: unsloth_gpt_oss_load
+# group: unsloth.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from unsloth import FastLanguageModel
+import torch
+
+model, tokenizer = FastLanguageModel.from_pretrained(
+    model_name="${1:$$(yas-choose-value '("unsloth/gpt-oss-20b" "unsloth/gpt-oss-120b" "unsloth/gpt-oss-20b-unsloth-bnb-4bit"))}",
+    dtype=None,
+    max_seq_length=${2:4096},
+    load_in_4bit=${3:True},
+    full_finetuning=False,
+)
+$0

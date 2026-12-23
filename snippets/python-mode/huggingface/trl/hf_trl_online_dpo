@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_trl_online_dpo — OnlineDPOTrainer with judge or reward model
+# key: hf_trl_online_dpo
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import OnlineDPOConfig, OnlineDPOTrainer, PairRMJudge
+
+${1:trainer} = OnlineDPOTrainer(
+    model=${2:model},
+    judge=${3:PairRMJudge()},  # or reward_funcs=reward_model
+    args=OnlineDPOConfig(output_dir="${4:outputs/online-dpo}"),
+    processing_class=${5:tokenizer},
+    train_dataset=${6:prompt_dataset},
+)
+$1.train()$0

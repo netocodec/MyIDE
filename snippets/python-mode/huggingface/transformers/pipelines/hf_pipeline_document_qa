@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_document_qa — Document question answering pipeline (LayoutLM/Donut)
+# key: hf_pipeline_document_qa
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "document-question-answering",
+    model="${2:impira/layoutlm-document-qa}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+${4:answer} = $1(image="${5:invoice.png}", question="${6:What is the invoice number?}")
+print($4)
+$0

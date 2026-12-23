@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: obj.proxy - Proxy that reacts to changes
+# key: obj.proxy
+# group: objects, maps and sets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:state} = new Proxy(${2:{\}}, {
+  set(target, key, value, receiver) {
+    const changed = target[key] !== value;
+    const ok = Reflect.set(target, key, value, receiver);
+    if (changed) ${3:render}(key, value);
+    return ok;
+  },
+});

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: util.aspect - image that fills a fixed ratio
+# key: util.aspect
+# group: utilities
+# expand-env: ((yas-indent-line 'fixed))
+# --
+aspect-ratio: ${1:16 / 9};
+inline-size: 100%;
+object-fit: cover;

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: scroll.padding-right - scroll-padding-right
+# key: scroll.padding-right
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+scroll-padding-right: ${1:1rem};

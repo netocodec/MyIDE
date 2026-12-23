@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_trainer_custom_optimizer — Trainer with custom optimizer + scheduler
+# key: hf_trainer_custom_optimizer
+# group: huggingface.transformers.trainer
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import Trainer, get_cosine_schedule_with_warmup
+
+optimizer = torch.optim.AdamW(${1:model}.parameters(), lr=${2:2e-5}, weight_decay=${3:0.01})
+num_training_steps = ${4:1000}
+scheduler = get_cosine_schedule_with_warmup(optimizer, num_warmup_steps=${5:100}, num_training_steps=num_training_steps)
+
+${6:trainer} = Trainer(
+    model=$1,
+    args=${7:training_args},
+    train_dataset=${8:train_ds},
+    optimizers=(optimizer, scheduler),
+)
+$0

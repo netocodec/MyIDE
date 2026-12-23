@@ -1,0 +1,21 @@
+# -*- mode: snippet -*-
+# name: hf_trl_gkd — GKDTrainer (knowledge distillation)
+# key: hf_trl_gkd
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from trl import GKDConfig, GKDTrainer  # newer TRL: from trl.experimental.gkd import ...
+
+${1:trainer} = GKDTrainer(
+    model=${2:student_model},
+    teacher_model=${3:teacher_model},
+    args=GKDConfig(
+        output_dir="${4:outputs/gkd}",
+        lmbda=${5:0.5},  # fraction of on-policy student generations
+        beta=${6:0.5},   # generalized JSD interpolation
+        temperature=${7:0.9},
+    ),
+    processing_class=${8:tokenizer},
+    train_dataset=${9:dataset},  # conversational "messages"
+)
+$1.train()$0

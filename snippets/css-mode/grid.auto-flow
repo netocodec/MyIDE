@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: grid.auto-flow - grid-auto-flow
+# key: grid.auto-flow
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+grid-auto-flow: ${1:$$(yas-choose-value '("row" "column" "dense"))};

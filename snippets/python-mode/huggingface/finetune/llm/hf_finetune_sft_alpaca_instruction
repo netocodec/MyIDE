@@ -1,0 +1,66 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_sft_alpaca_instruction — Complete script: instruction tuning on Alpaca data with formatting_func
+# key: hf_finetune_sft_alpaca_instruction
+# group: huggingface.finetune.llm
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Instruction tuning on an Alpaca-style dataset (instruction / input / output)."""
+import torch
+from datasets import load_dataset
+from peft import LoraConfig
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from trl import SFTConfig, SFTTrainer
+
+MODEL_ID = "${1:meta-llama/Llama-3.2-1B}"
+DATASET_ID = "${2:yahma/alpaca-cleaned}"
+OUTPUT_DIR = "${3:outputs/alpaca-lora}"
+
+PROMPT = """Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.
+
+### Instruction:
+{}
+
+### Input:
+{}
+
+### Response:
+{}"""
+
+tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+if tokenizer.pad_token is None:
+    tokenizer.pad_token = tokenizer.eos_token
+
+def formatting_func(example):
+    # Called per example by SFTTrainer; must return a string
+    return PROMPT.format(example["instruction"], example["input"], example["output"]) + tokenizer.eos_token
+
+dataset = load_dataset(DATASET_ID, split="train").train_test_split(test_size=0.02, seed=42)
+model = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=torch.bfloat16, device_map="auto")
+
+args = SFTConfig(
+    output_dir=OUTPUT_DIR,
+    num_train_epochs=${4:3},
+    per_device_train_batch_size=8,
+    gradient_accumulation_steps=2,
+    learning_rate=${5:2e-4},
+    lr_scheduler_type="cosine",
+    warmup_ratio=0.03,
+    bf16=True,
+    max_length=${6:1024},
+    logging_steps=20,
+    eval_strategy="epoch",
+    save_strategy="epoch",
+    report_to="none",
+)
+trainer = SFTTrainer(
+    model=model,
+    args=args,
+    train_dataset=dataset["train"],
+    eval_dataset=dataset["test"],
+    processing_class=tokenizer,
+    formatting_func=formatting_func,
+    peft_config=LoraConfig(r=${7:16}, lora_alpha=${8:32}, target_modules="all-linear", task_type="CAUSAL_LM"),
+)
+trainer.train()
+trainer.save_model(OUTPUT_DIR)
+$0

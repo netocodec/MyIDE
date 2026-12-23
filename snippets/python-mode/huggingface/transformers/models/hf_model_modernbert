@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_model_modernbert — ModernBERT encoder (8k context)
+# key: hf_model_modernbert
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoTokenizer, AutoModelForSequenceClassification
+
+tokenizer = AutoTokenizer.from_pretrained("${1:answerdotai/ModernBERT-base}")
+${2:model} = AutoModelForSequenceClassification.from_pretrained("$1", num_labels=${3:2}, attn_implementation="${4:sdpa}")
+$0

@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_api — instantiate HfApi client
+# key: hf_api
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import HfApi
+
+${1:api} = HfApi(${2:token=os.environ.get("HF_TOKEN")})
+$0

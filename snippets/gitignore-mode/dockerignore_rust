@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: dockerignore_rust - .dockerignore for rust
+# key: dockerignore_rust
+# group: dockerignore
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# .dockerignore - rust
+# VCS, editors, Docker files
+.git
+.gitignore
+**/.DS_Store
+**/*~
+**/#*#
+.idea
+.vscode
+Dockerfile*
+compose*.y*ml
+docker-compose*.y*ml
+.dockerignore
+
+# Secrets and local data
+.env
+.env.*
+!.env.example
+secrets/
+data/
+*.db
+*.sqlite3
+*.log
+
+# rust
+target
+**/*.rs.bk
+$1$0

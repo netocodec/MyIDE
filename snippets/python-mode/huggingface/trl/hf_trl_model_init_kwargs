@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_trl_model_init_kwargs — pass model kwargs through trainer config
+# key: hf_trl_model_init_kwargs
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:training_args}.model_init_kwargs = dict(
+    torch_dtype="${2:bfloat16}",
+    attn_implementation="${3:$$(yas-choose-value '("sdpa" "flash_attention_2" "eager" "kernels-community/vllm-flash-attn3"))}",
+    device_map=${4:None},
+)$0

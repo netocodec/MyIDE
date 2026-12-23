@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: input.image - image submit button
+# key: input.image
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<input type="image" src="${1:send.png}" alt="${2:Send}" width="${3:48}" height="${4:48}" />

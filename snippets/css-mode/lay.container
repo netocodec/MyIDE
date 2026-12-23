@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: lay.container - container query setup
+# key: lay.container
+# group: layout
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:.card-wrapper} {
+  container: ${2:card} / inline-size;
+}
+
+@container $2 (inline-size > ${3:30rem}) {
+  $0
+}

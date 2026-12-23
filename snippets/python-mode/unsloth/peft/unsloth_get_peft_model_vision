@@ -1,0 +1,22 @@
+# -*- mode: snippet -*-
+# name: unsloth_get_peft_model_vision — FastVisionModel.get_peft_model with layer selection
+# key: unsloth_get_peft_model_vision
+# group: unsloth.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+model = FastVisionModel.get_peft_model(
+    model,
+    finetune_vision_layers=${1:True},
+    finetune_language_layers=${2:True},
+    finetune_attention_modules=${3:True},
+    finetune_mlp_modules=${4:True},
+    r=${5:16},
+    lora_alpha=${6:16},
+    lora_dropout=0,
+    bias="none",
+    random_state=${7:3407},
+    use_rslora=False,
+    loftq_config=None,
+    # target_modules="all-linear",
+)
+$0

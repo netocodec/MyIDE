@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: gap - gap
+# key: gap
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*gap" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+gap: ${1:1rem};

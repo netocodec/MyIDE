@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.conic-gradient - conic-gradient()
+# key: fn.conic-gradient
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+conic-gradient(from ${1:0deg}, ${2:red, yellow, lime, aqua, blue, magenta, red})

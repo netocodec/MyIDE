@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_grpo_reward_funcs — Reward functions for TRL GRPOTrainer (format, correctness, length)
+# key: hf_finetune_grpo_reward_funcs
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import re
+
+# Signature: reward_func(prompts, completions, **kwargs) -> list[float]
+# Extra dataset columns (e.g. "answer") arrive as kwargs. Conversational completions are
+# lists of messages: completion[0]["content"].
+
+def _text(c):
+    return c[0]["content"] if isinstance(c, list) else c
+
+def format_reward(completions, **kwargs):
+    """1.0 if the completion matches <think>...</think><answer>...</answer>."""
+    pattern = r"^<think>.*?</think>\s*<answer>.*?</answer>\s*\Z"
+    return [1.0 if re.match(pattern, _text(c), re.DOTALL) else 0.0 for c in completions]
+
+def correctness_reward(completions, ${1:answer}, **kwargs):
+    """2.0 if the extracted answer equals the ground truth."""
+    rewards = []
+    for c, gt in zip(completions, $1):
+        m = re.search(r"<answer>(.*?)</answer>", _text(c), re.DOTALL)
+        rewards.append(2.0 if m and m.group(1).strip() == str(gt).strip() else 0.0)
+    return rewards
+
+def length_penalty(completions, **kwargs):
+    """Mild penalty for overly long completions."""
+    return [-0.001 * max(0, len(_text(c)) - ${2:1000}) for c in completions]
+
+reward_funcs = [format_reward, correctness_reward, length_penalty]
+$0

@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: arr.foreach - forEach
+# key: arr.foreach
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:items}.forEach((${2:item}, index) => {
+  $0
+});

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: transition.timing-function - transition-timing-function
+# key: transition.timing-function
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+transition-timing-function: ${1:ease-out};

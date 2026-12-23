@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: fn.iife - immediately invoked function
+# key: fn.iife
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+(() => {
+  $0
+})();

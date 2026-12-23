@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.sort-string - sorted copy by text, locale aware
+# key: arr.sort-string
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:sorted} = ${2:items}.toSorted((a, b) => a.${3:name}.localeCompare(b.$3));

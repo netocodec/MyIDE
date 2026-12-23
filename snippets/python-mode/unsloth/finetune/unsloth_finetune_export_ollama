@@ -1,0 +1,59 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_export_ollama — end-to-end: fine-tune with Ollama template, export GGUF, run in Ollama
+# key: unsloth_finetune_export_ollama
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Unsloth -> Ollama: train with a custom chat template, export GGUF + Modelfile, run locally."""
+from unsloth import FastLanguageModel, is_bfloat16_supported, to_sharegpt, standardize_sharegpt, apply_chat_template
+import subprocess
+from datasets import load_dataset
+from trl import SFTTrainer, SFTConfig
+
+model, tokenizer = FastLanguageModel.from_pretrained(model_name="${1:unsloth/Llama-3.2-3B-Instruct-bnb-4bit}", max_seq_length=${2:2048}, load_in_4bit=True)
+model = FastLanguageModel.get_peft_model(
+    model, r=16, lora_alpha=16, lora_dropout=0, bias="none", use_gradient_checkpointing="unsloth", random_state=3407,
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+)
+
+dataset = load_dataset("${3:vicgalle/alpaca-gpt4}", split="train")
+dataset = to_sharegpt(
+    dataset,
+    merged_prompt="{instruction}[[\nYour input is:\n{input}]]",
+    output_column_name="output",
+    conversation_extension=${4:3},
+)
+dataset = standardize_sharegpt(dataset)
+
+chat_template = """Below are some instructions that describe some tasks. Write responses that appropriately complete each request.
+
+### Instruction:
+{INPUT}
+
+### Response:
+{OUTPUT}"""
+dataset = apply_chat_template(dataset, tokenizer=tokenizer, chat_template=chat_template)
+
+trainer = SFTTrainer(
+    model=model,
+    processing_class=tokenizer,
+    train_dataset=dataset,
+    args=SFTConfig(
+        dataset_text_field="text", per_device_train_batch_size=2, gradient_accumulation_steps=4, warmup_steps=5,
+        max_steps=${5:60}, learning_rate=2e-4, logging_steps=1, optim="adamw_8bit", weight_decay=0.01,
+        lr_scheduler_type="linear", seed=3407, output_dir="outputs", report_to="none",
+        fp16=not is_bfloat16_supported(), bf16=is_bfloat16_supported(),
+    ),
+)
+trainer.train()
+
+OUT_DIR = "${6:model}"
+model.save_pretrained_gguf(OUT_DIR, tokenizer, quantization_method="${7:$$(yas-choose-value '("q4_k_m" "q5_k_m" "q8_0" "f16" "bf16" "q2_k" "q3_k_m" "q4_0" "q6_k"))}")
+with open(f"{OUT_DIR}/Modelfile", "w") as f:
+    f.write(tokenizer._ollama_modelfile)
+print(tokenizer._ollama_modelfile)
+
+# requires Ollama installed: curl -fsSL https://ollama.com/install.sh | sh  (run "ollama serve" first)
+subprocess.run(["ollama", "create", "${8:unsloth_model}", "-f", f"./{OUT_DIR}/Modelfile"], check=True)
+# ollama run $8
+$0

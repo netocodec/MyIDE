@@ -1,0 +1,31 @@
+# -*- mode: snippet -*-
+# name: hf_inference_tools — chat completion with tool/function calling
+# key: hf_inference_tools
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import InferenceClient
+
+client = InferenceClient(provider="${1:auto}")
+tools = [
+    dict(
+        type="function",
+        function=dict(
+            name="${2:get_weather}",
+            description="${3:Get the current weather for a city}",
+            parameters=dict(
+                type="object",
+                properties=dict(${4:city}=dict(type="string")),
+                required=["$4"],
+            ),
+        ),
+    )
+]
+response = client.chat_completion(
+    model="${5:Qwen/Qwen2.5-72B-Instruct}",
+    messages=[dict(role="user", content="${6:What's the weather in Paris?}")],
+    tools=tools,
+    tool_choice="auto",
+)
+print(response.choices[0].message.tool_calls)
+$0

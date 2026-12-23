@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: opacity - opacity
+# key: opacity
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*opacity" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+opacity: ${1:0.5};

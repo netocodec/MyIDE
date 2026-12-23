@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: transform.style - transform-style
+# key: transform.style
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+transform-style: ${1:$$(yas-choose-value '("flat" "preserve-3d"))};

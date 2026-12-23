@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fill.rule - fill-rule
+# key: fill.rule
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+fill-rule: ${1:$$(yas-choose-value '("nonzero" "evenodd"))};

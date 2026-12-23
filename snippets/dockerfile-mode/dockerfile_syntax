@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: dockerfile_syntax - syntax directive (latest Dockerfile frontend)
+# key: dockerfile_syntax
+# group: dockerfile/blocks
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# syntax=docker/dockerfile:1
+$0

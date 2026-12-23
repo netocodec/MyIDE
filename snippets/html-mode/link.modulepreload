@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: link.modulepreload - preload JS module
+# key: link.modulepreload
+# group: meta and link
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<link rel="modulepreload" href="${1:/app.js}" />

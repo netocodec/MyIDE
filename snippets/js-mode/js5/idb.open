@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: idb.open - open IndexedDB
+# key: idb.open
+# group: storage
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const openDb = () =>
+  new Promise((resolve, reject) => {
+    const request = indexedDB.open("${1:app}", ${2:1});
+    request.onupgradeneeded = () => {
+      const store = request.result.createObjectStore("${3:items}", { keyPath: "id", autoIncrement: true });
+      store.createIndex("${4:name}", "$4");
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });

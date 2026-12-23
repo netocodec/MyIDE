@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: text.box-edge - text-box-edge [new]
+# key: text.box-edge
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+text-box-edge: ${1:cap alphabetic};

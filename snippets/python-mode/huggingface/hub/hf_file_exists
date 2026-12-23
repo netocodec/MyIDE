@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_file_exists — check whether a repo / file exists
+# key: hf_file_exists
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import file_exists, repo_exists
+
+repo_exists("${1:username/repo_name}")
+file_exists("$1", "${2:model.safetensors}")
+$0

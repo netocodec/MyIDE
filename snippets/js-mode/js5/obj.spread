@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: obj.spread - merge objects
+# key: obj.spread
+# group: objects, maps and sets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:merged} = { ...${2:defaults}, ...${3:options} };

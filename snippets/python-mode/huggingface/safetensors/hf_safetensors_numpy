@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_safetensors_numpy — save/load numpy arrays
+# key: hf_safetensors_numpy
+# group: huggingface.safetensors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import numpy as np
+from safetensors.numpy import save_file, load_file
+
+save_file(dict(${1:array}=np.zeros((${2:2, 2}))), "${3:arrays.safetensors}")
+${4:arrays} = load_file("$3")
+$0

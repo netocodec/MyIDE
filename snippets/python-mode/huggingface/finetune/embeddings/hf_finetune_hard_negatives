@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_hard_negatives — Mine hard negatives for (anchor, positive) pairs with sentence-transformers
+# key: hf_finetune_hard_negatives
+# group: huggingface.finetune.embeddings
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers.util import mine_hard_negatives
+
+triplets = mine_hard_negatives(
+    ${1:dataset},                    # columns: anchor, positive
+    ${2:model},                      # SentenceTransformer used to retrieve candidates
+    num_negatives=${3:1},
+    range_min=10,                    # skip the top-10 most similar (likely false negatives)
+    range_max=100,
+    sampling_strategy="random",
+    output_format="triplet",         # anchor, positive, negative
+    batch_size=128,
+    use_faiss=False,
+)
+$0

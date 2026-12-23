@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_st_encode — encode sentences
+# key: hf_st_encode
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:embeddings} = ${2:model}.encode(
+    ${3:sentences},
+    batch_size=${4:32},
+    show_progress_bar=${5:True},
+    convert_to_tensor=${6:False},
+    normalize_embeddings=${7:True},
+    precision="${8:$$(yas-choose-value '("float32" "int8" "uint8" "binary" "ubinary"))}",
+)
+print($1.shape)$0

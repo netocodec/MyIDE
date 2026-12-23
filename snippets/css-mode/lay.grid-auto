@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: lay.grid-auto - responsive grid without media queries
+# key: lay.grid-auto
+# group: layout
+# expand-env: ((yas-indent-line 'fixed))
+# --
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(min(100%, ${1:16rem}), 1fr));
+gap: ${2:1rem};

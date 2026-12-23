@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: contain.intrinsic-height - contain-intrinsic-height
+# key: contain.intrinsic-height
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+contain-intrinsic-height: ${1:auto 300px};

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: border - border
+# key: border
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*border" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+border: ${1:1px solid currentColor};

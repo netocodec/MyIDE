@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bg.position-y - background-position-y
+# key: bg.position-y
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+background-position-y: ${1:center};

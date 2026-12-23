@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: clip.image - copy a PNG image
+# key: clip.image
+# group: device
+# expand-env: ((yas-indent-line 'fixed))
+# --
+await navigator.clipboard.write([new ClipboardItem({ "image/png": ${1:blob} })]);

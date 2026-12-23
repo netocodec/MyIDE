@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: map.weak - WeakMap for private data per object
+# key: map.weak
+# group: objects, maps and sets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:metadata} = new WeakMap();
+$1.set(${2:element}, { ${3:clicks}: 0 });

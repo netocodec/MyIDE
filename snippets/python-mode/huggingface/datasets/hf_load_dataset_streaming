@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_load_dataset_streaming — stream a large dataset (IterableDataset)
+# key: hf_load_dataset_streaming
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import load_dataset
+
+${1:dataset} = load_dataset("${2:HuggingFaceFW/fineweb}", ${3:name="${4:sample-10BT}", }split="${5:train}", streaming=True)
+for ${6:example} in $1.take(${7:5}):
+    print($6)
+$0

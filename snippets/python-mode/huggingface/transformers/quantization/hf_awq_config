@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_awq_config — AwqConfig: load AWQ model (fused modules)
+# key: hf_awq_config
+# group: huggingface.transformers.quantization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoModelForCausalLM, AwqConfig
+
+quantization_config = AwqConfig(
+    bits=4,
+    fuse_max_seq_len=${1:512},
+    do_fuse=${2:True},
+)
+${3:model} = AutoModelForCausalLM.from_pretrained(
+    "${4:TheBloke/Mistral-7B-Instruct-v0.2-AWQ}",
+    quantization_config=quantization_config,
+    device_map="auto",
+)
+$0

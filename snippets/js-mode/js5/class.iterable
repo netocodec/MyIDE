@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: class.iterable - iterable class
+# key: class.iterable
+# group: classes and modules
+# expand-env: ((yas-indent-line 'fixed))
+# --
+class ${1:Collection} {
+  #items = [];
+
+  add(item) {
+    this.#items.push(item);
+    return this;
+  }
+
+  *[Symbol.iterator]() {
+    yield* this.#items;
+  }
+}

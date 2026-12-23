@@ -1,0 +1,34 @@
+# -*- mode: snippet -*-
+# name: unsloth_unsloth_trainer — UnslothTrainer + UnslothTrainingArguments (embedding LR)
+# key: unsloth_unsloth_trainer
+# group: unsloth.training
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from unsloth import UnslothTrainer, UnslothTrainingArguments, is_bfloat16_supported
+
+trainer = UnslothTrainer(
+    model=model,
+    tokenizer=tokenizer,
+    train_dataset=${1:dataset},
+    dataset_text_field="text",
+    max_seq_length=${2:2048},
+    dataset_num_proc=2,
+    args=UnslothTrainingArguments(
+        per_device_train_batch_size=${3:2},
+        gradient_accumulation_steps=${4:8},
+        warmup_ratio=${5:0.1},
+        num_train_epochs=${6:1},
+        learning_rate=${7:5e-5},
+        embedding_learning_rate=${8:5e-6},   # 2-10x smaller LR for embed_tokens / lm_head
+        logging_steps=1,
+        optim="adamw_8bit",
+        weight_decay=0.0,
+        lr_scheduler_type="cosine",
+        seed=3407,
+        fp16=not is_bfloat16_supported(),
+        bf16=is_bfloat16_supported(),
+        output_dir="${9:outputs}",
+        report_to="none",
+    ),
+)
+$0

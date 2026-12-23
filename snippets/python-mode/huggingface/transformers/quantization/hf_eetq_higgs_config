@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_eetq_higgs_config — Other quantizers: EETQ / HIGGS / BitNet / SpQR / VPTQ
+# key: hf_eetq_higgs_config
+# group: huggingface.transformers.quantization
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoModelForCausalLM, ${1:$$(yas-choose-value '("EetqConfig" "HiggsConfig" "BitNetQuantConfig" "SpQRConfig" "VptqConfig" "AqlmConfig" "FbgemmFp8Config"))}
+
+quantization_config = $1(${2})
+${3:model} = AutoModelForCausalLM.from_pretrained("${4:model-id}", device_map="auto", quantization_config=quantization_config)
+$0

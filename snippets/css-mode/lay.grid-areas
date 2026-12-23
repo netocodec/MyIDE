@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: lay.grid-areas - named grid areas
+# key: lay.grid-areas
+# group: layout
+# expand-env: ((yas-indent-line 'fixed))
+# --
+display: grid;
+grid-template:
+  "header header" auto
+  "sidebar main" 1fr
+  "footer footer" auto
+  / ${1:16rem} 1fr;
+min-block-size: 100dvh;

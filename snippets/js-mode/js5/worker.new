@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: worker.new - start a module worker
+# key: worker.new
+# group: workers and tabs
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const worker = new Worker(new URL("${1:./worker.js}", import.meta.url), { type: "module" });
+worker.addEventListener("message", ({ data }) => {
+  $0
+});
+worker.addEventListener("error", (event) => console.error(event.message));
+worker.postMessage(${2:payload});

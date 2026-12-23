@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: list.style - list-style
+# key: list.style
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+list-style: ${1:none};

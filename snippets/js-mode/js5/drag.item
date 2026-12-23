@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: drag.item - draggable item and drop target
+# key: drag.item
+# group: events
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:item}.draggable = true;
+$1.addEventListener("dragstart", (event) => {
+  event.dataTransfer.setData("text/plain", $1.id);
+  event.dataTransfer.effectAllowed = "move";
+});
+${2:column}.addEventListener("dragover", (event) => event.preventDefault());
+$2.addEventListener("drop", (event) => {
+  event.preventDefault();
+  const dragged = document.getElementById(event.dataTransfer.getData("text/plain"));
+  if (dragged) $2.append(dragged);
+});

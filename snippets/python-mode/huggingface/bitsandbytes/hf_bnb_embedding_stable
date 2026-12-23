@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: hf_bnb_embedding_stable — StableEmbedding for 8-bit optim
+# key: hf_bnb_embedding_stable
+# group: huggingface.bitsandbytes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import bitsandbytes as bnb
+
+${1:embedding} = bnb.nn.StableEmbedding(${2:vocab_size}, ${3:hidden_size})$0

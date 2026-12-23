@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: unsloth_reward_custom — GRPO reward function template
+# key: unsloth_reward_custom
+# group: unsloth.rl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def ${1:my}_reward_func(prompts, completions, **kwargs) -> list[float]:
+    """kwargs holds every extra dataset column (e.g. answer=...)."""
+    responses = [c[0]["content"] if isinstance(c, list) else c for c in completions]
+    rewards = []
+    for prompt, response in zip(prompts, responses):
+        score = 0.0
+        ${2:# score the response}
+        rewards.append(score)
+    return rewards
+$0

@@ -1,0 +1,25 @@
+# -*- mode: snippet -*-
+# name: hf_image_transforms_torchvision — Image augmentation with torchvision + image processor stats
+# key: hf_image_transforms_torchvision
+# group: huggingface.transformers.processors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from torchvision.transforms import Compose, Normalize, RandomResizedCrop, RandomHorizontalFlip, ToTensor, Resize, CenterCrop
+
+normalize = Normalize(mean=${1:image_processor}.image_mean, std=$1.image_std)
+size = $1.size["shortest_edge"] if "shortest_edge" in $1.size else ($1.size["height"], $1.size["width"])
+train_transforms = Compose([RandomResizedCrop(size), RandomHorizontalFlip(), ToTensor(), normalize])
+val_transforms = Compose([Resize(size), CenterCrop(size), ToTensor(), normalize])
+
+
+def preprocess_train(batch):
+    batch["pixel_values"] = [train_transforms(img.convert("RGB")) for img in batch["${2:image}"]]
+    return batch
+
+
+def preprocess_val(batch):
+    batch["pixel_values"] = [val_transforms(img.convert("RGB")) for img in batch["$2"]]
+    return batch
+
+# ds["train"].set_transform(preprocess_train); ds["validation"].set_transform(preprocess_val)
+$0

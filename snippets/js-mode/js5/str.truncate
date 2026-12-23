@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: str.truncate - truncate with ellipsis
+# key: str.truncate
+# group: strings, numbers, dates and Intl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const truncate = (text, max = ${1:100}) => (text.length > max ? \`\${text.slice(0, max - 1)}…\` : text);

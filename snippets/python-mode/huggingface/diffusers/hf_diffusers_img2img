@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_img2img — image-to-image
+# key: hf_diffusers_img2img
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from diffusers import AutoPipelineForImage2Image
+from diffusers.utils import load_image, make_image_grid
+
+${1:pipe} = AutoPipelineForImage2Image.from_pretrained("${2:stabilityai/stable-diffusion-xl-refiner-1.0}", torch_dtype=torch.float16).to("cuda")
+init_image = load_image("${3:https://example.com/input.png}").resize((${4:1024}, ${5:1024}))
+${6:image} = $1(prompt="${7:a fantasy landscape}", image=init_image, strength=${8:0.6}, guidance_scale=${9:7.5}).images[0]
+make_image_grid([init_image, $6], rows=1, cols=2)$0

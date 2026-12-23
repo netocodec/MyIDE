@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.exportparts - exportparts attribute
+# key: attr.exportparts
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+exportparts="${1:label}"

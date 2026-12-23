@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: justify.content - justify-content
+# key: justify.content
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+justify-content: ${1:$$(yas-choose-value '("normal" "left" "right" "space-between" "space-around" "space-evenly" "stretch" "center" "start" "end" "flex-start" "flex-end"))};

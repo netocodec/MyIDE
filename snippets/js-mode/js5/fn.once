@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: fn.once - run only once
+# key: fn.once
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+function once(fn) {
+  let called = false;
+  let result;
+  return function (...args) {
+    if (!called) {
+      called = true;
+      result = fn.apply(this, args);
+    }
+    return result;
+  };
+}

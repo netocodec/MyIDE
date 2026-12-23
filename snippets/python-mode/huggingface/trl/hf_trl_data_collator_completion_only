@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_trl_data_collator_completion_only — legacy DataCollatorForCompletionOnlyLM
+# key: hf_trl_data_collator_completion_only
+# group: huggingface.trl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# Legacy (removed in recent TRL). Prefer SFTConfig(completion_only_loss=True / assistant_only_loss=True).
+from trl import DataCollatorForCompletionOnlyLM
+
+${1:collator} = DataCollatorForCompletionOnlyLM(
+    response_template="${2:### Response:}",
+    instruction_template=${3:None},
+    tokenizer=${4:tokenizer},
+)$0

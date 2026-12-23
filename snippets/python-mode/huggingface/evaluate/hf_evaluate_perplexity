@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_evaluate_perplexity — perplexity of texts under a causal LM
+# key: hf_evaluate_perplexity
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import evaluate
+
+perplexity = evaluate.load("perplexity", module_type="metric")
+${1:results} = perplexity.compute(model_id="${2:gpt2}", predictions=${3:texts}, batch_size=${4:8}, add_start_token=${5:True})
+print($1["mean_perplexity"])
+$0

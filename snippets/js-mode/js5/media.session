@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: media.session - lock screen and media key controls
+# key: media.session
+# group: audio, video and speech
+# expand-env: ((yas-indent-line 'fixed))
+# --
+navigator.mediaSession.metadata = new MediaMetadata({
+  title: "${1:Title}",
+  artist: "${2:Artist}",
+  artwork: [{ src: "${3:/cover.png}", sizes: "512x512", type: "image/png" }],
+});
+navigator.mediaSession.setActionHandler("play", () => ${4:player}.play());
+navigator.mediaSession.setActionHandler("pause", () => $4.pause());

@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_diffusers_pipeline — DiffusionPipeline.from_pretrained + generate
+# key: hf_diffusers_pipeline
+# group: huggingface.diffusers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from diffusers import DiffusionPipeline
+
+${1:pipe} = DiffusionPipeline.from_pretrained(
+    "${2:stabilityai/stable-diffusion-xl-base-1.0}",
+    torch_dtype=torch.${3:float16},
+    use_safetensors=True,
+    variant=${4:"fp16"},
+).to("${5:cuda}")
+${6:image} = $1("${7:an astronaut riding a horse on mars}").images[0]
+$6.save("${8:out.png}")$0

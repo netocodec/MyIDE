@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: column.width - column-width
+# key: column.width
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+column-width: ${1:16rem};

@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_prepare_peft — Prepare (k-bit) model and wrap with LoRA adapters
+# key: hf_finetune_prepare_peft
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import get_peft_model, prepare_model_for_kbit_training
+
+# Only for quantized (4/8-bit) models: casts norms to fp32, enables input grads + grad checkpointing
+model = prepare_model_for_kbit_training(
+    model,
+    use_gradient_checkpointing=${1:True},
+    gradient_checkpointing_kwargs={"use_reentrant": False},
+)
+model = get_peft_model(model, ${2:lora_config})
+model.print_trainable_parameters()
+# NOTE: with SFTTrainer you can instead pass peft_config=lora_config and skip get_peft_model
+$0

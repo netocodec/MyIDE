@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_st_cross_encoder_trainer — CrossEncoderTrainer (component)
+# key: hf_st_cross_encoder_trainer
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers.cross_encoder import CrossEncoder, CrossEncoderTrainer, CrossEncoderTrainingArguments
+from sentence_transformers.cross_encoder.losses import ${1:$$(yas-choose-value '("BinaryCrossEntropyLoss" "CachedMultipleNegativesRankingLoss" "LambdaLoss" "ListNetLoss" "MSELoss"))}
+
+${2:model} = CrossEncoder("${3:answerdotai/ModernBERT-base}", num_labels=1)
+${4:trainer} = CrossEncoderTrainer(
+    model=$2,
+    args=CrossEncoderTrainingArguments(output_dir="${5:outputs/reranker}", num_train_epochs=1, per_device_train_batch_size=${6:32}, bf16=True),
+    train_dataset=${7:train_dataset},
+    loss=$1($2),
+)
+$4.train()$0

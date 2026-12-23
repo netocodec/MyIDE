@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.destructure - array destructuring
+# key: arr.destructure
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const [${1:first}, ...${2:rest}] = ${3:items};

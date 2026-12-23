@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bg.size - background-size
+# key: bg.size
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+background-size: ${1:cover};

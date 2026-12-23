@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: hf_inference_chat_stream — streaming chat completion
+# key: hf_inference_chat_stream
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import InferenceClient
+
+client = InferenceClient(provider="${1:auto}")
+for chunk in client.chat_completion(
+    model="${2:meta-llama/Llama-3.1-8B-Instruct}",
+    messages=[dict(role="user", content="${3:Tell me a story}")],
+    max_tokens=${4:512},
+    stream=True,
+):
+    print(chunk.choices[0].delta.content or "", end="", flush=True)
+$0

@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_from_pandas — create a Dataset from a pandas DataFrame
+# key: hf_dataset_from_pandas
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from datasets import Dataset
+
+${1:dataset} = Dataset.from_pandas(${2:df}, preserve_index=${3:False})
+$0

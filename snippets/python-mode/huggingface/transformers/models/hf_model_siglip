@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_model_siglip — SigLIP / SigLIP2 zero-shot classification
+# key: hf_model_siglip
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from PIL import Image
+from transformers import AutoModel, AutoProcessor
+
+${1:model} = AutoModel.from_pretrained("${2:google/siglip2-base-patch16-224}")
+processor = AutoProcessor.from_pretrained("$2")
+texts = [${3:"a photo of 2 cats", "a photo of a dog"}]
+inputs = processor(text=texts, images=Image.open("${4:image.jpg}"), padding="max_length", max_length=64, return_tensors="pt")
+with torch.no_grad():
+    outputs = $1(**inputs)
+probs = torch.sigmoid(outputs.logits_per_image)
+print(dict(zip(texts, probs[0].tolist())))
+$0

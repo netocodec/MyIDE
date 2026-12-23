@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: unsloth_generate_streamer — streamed generation with TextStreamer
+# key: unsloth_generate_streamer
+# group: unsloth.inference
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import TextStreamer
+
+FastLanguageModel.for_inference(model)
+messages = [{"role": "user", "content": "${1:Write a haiku about GPUs.}"}]
+inputs = tokenizer.apply_chat_template(
+    messages, tokenize=True, add_generation_prompt=True, return_tensors="pt", return_dict=True
+).to("cuda")
+text_streamer = TextStreamer(tokenizer, skip_prompt=True)
+_ = model.generate(**inputs, streamer=text_streamer, max_new_tokens=${2:256}, temperature=${3:0.7}, top_p=${4:0.8}, use_cache=True)
+$0

@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: mar.block-start - margin-block-start
+# key: mar.block-start
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+margin-block-start: ${1:1rem};

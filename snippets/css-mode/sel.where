@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: sel.where - a:where(h1, h2, h3)
+# key: sel.where
+# group: css selectors
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:a}:where(${2:h1, h2, h3}) {
+  $0
+}

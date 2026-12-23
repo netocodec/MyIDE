@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: ev.on - addEventListener
+# key: ev.on
+# group: events
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:element}.addEventListener("${2:click}", (event) => {
+  $0
+});

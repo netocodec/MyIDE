@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bor.inline-style - border-inline-style
+# key: bor.inline-style
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+border-inline-style: ${1:$$(yas-choose-value '("none" "hidden" "dotted" "dashed" "solid" "double" "groove" "ridge" "inset" "outset"))};

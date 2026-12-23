@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_peft_lora_config_seq_cls — LoraConfig for sequence classification
+# key: hf_peft_lora_config_seq_cls
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import LoraConfig, TaskType
+
+${1:lora_config} = LoraConfig(
+    task_type=TaskType.SEQ_CLS,
+    r=${2:8},
+    lora_alpha=${3:16},
+    lora_dropout=${4:0.1},
+    target_modules=${5:["query", "value"]},
+    modules_to_save=${6:["classifier"]},  # train the new head fully
+)$0

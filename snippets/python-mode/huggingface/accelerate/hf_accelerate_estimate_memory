@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_estimate_memory — estimate model memory (comment + API)
+# key: hf_accelerate_estimate_memory
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# CLI: accelerate estimate-memory ${1:meta-llama/Llama-3.1-8B} --library_name transformers --dtypes float32 bfloat16 int4
+from accelerate.utils import calculate_maximum_sizes
+
+total_size, (largest_layer, names) = calculate_maximum_sizes(${2:model})
+print(f"total: {total_size / 2**30:.2f} GiB, largest layer: {largest_layer / 2**30:.2f} GiB")$0

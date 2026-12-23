@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: hf_peft_unload — remove adapter layers, return base
+# key: hf_peft_unload
+# group: huggingface.peft
+# --
+${1:base_model} = ${2:model}.unload()$0

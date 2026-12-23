@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: str.replace - replaceAll
+# key: str.replace
+# group: strings, numbers, dates and Intl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:result} = ${2:text}.replaceAll("${3:from}", "${4:to}");

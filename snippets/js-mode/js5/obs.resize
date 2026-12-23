@@ -1,0 +1,11 @@
+# -*- mode: snippet -*-
+# name: obs.resize - element size changes
+# key: obs.resize
+# group: observers and performance
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const observer = new ResizeObserver(([entry]) => {
+  const { inlineSize: width, blockSize: height } = entry.contentBoxSize[0];
+  $0
+});
+observer.observe(${1:element});

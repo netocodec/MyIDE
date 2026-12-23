@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_peft_lora_config_rslora — LoraConfig with rank-stabilized LoRA
+# key: hf_peft_lora_config_rslora
+# group: huggingface.peft
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from peft import LoraConfig
+
+${1:lora_config} = LoraConfig(
+    r=${2:64},
+    lora_alpha=${3:16},
+    use_rslora=True,  # scales by lora_alpha / sqrt(r)
+    target_modules=${4:"all-linear"},
+    task_type="${5:CAUSAL_LM}",
+)$0

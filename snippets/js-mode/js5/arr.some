@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: arr.some - some
+# key: arr.some
+# group: arrays
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:hasAny} = ${2:items}.some((${3:item}) => ${4:item.active});

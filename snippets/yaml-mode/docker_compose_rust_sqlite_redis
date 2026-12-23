@@ -1,0 +1,85 @@
+# -*- mode: snippet -*-
+# name: docker_compose_rust_sqlite_redis - Rust + SQLite + Redis
+# key: docker_compose_rust_sqlite_redis
+# group: docker compose
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# compose.yaml - Rust + SQLite + Redis
+# Dev:  docker compose up --build --watch   (needs a .env file and the matching dockerfile_* snippet)
+# Prod: docker compose up -d --build
+# Docs: docker compose --profile docs up   (Swagger UI, reads ./docs/${9:openapi.yaml})
+# Ref:  https://docs.docker.com/reference/compose-file/
+name: ${1:myapp}
+
+services:
+  web:
+    build:
+      context: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      RUST_LOG: \${RUST_LOG:-info}
+      PORT: 8080
+      SQLITE_PATH: /app/data/\${SQLITE_DB:-app.db}
+      # sqlx: mode=rwc creates the file if it does not exist
+      DATABASE_URL: sqlite:///app/data/\${SQLITE_DB:-app.db}?mode=rwc
+      REDIS_URL: redis://:\${REDIS_PASSWORD}@cache:6379/0
+    ports:
+      - "127.0.0.1:\${APP_PORT:-8080}:8080"
+    volumes:
+      - db_data:/app/data
+    depends_on:
+      cache:
+        condition: service_healthy
+        restart: true
+    develop:
+      watch:
+        # Compiled language: rebuild the image on source changes (cargo cache is mounted)
+        - action: rebuild
+          path: .
+          ignore:
+            - target/
+            - data/
+            - .git/
+    restart: unless-stopped
+
+  cache:
+    image: redis:8-alpine
+    # Password comes from the environment, so it is not stored in the container's command
+    command: ["sh", "-c", "exec redis-server --appendonly yes --requirepass \\"\$\$REDIS_PASSWORD\\""]
+    environment:
+      REDIS_PASSWORD: \${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}
+      REDISCLI_AUTH: \${REDIS_PASSWORD}
+    ports:
+      - "127.0.0.1:\${REDIS_PORT:-6379}:6379"
+    volumes:
+      - cache_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -q PONG"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+      start_interval: 1s
+    restart: unless-stopped
+
+  swagger:
+    # Swagger UI for the API spec. Start it with: docker compose --profile docs up
+    image: docker.swagger.io/swaggerapi/swagger-ui
+    profiles: [docs]
+    environment:
+      SWAGGER_JSON: /spec/$9
+      # Or load a live spec served by the app instead of the file:
+      # SWAGGER_JSON_URL: http://localhost:\${APP_PORT:-8080}/openapi.json
+      # BASE_URL: /docs
+    volumes:
+      - ./docs:/spec:ro
+    ports:
+      - "127.0.0.1:\${SWAGGER_PORT:-8081}:8080"
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  cache_data:
+$0

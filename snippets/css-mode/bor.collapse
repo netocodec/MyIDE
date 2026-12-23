@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: bor.collapse - border-collapse
+# key: bor.collapse
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+border-collapse: ${1:$$(yas-choose-value '("separate" "collapse"))};

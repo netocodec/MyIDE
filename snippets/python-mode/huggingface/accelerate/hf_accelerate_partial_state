@@ -1,0 +1,10 @@
+# -*- mode: snippet -*-
+# name: hf_accelerate_partial_state — PartialState / process info
+# key: hf_accelerate_partial_state
+# group: huggingface.accelerate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from accelerate import PartialState
+
+${1:state} = PartialState()
+print($1.process_index, $1.local_process_index, $1.num_processes, $1.device, $1.is_main_process)$0

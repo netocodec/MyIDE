@@ -1,0 +1,24 @@
+# -*- mode: snippet -*-
+# name: unsloth_reward_xmlcount — GRPO reward: partial credit per XML tag
+# key: unsloth_reward_xmlcount
+# group: unsloth.rl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def count_xml(text: str) -> float:
+    count = 0.0
+    if text.count("<reasoning>\n") == 1:
+        count += 0.125
+    if text.count("\n</reasoning>\n") == 1:
+        count += 0.125
+    if text.count("\n<answer>\n") == 1:
+        count += 0.125
+        count -= len(text.split("\n</answer>\n")[-1]) * 0.001
+    if text.count("\n</answer>") == 1:
+        count += 0.125
+        count -= (len(text.split("\n</answer>")[-1]) - 1) * 0.001
+    return count
+
+
+def xmlcount_reward_func(completions, **kwargs) -> list[float]:
+    return [count_xml(c[0]["content"]) for c in completions]
+$0

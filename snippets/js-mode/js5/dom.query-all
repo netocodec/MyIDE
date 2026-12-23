@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: dom.query-all - querySelectorAll loop
+# key: dom.query-all
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+for (const ${1:element} of document.querySelectorAll("${2:.selector}")) {
+  $0
+}

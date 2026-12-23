@@ -1,0 +1,20 @@
+# -*- mode: snippet -*-
+# name: hf_pipeline_text_classification — Text classification / sentiment pipeline
+# key: hf_pipeline_text_classification
+# group: huggingface.transformers.pipelines
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import pipeline
+
+${1:pipe} = pipeline(
+    "text-classification",
+    model="${2:distilbert/distilbert-base-uncased-finetuned-sst-2-english}",
+    device_map="${3:$$(yas-choose-value '("auto" "cuda" "cpu" "mps"))}",
+)
+${4:results} = $1(
+    ["${5:I love this!}", "${6:This is terrible.}"],
+    top_k=${7:None},  # None = all labels
+    truncation=True,
+)
+print($4)
+$0

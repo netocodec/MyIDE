@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: hf_model_rtdetr — RT-DETR / RT-DETRv2 real-time detection
+# key: hf_model_rtdetr
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from PIL import Image
+from transformers import AutoImageProcessor, AutoModelForObjectDetection
+
+processor = AutoImageProcessor.from_pretrained("${1:PekingU/rtdetr_v2_r18vd}")
+${2:model} = AutoModelForObjectDetection.from_pretrained("$1")
+image = Image.open("${3:image.jpg}")
+inputs = processor(images=image, return_tensors="pt")
+with torch.no_grad():
+    outputs = $2(**inputs)
+results = processor.post_process_object_detection(outputs, target_sizes=torch.tensor([(image.height, image.width)]), threshold=${4:0.5})
+$0

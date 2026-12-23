@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: hf_st_import — sentence-transformers imports
+# key: hf_st_import
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers import SentenceTransformer, CrossEncoder, SparseEncoder, util
+from sentence_transformers import SentenceTransformerTrainer, SentenceTransformerTrainingArguments, losses, evaluation$0

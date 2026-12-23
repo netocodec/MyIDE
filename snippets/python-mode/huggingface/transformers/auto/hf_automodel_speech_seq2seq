@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_automodel_speech_seq2seq — AutoModelForSpeechSeq2Seq (Whisper) + processor
+# key: hf_automodel_speech_seq2seq
+# group: huggingface.transformers.auto
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import torch
+from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor
+
+${1:model_id} = "${2:openai/whisper-large-v3-turbo}"
+processor = AutoProcessor.from_pretrained($1)
+model = AutoModelForSpeechSeq2Seq.from_pretrained($1, torch_dtype=torch.float16, device_map="auto", low_cpu_mem_usage=True)
+
+# ${3:audio_array}: 1D float numpy array sampled at processor.feature_extractor.sampling_rate (16 kHz)
+inputs = processor($3, sampling_rate=16000, return_tensors="pt").to(model.device, torch.float16)
+with torch.no_grad():
+    ids = model.generate(**inputs, language="${4:en}", task="${5:transcribe}", max_new_tokens=${6:440})
+print(processor.batch_decode(ids, skip_special_tokens=True)[0])
+$0

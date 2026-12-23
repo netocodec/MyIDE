@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: fn.rotate - rotate()
+# key: fn.rotate
+# group: functions
+# expand-env: ((yas-indent-line 'fixed))
+# --
+rotate(${1:45deg})

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: offset - offset
+# key: offset
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*offset" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+offset: ${1:path("M0 0L100 100")};

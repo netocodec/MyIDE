@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_generate_beam_search — Beam search decoding
+# key: hf_generate_beam_search
+# group: huggingface.transformers.generation
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:out} = ${2:model}.generate(
+    **${3:inputs},
+    max_new_tokens=${4:128},
+    num_beams=${5:5},
+    num_return_sequences=${6:3},
+    early_stopping=True,
+    no_repeat_ngram_size=${7:3},
+    length_penalty=${8:1.0},
+)
+$0

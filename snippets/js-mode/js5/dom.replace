@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: dom.replace - replace all children
+# key: dom.replace
+# group: DOM
+# expand-env: ((yas-indent-line 'fixed))
+# --
+${1:list}.replaceChildren(...${2:nodes});

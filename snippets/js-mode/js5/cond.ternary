@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: cond.ternary - ternary
+# key: cond.ternary
+# group: control flow
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:result} = ${2:condition} ? ${3:yes} : ${4:no};

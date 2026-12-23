@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: cache.add - Cache Storage
+# key: cache.add
+# group: storage
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const cache = await caches.open("${1:v1}");
+await cache.addAll([${2:"/", "/style.css"}]);
+const cached = await caches.match("${3:/style.css}");

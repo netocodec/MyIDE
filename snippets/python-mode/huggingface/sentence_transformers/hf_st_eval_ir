@@ -1,0 +1,19 @@
+# -*- mode: snippet -*-
+# name: hf_st_eval_ir — InformationRetrievalEvaluator
+# key: hf_st_eval_ir
+# group: huggingface.sentence_transformers
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from sentence_transformers.evaluation import InformationRetrievalEvaluator
+
+# queries: dict qid->text, corpus: dict docid->text, relevant_docs: dict qid->set(docids)
+${1:evaluator} = InformationRetrievalEvaluator(
+    queries=${2:queries},
+    corpus=${3:corpus},
+    relevant_docs=${4:relevant_docs},
+    name="${5:ir-eval}",
+    mrr_at_k=[10], ndcg_at_k=[10], accuracy_at_k=[1, 5, 10],
+    truncate_dim=${6:None},
+)
+results = $1(${7:model})
+print(results[$1.primary_metric])$0

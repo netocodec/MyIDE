@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: area - image map area
+# key: area
+# group: elements
+# condition: (not (looking-back "<[^<>]*" (max (point-min) (- (point) 300))))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<area shape="${1:rect}" coords="${2:0,0,50,50}" href="${3:#}" alt="${4:Description}" />

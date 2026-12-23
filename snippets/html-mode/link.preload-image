@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: link.preload-image - preload hero image
+# key: link.preload-image
+# group: meta and link
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<link rel="preload" href="${1:/hero.avif}" as="image" fetchpriority="high" />

@@ -1,0 +1,15 @@
+# -*- mode: snippet -*-
+# name: hf_dataset_apply_chat_template — render chat messages to text with tokenizer chat template
+# key: hf_dataset_apply_chat_template
+# group: huggingface.datasets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+def apply_template(example):
+    example["${1:text}"] = tokenizer.apply_chat_template(
+        example["${2:messages}"], tokenize=False, add_generation_prompt=${3:False}
+    )
+    return example
+
+
+${4:dataset} = $4.map(apply_template)
+$0

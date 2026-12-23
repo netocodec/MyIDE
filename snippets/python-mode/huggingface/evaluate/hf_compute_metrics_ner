@@ -1,0 +1,32 @@
+# -*- mode: snippet -*-
+# name: hf_compute_metrics_ner — compute_metrics for Trainer (token classification)
+# key: hf_compute_metrics_ner
+# group: huggingface.evaluate
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import numpy as np
+import evaluate
+
+seqeval = evaluate.load("seqeval")
+label_list = ${1:label_names}
+
+
+def compute_metrics(eval_pred):
+    logits, labels = eval_pred
+    predictions = np.argmax(logits, axis=-1)
+    true_predictions = [
+        [label_list[p] for p, l in zip(pred, lab) if l != -100]
+        for pred, lab in zip(predictions, labels)
+    ]
+    true_labels = [
+        [label_list[l] for p, l in zip(pred, lab) if l != -100]
+        for pred, lab in zip(predictions, labels)
+    ]
+    results = seqeval.compute(predictions=true_predictions, references=true_labels)
+    return dict(
+        precision=results["overall_precision"],
+        recall=results["overall_recall"],
+        f1=results["overall_f1"],
+        accuracy=results["overall_accuracy"],
+    )
+$0

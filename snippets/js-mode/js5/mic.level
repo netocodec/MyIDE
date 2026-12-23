@@ -1,0 +1,17 @@
+# -*- mode: snippet -*-
+# name: mic.level - live microphone volume (0 to 1)
+# key: mic.level
+# group: microphone, camera and screen
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const context = new AudioContext();
+const analyser = new AnalyserNode(context, { fftSize: 1024 });
+context.createMediaStreamSource(${1:stream}).connect(analyser);
+const samples = new Float32Array(analyser.fftSize);
+function readLevel() {
+  analyser.getFloatTimeDomainData(samples);
+  const rms = Math.sqrt(samples.reduce((sum, value) => sum + value * value, 0) / samples.length);
+  ${2:onLevel}(Math.min(1, rms));
+  requestAnimationFrame(readLevel);
+}
+readLevel();

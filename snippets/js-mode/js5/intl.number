@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: intl.number - compact number (1.2K)
+# key: intl.number
+# group: strings, numbers, dates and Intl
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const ${1:compact} = new Intl.NumberFormat(${2:undefined}, { notation: "compact" }).format(${3:value});

@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: input.month - month (plain text field in desktop Firefox and Safari)
+# key: input.month
+# group: form fields
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<label for="${1:month}">${2:Month}</label>
+<input type="month" id="$1" name="$1" placeholder="YYYY-MM" pattern="[0-9]{4}-[0-9]{2}" />

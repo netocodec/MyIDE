@@ -1,0 +1,16 @@
+# -*- mode: snippet -*-
+# name: hf_model_musicgen — MusicGen text-to-music
+# key: hf_model_musicgen
+# group: huggingface.transformers.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import scipy
+from transformers import AutoProcessor, MusicgenForConditionalGeneration
+
+processor = AutoProcessor.from_pretrained("${1:facebook/musicgen-small}")
+${2:model} = MusicgenForConditionalGeneration.from_pretrained("$1")
+inputs = processor(text=[${3:"80s pop track with bassy drums and synth"}], padding=True, return_tensors="pt")
+audio_values = $2.generate(**inputs, max_new_tokens=${4:256}, do_sample=True, guidance_scale=${5:3})
+sampling_rate = $2.config.audio_encoder.sampling_rate
+scipy.io.wavfile.write("${6:musicgen_out.wav}", rate=sampling_rate, data=audio_values[0, 0].numpy())
+$0

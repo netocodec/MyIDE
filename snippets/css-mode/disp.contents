@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: disp.contents - display: contents
+# key: disp.contents
+# group: display values
+# expand-env: ((yas-indent-line 'fixed))
+# --
+display: contents;

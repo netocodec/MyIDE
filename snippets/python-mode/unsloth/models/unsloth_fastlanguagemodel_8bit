@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: unsloth_fastlanguagemodel_8bit — load model in 8-bit
+# key: unsloth_fastlanguagemodel_8bit
+# group: unsloth.models
+# expand-env: ((yas-indent-line 'fixed))
+# --
+model, tokenizer = FastLanguageModel.from_pretrained(
+    model_name="${1:unsloth/Meta-Llama-3.1-8B-Instruct}",
+    max_seq_length=${2:2048},
+    load_in_4bit=False,
+    load_in_8bit=True,
+)
+$0

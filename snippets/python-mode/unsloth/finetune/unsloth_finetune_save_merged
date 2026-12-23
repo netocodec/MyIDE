@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_save_merged — step 13: save merged model
+# key: unsloth_finetune_save_merged
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# ---- Step 13: merge LoRA into the base and save ----
+model.save_pretrained_merged("${1:model_merged}", tokenizer, save_method="${2:$$(yas-choose-value '("merged_16bit" "merged_4bit" "lora"))}")
+$0

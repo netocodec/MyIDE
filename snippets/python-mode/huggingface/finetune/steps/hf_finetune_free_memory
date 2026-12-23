@@ -1,0 +1,14 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_free_memory — Free GPU memory between experiments
+# key: hf_finetune_free_memory
+# group: huggingface.finetune.steps
+# expand-env: ((yas-indent-line 'fixed))
+# --
+import gc
+import torch
+
+del ${1:model, trainer}
+gc.collect()
+torch.cuda.empty_cache()
+torch.cuda.reset_peak_memory_stats()
+$0

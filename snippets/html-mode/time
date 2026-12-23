@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: time - date or time
+# key: time
+# group: elements
+# condition: (not (looking-back "<[^<>]*" (max (point-min) (- (point) 300))))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<time datetime="${1:2026-01-31}">${2:January 31, 2026}</time>

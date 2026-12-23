@@ -1,0 +1,12 @@
+# -*- mode: snippet -*-
+# name: hf_create_pull_request — open a PR / discussion on a repo
+# key: hf_create_pull_request
+# group: huggingface.hub
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from huggingface_hub import HfApi
+
+api = HfApi()
+${1:pr} = api.create_pull_request(repo_id="${2:username/repo_name}", title="${3:Update model card}", description="${4:...}")
+${5:api.create_discussion(repo_id="$2", title="${6:Question}", description="${7:...}")}
+$0

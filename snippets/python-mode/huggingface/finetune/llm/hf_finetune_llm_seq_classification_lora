@@ -1,0 +1,61 @@
+# -*- mode: snippet -*-
+# name: hf_finetune_llm_seq_classification_lora — Complete script: decoder LLM (Llama/Qwen) as sequence classifier with LoRA
+# key: hf_finetune_llm_seq_classification_lora
+# group: huggingface.finetune.llm
+# expand-env: ((yas-indent-line 'fixed))
+# --
+"""Use a decoder-only LLM for classification via AutoModelForSequenceClassification + LoRA."""
+import numpy as np
+import torch
+import evaluate
+from datasets import load_dataset
+from peft import LoraConfig, get_peft_model, TaskType
+from transformers import (
+    AutoModelForSequenceClassification, AutoTokenizer, DataCollatorWithPadding,
+    Trainer, TrainingArguments,
+)
+
+MODEL_ID = "${1:Qwen/Qwen2.5-0.5B}"
+DATASET_ID = "${2:imdb}"
+TEXT_COL, LABEL_COL = "${3:text}", "${4:label}"
+NUM_LABELS = ${5:2}
+OUTPUT_DIR = "${6:outputs/llm-cls-lora}"
+
+tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+if tokenizer.pad_token is None:
+    tokenizer.pad_token = tokenizer.eos_token
+
+dataset = load_dataset(DATASET_ID)
+tokenized = dataset.map(
+    lambda b: tokenizer(b[TEXT_COL], truncation=True, max_length=${7:512}),
+    batched=True,
+    remove_columns=[c for c in dataset["train"].column_names if c != LABEL_COL],
+).rename_column(LABEL_COL, "labels")
+
+model = AutoModelForSequenceClassification.from_pretrained(MODEL_ID, num_labels=NUM_LABELS, dtype=torch.bfloat16)
+model.config.pad_token_id = tokenizer.pad_token_id   # needed to find the last non-pad token
+model = get_peft_model(model, LoraConfig(
+    task_type=TaskType.SEQ_CLS, r=${8:16}, lora_alpha=32, lora_dropout=0.05, target_modules="all-linear",
+))  # the "score" head is automatically trained fully (modules_to_save)
+model.print_trainable_parameters()
+
+acc = evaluate.load("accuracy")
+def compute_metrics(p):
+    return acc.compute(predictions=np.argmax(p.predictions, -1), references=p.label_ids)
+
+trainer = Trainer(
+    model=model,
+    args=TrainingArguments(
+        output_dir=OUTPUT_DIR, num_train_epochs=1, learning_rate=${9:1e-4},
+        per_device_train_batch_size=8, per_device_eval_batch_size=16, gradient_accumulation_steps=2,
+        bf16=True, eval_strategy="epoch", save_strategy="epoch", logging_steps=20, report_to="none",
+    ),
+    train_dataset=tokenized["train"],
+    eval_dataset=tokenized["test"],
+    processing_class=tokenizer,
+    data_collator=DataCollatorWithPadding(tokenizer),
+    compute_metrics=compute_metrics,
+)
+trainer.train()
+trainer.save_model(OUTPUT_DIR)
+$0

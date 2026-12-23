@@ -1,0 +1,39 @@
+# -*- mode: snippet -*-
+# name: dockerignore_node - .dockerignore for node
+# key: dockerignore_node
+# group: dockerignore
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# .dockerignore - node
+# VCS, editors, Docker files
+.git
+.gitignore
+**/.DS_Store
+**/*~
+**/#*#
+.idea
+.vscode
+Dockerfile*
+compose*.y*ml
+docker-compose*.y*ml
+.dockerignore
+
+# Secrets and local data
+.env
+.env.*
+!.env.example
+secrets/
+data/
+*.db
+*.sqlite3
+*.log
+
+# node
+node_modules
+**/node_modules
+dist
+build
+coverage
+.npm
+npm-debug.log*
+$1$0

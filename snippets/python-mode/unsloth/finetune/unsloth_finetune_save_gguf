@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: unsloth_finetune_save_gguf — step 14: export GGUF
+# key: unsloth_finetune_save_gguf
+# group: unsloth.finetune
+# expand-env: ((yas-indent-line 'fixed))
+# --
+# ---- Step 14: GGUF for llama.cpp / Ollama / LM Studio ----
+model.save_pretrained_gguf("${1:model_gguf}", tokenizer, quantization_method="${2:$$(yas-choose-value '("q4_k_m" "q5_k_m" "q8_0" "f16" "bf16" "q2_k" "q3_k_m" "q4_0" "q6_k"))}")
+$0

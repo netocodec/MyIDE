@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: transition.delay - transition-delay
+# key: transition.delay
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+transition-delay: ${1:100ms};

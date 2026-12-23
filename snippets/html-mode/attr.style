@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: attr.style - style attribute
+# key: attr.style
+# group: global attributes
+# expand-env: ((yas-indent-line 'fixed))
+# --
+style="${1:color: red}"

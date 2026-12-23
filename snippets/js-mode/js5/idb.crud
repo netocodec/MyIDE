@@ -1,0 +1,18 @@
+# -*- mode: snippet -*-
+# name: idb.crud - IndexedDB put / get / getAll / delete
+# key: idb.crud
+# group: storage
+# expand-env: ((yas-indent-line 'fixed))
+# --
+const run = (db, mode, action) =>
+  new Promise((resolve, reject) => {
+    const tx = db.transaction("${1:items}", mode);
+    const request = action(tx.objectStore("$1"));
+    tx.oncomplete = () => resolve(request.result);
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error);
+  });
+const putItem = (db, item) => run(db, "readwrite", (store) => store.put(item));
+const getItem = (db, id) => run(db, "readonly", (store) => store.get(id));
+const getAllItems = (db) => run(db, "readonly", (store) => store.getAll());
+const deleteItem = (db, id) => run(db, "readwrite", (store) => store.delete(id));

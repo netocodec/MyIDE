@@ -1,0 +1,6 @@
+# -*- mode: snippet -*-
+# name: hf_peft_print_trainable_parameters — print trainable params
+# key: hf_peft_print_trainable_parameters
+# group: huggingface.peft
+# --
+${1:model}.print_trainable_parameters()$0

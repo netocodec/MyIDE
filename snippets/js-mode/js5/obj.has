@@ -1,0 +1,9 @@
+# -*- mode: snippet -*-
+# name: obj.has - own property check
+# key: obj.has
+# group: objects, maps and sets
+# expand-env: ((yas-indent-line 'fixed))
+# --
+if (Object.hasOwn(${1:object}, "${2:key}")) {
+  $0
+}

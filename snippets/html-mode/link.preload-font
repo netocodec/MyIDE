@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: link.preload-font - preload font
+# key: link.preload-font
+# group: meta and link
+# expand-env: ((yas-indent-line 'fixed))
+# --
+<link rel="preload" href="${1:/fonts/inter.woff2}" as="font" type="font/woff2" crossorigin />

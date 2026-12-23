@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: scroll.snap-stop - scroll-snap-stop
+# key: scroll.snap-stop
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+scroll-snap-stop: ${1:$$(yas-choose-value '("normal" "always"))};

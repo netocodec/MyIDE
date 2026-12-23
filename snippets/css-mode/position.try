@@ -1,0 +1,7 @@
+# -*- mode: snippet -*-
+# name: position.try - position-try [new]
+# key: position.try
+# group: css properties
+# expand-env: ((yas-indent-line 'fixed))
+# --
+position-try: ${1:flip-block};

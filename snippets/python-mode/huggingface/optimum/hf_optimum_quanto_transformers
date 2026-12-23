@@ -1,0 +1,13 @@
+# -*- mode: snippet -*-
+# name: hf_optimum_quanto_transformers — QuantoConfig in transformers
+# key: hf_optimum_quanto_transformers
+# group: huggingface.optimum
+# expand-env: ((yas-indent-line 'fixed))
+# --
+from transformers import AutoModelForCausalLM, QuantoConfig
+
+${1:model} = AutoModelForCausalLM.from_pretrained(
+    "${2:model-id}",
+    quantization_config=QuantoConfig(weights="${3:$$(yas-choose-value '("int8" "int4" "int2" "float8"))}"),
+    device_map="auto",
+)$0

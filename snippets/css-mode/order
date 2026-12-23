@@ -1,0 +1,8 @@
+# -*- mode: snippet -*-
+# name: order - order
+# key: order
+# group: css properties
+# condition: (looking-back "\\(?:^\\|[;{}]\\)[ \t]*order" (line-beginning-position))
+# expand-env: ((yas-indent-line 'fixed))
+# --
+order: ${1:1};
