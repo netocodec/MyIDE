@@ -176,7 +176,7 @@
 (setq +dashboard-functions '(+dashboard-widget-banner my-dashboard-banner))
 
 (setq +dashboard-anchor '(center . center))
-(setq frame-title-format "MyIDE V4.0-26")
+(setq frame-title-format "MyIDE V12.0-26")
 
 ;; Docker configuration
 
