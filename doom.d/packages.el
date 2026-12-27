@@ -75,3 +75,4 @@
 (package! doom-modeline)
 (package! apheleia)
 (package! exec-path-from-shell)
+(package! dap-mode)

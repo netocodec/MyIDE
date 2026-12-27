@@ -180,7 +180,7 @@
 
 ;; Docker configuration
 
-(use-package docker
+(use-package! docker
   :ensure t
   :bind ("C-c d" . docker))
 
@@ -299,7 +299,7 @@
 
 ;; Configure Elfeed with org mode
 
-(use-package elfeed-org
+(use-package! elfeed-org
   :ensure t
   :after elfeed
   :config
@@ -594,12 +594,22 @@
       :foreground "#616e88")))
 
 ;;; ------------------------------------------------------
-;; Company completion
+;; Company completion + LSP Integration
 ;;; ------------------------------------------------------
 (after! company
   (setq company-idle-delay 0.2
-        company-minimum-prefix-length 2
-        company-tooltip-limit 10))
+        company-tooltip-limit 10
+        company-minimum-prefix-length 1
+        company-tooltip-align-annotations t
+        company-selection-wrap-around t
+        company-show-quick-access t))
+
+(after! lsp-mode
+  (setq lsp-idle-delay 0.5
+        lsp-enable-snippet t
+        lsp-signature-auto-activate t
+        lsp-headerline-breadcrumb-enable t
+        lsp-completion-provider :capf))
 
 (setq-default abbrev-mode nil)
 
@@ -816,3 +826,237 @@
          :desc "Clock out"     "o" #'org-supertask-clock-out
          :desc "Clock report"  "r" #'org-supertask-clock-report
          :desc "Add a file"    "f" #'org-supertask-add-file)))
+
+;;; ------------------------------------------------------
+;; Projectile task runner
+;; Namespace: SPC m
+;;; ------------------------------------------------------
+
+(map! :leader
+      :prefix ("m" . "MyIDE")
+
+      ;; Project
+      :prefix ("mp" . "Project")
+      "p" #'projectile-switch-project
+      "f" #'projectile-find-file
+      "x" #'projectile-run-task
+      "c" #'projectile-compile-project
+      "t" #'projectile-test-project
+
+      ;; Run
+      :prefix ("mr" . "Run")
+      "r" #'compile
+      "R" #'recompile
+
+      ;; Diagnostics
+      :prefix ("me" . "Errors")
+      "n" #'flycheck-next-error
+      "p" #'flycheck-previous-error
+      "l" #'flycheck-list-errors
+
+      ;; Search
+      :prefix ("ms" . "Search")
+      "s" #'consult-ripgrep
+      "f" #'projectile-find-file
+      "d" #'xref-find-definitions
+      "r" #'xref-find-references
+      "y" #'consult-lsp-symbols
+
+      ;; Browser
+      :prefix ("mb" . "Browser")
+      "e" #'eww
+      "u" #'browse-url
+
+      ;; Terminal
+      :prefix ("mt" . "Terminal")
+      "t" #'vterm
+
+      ;; Git
+      :prefix ("mg" . "Git")
+      "g" #'magit-status
+
+      ;; Language
+      :prefix ("ml" . "Language")
+      "s" #'lsp
+      "r" #'lsp-workspace-restart
+      "d" #'lsp-describe-session
+      "h" #'lsp-describe-thing-at-point)
+
+
+
+;;; ------------------------------------------------------
+;; Brave Incognito Search
+;;; ------------------------------------------------------
+
+(defcustom myide-brave-command "brave-browser"
+  "Executable used to launch Brave."
+  :type 'string
+  :group 'external)
+
+(defun myide-brave-incognito-search (query)
+  "Search QUERY in a new Brave Incognito window."
+  (interactive "sPrivate search: ")
+  (unless (executable-find myide-brave-command)
+    (user-error "Brave executable not found: %s"
+                myide-brave-command))
+  (let ((url
+         (concat "https://www.google.com/search?q="
+                 (url-hexify-string query))))
+    (start-process
+     "myide-brave-incognito"
+     nil
+     myide-brave-command
+     "--incognito"
+     "--new-window"
+     url)))
+
+(defun myide-brave-incognito-url ()
+  "Open a URL in a new Brave Incognito window."
+  (interactive)
+  (let ((url (read-string "Private URL: " "https://")))
+    (unless (executable-find myide-brave-command)
+      (user-error "Brave executable not found"))
+    (start-process
+     "myide-brave-incognito"
+     nil
+     myide-brave-command
+     "--incognito"
+     "--new-window"
+     url)))
+
+(map! :leader
+      :prefix ("mb" . "Browser")
+      :desc "Private Brave search"
+      "i" #'myide-brave-incognito-search
+      :desc "Private Brave URL"
+      "I" #'myide-brave-incognito-url)
+
+
+;;; ---------------------------------------------------------
+;; Central debugging configuration
+;; Backend: DAP Mode
+;; Languages: Python, JavaScript/TypeScript, Rust, Go, PHP, Java.
+;;; ---------------------------------------------------------
+
+;;; ---------------------------------------------------------
+;; 1. General DAP configuration
+;;; ---------------------------------------------------------
+
+(use-package! dap-mode
+  :defer t
+  :config
+  (require 'dap-python)
+  (require 'dap-node)
+  (require 'dap-dlv-go)
+  (require 'dap-lldb)
+  (require 'dap-php)
+  (require 'dap-java)
+
+  (setq dap-python-debugger 'debugpy)
+  ;; Use DAP's standard debugging interface.
+  (setq dap-auto-configure-features
+        '(sessions locals controls))
+
+  (dap-mode 1)
+  ;; Preserve debug session output.
+  (setq dap-print-io nil)
+  ;; Avoid intrusive mouse tooltips by default.
+  (dap-tooltip-mode -1)
+  (dap-ui-mode 1))
+
+;;; ---------------------------------------------------------
+;; MyIDE debugger keybindings
+;;; ---------------------------------------------------------
+
+(map! :leader
+      (:prefix ("d" . "Debugger")
+
+       :desc "Start debugging"
+       "d" #'dap-debug
+
+       :desc "Debug last configuration"
+       "l" #'dap-debug-last
+
+       :desc "Debug recent configuration"
+       "r" #'dap-debug-recent
+
+       :desc "Edit debug configuration"
+       "e" #'dap-debug-edit-template
+
+       :desc "Toggle breakpoint"
+       "b" #'dap-breakpoint-toggle
+
+       :desc "Conditional breakpoint"
+       "B" #'dap-breakpoint-condition
+
+       :desc "Continue"
+       "c" #'dap-continue
+
+       :desc "Step over"
+       "n" #'dap-next
+
+       :desc "Step into"
+       "i" #'dap-step-in
+
+       :desc "Step out"
+       "o" #'dap-step-out
+
+       :desc "Disconnect"
+       "q" #'dap-disconnect
+
+       :desc "Inspect expression"
+       "v" #'dap-eval-thing-at-point
+
+       :desc "Evaluate expression"
+       "E" #'dap-eval
+
+       :desc "Show locals"
+       "L" #'dap-ui-locals
+
+       :desc "Show breakpoints"
+       "B" #'dap-ui-breakpoints
+
+       :desc "Show sessions"
+       "S" #'dap-ui-sessions
+
+       :desc "Show expressions"
+       "W" #'dap-ui-expressions
+
+       :desc "Open debug REPL"
+       "R" #'dap-ui-repl))
+
+
+
+;;; ------------------------------------------------------------
+;; Password Manager
+;;; ------------------------------------------------------------
+
+(map! :leader
+      :prefix ("m P" . "Password Manager")
+
+      :desc "List password entries"
+      "l" #'password-store-list
+
+      :desc "Insert password entry"
+      "i" #'password-store-insert
+
+      :desc "Search password entries"
+      "s" #'password-store-search
+
+      :desc "Copy password"
+      "c" #'password-store-copy
+
+      :desc "Edit password entry"
+      "e" #'password-store-edit
+
+      :desc "Create password entry"
+      "n" #'password-store-generate
+
+      :desc "Delete password entry"
+      "d" #'password-store-remove
+
+      :desc "Generate password"
+      "g" #'password-store-generate
+
+      :desc "Rename password entry"
+      "r" #'password-store-rename)
