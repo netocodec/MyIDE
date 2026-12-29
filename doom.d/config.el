@@ -317,6 +317,9 @@
       :desc "Emmet Expand"
       "e" #'emmet-expand-line)
 
+(use-package! emmet-mode
+  :bind (("C-c e" . emmet-expand-line)))
+
 ;;; ------------------------------------------------------
 ;;; Replace RegEXP or String
 ;;; ------------------------------------------------------
@@ -610,8 +613,6 @@
         lsp-signature-auto-activate t
         lsp-headerline-breadcrumb-enable t
         lsp-completion-provider :capf))
-
-(setq-default abbrev-mode nil)
 
 ;;; ------------------------------------------------------
 ;; Centaur Tabs
