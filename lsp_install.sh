@@ -150,6 +150,42 @@ for cmd in "${commands[@]}"; do
 done
 
 info "Installation process finished."
+
+set -eu
+
+# JavaScript, TypeScript, CSS, HTML, JSON, Markdown, YAML
+if command -v npm >/dev/null 2>&1; then
+  npm install --global prettier
+else
+  info "Skipping Prettier: npm/Node.js not found."
+fi
+
+# Python
+if command -v uv >/dev/null 2>&1; then
+  uv tool install --upgrade ruff
+elif command -v pipx >/dev/null 2>&1; then
+  pipx upgrade ruff || pipx install ruff
+else
+  info "Skipping Ruff: install uv or pipx first."
+fi
+
+# Rust
+if command -v rustup >/dev/null 2>&1; then
+  rustup component add rustfmt
+else
+  info "Skipping rustfmt: rustup not found."
+fi
+
+# Shell scripts (also installs shfmt)
+if command -v go >/dev/null 2>&1; then
+  go install mvdan.cc/sh/v3/cmd/shfmt@latest
+else
+  info "Skipping shfmt: Go not found."
+fi
+
+printf '\n'
+printf "Done. Restart Emacs if it was already open."
+
 printf '\n'
 printf 'Restart your terminal, then run:\n'
 printf '  command -v pyright gopls rust-analyzer intelephense bash-language-server\n'

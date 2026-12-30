@@ -599,13 +599,27 @@
 ;;; ------------------------------------------------------
 ;; Company completion + LSP Integration
 ;;; ------------------------------------------------------
-(after! company
-  (setq company-idle-delay 0.2
-        company-tooltip-limit 10
-        company-minimum-prefix-length 1
-        company-tooltip-align-annotations t
-        company-selection-wrap-around t
-        company-show-quick-access t))
+;; (after! company
+;;   (setq company-idle-delay 0.2
+;;         company-tooltip-limit 10
+;;         company-minimum-prefix-length 1
+;;         company-tooltip-align-annotations t
+;;         company-selection-wrap-around t
+;;         company-show-quick-access t))
+
+;;; ------------------------------------------------------
+;; Corfu completion + LSP Integration
+;;; ------------------------------------------------------
+
+(after! corfu
+  (setq corfu-auto t
+        corfu-auto-delay 0.25
+        corfu-auto-prefix 2
+        corfu-cycle t
+        corfu-preselect 'first
+        corfu-preview-current nil
+        corfu-count 10
+        corfu-scroll-margin 2))
 
 (after! lsp-mode
   (setq lsp-idle-delay 0.5
