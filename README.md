@@ -1,4 +1,4 @@
-# MyIDE v4.0
+# MyIDE v12.0-26
 
 ![MyIDE Logo](/myide_logo.jpeg "MyIDE Logo")
 
@@ -37,7 +37,8 @@ Now we have code snippets to help us to code more faster and be more efficient, 
 * Auto-Format code on save
 * Docker compose, images, volumes integration
 * New [org-supertask](https://github.com/netocodec/org-supertask) package for better task manager
+* Pomodoro Custom Style (60/20/10/2) with custom sound
 
 ---
-Updated on: 23/12/2026
+Updated on: 24/12/2026
 ---

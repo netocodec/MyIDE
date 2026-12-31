@@ -613,10 +613,11 @@
 
 (after! corfu
   (setq corfu-auto t
-        corfu-auto-delay 0.25
+        corfu-auto-delay 0.2
         corfu-auto-prefix 2
         corfu-cycle t
         corfu-preselect 'first
+        corfu-quit-no-match 'separator
         corfu-preview-current nil
         corfu-count 10
         corfu-scroll-margin 2))
@@ -1075,3 +1076,30 @@
 
       :desc "Rename password entry"
       "r" #'password-store-rename)
+
+;;; ------------------------------------------------------------
+;; Pomodoro Config
+;;; ------------------------------------------------------------
+
+(after! org-pomodoro
+  (setq org-pomodoro-length 60
+        org-pomodoro-short-break-length 10
+        org-pomodoro-long-break-length 20
+        org-pomodoro-long-break-frequency 2)
+
+  (setq org-pomodoro-play-sounds t
+
+        org-pomodoro-finished-sound (expand-file-name "~/Documents/MyOrg/achievement-bell.wav")
+        org-pomodoro-short-break-sound (expand-file-name "~/Documents/MyOrg/arcade-score.wav")
+        org-pomodoro-long-break-sound (expand-file-name "~/Documents/MyOrg/alert-bells.wav")
+
+        org-pomodoro-finished-sound-p t
+        org-pomodoro-short-break-sound-p t
+        org-pomodoro-long-break-sound-p t))
+
+
+(map! :leader
+      :desc "Start/stop Pomodoro"
+      "P" #'org-pomodoro)
+
+(global-set-key (kbd "C-c C-p") #'org-pomodoro)

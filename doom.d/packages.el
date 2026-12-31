@@ -67,6 +67,7 @@
 (package! emmet-mode)
 (package! org-super-agenda)
 (package! org-alert)
+(package! org-pomodoro)
 (package! yasnippet)
 (package! highlight-indent-guides)
 (package! devdocs)
